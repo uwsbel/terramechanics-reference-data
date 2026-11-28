@@ -1,0 +1,129 @@
+{
+  "experiment_id": "wes1-wstat-t4",
+  "source": "wes-m71-10-rpt1",
+  "figure_id": "W1-T4",
+  "batch": "tables-wes-b3",
+  "kind": "run-table",
+  "family": "wstat1",
+  "sheets_pdf_pages": [
+    "67"
+  ],
+  "method": "two independent transcriptions of the printed table from the scan (Claude; Codex gpt-6.2-sol high), compared token by token (tools/diff_tables.py --literal); no cell was disputed",
+  "status_meaning": "`status` is the transcription status of a line: agreed (the two transcriptions agree on every cell), resolved (its disputed cells were settled by fresh readers), pending-review (a cell is unresolved or unreadable). It is not a human check; `human_check` says whether a person has checked the line",
+  "lines": 6,
+  "by_row_kind": {
+    "load-case": 6
+  },
+  "by_status": {
+    "agreed": 6
+  },
+  "columns": [
+    {
+      "printed": "print_length_in",
+      "quantity": "tire print length",
+      "unit_printed": "in",
+      "unit_si": "m",
+      "column_si": "print_length_m",
+      "factor": 0.0254
+    },
+    {
+      "printed": "print_width_in",
+      "quantity": "tire print width",
+      "unit_printed": "in",
+      "unit_si": "m",
+      "column_si": "print_width_m",
+      "factor": 0.0254
+    },
+    {
+      "printed": "contact_area_in2",
+      "quantity": "contact area",
+      "unit_printed": "in2",
+      "unit_si": "m2",
+      "column_si": "contact_area_m2",
+      "factor": 0.00064516
+    },
+    {
+      "printed": "rr_in",
+      "quantity": "rolling radius r_r",
+      "unit_printed": "in",
+      "unit_si": "m",
+      "column_si": "rr_m",
+      "factor": 0.0254
+    },
+    {
+      "printed": "re_in",
+      "quantity": "effective radius r_e",
+      "unit_printed": "in",
+      "unit_si": "m",
+      "column_si": "re_m",
+      "factor": 0.0254
+    },
+    {
+      "printed": "h_in",
+      "quantity": "unloaded section height h",
+      "unit_printed": "in",
+      "unit_si": "m",
+      "column_si": "h_m",
+      "factor": 0.0254
+    },
+    {
+      "printed": "h_loaded_in",
+      "quantity": "loaded section height h'",
+      "unit_printed": "in",
+      "unit_si": "m",
+      "column_si": "h_loaded_m",
+      "factor": 0.0254
+    },
+    {
+      "printed": "d_in",
+      "quantity": "carcass diameter d",
+      "unit_printed": "in",
+      "unit_si": "m",
+      "column_si": "d_m",
+      "factor": 0.0254
+    },
+    {
+      "printed": "load_lb",
+      "quantity": "wheel load",
+      "unit_printed": "lbf",
+      "unit_si": "N",
+      "column_si": "load_N",
+      "factor": 4.4482216152605
+    },
+    {
+      "printed": "contact_pressure_psi",
+      "quantity": "contact pressure",
+      "unit_printed": "psi",
+      "unit_si": "Pa",
+      "column_si": "contact_pressure_Pa",
+      "factor": 6894.757293168
+    },
+    {
+      "printed": "deflection_in",
+      "quantity": "deflection, computed",
+      "unit_printed": "in",
+      "unit_si": "m",
+      "column_si": "deflection_m",
+      "factor": 0.0254
+    },
+    {
+      "printed": "deflection_pct",
+      "quantity": "deflection",
+      "unit_printed": "percent",
+      "unit_si": "none",
+      "column_si": "delta",
+      "factor": 0.01
+    }
+  ],
+  "identity": "`identity_basis` printed (the full number is on the line), abbreviation (an abbreviated number such as `-064-6`, completed with the prefix of the full number printed at the head of its group, the nearest full number above on the same sheet), continued (a blank line directly below a pass of the same test, the pass number one higher; a static table: within the printed group); empty test otherwise. `identity_anchor` is the line of the full number that identifies the test or gives the abbreviation its prefix",
+  "averages": "lines of kind `average` are the report's printed averages, as printed; which lines each summarizes is not inferred",
+  "precision": "each value carries the precision of its printing (half a unit of its last printed digit)",
+  "check_status": {
+    "scope": "numeric value cells (blanks, dashes and identifiers excluded; unresolved cells included)",
+    "cells": 52,
+    "cells_checked_by_people": 0,
+    "cells_confirmed": 0,
+    "cells_unresolved": 0,
+    "statement": "Two independent AI transcriptions, compared. Human check pending. People have checked 0 of 52 values (0 confirmed by two people); 0 values unresolved."
+  }
+}

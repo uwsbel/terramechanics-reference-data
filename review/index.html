@@ -164,7 +164,7 @@ ul.task-list li input[type="checkbox"] {
 <p>This web page gathers the checks of the data set as a whole. Each record also has a provenance page, linked from the record’s web page, with the checks of that record.</p>
 <section id="human-audits-recorded" class="level2">
 <h2 class="anchored" data-anchor-id="human-audits-recorded">Human audits recorded</h2>
-<p>Human reviewers compare values that the two AI readings (one by Claude, one by Codex) took from the report’s figures with the scanned page, one point at a time. Each answer is one row of the file <code>qa/audits.csv</code> (<a href="../files/qa/audits.csv">download</a>), which holds 3,360 answers:</p>
+<p>Human reviewers compare values that the two AI readings (one by Claude, one by Codex) took from the figures of report AM-68-1 (Bendix, 1968) with the scanned page, one point at a time. Each answer is one row of the file <code>qa/audits.csv</code> (<a href="../files/qa/audits.csv">download</a>), which holds 3,600 answers:</p>
 <div class="table-wrap" style="--table-min: 36ch; --table-min-phone: 45ch">
 <table class="caption-top table">
 <colgroup>
@@ -182,12 +182,12 @@ ul.task-list li input[type="checkbox"] {
 <tbody>
 <tr class="odd">
 <td><code>ok</code></td>
-<td style="text-align: right;">2,834</td>
+<td style="text-align: right;">3,073</td>
 <td>the point lies on its curve or symbol (and, where the reviewer was asked, on the right one)</td>
 </tr>
 <tr class="even">
 <td><code>problem</code></td>
-<td style="text-align: right;">219</td>
+<td style="text-align: right;">220</td>
 <td>the point lies off its curve or symbol, or on the wrong one</td>
 </tr>
 <tr class="odd">
@@ -203,21 +203,21 @@ ul.task-list li input[type="checkbox"] {
 </tbody>
 </table>
 </div>
-<p>The answers concern 1,841 of the 11,688 points read off figures; a point is meant to get answers from two human reviewers. At 3 of those points the answers concern an earlier AI reading that a later decision replaced with the other AI reading; those answers are noted, not applied. Of the other 1,838 points, two human reviewers confirmed 999 (both answered <code>ok</code>), and 839 keep their status (the <a href="../glossary/index.html#status-words">Glossary</a> defines the status words) and their value, with the answers noted in the <code>note</code> column of the record’s data file <code>observations.csv</code>. Problem answers stand on 103 of those 839 points: at 15, both human reviewers marked a problem; at 52, one marked a problem and the other found the point correct; at 23, one marked a problem and the other could not tell; at 13, the one human reviewer who has answered so far marked a problem. Such a point keeps its value and status; it can go to a new blind review by the two AI systems, and some such points await that review. The <a href="../methods/index.html#the-two-agent-method-in-one-paragraph">Methods</a> page breaks these counts down. Separately, 113 of the 3,360 answers concern points whose figure, panel and series match the series of no record, such as a curve the report fitted to its tests, or a test’s second plot when the test’s record was read off another figure; 1 of those 113 answers names no series (a mark on Vol. II Fig. C-5A whose series was not identified).</p>
+<p>The answers concern 2,081 of the 11,688 points read off figures; a point is meant to get answers from two human reviewers. At 3 of those points the answers concern an earlier AI reading that a later decision replaced with the other AI reading; those answers are noted, not applied. Of the other 2,078 points, two human reviewers confirmed 999 (both answered <code>ok</code>), and 1,079 keep their status (the <a href="../glossary/index.html#status-words">Glossary</a> defines the status words) and their value, with the answers noted in the <code>note</code> column of the record’s data file <code>observations.csv</code>. Problem answers stand on 104 of those 1,079 points: at 15, both human reviewers marked a problem; at 52, one marked a problem and the other found the point correct; at 23, one marked a problem and the other could not tell; at 14, the one human reviewer who has answered so far marked a problem. Such a point keeps its value and status; it can go to a new blind review by the two AI systems, and some such points await that review. The <a href="../methods/index.html#the-two-agent-method-in-one-paragraph">Methods</a> page breaks these counts down. Separately, 113 of the 3,600 answers concern points whose figure, panel and series match the series of no record, such as a curve the report fitted to its tests, or a test’s second plot when the test’s record was read off another figure; 1 of those 113 answers names no series (a mark on Vol. II Fig. C-5A whose series was not identified).</p>
 <p>To find the answers on one record’s points: the record’s provenance page names the figure and the series of its points, and in <code>qa/audits.csv</code> the column <code>object</code> begins with the figure, the panel and the series. For example, <code>FC-1C/1/n3520/marker/claude/4</code> is point 4 of Claude’s reading, a plotted symbol, in series n3520 of panel 1 of Vol. II Fig. C-1C. The column <code>column</code> says what the reviewer checked: <code>position</code> (the point lies on the scanned curve or symbol) or <code>position+identity</code> (the point also belongs to the right curve or symbol); <code>auditor</code> is a reviewer’s code; <code>note</code> is the reviewer’s free comment, whose numbers are in the units of the plot.</p>
-<p>No human reviewer has yet checked the values of the 3 records whose runs are typed out in a file <code>runs.csv</code> (<a href="../experiments/b68-drag-f4-6a.html">b68-drag-f4-6a</a>, <a href="../experiments/b68-mdrop-t5-3-rs.html">b68-mdrop-t5-3-rs</a>, <a href="../experiments/b68-mdrop-t5-3-ss.html">b68-mdrop-t5-3-ss</a>, from Fig. 4-6a (a table that the report numbers as a figure) and Table 5-T3). The other 12 of the 15 records that are printed tables of runs (kind <code>run-table</code>) have no data file.</p>
+<p>No human reviewer has yet checked the values of the 10 records whose runs are typed out in a file <code>runs.csv</code> (<a href="../experiments/b68-drag-f4-6a.html">b68-drag-f4-6a</a>, <a href="../experiments/b68-mdrop-t5-3-rs.html">b68-mdrop-t5-3-rs</a>, <a href="../experiments/b68-mdrop-t5-3-ss.html">b68-mdrop-t5-3-ss</a>, <a href="../experiments/wes1-wheel-t5.html">wes1-wheel-t5</a>, <a href="../experiments/wes1-wstat-t4.html">wes1-wstat-t4</a>, <a href="../experiments/wes2-wheel-t5.html">wes2-wheel-t5</a>, <a href="../experiments/wes2-wheel-t6.html">wes2-wheel-t6</a>, <a href="../experiments/wes2-wheel-t7.html">wes2-wheel-t7</a>, <a href="../experiments/wes2-wheel-t8.html">wes2-wheel-t8</a>, <a href="../experiments/wes2-wstat-t4.html">wes2-wstat-t4</a>, from Fig. 4-6a of the 1968 report (a table that the report numbers as a figure), Table 5-T3 of the 1968 report, Table 4 of WES Report 1, Table 5 of WES Report 1, Table 4 of WES Report 2, Table 5 of WES Report 2, Table 6 of WES Report 2, Table 7 of WES Report 2 and Table 8 of WES Report 2). The other 12 of the 22 records that are printed tables of runs (kind <code>run-table</code>) have no data file.</p>
 </section>
 <section id="batch-reviews" class="level2">
 <h2 class="anchored" data-anchor-id="batch-reviews">Batch reviews</h2>
-<p>A batch is one step of the work of the two AI systems: a group of figures, tables or pages read together, or a review step such as an adjudication, a re-derivation or a search for sources. Its name says what was done (for example <code>curves-appc-b1</code>, the first batch of curves of Appendix C of Volume II). The written review of each of the 53 batches is the file <code>qa/&lt;batch&gt;/review.md</code> of the project’s <a href="https://github.com/uwsbel/terramechanics-reference-data">GitHub repository</a>, for example <code>qa/curves-appc-b1/review.md</code>; the folders under <code>qa/</code> are named by batch.</p>
+<p>A batch is one step of the work of the two AI systems: a group of figures, tables or pages read together, or a review step such as an adjudication, a re-derivation or a search for sources. Its name says what was done (for example <code>curves-appc-b1</code>, the first batch of curves of Appendix C of Volume II). The written review of each of the 59 batches is the file <code>qa/&lt;batch&gt;/review.md</code> of the project’s <a href="https://github.com/uwsbel/terramechanics-reference-data">GitHub repository</a>, for example <code>qa/curves-appc-b1/review.md</code>; the folders under <code>qa/</code> are named by batch.</p>
 </section>
 <section id="per-record-provenance-pages" class="level2">
 <h2 class="anchored" data-anchor-id="per-record-provenance-pages">Per-record provenance pages</h2>
-<p>The web page of every record links to the record’s provenance page, under <code>review/&lt;record&gt;</code> (348 pages, one per record). A provenance page gives the status of the record’s row of the experiment index and of its points, the comparison of the two AI readings, the calibration residuals, the values as printed and the notes of both AI readings. The record’s own web page carries only what a user of the data needs.</p>
+<p>The web page of every record links to the record’s provenance page, under <code>review/&lt;record&gt;</code> (355 pages, one per record). A provenance page gives the status of the record’s row of the experiment index and, for a record with points read off a figure, the status of its points, the comparison of the two AI readings and the calibration residuals; for a printed table, the comparison of the two transcriptions and the check status of its cells; and the values as printed and the notes of both AI readings. The record’s own web page carries only what a user of the data needs.</p>
 </section>
 <section id="index-entries-that-rest-on-one-ai-reading" class="level2">
 <h2 class="anchored" data-anchor-id="index-entries-that-rest-on-one-ai-reading">Index entries that rest on one AI reading</h2>
-<p>In the experiment index (<code>data/experiments/index.csv</code>), 43 cells come from one AI reading only: the other AI reading left the field empty. No person has checked these cells; they are candidates for the human audit:</p>
+<p>In the experiment index (<code>data/experiments/index.csv</code>), 44 cells come from one AI reading only: the other AI reading left the field empty. No person has checked these cells; they are candidates for the human audit:</p>
 <div class="table-wrap" style="--table-min: 54ch; --table-min-phone: 69ch">
 <table class="caption-top table">
 <colgroup>
@@ -447,6 +447,11 @@ ul.task-list li input[type="checkbox"] {
 <td><a href="../experiments/b68-lpt-f2-40-s01.html">b68-lpt-f2-40-s01</a></td>
 <td><code>rate_printed</code></td>
 <td>static (stepped load increments)</td>
+</tr>
+<tr class="even">
+<td><a href="../experiments/wes2-wstat-t4.html">wes2-wstat-t4</a></td>
+<td><code>rate_printed</code></td>
+<td>static; no speed or test technique printed</td>
 </tr>
 </tbody>
 </table>
@@ -738,7 +743,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 
 <a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
-<div class="build-footer container">Terramechanics Reference Data, dataset version 1.0.1. Website text revised 2026-11-28. Every value on this website traces to a page of its source report, and the web page of each test says how many of the test's points a person has checked. (maintainers' revision <code>3402a64</code>)</div>
+<div class="build-footer container">Terramechanics Reference Data, dataset version 1.1.0. Website text revised 2026-11-30. Every value on this website traces to a page of its source report, and the web page of each test says how many of the test's points a person has checked. (maintainers' revision <code>b9f58ec</code>)</div>
 
 <script>
 // Wide tables (2026-11-21, Dan: the sideways scrollbar sat below the last row of a long table, off the screen). A table

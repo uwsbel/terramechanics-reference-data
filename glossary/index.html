@@ -259,6 +259,7 @@ window.Quarto = {
 </table>
 </div>
 <p>A <em>narrowly graded</em> soil has grains of nearly one size; a <em>broadly graded</em> one mixes a wide range of sizes. <span class="term" title="RS mixed with crushed marble (RSM-a or RSM-b)" tabindex="0">RSM</span> stands for either mixture of <span class="term" title="red crushed volcanic scoria, narrowly graded" tabindex="0">RS</span> and crushed marble. The LSM clay is “air-floated kaolin clay” (AM-68-1 Vol. I, printed 2-15, PDF 40), mixed with the RC2 cinders “1:1 (by weight)” (AM-68-1 Vol. II, printed A-73, PDF 74). The report’s soil table gives each soil at one or more states, as 12 soil conditions numbered 1 to 12 (the <a href="../materials/index.html">Soils</a> page). In the report’s definitions, LM SMS is the study itself: the Lunar Excursion Module Soil Mechanics Study (AM-68-1 Vol. I, printed 2-2, PDF 27).</p>
+<p>The WES wheel tests used two soils. LSS, the lunar soil simulant, is crushed basalt: “The soil used in this study was crushed basalt purchased from the Basalt Rock Company, Napa, California” (WES M-71-10 Rpt. 1, printed 3, PDF 11). The WES reports prepare it to soil conditions labeled LSS1 to LSS5, each with its own density and strength; for example, LSS5 is “medium dense to dense, with essentially higher cohesion” (WES M-71-10 Rpt. 2, printed 3, PDF 16). YUMA stands for Yuma sand, used “air-dry, dense” (WES M-71-10 Rpt. 2, printed 5, PDF 18). The <a href="../materials/index.html#wes-soil-conditions">Soils</a> page gives the measured properties of the WES soil conditions that are in the data; no human reviewer has checked the WES values yet.</p>
 </section>
 <section id="states" class="level2">
 <h2 class="anchored" data-anchor-id="states">Soil states</h2>
@@ -340,21 +341,36 @@ window.Quarto = {
 <td>the loads in the legs of the model and the motion of the model as it lands on a soil bed</td>
 </tr>
 <tr class="even">
+<td><code>drag</code></td>
+<td>footpad drag test</td>
+<td>the drag load and the vertical load on a footpad pulled sideways through a soil bed at a set depth and a constant speed</td>
+</tr>
+<tr class="odd">
+<td><code>wheel</code></td>
+<td>single-wheel test of a Lunar Roving Vehicle wheel</td>
+<td>the pull and the torque of a wheel driven under a set load through a soil bed, and in most tables its sinkage, against its slip, pass by pass</td>
+</tr>
+<tr class="even">
+<td><code>wstat</code></td>
+<td>static wheel data</td>
+<td>not a test of soil: the dimensions of a wheel unloaded and under a static load (its radii, its section heights and its deflection), one row per load case</td>
+</tr>
+<tr class="odd">
 <td><code>dens</code></td>
 <td>density test</td>
 <td>the density a soil reaches with a given compaction, or its loosest and densest states</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>gs</code></td>
 <td>grain size analysis</td>
 <td>the fraction of the soil, by weight, finer than each sieve size</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>sonic</code></td>
 <td>sonic modulus test</td>
 <td>the stiffness of a soil sample from the speed of a sound wave through the sample</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>tx</code></td>
 <td>triaxial test</td>
 <td>the strength of a soil cylinder under a confining pressure</td>
@@ -641,8 +657,8 @@ window.Quarto = {
 </tr>
 <tr class="odd">
 <td>run-table</td>
-<td>a printed table of separate runs, one physical test per row (the subscale drag tests; the detail correlation drops of the LM model, one record per soil family)</td>
-<td>yes, each run</td>
+<td>a printed table of separate runs, one physical test per row (the subscale drag tests; the detail correlation drops of the LM model, one record per soil family); in a WES wheel table, one line per pass of a test, with printed average lines (the column <code>row_kind</code> of <code>runs.csv</code> says which)</td>
+<td>yes, each run (in a WES wheel table, each test, over its passes)</td>
 </tr>
 </tbody>
 </table>
@@ -653,7 +669,7 @@ window.Quarto = {
 </section>
 
 <a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
-<div class="build-footer container">Terramechanics Reference Data, dataset version 1.0.1. Website text revised 2026-11-28. Every value on this website traces to a page of its source report, and the web page of each test says how many of the test's points a person has checked. (maintainers' revision <code>3402a64</code>)</div>
+<div class="build-footer container">Terramechanics Reference Data, dataset version 1.1.0. Website text revised 2026-11-30. Every value on this website traces to a page of its source report, and the web page of each test says how many of the test's points a person has checked. (maintainers' revision <code>b9f58ec</code>)</div>
 
 <script>
 // Wide tables (2026-11-21, Dan: the sideways scrollbar sat below the last row of a long table, off the screen). A table

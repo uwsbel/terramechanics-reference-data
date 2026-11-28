@@ -134,6 +134,12 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#values-as-printed-in-the-soil-table" id="toc-values-as-printed-in-the-soil-table" class="nav-link active" data-scroll-target="#values-as-printed-in-the-soil-table">Values as printed in the soil table</a></li>
   <li><a href="#conversion-factors" id="toc-conversion-factors" class="nav-link" data-scroll-target="#conversion-factors">Conversion factors</a></li>
   <li><a href="#where-the-report-gives-two-values" id="toc-where-the-report-gives-two-values" class="nav-link" data-scroll-target="#where-the-report-gives-two-values">Where the report gives two values</a></li>
+  <li><a href="#wes-soil-conditions" id="toc-wes-soil-conditions" class="nav-link" data-scroll-target="#wes-soil-conditions">Soil conditions of the WES wheel tests</a>
+  <ul class="collapse">
+  <li><a href="#wes-lss4" id="toc-wes-lss4" class="nav-link" data-scroll-target="#wes-lss4">LSS4</a></li>
+  <li><a href="#wes-lss5" id="toc-wes-lss5" class="nav-link" data-scroll-target="#wes-lss5">LSS5</a></li>
+  <li><a href="#wes-yuma" id="toc-wes-yuma" class="nav-link" data-scroll-target="#wes-yuma">Yuma sand</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -160,7 +166,7 @@ ul.task-list li input[type="checkbox"] {
 
 
 <p>Terramechanics Reference Data is a data set of measured soil tests, each taken from a published source and linked to the page of the source from which it was read. On this web page, “the report” means Bendix Corporation, “Lunar Module (LM) Soil Mechanics Study”, Volumes I and II, NASA report AM-68-1 (NASA-CR-92208 and NASA-CR-92215), Energy Controls Division, South Bend, Indiana, 1968. This web page gives the report’s table of its 12 test soils, numbered 1 to 12 (Volume I, Table 2-3, printed 2-16, PDF 41). Each numbered soil is one soil material in one state of compaction, set by its relative density. The 7 materials are red scoria (<span class="term" title="red crushed volcanic scoria, narrowly graded" tabindex="0">RS</span>), white pumice (<span class="term" title="white crushed pumice, narrowly graded" tabindex="0">PS</span>), broadly graded red scoria (<span class="term" title="red crushed volcanic scoria, broadly graded" tabindex="0">RC2</span>), silica sand (<span class="term" title="white silica sand (Wedron 4040), narrowly graded" tabindex="0">SS</span>), scoria and clay mix (<span class="term" title="broadly graded scoria (RC2) mixed one to one by weight with air-floated kaolin clay, a fine, dry clay powder" tabindex="0">LSM</span>), and two mixes of red scoria and crushed marble: <span class="term" title="RS mixed with crushed marble, five parts of RS to seven parts of marble by weight, narrowly graded" tabindex="0">RSM-a</span> (soil 5) and <span class="term" title="RS mixed with crushed marble, one part of RS to three parts of marble by weight, narrowly graded" tabindex="0">RSM-b</span> (soil 12). The column material gives the code of the data file <code>materials.csv</code>, which files both mixes under RSM; the column designation keeps the report’s name of each soil, such as <code>RSM-a Loose</code>. The <a href="../glossary/index.html#soils">Glossary</a> describes each material.</p>
-<p>The first table gives the soil table’s values in SI units, one row per soil; the second gives the values as printed, for checking against the scan.</p>
+<p>The first table gives the soil table’s values in SI units, one row per soil; the second gives the values as printed, for checking against the scan. The last section, <a href="#wes-soil-conditions">Soil conditions of the WES wheel tests</a>, gives the soils of a second source, the wheel tests of the U.S. Army Engineer Waterways Experiment Station.</p>
 <div class="table-wrap" style="--table-min: 143ch; --table-min-phone: 182ch">
 <table class="caption-top table">
 <caption>Source: <a href="../files/data/materials/materials.csv"><code>data/materials/materials.csv</code></a>, which gives E in pascals. Bulk density is the unit weight divided by standard gravity, 9.80665 m/s². Table 2-3 does not say how its friction angles were measured; the soil specifications of Volume II, Appendix A, chart each soil’s friction angle against relative density “as determined by the direct shear test” (for example Fig. A-4, printed A-8, PDF 9, for RS). E is the initial tangent modulus at a confining pressure of 27.6 kPa (4 psi), measured by sonic means, except for soils 5, 10 and 12: the report determined no modulus for those three soils, and the soil specifications give their moduli, 53.8 MPa (7,800 psi), 27.6 MPa (4,000 psi) and about 138 MPa (20,000 psi), as estimates based on tests of other soils or, for soil 10, of the same material (LSM, RC2-type cinders mixed with clay) at a relative density of 0.77 (AM-68-1 Vol. II, printed A-41, PDF 42; printed A-79, PDF 80; printed A-93, PDF 94). Passing No.&nbsp;200: the percent by weight passing a No.&nbsp;200 sieve, as printed. Status: <code>agreed</code> when the two AI readings of the table (Claude’s and Codex’s) matched in every cell of the row; <code>resolved-with-notes</code> for soil 1, where both readings gave the same value for a cell but flagged it as hard to read (the column read flags of the second table names the cell); and soils 7, 8, 9, 10 and 11, whose description the printed table breaks across two lines at a hyphen (the second table shows it joined), where the two readings differed only in that hyphen or space and the written rule keeps the printed hyphen.</caption>
@@ -532,13 +538,341 @@ ul.task-list li input[type="checkbox"] {
 <ul>
 <li>Soil 4, unit weight: the soil table (Table 2-3) prints 50.6 pcf, the value the data set uses; Table 1-1 (printed 1-6, PDF 20) prints 50.5 pcf.</li>
 </ul>
-<!-- Generated view. Inputs: `data/materials/materials.csv`, `data/materials/materials.json`. Regenerate with `python tools/build_site.py`; do not edit this file, fix the inputs. -->
+</section>
+<section id="wes-soil-conditions" class="level2">
+<h2 class="anchored" data-anchor-id="wes-soil-conditions">Soil conditions of the WES wheel tests</h2>
+<p>The single-wheel tests of Lunar Roving Vehicle wheels in Technical Report M-71-10 of the U.S. Army Engineer Waterways Experiment Station (WES), Reports 1 and 2, ran on beds of a crushed-basalt lunar soil simulant (LSS), prepared to conditions that the reports label LSS1 to LSS5, and on beds of Yuma sand. Report 2 prints in its Table 1 (WES M-71-10 Rpt. 2, Table 1, PDF 68) the soil properties of its three conditions, measured before the wheel passed: for each property, the number of measurements and their minimum, maximum and average. The tables below give these values in SI units; the file <code>data/materials/wes-soil-conditions.csv</code> also keeps them as printed. Report 1’s conditions are not yet in the data. Two independent AI transcriptions, compared. Human check pending. People have checked 0 of 77 values (0 confirmed by two people); 0 values unresolved.</p>
+<section id="wes-lss4" class="level3">
+<h3 class="anchored" data-anchor-id="wes-lss4">LSS4</h3>
+<div class="table-wrap" style="--table-min: 64ch; --table-min-phone: 92ch">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 27%">
+<col style="width: 27%">
+<col style="width: 5%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>quantity</th>
+<th>method</th>
+<th>n</th>
+<th>minimum</th>
+<th>maximum</th>
+<th>average</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Penetration Resistance Gradient</td>
+<td></td>
+<td>200</td>
+<td>0.72 MN/m³</td>
+<td>1.34 MN/m³</td>
+<td>1.01 MN/m³</td>
+</tr>
+<tr class="even">
+<td>Dry Density</td>
+<td>Gradient G</td>
+<td>200</td>
+<td>1481 kg/m³</td>
+<td>1545 kg/m³</td>
+<td>1516 kg/m³</td>
+</tr>
+<tr class="odd">
+<td>Dry Density</td>
+<td>Gravimetric</td>
+<td>10</td>
+<td>1521 kg/m³</td>
+<td>1608 kg/m³</td>
+<td>1561 kg/m³</td>
+</tr>
+<tr class="even">
+<td>Moisture Content</td>
+<td>Soil Bin</td>
+<td>10</td>
+<td>1.7 percent</td>
+<td>2.1 percent</td>
+<td>1.9 percent</td>
+</tr>
+<tr class="odd">
+<td>Moisture Content</td>
+<td>Surface</td>
+<td>140</td>
+<td>1.6 percent</td>
+<td>2.1 percent</td>
+<td>1.8 percent</td>
+</tr>
+<tr class="even">
+<td>Relative Density</td>
+<td>Gradient G</td>
+<td>200</td>
+<td>25.0 percent</td>
+<td>36.0 percent</td>
+<td>31.0 percent</td>
+</tr>
+<tr class="odd">
+<td>Relative Density</td>
+<td>Gravimetric</td>
+<td>10</td>
+<td>32.0 percent</td>
+<td>45.0 percent</td>
+<td>38.0 percent</td>
+</tr>
+<tr class="even">
+<td>Friction Angle</td>
+<td>φ_s* (normal stress 5.8 kPa)</td>
+<td></td>
+<td>-</td>
+<td>-</td>
+<td>38.5 deg</td>
+</tr>
+<tr class="odd">
+<td>Friction Angle</td>
+<td>φ_pℓ** (normal stress 7.32 kPa)</td>
+<td></td>
+<td>-</td>
+<td>-</td>
+<td>34.0 deg</td>
+</tr>
+<tr class="even">
+<td>Cohesion</td>
+<td>c_tr</td>
+<td></td>
+<td>-</td>
+<td>-</td>
+<td>0.76 kPa</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Wheel tests on this condition: <a href="../experiments/wes2-wheel-t7.html">wes2-wheel-t7</a>, <a href="../experiments/wes2-wheel-t5.html">wes2-wheel-t5</a>.</p>
+</section>
+<section id="wes-lss5" class="level3">
+<h3 class="anchored" data-anchor-id="wes-lss5">LSS5</h3>
+<div class="table-wrap" style="--table-min: 63ch; --table-min-phone: 91ch">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 28%">
+<col style="width: 28%">
+<col style="width: 4%">
+<col style="width: 13%">
+<col style="width: 13%">
+<col style="width: 13%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>quantity</th>
+<th>method</th>
+<th>n</th>
+<th>minimum</th>
+<th>maximum</th>
+<th>average</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Penetration Resistance Gradient</td>
+<td></td>
+<td>75</td>
+<td>5.91 MN/m³</td>
+<td>7.27 MN/m³</td>
+<td>6.39 MN/m³</td>
+</tr>
+<tr class="even">
+<td>Dry Density</td>
+<td>Gradient G</td>
+<td>75</td>
+<td>1696 kg/m³</td>
+<td>1720 kg/m³</td>
+<td>1706 kg/m³</td>
+</tr>
+<tr class="odd">
+<td>Dry Density</td>
+<td>Gravimetric</td>
+<td>7</td>
+<td>1608 kg/m³</td>
+<td>1730 kg/m³</td>
+<td>1654 kg/m³</td>
+</tr>
+<tr class="even">
+<td>Moisture Content</td>
+<td>Soil Bin</td>
+<td>7</td>
+<td>1.8 percent</td>
+<td>2.3 percent</td>
+<td>2.0 percent</td>
+</tr>
+<tr class="odd">
+<td>Moisture Content</td>
+<td>Surface</td>
+<td>45</td>
+<td>1.6 percent</td>
+<td>2.2 percent</td>
+<td>1.9 percent</td>
+</tr>
+<tr class="even">
+<td>Relative Density</td>
+<td>Gradient G</td>
+<td>75</td>
+<td>58.0 percent</td>
+<td>61.0 percent</td>
+<td>59.0 percent</td>
+</tr>
+<tr class="odd">
+<td>Relative Density</td>
+<td>Gravimetric</td>
+<td>7</td>
+<td>46.0 percent</td>
+<td>62.0 percent</td>
+<td>52.0 percent</td>
+</tr>
+<tr class="even">
+<td>Friction Angle</td>
+<td>φ_s* (normal stress 5.8 kPa)</td>
+<td></td>
+<td>-</td>
+<td>-</td>
+<td>41.5 deg</td>
+</tr>
+<tr class="odd">
+<td>Friction Angle</td>
+<td>φ_pℓ** (normal stress 7.32 kPa)</td>
+<td></td>
+<td>-</td>
+<td>-</td>
+<td>36.0 deg</td>
+</tr>
+<tr class="even">
+<td>Cohesion</td>
+<td>c_tr</td>
+<td></td>
+<td>-</td>
+<td>-</td>
+<td>2.90 kPa</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Wheel tests on this condition: <a href="../experiments/wes2-wheel-t8.html">wes2-wheel-t8</a>.</p>
+</section>
+<section id="wes-yuma" class="level3">
+<h3 class="anchored" data-anchor-id="wes-yuma">Yuma sand</h3>
+<div class="table-wrap" style="--table-min: 63ch; --table-min-phone: 91ch">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 28%">
+<col style="width: 28%">
+<col style="width: 4%">
+<col style="width: 13%">
+<col style="width: 13%">
+<col style="width: 13%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>quantity</th>
+<th>method</th>
+<th>n</th>
+<th>minimum</th>
+<th>maximum</th>
+<th>average</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Penetration Resistance Gradient</td>
+<td></td>
+<td>64</td>
+<td>0.99 MN/m³</td>
+<td>1.72 MN/m³</td>
+<td>1.30 MN/m³</td>
+</tr>
+<tr class="even">
+<td>Dry Density</td>
+<td>Gradient G</td>
+<td>64</td>
+<td>1516 kg/m³</td>
+<td>1564 kg/m³</td>
+<td>1542 kg/m³</td>
+</tr>
+<tr class="odd">
+<td>Dry Density</td>
+<td>Gravimetric</td>
+<td></td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr class="even">
+<td>Moisture Content</td>
+<td>Soil Bin</td>
+<td></td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr class="odd">
+<td>Moisture Content</td>
+<td>Surface</td>
+<td></td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr class="even">
+<td>Relative Density</td>
+<td>Gradient G</td>
+<td>64</td>
+<td>51.0 percent</td>
+<td>68.0 percent</td>
+<td>60.0 percent</td>
+</tr>
+<tr class="odd">
+<td>Relative Density</td>
+<td>Gravimetric</td>
+<td></td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr class="even">
+<td>Friction Angle</td>
+<td>φ_s* (normal stress 5.8 kPa)</td>
+<td></td>
+<td>-</td>
+<td>-</td>
+<td>39.2 deg</td>
+</tr>
+<tr class="odd">
+<td>Friction Angle</td>
+<td>φ_pℓ** (normal stress 7.32 kPa)</td>
+<td></td>
+<td>-</td>
+<td>-</td>
+<td>32.0 deg</td>
+</tr>
+<tr class="even">
+<td>Cohesion</td>
+<td>c_tr</td>
+<td></td>
+<td>-</td>
+<td>-</td>
+<td>≈0.0 kPa</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Wheel tests on this condition: <a href="../experiments/wes2-wheel-t6.html">wes2-wheel-t6</a>.</p>
+<!-- Generated view. Inputs: `data/materials/materials.csv`, `data/materials/materials.json`, `data/materials/wes-soil-conditions.csv`. Regenerate with `python tools/build_site.py`; do not edit this file, fix the inputs. -->
 
 
 </section>
+</section>
 
 <a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
-<div class="build-footer container">Terramechanics Reference Data, dataset version 1.0.1. Website text revised 2026-11-28. Every value on this website traces to a page of its source report, and the web page of each test says how many of the test's points a person has checked. (maintainers' revision <code>3402a64</code>)</div>
+<div class="build-footer container">Terramechanics Reference Data, dataset version 1.1.0. Website text revised 2026-11-30. Every value on this website traces to a page of its source report, and the web page of each test says how many of the test's points a person has checked. (maintainers' revision <code>b9f58ec</code>)</div>
 
 <script>
 // Wide tables (2026-11-21, Dan: the sideways scrollbar sat below the last row of a long table, off the screen). A table

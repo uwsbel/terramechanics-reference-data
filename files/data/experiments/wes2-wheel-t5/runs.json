@@ -1,0 +1,193 @@
+{
+  "experiment_id": "wes2-wheel-t5",
+  "source": "wes-m71-10-rpt2",
+  "figure_id": "W2-T5",
+  "batch": "tables-wes-b4",
+  "kind": "run-table",
+  "family": "wheel5",
+  "sheets_pdf_pages": [
+    "83",
+    "84",
+    "85",
+    "86"
+  ],
+  "method": "two independent transcriptions of the printed table from the scan (Claude; Codex gpt-6.2-sol high), compared token by token (tools/diff_tables.py --literal); 2 disputed cells were read again by two fresh readers who saw neither original reading and settled by the rule in qa/tables-wes-b4/settled-t5.csv, or left unresolved with their SI value empty",
+  "status_meaning": "`status` is the transcription status of a line: agreed (the two transcriptions agree on every cell), resolved (its disputed cells were settled by fresh readers), pending-review (a cell is unresolved or unreadable). It is not a human check; `human_check` says whether a person has checked the line",
+  "lines": 74,
+  "by_row_kind": {
+    "average": 25,
+    "pass": 37,
+    "pooled-pass": 2,
+    "portion": 10
+  },
+  "by_status": {
+    "agreed": 71,
+    "pending-review": 2,
+    "resolved": 1
+  },
+  "columns": [
+    {
+      "printed": "v_m_s",
+      "quantity": "wheel or carriage speed v_w or v_a (constant)",
+      "unit_printed": "m_s",
+      "unit_si": "m_s",
+      "column_si": "speed_m_s",
+      "factor": 1.0
+    },
+    {
+      "printed": "accel_m_s2",
+      "quantity": "acceleration",
+      "unit_printed": "m_s2",
+      "unit_si": "m_s2",
+      "column_si": "accel_m_s2",
+      "factor": 1.0
+    },
+    {
+      "printed": "tow_PT_W",
+      "quantity": "towed point: towed pull coefficient P_T/W",
+      "unit_printed": "none",
+      "unit_si": "none",
+      "column_si": "tow_PT_W",
+      "factor": 1.0
+    },
+    {
+      "printed": "tow_slip_pct",
+      "quantity": "towed point: slip",
+      "unit_printed": "percent",
+      "unit_si": "none",
+      "column_si": "tow_slip",
+      "factor": 0.01
+    },
+    {
+      "printed": "tow_sink_cm",
+      "quantity": "towed point: sinkage",
+      "unit_printed": "cm",
+      "unit_si": "m",
+      "column_si": "tow_sinkage_m",
+      "factor": 0.01
+    },
+    {
+      "printed": "sp_PN",
+      "quantity": "self-propelled point: power number PN_sp",
+      "unit_printed": "none",
+      "unit_si": "none",
+      "column_si": "sp_PN",
+      "factor": 1.0
+    },
+    {
+      "printed": "sp_slip_pct",
+      "quantity": "self-propelled point: slip",
+      "unit_printed": "percent",
+      "unit_si": "none",
+      "column_si": "sp_slip",
+      "factor": 0.01
+    },
+    {
+      "printed": "sp_sink_cm",
+      "quantity": "self-propelled point: sinkage",
+      "unit_printed": "cm",
+      "unit_si": "m",
+      "column_si": "sp_sinkage_m",
+      "factor": 0.01
+    },
+    {
+      "printed": "x1_slip_pct",
+      "quantity": "first x-percent slip block: slip",
+      "unit_printed": "percent",
+      "unit_si": "none",
+      "column_si": "x1_slip",
+      "factor": 0.01
+    },
+    {
+      "printed": "x1_P_W",
+      "quantity": "first x-percent slip block: pull coefficient P/W",
+      "unit_printed": "none",
+      "unit_si": "none",
+      "column_si": "x1_P_W",
+      "factor": 1.0
+    },
+    {
+      "printed": "x1_M_Wre",
+      "quantity": "first x-percent slip block: torque coefficient M/(W r_e)",
+      "unit_printed": "none",
+      "unit_si": "none",
+      "column_si": "x1_M_Wre",
+      "factor": 1.0
+    },
+    {
+      "printed": "x1_PN",
+      "quantity": "first x-percent slip block: power number PN",
+      "unit_printed": "none",
+      "unit_si": "none",
+      "column_si": "x1_PN",
+      "factor": 1.0
+    },
+    {
+      "printed": "x1_sink_cm",
+      "quantity": "first x-percent slip block: sinkage",
+      "unit_printed": "cm",
+      "unit_si": "m",
+      "column_si": "x1_sinkage_m",
+      "factor": 0.01
+    },
+    {
+      "printed": "x2_slip_pct",
+      "quantity": "second x-percent slip block: slip",
+      "unit_printed": "percent",
+      "unit_si": "none",
+      "column_si": "x2_slip",
+      "factor": 0.01
+    },
+    {
+      "printed": "x2_P_W",
+      "quantity": "second x-percent slip block: pull coefficient P/W",
+      "unit_printed": "none",
+      "unit_si": "none",
+      "column_si": "x2_P_W",
+      "factor": 1.0
+    },
+    {
+      "printed": "x2_M_Wre",
+      "quantity": "second x-percent slip block: torque coefficient M/(W r_e)",
+      "unit_printed": "none",
+      "unit_si": "none",
+      "column_si": "x2_M_Wre",
+      "factor": 1.0
+    },
+    {
+      "printed": "x2_PN",
+      "quantity": "second x-percent slip block: power number PN",
+      "unit_printed": "none",
+      "unit_si": "none",
+      "column_si": "x2_PN",
+      "factor": 1.0
+    },
+    {
+      "printed": "x2_sink_cm",
+      "quantity": "second x-percent slip block: sinkage",
+      "unit_printed": "cm",
+      "unit_si": "m",
+      "column_si": "x2_sinkage_m",
+      "factor": 0.01
+    }
+  ],
+  "identity": "`identity_basis` printed (the full number is on the line), abbreviation (an abbreviated number such as `-064-6`, completed with the prefix of the full number printed at the head of its group, the nearest full number above on the same sheet), continued (a blank line directly below a pass of the same test, the pass number one higher; a static table: within the printed group); empty test otherwise. `identity_anchor` is the line of the full number that identifies the test or gives the abbreviation its prefix",
+  "averages": "lines of kind `average` are the report's printed averages, as printed; which lines each summarizes is not inferred",
+  "precision": "each value carries the precision of its printing (half a unit of its last printed digit)",
+  "check_status": {
+    "scope": "numeric value cells (blanks, dashes and identifiers excluded; unresolved cells included)",
+    "cells": 1026,
+    "cells_checked_by_people": 0,
+    "cells_confirmed": 0,
+    "cells_unresolved": 2,
+    "statement": "Two independent AI transcriptions, compared. Human check pending. People have checked 0 of 1026 values (0 confirmed by two people); 2 values unresolved."
+  },
+  "tests_identified": 20,
+  "passes": 37,
+  "marks": {
+    "*": "per the table's footnote: values for pass 1 and pass 2 are averages from three Report 1 tests",
+    "**": "per the table's footnote: pass 2 probably erroneous",
+    "\u2020": "per the table's footnote: from the constant-slip portion of the test",
+    "\u2020\u2020": "per the table's footnote: extrapolated"
+  }
+}

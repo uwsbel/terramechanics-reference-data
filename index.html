@@ -23,41 +23,6 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-/* CSS for syntax highlighting */
-html { -webkit-text-size-adjust: 100%; }
-pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
-pre > code.sourceCode > span:empty { height: 1.2em; }
-.sourceCode { overflow: visible; }
-code.sourceCode > span { color: inherit; text-decoration: inherit; }
-div.sourceCode { margin: 1em 0; }
-pre.sourceCode { margin: 0; }
-@media screen {
-div.sourceCode { overflow: auto; }
-}
-@media print {
-pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
-}
-pre.numberSource code
-  { counter-reset: source-line 0; }
-pre.numberSource code > span
-  { position: relative; left: -4em; counter-increment: source-line; }
-pre.numberSource code > span > a:first-child::before
-  { content: counter(source-line);
-    position: relative; left: -1em; text-align: right; vertical-align: baseline;
-    border: none; display: inline-block;
-    -webkit-touch-callout: none; -webkit-user-select: none;
-    -khtml-user-select: none; -moz-user-select: none;
-    -ms-user-select: none; user-select: none;
-    padding: 0 4px; width: 4em;
-  }
-pre.numberSource { margin-left: 3em;  padding-left: 4px; }
-div.sourceCode
-  {   }
-@media screen {
-pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
-}
 </style>
 
 
@@ -168,7 +133,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Terramechanics Reference Data</h1>
-<p class="subtitle lead">Measured soil tests for judging terramechanics simulations.</p>
 </div>
 
 
@@ -185,13 +149,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p>This website contains terramechanics physical test results: for example, the force needed to push a cylinder into sand as the cylinder goes deeper, or the stress at which a soil sample fails in shear. Each test comes with what a simulator needs to set up the same test: the soil, how the soil bed was prepared, the tool, and how the tool moved. Where the source report leaves part of that setup out, the site says which part is missing. Every number links to the page of the source report from which the number was read.</p>
-<p>The purpose of the site is to collect, curate and share well-documented test data that can be used to judge the simulation tools used in terramechanics. The site also shows how the data are meant to be used with a simulator to gauge the simulator’s accuracy.</p>
+<p>This website contains terramechanics physical test results: for example, the force needed to push a cylinder into sand as the cylinder goes deeper, or the stress at which a soil sample fails in shear. Each test comes with what a simulator needs to set up the same test: the soil, how the soil bed was prepared, the tool, and how the tool moved. Where the source report leaves part of that setup out, the site says which part is missing. For each value taken from the source report, the web page of the test says where in the report the value appears, either on the test’s own page or on a page of this site that it links to.</p>
+<p>The purpose of the site is to collect, curate and share well-documented test data that can be used to judge the simulation tools used in terramechanics. Currently, this collection of data draws on approximately 270 physical tests that involve 9 soils and 9 kinds of test, from load-penetration tests to single-wheel tests of Lunar Roving Vehicle wheels; the data include about 11,700 points read off the plotted curves of the source reports and 375 rows transcribed from printed tables of test runs.</p>
 <p><a href="./experiments/index.html" class="btn btn-primary me-2 mb-2">Find a test</a> <a href="./simulate/index.html" class="btn btn-outline-primary me-2 mb-2">Simulate a test</a> <a href="./contribute/index.html" class="btn btn-outline-primary me-2 mb-2">Contribute</a> <a href="./about/index.html#how-the-numbers-were-read-and-checked" class="btn btn-outline-primary me-2 mb-2">How the numbers were read and checked</a></p>
 <section id="what-the-data-set-holds" class="level2">
 <h2 class="anchored" data-anchor-id="what-the-data-set-holds">What the data set holds</h2>
-<p>The data set holds a record of its own for each physical test (a test carried out on real soil) that the source reports on its own; tests that a source prints together in a table of runs share one record. For some tests the record also holds points read off the figures of the source report. The table counts the tests that have a record of their own, by kind and source report.</p>
-<div class="table-wrap" style="--table-min: 50ch; --table-min-phone: 88ch">
+<p>Every test in this data set is a physical test: an experiment done on real soil in a laboratory. The data set describes each test in a record, which is a web page and, for most tests, a set of data files.</p>
+<p>Most tests are reported one at a time in their source, and each of those tests gets a record of its own. The other tests are reported together in a printed table that lists several tests, with one or more rows per test. The data set keeps such tables as records called tables of runs.</p>
+<p>The table below counts the tests that have a record of their own, by kind of test and by the source report they come from. The last column says how many of these tests come with a data file of measured values. For those tests, the report shows the result in a figure, for example a curve of the force on a cylinder against its depth in the soil; points were read off that figure and saved in the record’s data file. For the other tests, the record describes the test and its setup but has no such data file.</p>
+<div class="table-wrap" style="--table-min: 49ch; --table-min-phone: 88ch">
 <table class="caption-top table">
 <colgroup>
 <col style="width: 26%">
@@ -203,8 +169,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tr class="header">
 <th>Kind of test</th>
 <th>Source report</th>
-<th>Physical tests with a record</th>
-<th>Tests whose record also holds points read off figures</th>
+<th>Tests with a record of their own</th>
+<th>Of these, tests with measured values read off a figure</th>
 </tr>
 </thead>
 <tbody>
@@ -259,8 +225,67 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tbody>
 </table>
 </div>
-<p>Besides the 142 test records, the data set holds 206 records that are not single tests, such as failure envelopes, density charts and tables of runs. The <a href="./glossary/index.html#tests">Glossary page</a> lists those other records and says what each kind of test measures. The <a href="./sources/index.html">Sources page</a> describes each source report.</p>
-<p>The tests used 7 soils, in 12 soil conditions (one soil at one state of packing: loose, intermediate or dense). The <a href="./materials/index.html">Soils page</a> lists them with their properties.</p>
+<p>The next table counts the other tests, the ones without a record of their own. Their source reports list them together in printed tables, which this site keeps as records called tables of runs. The table also gives the number of rows in those printed tables, because a row is not always a test. In the tables from AM-68-1 (Bendix, 1968), each row is one test. In the tables of the wheel tests, one test is one wheel driven one or more times over a prepared soil bed, so a test usually takes up several rows. In 13 tests of WES M-71-10 Report 2 (Melzer, 1971), the wheel crossed a bin of lunar soil simulant and a bin of Yuma sand in the same pass, and the report prints the two parts of such a pass in two tables. A row in these tables is one pass of the wheel over the soil, a part of a pass, an average that the report prints, or a heading that names the wheel used in the rows below it.</p>
+<div class="table-wrap" style="--table-min: 54ch; --table-min-phone: 104ch">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 23%">
+<col style="width: 23%">
+<col style="width: 12%">
+<col style="width: 17%">
+<col style="width: 23%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Kind of test</th>
+<th>Source report</th>
+<th>Printed tables</th>
+<th>Rows in those tables</th>
+<th>Tests in those tables, not counted in the first table</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Footpad drag</td>
+<td><a href="./sources/index.html">AM-68-1 (Bendix, 1968)</a></td>
+<td>1</td>
+<td>32</td>
+<td>32</td>
+</tr>
+<tr class="even">
+<td>Drop of a 1/6-scale Lunar Module model</td>
+<td><a href="./sources/index.html">AM-68-1 (Bendix, 1968)</a></td>
+<td>1</td>
+<td>8</td>
+<td>6</td>
+</tr>
+<tr class="odd">
+<td>Single-wheel test of a Lunar Roving Vehicle wheel</td>
+<td><a href="./sources/index.html">WES M-71-10 Report 1 (Green and Melzer, 1971)</a></td>
+<td>1</td>
+<td>66</td>
+<td>24</td>
+</tr>
+<tr class="even">
+<td>Single-wheel test of a Lunar Roving Vehicle wheel</td>
+<td><a href="./sources/index.html">WES M-71-10 Report 2 (Melzer, 1971)</a></td>
+<td>4</td>
+<td>269</td>
+<td>64</td>
+</tr>
+<tr class="odd">
+<td><strong>All kinds</strong></td>
+<td></td>
+<td><strong>7</strong></td>
+<td><strong>375</strong></td>
+<td><strong>126</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Table 5-T3 of AM-68-1 (Bendix, 1968), a printed table of drops of the 1/6-scale Lunar Module model, is kept as two tables of runs, one for each soil. Two tests in a table of runs also have records of their own and are counted in the first table only. 12 more tables of runs from AM-68-1 (Bendix, 1968) are listed as records, but their rows are not typed out yet.</p>
+<p>Besides the 142 test records, the data set holds 213 records that are not single tests, such as failure envelopes, density charts and tables of runs. The Glossary page lists those <a href="./glossary/index.html#kinds">other kinds of record</a> and says <a href="./glossary/index.html#tests">what each kind of test measures</a>. The <a href="./sources/index.html">Sources page</a> describes each source report.</p>
+<p>The tests of the 1968 report used 7 soils, in 12 soil conditions (one soil at one state of packing: loose, intermediate or dense). The WES wheel tests ran on a crushed-basalt lunar soil simulant, prepared to conditions that the WES reports label LSS1 to LSS5, and on Yuma sand; the measured properties of 3 of these conditions (LSS4, LSS5, Yuma sand) are in the data. The <a href="./materials/index.html">Soils page</a> lists the soils with their properties.</p>
 <p>Each record has a record id; for example, <code>b68-lpt-024</code> is the record id of load-penetration test 24. A citation of the data names the version of the data set and the record id. The full form of a citation is under <a href="./about/index.html#how-to-cite">How to cite</a>.</p>
 </section>
 <section id="one-example-use-case-load-penetration-test-24" class="level2">
@@ -274,23 +299,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="contributing">Contributing</h2>
 <p>The collection will grow with further tests. Two kinds of contributions are welcome: data from new physical tests, and scripts that run virtual experiments mirroring the physical tests on this site. See the <a href="./contribute/index.html">Contribute</a> page.</p>
 </section>
-<section id="how-to-cite" class="level2">
-<h2 class="anchored" data-anchor-id="how-to-cite">How to cite</h2>
-<p>A paper that uses the data cites the version of the data set that it used. The reference for version 1.0.1:</p>
-<blockquote class="blockquote">
-<p>Negrut, D., &amp; Serban, R. (2026). Terramechanics Reference Data (Version 1.0.1) [Data set]. Zenodo. <a href="https://doi.org/10.5281/zenodo.24633300" class="uri">https://doi.org/10.5281/zenodo.24633300</a></p>
-</blockquote>
-<p>The same reference as a BibTeX entry:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bibtex code-with-copy"><code class="sourceCode bibtex"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="va">@misc</span>{<span class="ot">uw</span>-<span class="ot">sbel</span>-<span class="ot">terramechanics</span>-<span class="ot">database</span>-<span class="ot">2026</span>,</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">author</span>       = {Negrut, Dan and Serban, Radu},</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">title</span>        = {{Terramechanics Reference Data}},</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">howpublished</span> = {Data set, version 1.0.1, Zenodo},</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">year</span>         = {2026},</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  <span class="dt">doi</span>          = {10.5281/zenodo.24633300},</span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  <span class="dt">url</span>          = {https://doi.org/10.5281/zenodo.24633300}</span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p><a href="./about/index.html#how-to-cite">How to cite</a> on the About page explains the two DOIs of the data set and how to point to one test.</p>
-</section>
 <section id="authors-and-contributors" class="level2">
 <h2 class="anchored" data-anchor-id="authors-and-contributors">Authors and contributors</h2>
 <p>Authors of the data set: Dan Negrut and Radu Serban, Simulation-Based Engineering Laboratory, University of Wisconsin-Madison. Contributors (data curators): Ryan Drahozal, Brandon Mortimore, Khailanii Slaton and Sheryl Wang.</p>
@@ -300,7 +308,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 
 <a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
-<div class="build-footer container">Terramechanics Reference Data, dataset version 1.0.1. Website text revised 2026-11-28. Every value on this website traces to a page of its source report, and the web page of each test says how many of the test's points a person has checked. (maintainers' revision <code>3402a64</code>)</div>
+<div class="build-footer container">Terramechanics Reference Data, dataset version 1.1.0. Website text revised 2026-11-30. Every value on this website traces to a page of its source report, and the web page of each test says how many of the test's points a person has checked. (maintainers' revision <code>b9f58ec</code>)</div>
 
 <script>
 // Wide tables (2026-11-21, Dan: the sideways scrollbar sat below the last row of a long table, off the screen). A table

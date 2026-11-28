@@ -1,7 +1,7 @@
 {
   "file": "index.csv",
-  "source": "Bendix AM-68-1 Vol. I, Section II (PDF 26 to 138) plus Table 1-1 (PDF 20); Vol. II, Appendix C (PDF 115 to 159); Vol. II, Appendices A and B; Vol. I, Sections IV and V, the impact runs and model drops with histories (PDF 186 to 212, 280 to 344); Vol. I, Section IV, the subscale drag tables (PDF 189 to 205, with Sections II and III for the setup); Vol. I, Section V, Table 5-T3, the detail correlation drops (PDF 325, with Section V for the setup)",
-  "method": "two independent experiment inventories from the page images (Claude, Codex gpt-6-astra high), id aliasing, exact-match diff after normalization (tools/build_experiments.py), pattern rules, resolutions and row decisions under qa/experiments-s2-b1/; later batches: qa/experiments-vol2c-b1 (Codex gpt-6.1-sol high), qa/experiments-vol2ab-b1 (Codex gpt-6.1-sol high), qa/experiments-s3s5-b1 (Codex gpt-6.2-sol high), qa/experiments-drag-b1 (Codex gpt-6.2-sol high), qa/experiments-t5-3-b1 (Codex gpt-6.2-sol high)",
+  "source": "Bendix AM-68-1 Vol. I, Section II (PDF 26 to 138) plus Table 1-1 (PDF 20); Vol. II, Appendix C (PDF 115 to 159); Vol. II, Appendices A and B; Vol. I, Sections IV and V, the impact runs and model drops with histories (PDF 186 to 212, 280 to 344); Vol. I, Section IV, the subscale drag tables (PDF 189 to 205, with Sections II and III for the setup); Vol. I, Section V, Table 5-T3, the detail correlation drops (PDF 325, with Section V for the setup); WES M-71-10 Report 2, Tables 4 and 8, the static wheel data and the flight-type wheel on LSS5 (PDF 82, 93 to 95, with the text for the setup; D-057); WES M-71-10 Report 2 Table 7 and Report 1 Tables 5 and 4 (Rpt. 2 PDF 89 to 92; Rpt. 1 PDF 67 to 71; with the text for the setup; D-057); WES M-71-10 Report 2 Tables 5 and 6, Phase I (PDF 83 to 88, with the text for the setup; D-057)",
+  "method": "two independent experiment inventories from the page images (Claude, Codex gpt-6-astra high), id aliasing, exact-match diff after normalization (tools/build_experiments.py), pattern rules, resolutions and row decisions under qa/experiments-s2-b1/; later batches: qa/experiments-vol2c-b1 (Codex gpt-6.1-sol high), qa/experiments-vol2ab-b1 (Codex gpt-6.1-sol high), qa/experiments-s3s5-b1 (Codex gpt-6.2-sol high), qa/experiments-drag-b1 (Codex gpt-6.2-sol high), qa/experiments-t5-3-b1 (Codex gpt-6.2-sol high), qa/experiments-wes-b1 (Codex gpt-6.2-sol high), qa/experiments-wes-b2 (Codex gpt-6.2-sol high), qa/experiments-wes-b3 (Codex gpt-6.2-sol high)",
   "submissions": [
     "extractions/claude/experiments-s2-b1/experiments-claude.csv",
     "extractions/codex/experiments-s2-b1/experiments-codex.csv",
@@ -14,7 +14,13 @@
     "extractions/claude/experiments-drag-b1/experiments-claude.csv",
     "extractions/codex/experiments-drag-b1/experiments-codex.csv",
     "extractions/claude/experiments-t5-3-b1/experiments-claude.csv",
-    "extractions/codex/experiments-t5-3-b1/experiments-codex.csv"
+    "extractions/codex/experiments-t5-3-b1/experiments-codex.csv",
+    "extractions/claude/experiments-wes-b1/experiments-claude.csv",
+    "extractions/codex/experiments-wes-b1/experiments-codex.csv",
+    "extractions/claude/experiments-wes-b2/experiments-claude.csv",
+    "extractions/codex/experiments-wes-b2/experiments-codex.csv",
+    "extractions/claude/experiments-wes-b3/experiments-claude.csv",
+    "extractions/codex/experiments-wes-b3/experiments-codex.csv"
   ],
   "rules": "1. soil_no: when the readings differ and one is empty, the index carries no soil number and\n   soil_no_status is `unknown`. A nominal soil number both agents did not assign is not assigned.\n   Any row without a soil number has soil_no_status `unknown`.\n2. dr_printed: an axis range (0 to 1.0) is not a printed relative density; it is dropped.\n3. start_depth_printed_in: a series row (not kind single) carries no start depth unless both\n   agents printed one.\n4. setup_status: a series row read `pending` by one agent and `setup_incomplete` by the other is\n   `pending`, the documented meaning for series whose underlying tests are not identified; a\n   sample row so split is `setup_incomplete` (sample mass and sieve set are never given).\n5. penetrator, bin and rate: a value one agent took from the text and the other left empty stands,\n   status `one-sided-cell`, and such cells are listed for the audit sample.",
   "cells": [
@@ -7671,6 +7677,204 @@
         "loading": "both readings agree in substance; checked on printed 5-22, 5-43 and 5-44 (PDF 302, 323, 324) and Fig. 6-10 (printed 6-15, PDF 373, which prints the unit fps)",
         "measured_channels": "both readings agree on the table's contents and that Section V prints no histories for Tests 7 and 8; their packet held Section V only. Section VI's experimental histories found by Codex's review and checked on the captions of PDF 404 to 411"
       }
+    },
+    {
+      "experiment_id": "wes2-wheel-t8",
+      "cell_status": {
+        "kind": "agreed",
+        "test_type": "agreed",
+        "soil_family": "agreed",
+        "soil_no": "agreed",
+        "soil_no_status": "agreed",
+        "dr_printed": "resolved",
+        "unit_weight_printed_pcf": "agreed",
+        "gp_printed_g": "agreed",
+        "penetrator_printed": "resolved",
+        "bin_printed_in": "resolved",
+        "rate_printed": "resolved",
+        "start_depth_printed_in": "agreed",
+        "setup_status": "agreed",
+        "mcc_relevant": "agreed",
+        "priority": "agreed",
+        "relation": "agreed",
+        "relation_target": "agreed",
+        "evidence": "merged"
+      },
+      "resolution_notes": {
+        "dr_printed": "both readings give the same values from Table 1 (PDF 68), worded differently",
+        "penetrator_printed": "both readings: the GM XV wheel of the caption and the footnote '*Tests with fender' (PDF 93); the fender count agrees with the transcription of batch tables-wes-b1; the wheel's description (Claude's reading) is in the notes",
+        "bin_printed_in": "both readings give about 7 m (22 ft), printed in a phase I paragraph (text 5); Claude's reading adds that the soil was processed to a depth of 30 cm, kept in the notes",
+        "rate_printed": "both readings give 0.73 to 2.98 m/sec and the CPS codes; the acceleration range is the transcription's (Table 8), against -0.06 to -1.60 m/sec2 in the text (printed 13, PDF 26)"
+      }
+    },
+    {
+      "experiment_id": "wes2-wstat-t4",
+      "cell_status": {
+        "kind": "agreed",
+        "test_type": "agreed",
+        "soil_family": "agreed",
+        "soil_no": "agreed",
+        "soil_no_status": "agreed",
+        "dr_printed": "agreed",
+        "unit_weight_printed_pcf": "agreed",
+        "gp_printed_g": "agreed",
+        "penetrator_printed": "resolved",
+        "bin_printed_in": "agreed",
+        "rate_printed": "one-sided-cell",
+        "start_depth_printed_in": "agreed",
+        "setup_status": "agreed",
+        "mcc_relevant": "agreed",
+        "priority": "agreed",
+        "relation": "agreed",
+        "relation_target": "agreed",
+        "evidence": "merged"
+      },
+      "resolution_notes": {
+        "penetrator_printed": "both readings: the two wheels of Table 4 (PDF 82); Claude's description of them is in the notes"
+      }
+    },
+    {
+      "experiment_id": "wes1-wheel-t5",
+      "cell_status": {
+        "kind": "agreed",
+        "test_type": "agreed",
+        "soil_family": "agreed",
+        "soil_no": "agreed",
+        "soil_no_status": "agreed",
+        "dr_printed": "resolved",
+        "unit_weight_printed_pcf": "resolved",
+        "gp_printed_g": "agreed",
+        "penetrator_printed": "resolved",
+        "bin_printed_in": "agreed",
+        "rate_printed": "resolved",
+        "start_depth_printed_in": "agreed",
+        "setup_status": "agreed",
+        "mcc_relevant": "agreed",
+        "priority": "agreed",
+        "relation": "agreed",
+        "relation_target": "agreed",
+        "evidence": "merged"
+      },
+      "resolution_notes": {
+        "dr_printed": "both readings give the same values (Rpt. 1 Table 1), worded differently",
+        "unit_weight_printed_pcf": "both readings give the same values, worded differently",
+        "penetrator_printed": "both readings list the six wheels",
+        "rate_printed": "both readings give these facts; Claude's adds the constant-slip values, which are in the transcription's notes"
+      }
+    },
+    {
+      "experiment_id": "wes1-wstat-t4",
+      "cell_status": {
+        "kind": "agreed",
+        "test_type": "agreed",
+        "soil_family": "agreed",
+        "soil_no": "agreed",
+        "soil_no_status": "agreed",
+        "dr_printed": "agreed",
+        "unit_weight_printed_pcf": "agreed",
+        "gp_printed_g": "agreed",
+        "penetrator_printed": "resolved",
+        "bin_printed_in": "agreed",
+        "rate_printed": "resolved",
+        "start_depth_printed_in": "agreed",
+        "setup_status": "agreed",
+        "mcc_relevant": "agreed",
+        "priority": "agreed",
+        "relation": "agreed",
+        "relation_target": "agreed",
+        "evidence": "merged"
+      },
+      "resolution_notes": {
+        "penetrator_printed": "both readings",
+        "rate_printed": "both readings say no speed or technique is printed"
+      }
+    },
+    {
+      "experiment_id": "wes2-wheel-t7",
+      "cell_status": {
+        "kind": "agreed",
+        "test_type": "agreed",
+        "soil_family": "agreed",
+        "soil_no": "agreed",
+        "soil_no_status": "agreed",
+        "dr_printed": "resolved",
+        "unit_weight_printed_pcf": "agreed",
+        "gp_printed_g": "agreed",
+        "penetrator_printed": "resolved",
+        "bin_printed_in": "resolved",
+        "rate_printed": "resolved",
+        "start_depth_printed_in": "agreed",
+        "setup_status": "agreed",
+        "mcc_relevant": "agreed",
+        "priority": "agreed",
+        "relation": "agreed",
+        "relation_target": "agreed",
+        "evidence": "merged"
+      },
+      "resolution_notes": {
+        "dr_printed": "both readings, worded differently",
+        "penetrator_printed": "the marks from both readings; the counts from the transcription of batch tables-wes-b2 (Claude's index reading counted A71-102-6 with the CPS* tests, 14)",
+        "bin_printed_in": "both readings",
+        "rate_printed": "both readings, worded differently"
+      }
+    },
+    {
+      "experiment_id": "wes2-wheel-t5",
+      "cell_status": {
+        "kind": "agreed",
+        "test_type": "agreed",
+        "soil_family": "agreed",
+        "soil_no": "agreed",
+        "soil_no_status": "agreed",
+        "dr_printed": "resolved",
+        "unit_weight_printed_pcf": "agreed",
+        "gp_printed_g": "agreed",
+        "penetrator_printed": "resolved",
+        "bin_printed_in": "resolved",
+        "rate_printed": "resolved",
+        "start_depth_printed_in": "agreed",
+        "setup_status": "agreed",
+        "mcc_relevant": "agreed",
+        "priority": "agreed",
+        "relation": "agreed",
+        "relation_target": "agreed",
+        "evidence": "merged"
+      },
+      "resolution_notes": {
+        "dr_printed": "both readings, worded differently",
+        "penetrator_printed": "both readings; Claude's adds 'text 2: without a fender', one reading",
+        "bin_printed_in": "both readings give about 7 m; Claude's adds Yuma sand about 3.0 m (10 ft) before and after the LSS lane in the Phase I tests with sand (text 6), one reading",
+        "rate_printed": "both readings; Claude's adds the acceleration ranges per technique (-1.14 to +0.79 m/sec2), one reading"
+      }
+    },
+    {
+      "experiment_id": "wes2-wheel-t6",
+      "cell_status": {
+        "kind": "agreed",
+        "test_type": "agreed",
+        "soil_family": "agreed",
+        "soil_no": "agreed",
+        "soil_no_status": "agreed",
+        "dr_printed": "resolved",
+        "unit_weight_printed_pcf": "agreed",
+        "gp_printed_g": "agreed",
+        "penetrator_printed": "resolved",
+        "bin_printed_in": "resolved",
+        "rate_printed": "resolved",
+        "start_depth_printed_in": "agreed",
+        "setup_status": "agreed",
+        "mcc_relevant": "agreed",
+        "priority": "agreed",
+        "relation": "agreed",
+        "relation_target": "agreed",
+        "evidence": "merged"
+      },
+      "resolution_notes": {
+        "dr_printed": "both readings",
+        "penetrator_printed": "both readings; Claude's adds 'text 2: without a fender', one reading",
+        "bin_printed_in": "both readings",
+        "rate_printed": "both readings, worded differently"
+      }
     }
   ],
   "excluded_rows": [
@@ -13721,6 +13925,144 @@
       "column": "measured_channels",
       "claude": "per drop (table): V_v and V_h (In./Sec.) calculated from tau; tau (Sec.), release to touchdown, measured from the x accelerometer record; bed D_r, gamma (Lb./Ft.^3), phi (Deg.); Section V prints no loads, penetration or accelerations for Tests 7 and 8",
       "codex": "Per drop: vertical and horizontal touchdown velocities, release-to-touchdown time, soil designation, relative density, unit weight, and internal angle of friction. Section V prints no load, penetration, or acceleration histories for NASA 7 or 8."
+    },
+    {
+      "experiment_id": "wes2-wheel-t8",
+      "column": "apparatus",
+      "claude": "U. S. Army Engineer Waterways Experiment Station single-wheel dynamometer system (Fig. 3: carriage with wheel drive system, carriage drive system, vertical force (load), horizontal force (pull), torque and sinkage sensors); LSS test bin entered from a Yuma sand approach bin",
+      "codex": "U. S. Army Engineer Waterways Experiment Station single-wheel dynamometer system with carriage drive system"
+    },
+    {
+      "experiment_id": "wes2-wheel-t8",
+      "column": "loading",
+      "claude": "Load N: 178 (2 tests), 271 (1 test), 289 (11 tests), 377 (2 tests); the same load is printed for both passes of a test",
+      "codex": "178, 271, 289, and 377 N"
+    },
+    {
+      "experiment_id": "wes2-wheel-t8",
+      "column": "measured_channels",
+      "claude": "Per test and pass (Pass No. 1 and 2, with Avg rows per pass group and per group): v_w or v_a, acceleration, load; towed point P_T/W, slip %, sinkage cm; self-propelled point PN_sp, slip %, sinkage cm; at 20 and at 50 percent slip P/W, M/Wr_e, PN, sinkage cm (sinkage = hub movement, text 8 and 15). The same 16 tests appear in Table 2 (G, surface moisture, gravimetric dry density and moisture before traffic and after each pass; PDF 74, 75, 78, 79), Figs. 19 and 20 (average relations of 16 tests, 1st and 2d passes), Figs. 21 to 23 (self-propelled and 20 percent slip parameters versus wheel speed, by load and fender), Figs. 24 to 26 (average LSS5 relations against LSS4) and Fig. 27 (a GM XV point at LSS5; tests not named); Table 1 summarizes the LSS5 condition. Per-test continuous records are not printed (sent to MSFC, text 14)",
+      "codex": "Constant speed, acceleration and load by test and pass, with Avg rows. Pull coefficient, slip and sinkage at the towed point. Power number, slip and sinkage at the self-propelled point. Pull coefficient, torque coefficient, power number and sinkage at 20 and 50 percent slip. Table 2 gives matching cone gradient, surface moisture and available gravimetric density and moisture. Figs. 19 and 20 show average performance curves and variation. Figs. 21 to 23 plot two-pass averages versus wheel speed. Figs. 24 to 26 compare average curves with LSS₄, and Fig. 27 shows selected 20 percent slip results by soil strength."
+    },
+    {
+      "experiment_id": "wes2-wheel-t8",
+      "column": "state_printed",
+      "claude": "LSS5",
+      "codex": "LSS₅"
+    },
+    {
+      "experiment_id": "wes2-wheel-t8",
+      "column": "test_label_printed",
+      "claude": "Summary of Performance Parameters for Tests With the GM XV Wheel on LSS5",
+      "codex": "Summary of Performance Parameters for Tests With the GM XV Wheel on LSS₅"
+    },
+    {
+      "experiment_id": "wes2-wstat-t4",
+      "column": "apparatus",
+      "claude": "not named; static loading on a hard surface (text 10)",
+      "codex": "U. S. Army Engineer Waterways Experiment Station, hard surface"
+    },
+    {
+      "experiment_id": "wes2-wstat-t4",
+      "column": "loading",
+      "claude": "Load N: GM XIII 253; GM XV 178, 253, 271, 289, 377; static, on a hard surface (text 10)",
+      "codex": "GM XIII: 253 N. GM XV: 178, 253, 271, 289, and 377 N."
+    },
+    {
+      "experiment_id": "wes2-wstat-t4",
+      "column": "measured_channels",
+      "claude": "Per wheel and load: unloaded width b cm, unloaded diameter d cm, effective radius r_e cm (r_e = d/2 - (h-h')/2), rolling radius r_r cm, unloaded section height h cm, loaded section height h' cm, deflection h-h' cm and delta % (delta = 2(h-h')/d x 100), contact pressure kN/m2 (GM XV at 253 and 289 N only). No figure or other table shows these static measurements; r_e is the radius of the torque coefficient M/Wr_e used in Tables 5, 7 and 8 (notation ix), but the report does not say which load row was used",
+      "codex": "For each wheel and load, the table gives unloaded width and diameter, effective and rolling radii, unloaded and loaded section heights, absolute and percent deflection, and contact pressure where reported. Fig. 3 shows the wheel in the performance-test dynamometer. Table 4 is the only presentation of the static series."
+    },
+    {
+      "experiment_id": "wes1-wheel-t5",
+      "column": "apparatus",
+      "claude": "U. S. Army Engineer Waterways Experiment Station single-wheel dynamometer system (text xiii; Appendix A: housed in the mobility test facility, Fig. A1, temperature and humidity controlled); dynamometer carriage with vertical load, horizontal force (drawbar pull), torque, sinkage, carriage speed and wheel speed instrumentation (text 8, Figs. 6 and 7); vertical load held constant by a counterweighted frame (Fig. A4); soil test bins (text 3)",
+      "codex": "WES mobility test facility, WES single-wheel dynamometer system with dynamometer carriage (Figs. 6 and 7 and Appendix A)"
+    },
+    {
+      "experiment_id": "wes1-wheel-t5",
+      "column": "loading",
+      "claude": "57 lb: Table 4 prints Load 57 lb for all six wheels; text 2: GM X at the design load of 57 lb; Figs. 10, 12, 14 and 16 insets WHEEL LOAD 57 lb, Fig. 19 W = WHEEL LOAD = 57 LB; Table 5 prints no load",
+      "codex": "57 lb (design load in text 2 and wheel load in Figs. 10 to 27). Table 5 lists no load per pass."
+    },
+    {
+      "experiment_id": "wes1-wheel-t5",
+      "column": "measured_channels",
+      "claude": "Per test and pass (Pass No. 1 and 2; Avg rows per wheel and soil group): soil condition; P_T/W and slip %; PN_sp and slip %; PN_15deg (PN at P/W = 0.27) and slip %; P_20%/W, M_20/Wr_e, PN_20%; P_50%/W, M_50/Wr_e, PN_50%; constant-slip tests one line per pass (slip, P/W, M/Wr, PN). No load, speed or sinkage in the table. The same tests appear in Table 2 (soil data per test before traffic and after passes 1 and 3: G, gamma_d and Dr from G; gravimetric density and moisture, bevameter plate and ring shear, Cohron sheargraph; PDF 58 to 65), Figs. 10 to 17 (GM X on LSS₁ to LSS₃ and GM XIII on LSS₄: P/W and M/Wr_e versus slip, PN versus P/W; legends name tests 3, 6, 8 in Figs. 10 and 11, 5, 10, 12 in Figs. 12 and 13, 4, 7, 9 in Fig. 15, 26, 27, 28 in Figs. 16 and 17), Figs. 18 and 19 (GM IX, tests 18 and 19), Figs. 20 to 23 (GM XI on LSS₁ and LSS₃), Figs. 24 and 25 (GM XII), Figs. 26 and 27 (GM XIV), Fig. 9 (GM X in the soil bin), and the tabulations of text 13 (constant against programmed slip) and text 14 (LSS₁ condensation, average of passes 1 and 2); Table 1 summarizes the conditions; Table 3 is a representative printout of an unnamed test",
+      "codex": "By test and pass, the table gives the wheel and soil condition, towed pull coefficient P_T/W, self-propelled power number PN_sp and equivalent 15-deg slope power number PN_15°, each with its slip %, plus pull coefficient, torque coefficient and power number at 20 and 50 % slip. The CS entries give slip and the corresponding three performance values. Avg rows summarize wheel and soil groups. Figs. 10 to 17 plot selected GM X and GM XIII runs, 18 and 19 GM IX, 20 to 23 GM XI, 24 and 25 GM XII, and 26 and 27 GM XIV. Table 2 gives soil data by test and Table 3 shows representative computer output without a test number. Text 13 compares CS and PS. Text 14 condenses the LSS₁ results by wheel."
+    },
+    {
+      "experiment_id": "wes1-wstat-t4",
+      "column": "apparatus",
+      "claude": "not named; the report does not say where or how the Table 4 data were measured",
+      "codex": "Static wheel measurements (fixture unspecified)"
+    },
+    {
+      "experiment_id": "wes1-wstat-t4",
+      "column": "loading",
+      "claude": "Load lb: 57 for all six wheels; no surface or loading device printed",
+      "codex": "57 lb for each wheel"
+    },
+    {
+      "experiment_id": "wes1-wstat-t4",
+      "column": "measured_channels",
+      "claude": "Per wheel at 57 lb: tire print length in., width in. and contact area in.2 (GM X only), rolling radius r_r in., effective radius r_e in. (r_e = d/2 - (h-h')/2), unloaded section height h in., loaded section height h' in., carcass diameter d in., load lb, contact pressure psi (GM X only), computed deflection in. and %. No figure or other table shows these measurements; text 9 points to Table 4 for the deflections and contact pressures, text 11 cites it for the GM X and GM XIII deflections being essentially the same, r_e is the radius of the torque coefficient M/Wr_e of Table 5 (notation ix), and Figs. 10, 12, 14 and 16 print WHEEL EFFECTIVE RADIUS 15.1 in. for the GM X and GM XIII tests",
+      "codex": "Per tire code at 57 lb, the table gives tire-print length and width in in., contact area in in.², rolling and effective radii in in., unloaded and loaded section heights in in., carcass diameter in in., contact pressure in psi, and computed deflection in in. and %. Only GM X has tire-print dimensions, area and pressure. Figs. 10, 12, 14 and 16 annotate the effective radius for GM X and GM XIII as 15.1 in. (15.13 in. in Table 4), and Table 5 uses r_e in its torque coefficient. Text 11 cites Table 4 when discussing deflection for those two wheels."
+    },
+    {
+      "experiment_id": "wes2-wheel-t7",
+      "column": "apparatus",
+      "claude": "U. S. Army Engineer Waterways Experiment Station single-wheel dynamometer system (text xiii; text 8: measures wheel load, pull, torque, sinkage (hub movement), carriage speed and wheel speed; Fig. 3: wheel support structure, wheel drive system, support frame (carriage drive system), vertical force (load), horizontal force (pull), torque, sinkage and horizontal acceleration sensors, fender); LSS test lane entered from an approach bin of air-dry dense Yuma sand (text 5; Fig. 4a: sand, transition, LSS, transition, sand)",
+      "codex": "U. S. Army Engineer Waterways Experiment Station single-wheel dynamometer system, with carriage and wheel drives (Fig. 3) and a Yuma sand approach bin"
+    },
+    {
+      "experiment_id": "wes2-wheel-t7",
+      "column": "loading",
+      "claude": "Load N: 178 (6 tests), 253 (15 tests), 289 (1 test), 377 (6 tests); the same load is printed on every pass of a test",
+      "codex": "178 N (6 tests), 253 N (15 tests), 289 N (1 test), 377 N (6 tests). The load is the same on all printed passes of a test."
+    },
+    {
+      "experiment_id": "wes2-wheel-t7",
+      "column": "measured_channels",
+      "claude": "Per test and pass (Pass No. 1 and 2, or 1 to 4 for CPS**; Avg rows per pass group and per group): v_w or v_a, acceleration, load; towed point P_T/W, slip %, sinkage cm; self-propelled point PN_sp, slip %, sinkage cm; at 20 and at 50 percent slip: slip %, P/W, M/Wr_e, PN, sinkage cm (sinkage = wheel hub movement, text 15). The same tests appear in Table 2 (G and surface moisture before traffic, on an offset center line, and after passes 1 and 2, or 1 and 4; occasional gravimetric density and moisture; PDF 72 to 77 and 79), Figs. 12 and 13 (average relations of 21 tests, 1st and 2d passes), Figs. 14 to 16 (self-propelled and 20 percent slip parameters versus wheel speed, by load and fender), Figs. 17 and 18 (the seven reversed-chevron tests versus wheel load, passes 1 and 2 against 3 and 4), Figs. 21 to 23 (LSS₄ averages drawn as reference lines), Figs. 24 to 26 (average LSS₄ relations against LSS₅), Fig. 27 (GM XV points against G; tests not named) and the GM XV tabulation of text 35; Table 1 summarizes LSS₄. Per-test continuous records are not printed (sent to MSFC, text 14)",
+      "codex": "By test and pass, the table gives speed, acceleration and load. At the towed point it gives pull coefficient, slip and sinkage in cm. At the self-propelled point it gives power number, slip and sinkage. At 20 and 50 percent slip it gives pull coefficient, torque coefficient, power number and sinkage. Avg rows summarize passes and groups. Table 2 gives soil data by test. Figs. 12 and 13 average the 21 two-pass tests, Figs. 14 to 16 plot their performance against speed, and Figs. 17 and 18 compare reversed-chevron passes by load. Figs. 21 to 26 use LSS₄ averages for comparison with LSS₅. Fig. 27 includes GM XV on LSS₄ without naming individual runs."
+    },
+    {
+      "experiment_id": "wes2-wheel-t5",
+      "column": "apparatus",
+      "claude": "U. S. Army Engineer Waterways Experiment Station single-wheel dynamometer system (text xiii; text 8: loads from approximately 67 N (15 lb) to 900 N (200 lb), wheels about 45 cm (18 in.) to 114 cm (45 in.) in diameter, continuous measurement of wheel load, pull, torque, sinkage (hub movement), carriage speed and wheel speed; Fig. 3: wheel support structure, wheel drive system, drive chains, support frame (carriage drive system), vertical force (load), horizontal force (pull) and sinkage sensors, torque sensor mount, horizontal acceleration sensor, rotary position marker); LSS₄ test bin entered from an approach bin of air-dry dense Yuma sand, with a third Yuma sand bin at the other end in certain phase I tests (text 5; Fig. 4: sand, transition, LSS, transition, sand)",
+      "codex": "U. S. Army Engineer Waterways Experiment Station single-wheel dynamometer system with wheel support structure and separate wheel and carriage drive systems (Fig. 3)"
+    },
+    {
+      "experiment_id": "wes2-wheel-t5",
+      "column": "loading",
+      "claude": "Load N: 253 for all tests (caption; text 12: constant (253 N; 57 lb) in all tests during phase I); no load column",
+      "codex": "253N"
+    },
+    {
+      "experiment_id": "wes2-wheel-t5",
+      "column": "measured_channels",
+      "claude": "Per test and pass (Pass No. 1 and 2, with Avg rows per test, per pass group and per group): v_w or v_a (constant) m/sec, acceleration m/sec2; towed point P_T/W, slip %, sinkage cm; self-propelled point PN_sp, slip %, sinkage cm; data for x-percent slip in two blocks of slip %, P/W, M/Wr_e, PN, sinkage cm (20 and 50 percent where the wheel passed them; values marked with a dagger are from the constant-slip portions on LSS, and for MPS tests a second line per pass gives the lowest and highest slips, text 18); sinkage is wheel hub movement (text 8 and 15). The same tests appear in Table 2 (G before traffic, on an offset center line, after passes 1 and 2; surface moisture; gravimetric dry density and moisture for A71-002-6, -012-6, -020-6; PDF 69 to 72), Table 3 (Yuma sand G for A71-005 to -020, PDF 80 and 81), Table 6 (sand portions of the RS and MPS tests), Fig. 5 (P/W and M/Wr_e versus slip: average and variation from CPS tests with RS and MPS points, 1st and 2d passes), Fig. 6 (PN versus P/W and slope angle, three techniques), Figs. 7 to 9 (self-propelled and 20 percent slip parameters versus wheel speed, CPS and MPS by acceleration level, average of 1st and 2d passes), the tabulations of text 23 (LSS₄ row) and text 35 (GM XIII averages) and Fig. 27 (GM XIII points versus G; tests not named); Table 1 summarizes LSS₄; Fig. 4 shows the speed-time programs schematically. Per-test plots and print-outs are not printed (sent to MSFC, text 14)",
+      "codex": "Per test and pass, with Avg rows: constant wheel or carriage speed and acceleration. At the towed point, pull coefficient, slip and sinkage. At the self-propelled point, power number, slip and sinkage. At the listed slips, including 20 and 50 % when available, pull coefficient, torque coefficient, power number and sinkage. Table 2 gives LSS₄ soil data by test, Table 6 gives the sand performance for a subset, and Table 3 gives sand cone gradients for overlapping tests. Figs. 4a to 4c sketch the techniques. Figs. 5 and 6 show CPS averages and RS/MPS points. Figs. 7 to 9 show CPS and MPS performance versus wheel speed. The printed 23 and 35 tabulations summarize the soil and wheel comparisons. Fig. 27 includes the low-speed GM XIII results in the soil strength comparison."
+    },
+    {
+      "experiment_id": "wes2-wheel-t6",
+      "column": "apparatus",
+      "claude": "U. S. Army Engineer Waterways Experiment Station single-wheel dynamometer system (text xiii; text 8: continuous measurement of wheel load, pull, torque, sinkage (hub movement), carriage speed and wheel speed; Fig. 3: wheel drive system, support frame (carriage drive system), vertical force (load), horizontal force (pull) and sinkage sensors, torque sensor mount); Yuma sand approach bin before the LSS₄ test bin and a third Yuma sand bin at its other end in certain phase I tests, so the wheel met Yuma sand, LSS₄, Yuma sand (text 5; Fig. 4: sand, transition, LSS, transition, sand)",
+      "codex": "U. S. Army Engineer Waterways Experiment Station single-wheel dynamometer system with wheel support structure and separate wheel and carriage drive systems (Fig. 3)"
+    },
+    {
+      "experiment_id": "wes2-wheel-t6",
+      "column": "loading",
+      "claude": "Load N: 253 for all tests (caption); no load column",
+      "codex": "253 N"
+    },
+    {
+      "experiment_id": "wes2-wheel-t6",
+      "column": "measured_channels",
+      "claude": "Per test and pass (Pass No. 1 and 2, with an Avg row per test): v_w or v_a (constant) m/sec; for the First and the Second Constant-Slip Portion (footnote: see figs. 4b and 4c): slip %, P/W, M/Wr_e, PN, sinkage cm; each value an average of at least 20 data points, one per 5 cm of lane, transition zones excluded (text 18). No acceleration, towed, self-propelled, 20 or 50 percent slip columns. The same tests appear in Table 5 (their LSS portions), Table 3 (sand G per test and portion before traffic and after passes 1 and 2, PDF 80 and 81), Figs. 10a and 10b (P/W and M/Wr_e versus slip on Yuma sand by wheel-speed group, with GM VIII Test No. 70-003 from an earlier program) and the sand rows of the text 23 tabulation (PN_sp, P20/W, M20/Wr_e, P50/W, M50/Wr_e at 0.90 and 1.40 to 3.00 m/sec; the tests behind each row are not named); Table 1 summarizes the sand; Figs. 4b and 4c show the speed-time programs schematically. Per-test plots and print-outs are not printed (sent to MSFC, text 14)",
+      "codex": "Per test and pass, with Avg rows: constant carriage speed and, for the first and second constant-slip portions, slip, pull coefficient, torque coefficient, power number and sinkage. Table 3 gives two sand cone-gradient readings and the average for each portion before traffic and after passes 1 and 2. Tables 5 and 2 give the corresponding LSS₄ performance and soil data. Figs. 4b and 4c sketch the speed programs. Figs. 10a and 10b plot sand pull and torque coefficients versus slip by wheel speed, with earlier GM VIII test 70-003 as a reference. Printed 23 tabulates the comparison with LSS₄."
     }
   ],
   "merged_rows": [
