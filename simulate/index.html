@@ -131,15 +131,26 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#choose-a-test" id="toc-choose-a-test" class="nav-link active" data-scroll-target="#choose-a-test">1. Choose a test</a></li>
-  <li><a href="#read-its-virtual-experiment-card" id="toc-read-its-virtual-experiment-card" class="nav-link" data-scroll-target="#read-its-virtual-experiment-card">2. Read its virtual experiment card</a></li>
-  <li><a href="#gather-the-soil-properties" id="toc-gather-the-soil-properties" class="nav-link" data-scroll-target="#gather-the-soil-properties">3. Gather the soil properties</a></li>
-  <li><a href="#build-the-geometry" id="toc-build-the-geometry" class="nav-link" data-scroll-target="#build-the-geometry">4. Build the geometry</a></li>
-  <li><a href="#choose-the-missing-inputs-and-bracket-them" id="toc-choose-the-missing-inputs-and-bracket-them" class="nav-link" data-scroll-target="#choose-the-missing-inputs-and-bracket-them">5. Choose the missing inputs and bracket them</a></li>
-  <li><a href="#decide-the-output-and-the-loading-speed" id="toc-decide-the-output-and-the-loading-speed" class="nav-link" data-scroll-target="#decide-the-output-and-the-loading-speed">6. Decide the output and the loading speed</a></li>
-  <li><a href="#compare-with-the-measurement" id="toc-compare-with-the-measurement" class="nav-link" data-scroll-target="#compare-with-the-measurement">7. Compare with the measurement</a></li>
-  <li><a href="#keep-related-records-together" id="toc-keep-related-records-together" class="nav-link" data-scroll-target="#keep-related-records-together">8. Keep related records together</a></li>
-  <li><a href="#share-it" id="toc-share-it" class="nav-link" data-scroll-target="#share-it">9. Share it</a></li>
+  <li><a href="#step-1" id="toc-step-1" class="nav-link active" data-scroll-target="#step-1">Step 1: Choose a test</a></li>
+  <li><a href="#step-2" id="toc-step-2" class="nav-link" data-scroll-target="#step-2">Step 2: Read the virtual experiment card</a></li>
+  <li><a href="#step-3" id="toc-step-3" class="nav-link" data-scroll-target="#step-3">Step 3: Set the soil properties</a></li>
+  <li><a href="#step-4" id="toc-step-4" class="nav-link" data-scroll-target="#step-4">Step 4: Set the geometry</a></li>
+  <li><a href="#step-5" id="toc-step-5" class="nav-link" data-scroll-target="#step-5">Step 5: Choose values for the missing inputs and bracket them</a>
+  <ul class="collapse">
+  <li><a href="#worked-example-the-relative-density-of-the-bed-of-lpt-24" id="toc-worked-example-the-relative-density-of-the-bed-of-lpt-24" class="nav-link" data-scroll-target="#worked-example-the-relative-density-of-the-bed-of-lpt-24">Worked example: the relative density of the bed of LPT 24</a></li>
+  <li><a href="#penetration-rate" id="toc-penetration-rate" class="nav-link" data-scroll-target="#penetration-rate">Penetration rate</a></li>
+  </ul></li>
+  <li><a href="#step-6" id="toc-step-6" class="nav-link" data-scroll-target="#step-6">Step 6: Compare the simulation with the measurement</a>
+  <ul class="collapse">
+  <li><a href="#the-measured-points" id="toc-the-measured-points" class="nav-link" data-scroll-target="#the-measured-points">The measured points</a></li>
+  <li><a href="#zero-of-penetration" id="toc-zero-of-penetration" class="nav-link" data-scroll-target="#zero-of-penetration">Zero of penetration</a></li>
+  <li><a href="#weight-of-the-cylinder" id="toc-weight-of-the-cylinder" class="nav-link" data-scroll-target="#weight-of-the-cylinder">Weight of the cylinder</a></li>
+  <li><a href="#worked-example-the-first-peak" id="toc-worked-example-the-first-peak" class="nav-link" data-scroll-target="#worked-example-the-first-peak">Worked example: the first peak</a></li>
+  <li><a href="#reporting-the-agreement" id="toc-reporting-the-agreement" class="nav-link" data-scroll-target="#reporting-the-agreement">Reporting the agreement</a></li>
+  <li><a href="#scatter-between-repeated-tests" id="toc-scatter-between-repeated-tests" class="nav-link" data-scroll-target="#scatter-between-repeated-tests">Scatter between repeated tests</a></li>
+  </ul></li>
+  <li><a href="#keep-related-records-together" id="toc-keep-related-records-together" class="nav-link" data-scroll-target="#keep-related-records-together">Keep related records in the same group</a></li>
+  <li><a href="#share-it" id="toc-share-it" class="nav-link" data-scroll-target="#share-it">Share a virtual experiment script</a></li>
   </ul>
 </nav>
     </div>
@@ -165,63 +176,278 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>How to set up a virtual experiment of a test in this collection and compare it with the measurement, worked through on one test. The steps do not depend on the simulator, and no simulation result is shown. The example is load-penetration test <a href="../experiments/b68-lpt-024.html"><span class="term" title="load-penetration test: a tool is pushed into a soil bed and the load is recorded against depth" tabindex="0">LPT</span> 24</a>, chosen because its record gives the density of the bed, the tool, the bin and the loading rate.</p>
-<section id="choose-a-test" class="level2">
-<h2 class="anchored" data-anchor-id="choose-a-test">1. Choose a test</h2>
-<p><a href="../experiments/index.html">Find a test</a> lists every test. In a load-penetration test a tool is pushed into a prepared bed of soil and the load on it is recorded against depth. In <span class="term" title="load-penetration test: a tool is pushed into a soil bed and the load is recorded against depth" tabindex="0">LPT</span> 24, a cylinder 101.6 mm (4 in) in diameter was pushed at 0.423 mm/s into dense red scoria (<span class="term" title="red crushed volcanic scoria, narrowly graded" tabindex="0">RS</span>) with a bulk density of 825 kg/m³.</p>
+<p>This page shows how to set up a virtual experiment of a test in this data set, and how to compare the virtual experiment with the measurement. A virtual experiment is a simulation of a physical test. The steps on this page do not depend on which simulator is used.</p>
+<p>The steps are worked through on one test: load-penetration test 24 (<span class="term" title="load-penetration test: a tool is pushed into a soil bed and the load is recorded against depth" tabindex="0">LPT</span> 24). In a load-penetration test, a tool is pushed into a soil bed, and the load on the tool is recorded against the depth of the tool’s lower end. LPT 24 comes from the report “Lunar Module (LM) Soil Mechanics Study”, NASA report AM-68-1, Volumes I and II, written by the Bendix Corporation in 1968 for the Apollo Lunar Module.</p>
+<p>LPT 24 is the only test whose web page carries a virtual experiment card. The virtual experiment card is a table of the inputs of a simulation of the test on which the report gives or says something (step 3 names one more, a static stiffness). For any other test, the table “Reproduce this test” on the test’s web page takes the place of the virtual experiment card, and the other steps on this page apply in the same way.</p>
+<p><a href="../experiments/b68-lpt-024.html" class="btn btn-primary me-2 mb-2">Web page of test 24</a> <a href="../files/data/experiments/b68-lpt-024/observations.csv" class="btn btn-outline-primary me-2 mb-2">Measured points of test 24 (CSV)</a></p>
+<p>A citation of the report on this page, such as “AM-68-1 Vol. I, printed page 2-74, PDF page 99”, gives three things: the volume of the report, the page number printed on the report’s page, and the number of that page in the PDF file of the volume. Each citation links to an image of the cited page.</p>
+<p>On this page, “load” always means the axial force that the soil exerts on the cylinder, which resists the push; it is plotted as a positive number.</p>
+<section id="step-1" class="level2">
+<h2 class="anchored" data-anchor-id="step-1">Step 1: Choose a test</h2>
+<p><span id="choose-a-test"></span></p>
+<p>The <a href="../experiments/index.html">Find a test</a> page lists every record of the data set. A record is one entry of the data set, with its own web page and its own record id. The record id of LPT 24 is <code>b68-lpt-024</code>. Not every record is a single test: record <code>b68-dens-fa-3</code>, used in Step 5, holds points read off a chart.</p>
+<p>In LPT 24, a cylinder 101.6 mm (4 in) in diameter was pushed at 0.423 mm/s (printed as 1 in/min) into a prepared bed of red scoria in a dense state. Red scoria (<span class="term" title="red crushed volcanic scoria, narrowly graded" tabindex="0">RS</span>) is crushed red volcanic scoria, a crushed volcanic rock, narrowly graded. The load was recorded against the penetration, that is, the depth of the cylinder’s lower end below the original soil surface.</p>
+<p>The bed of LPT 24 had a unit weight (weight per volume) of 8.09 kN/m³ (printed as 51.5 pcf, pounds-force per cubic foot). The data set converts unit weights to bulk densities (mass per volume) with standard gravity, 9.80665 m/s², which gives the bed of LPT 24 a bulk density of 825 kg/m³. A simulation of LPT 24 uses that bulk density, 825 kg/m³, together with the report’s gravitational acceleration, 9.81456 m/s² (printed as 32.2 ft/s²; <a href="../img/1968/p0027.png">AM-68-1 Vol. I, glossary, printed page 2-2, PDF page 27</a>). With the report’s gravitational acceleration, a bed of fixed mass weighs 0.081 percent more than with standard gravity.</p>
+<p>The report plots LPT 24 twice: as curve C of Fig. 2-42, a figure that compares penetration rates, and in Fig. 2-44, a figure that compares bin sizes.</p>
 </section>
-<section id="read-its-virtual-experiment-card" class="level2">
-<h2 class="anchored" data-anchor-id="read-its-virtual-experiment-card">2. Read its virtual experiment card</h2>
-<p>The card on the test’s page lists what the report gives about the soil, the bed, the tool, the motion and the measurement, and what it leaves out. Each value is marked <span class="vk vk-test">reported</span>, <span class="vk vk-ref">soil reference</span> or <span class="vk vk-choice">left to the user</span>, and each citation opens the page of the report it comes from.</p>
+<section id="step-2" class="level2">
+<h2 class="anchored" data-anchor-id="step-2">Step 2: Read the virtual experiment card</h2>
+<p><span id="read-its-virtual-experiment-card"></span></p>
+<p>The <a href="../experiments/b68-lpt-024.html">web page of LPT 24</a> carries the virtual experiment card, the table of what a simulation of LPT 24 needs. Each entry of the card has one of three marks.</p>
+<div class="table-wrap" style="--table-min: 25ch; --table-min-phone: 44ch">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 42%">
+<col style="width: 57%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Mark on a card entry</th>
+<th>What the mark means</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="vk vk-test">reported</span></td>
+<td>The report gives the entry for LPT 24, for its apparatus or for its procedure.</td>
+</tr>
+<tr class="even">
+<td><span class="vk vk-ref">soil reference</span></td>
+<td>The entry is a property of the soil in general, not of the bed of LPT 24.</td>
+</tr>
+<tr class="odd">
+<td><span class="vk vk-choice">left to the user</span></td>
+<td>The report gives no usable value for the entry; the card says what the report does state. The person who sets up the simulation chooses a value and brackets it between a plausible low value and a plausible high value (Step 5).</td>
+</tr>
+</tbody>
+</table>
+</div>
 </section>
-<section id="gather-the-soil-properties" class="level2">
-<h2 class="anchored" data-anchor-id="gather-the-soil-properties">3. Gather the soil properties</h2>
-<p>The <a href="../materials/index.html">Soils</a> page gives the report’s soil table. The row that matches this test is soil No.&nbsp;4, <em>RS Dense</em>: mean grain size (<span class="term" title="grain size that half of the soil, by weight, is finer than" tabindex="0">D50</span>) 1.8 mm, friction angle 47.3 degrees and modulus 75.2 MPa. These values belong to the soil’s nominal state, relative density (<span class="term" title="relative density: 0 at the soil's maximum void ratio (loosest) and 1 at its minimum (densest), from the reference void-ratio limits; a bed packed past the reference densest state reads above 1" tabindex="0">Dr</span>) 0.80 and 810.5 kg/m³; the bed of this test is denser, 825 kg/m³. Two cautions follow. Properties that depend on density are read at the bed’s own state where the report allows it: it plots friction angle against relative density (AM-68-1 Vol. I, Fig. 2-23, printed 2-46, PDF 71). And the modulus was measured with sound waves; the report warns that static and wave-based moduli can differ by an order of magnitude (AM-68-1 Vol. II, Appendix B, printed 1, PDF 104), so it is a reference, not a static stiffness.</p>
+<section id="step-3" class="level2">
+<h2 class="anchored" data-anchor-id="step-3">Step 3: Set the soil properties</h2>
+<p><span id="gather-the-soil-properties"></span></p>
+<p>The <a href="../materials/index.html">Soils</a> page gives the report’s soil table (<a href="../img/1968/p0041.png">AM-68-1 Vol. I, Table 2-3, printed page 2-16, PDF page 41</a>). Each row of the soil table describes one soil at one nominal state. The nominal state is set by a relative density and a bulk density. Relative density (<span class="term" title="relative density: 0 at the soil's maximum void ratio (loosest) and 1 at its minimum (densest), from the reference void-ratio limits; a bed packed past the reference densest state reads above 1" tabindex="0">Dr</span>) is 0 at the soil’s loosest reference state and 1 at the soil’s densest reference state; a bed packed past the densest reference state has a relative density above 1.</p>
+<p>The report prints no soil-table row number with LPT 24. The data set assigns LPT 24 to row No.&nbsp;4, RS Dense, because the report describes the bed of LPT 24 as RS Dense.</p>
+<div class="table-wrap" style="--table-min: 21ch; --table-min-phone: 44ch">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 53%">
+<col style="width: 46%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Entry in row No.&nbsp;4 (RS Dense) of the report’s soil table</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Median grain size, <span class="term" title="grain size that half of the soil, by weight, is finer than" tabindex="0">D50</span></td>
+<td>1.8 mm</td>
+</tr>
+<tr class="even">
+<td>Friction angle</td>
+<td>47.3 degrees (0.826 rad)</td>
+</tr>
+<tr class="odd">
+<td>Elastic modulus, measured with sound waves</td>
+<td>75.2 MPa</td>
+</tr>
+<tr class="even">
+<td>Relative density of the nominal state</td>
+<td>0.80</td>
+</tr>
+<tr class="odd">
+<td>Bulk density of the nominal state</td>
+<td>810.5 kg/m³</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The bed of LPT 24 was denser than the nominal state of row No.&nbsp;4: 825 kg/m³ against 810.5 kg/m³. Two cautions follow.</p>
+<p><strong>Caution 1, properties that depend on packing.</strong> A property that depends on packing, such as the friction angle, is best taken at the relative density of the bed of LPT 24, not at the relative density 0.80 of row No.&nbsp;4. The report plots friction angle against relative density in <a href="../img/1968/p0071.png">AM-68-1 Vol. I, Fig. 2-23, printed page 2-46, PDF page 71</a>. The relative density of the bed of LPT 24 is estimated in Step 5.</p>
+<p><strong>Caution 2, the elastic modulus.</strong> The elastic modulus of row No.&nbsp;4 was measured with sound waves. The report warns that a static modulus and a modulus measured with sound waves can differ by an order of magnitude (<a href="../img/1968-vol2/p0104.png">AM-68-1 Vol. II, Appendix B, printed page 1 of the appendix, PDF page 104</a>). The 75.2 MPa of row No.&nbsp;4 is therefore a reference value, not a static stiffness. A static stiffness for the model is one more input to choose and bracket, in the same way as the inputs left to the user in Step 5.</p>
 </section>
-<section id="build-the-geometry" class="level2">
-<h2 class="anchored" data-anchor-id="build-the-geometry">4. Build the geometry</h2>
-<p>From the card: the bin is 0.457 m wide, 0.914 m long and 0.914 m deep, of plywood with a glass front; the cylinder is 101.6 mm in diameter, its axis 229 mm from the nearest wall, and starts at the soil surface; gravity is 9.81456 m/s², the report’s value for Earth, 32.2 ft/s², converted exactly (glossary, printed 2-2, PDF 27). The bin is part of the test. The report found that tests of the same soil in larger bins tended to reach higher peak loads (AM-68-1 Vol. I, printed 2-74, PDF 99), and that in one test in dense sand a failure plane reached the glass front of this bin (printed 2-59, PDF 84). A model that makes the bin smaller to save computing time has to show that this does not change the load.</p>
+<section id="step-4" class="level2">
+<h2 class="anchored" data-anchor-id="step-4">Step 4: Set the geometry</h2>
+<p><span id="build-the-geometry"></span></p>
+<p>LPT 24 ran in the smallest of the three bins compared in Fig. 2-44. That bin was a plywood box with a glass front, 0.457 m wide, 0.914 m long and 0.914 m deep (printed as 18 by 36 inches in plan).</p>
+<p>The axis of the 101.6 mm cylinder was 229 mm from the nearest side wall, so the cylinder stood midway across the 0.457 m width of the bin. The report does not print where along the 0.914 m length of the bin the cylinder stood.</p>
+<p>The bin can change the measured load. In Fig. 2-44, the tests in the two larger bins tended to reach higher peak loads than the tests in the bin of LPT 24 (<a href="../img/1968/p0099.png">AM-68-1 Vol. I, printed page 2-74, PDF page 99</a>). In plan, the two larger bins measured 0.914 m by 0.914 m (printed as 36 by 36 inches) and 1.372 m by 0.914 m (printed as 54 by 36 inches). In one test in dense silica sand, a failure plane in the sand reached the glass front of a bin of the same size as the bin of LPT 24 (<a href="../img/1968/p0084.png">AM-68-1 Vol. I, printed page 2-59, PDF page 84</a>).</p>
+<p>A simulation that uses a bin smaller than the bin of LPT 24, to save computing time, has to show that the smaller bin does not change the computed load, for example by comparing runs in the smaller bin and in a bin of the size of the bin of LPT 24.</p>
 </section>
-<section id="choose-the-missing-inputs-and-bracket-them" class="level2">
-<h2 class="anchored" data-anchor-id="choose-the-missing-inputs-and-bracket-them">5. Choose the missing inputs and bracket them</h2>
-<p>Every input marked as left to the user needs a value. For each one, choose a plausible low and a plausible high value, run the virtual experiment at both, and report the spread of the result next to the result itself. For this test the card lists:</p>
+<section id="step-5" class="level2">
+<h2 class="anchored" data-anchor-id="step-5">Step 5: Choose values for the missing inputs and bracket them</h2>
+<p><span id="choose-the-missing-inputs-and-bracket-them"></span></p>
+<p>A simulation needs a value for every input that the virtual experiment card marks “left to the user”. To bracket such an input, run the virtual experiment at a plausible low value of the input and at a plausible high value, changing one input at a time. Then report the difference between the loads computed at the low value and at the high value, next to the load computed at the chosen value.</p>
+<p>The virtual experiment card of LPT 24 marks eight inputs “left to the user”. For each of the eight inputs, the card says what the report does state about the input.</p>
 <ol type="1">
-<li>Fill depth: not printed. The procedure fills the box in stages and weighs the bed at six volume marks up to the full box (13.78 cubic feet, 0.390 m³) to check that its density is uniform.</li>
-<li>How the bed was placed and compacted: not printed for this test. The dense beds of these tests were generally made with a vibratory plate compactor, three passes per layer about 76 mm (3 in) thick, giving relative densities of 0.85 to 0.95.</li>
-<li>The zero of penetration: the printed load leaves zero at 1.3 mm; whether the cylinder touched the surface there or at zero is not stated.</li>
-<li>Relative density of this bed: not printed. The tests of Fig. 2-44, this one among them, average about 0.96. Read at this bed’s density on the report’s density chart for the soil, it is about 0.90 (0.82 to above 1 within the chart’s 95 percent limits). The soil table’s 0.80 belongs to the soil’s nominal state, not to this bed.</li>
-<li>Soil strength at this bed’s density: the report plots friction angle against relative density.</li>
-<li>Cohesion: a bearing-capacity interpretation in the report, not a measured input. It found that the apparent cohesion of its shear tests predicts higher bearing loads than observed, and that about 0.7 kPa (0.1 psi), some 50 times less, explains some of the size effects in these tests.</li>
-<li>The cylinder’s end shape, length, material and surface, and where it stood along the bin: not printed.</li>
-<li>Friction between the soil and the cylinder, and between the soil and the walls (plywood, glass): not reported.</li>
-<li>Any model parameter the report does not measure, such as a static stiffness or the properties of grains.</li>
+<li>Fill depth, the depth of soil in the bin.</li>
+<li>How the bed was placed and compacted.</li>
+<li>Start depth and zero of penetration: where the cylinder first touched the soil (Step 6).</li>
+<li>Relative density of the bed.</li>
+<li>Strength of the soil at the density of the bed.</li>
+<li>Cohesion of the soil.</li>
+<li>Shape and surface of the cylinder.</li>
+<li>Friction between the soil and the cylinder, and between the soil and the bin walls (plywood, glass).</li>
 </ol>
-<p>A worked example: the relative density of this bed. The report’s average for the tests of Fig. 2-44 is about 0.96 (AM-68-1 Vol. I, printed 2-74, PDF 99). Reading this bed’s density, 8.09 kN/m³ (51.5 pcf), on the report’s density chart for the soil (AM-68-1 Vol. II, Fig. A-3, printed A-7, PDF 8) gives about 0.90 on the mean curve, and 0.82 to above 1 within its 95 percent confidence limits. The two sources do not agree exactly, so a bracket of 0.82 to 0.96, with 0.90 as a baseline, is one defensible choice; the soil strength at each end is then read at that relative density.</p>
+<p>Two more choices are bracketed in the same way, although they are not among the eight inputs on the card: the static stiffness of the soil (Step 3, Caution 2) and the simulated penetration rate (end of Step 5).</p>
+<section id="worked-example-the-relative-density-of-the-bed-of-lpt-24" class="level3">
+<h3 class="anchored" data-anchor-id="worked-example-the-relative-density-of-the-bed-of-lpt-24">Worked example: the relative density of the bed of LPT 24</h3>
+<p>The report offers two estimates of the relative density of the bed of LPT 24.</p>
+<p>The first estimate is an average. The tests of Fig. 2-44, LPT 24 among them, were run in beds with an average relative density of about 0.96 (<a href="../img/1968/p0099.png">AM-68-1 Vol. I, printed page 2-74, PDF page 99</a>). The relative density 0.96 is an average over those beds, not a measurement on the bed of LPT 24.</p>
+<p>The second estimate comes from a chart. The report’s chart of unit weight against relative density for red scoria (<a href="../img/1968-vol2/p0008.png">AM-68-1 Vol. II, Fig. A-3, printed page A-7, PDF page 8</a>) has a mean curve and two curves at the 95 percent confidence limits. At each relative density, one confidence-limit curve gives a larger unit weight than the mean curve and the other gives a smaller unit weight. Two AI systems, Claude and Codex, read the points of the chart’s curves; the read points are in record <a href="../experiments/b68-dens-fa-3.html"><code>b68-dens-fa-3</code></a>. Linear interpolation between the read points, at the unit weight of the bed of LPT 24 (8.09 kN/m³), gives two relative densities:</p>
+<ul>
+<li>0.90 on the mean curve;</li>
+<li>0.82 on the confidence-limit curve of larger unit weights. That curve reaches a given unit weight at a lower relative density than the mean curve, so 0.82 is the lower estimate.</li>
+</ul>
+<p>The confidence-limit curve of smaller unit weights would give the upper estimate, but the upper estimate is unresolved. As read, that curve ends at 8.08 kN/m³ at relative density 1, just below the unit weight of the bed of LPT 24 (8.09 kN/m³); read that way, the curve would reach the bed’s unit weight only above relative density 1, past the end of the curve. The chart, however, labels the end of that curve 8.14 kN/m³, above the unit weight of the bed; read that way, the curve would reach the bed’s unit weight below relative density 1.</p>
+<p>One defensible choice is a baseline relative density of 0.90, from the mean curve, and a bracket from 0.82, the lower estimate from the chart, to 0.96, the report’s average. The unresolved confidence-limit curve could put the upper end of the bracket higher than 0.96. Relative density and soil strength are bracketed together, as one input: the simulation at each end of the bracket uses the soil strength at that end’s relative density, for example a friction angle taken from the report’s plot of friction angle against relative density (Step 3, Caution 1).</p>
 </section>
-<section id="decide-the-output-and-the-loading-speed" class="level2">
-<h2 class="anchored" data-anchor-id="decide-the-output-and-the-loading-speed">6. Decide the output and the loading speed</h2>
-<p>Record the quantity that was measured: the axial force the soil exerts on the cylinder (what the load cell read) against the cylinder’s penetration below the original soil surface. The printed curve covers 1.3 to 74.0 mm; the test itself went further, but the figure does not show how far. State where the zero of force and of penetration are, and whether the cylinder’s weight is included. The test ran at 0.423 mm/s. A faster virtual push saves computing time, but it has to be shown not to change the load, for example by running two speeds and comparing.</p>
+<section id="penetration-rate" class="level3">
+<h3 class="anchored" data-anchor-id="penetration-rate">Penetration rate</h3>
+<p>The penetration rate of LPT 24 is reported: 0.423 mm/s. Simulating a faster push is a modeling choice, made to save computing time, and is checked like a bracketed input. The simulation has to show that the faster push does not change the computed load, for example by comparing runs at two rates.</p>
 </section>
-<section id="compare-with-the-measurement" class="level2">
-<h2 class="anchored" data-anchor-id="compare-with-the-measurement">7. Compare with the measurement</h2>
-<p>Download the measured points from the <a href="../experiments/b68-lpt-024.html">test’s page</a>: penetration and load in SI, each with its reading bound, the precision with which the printed figure could be read.</p>
-<p>A worked example. The first peak of the measured curve is the point at 22.6 mm and 4,018 N, read to within 0.54 mm and 21 N. A simulated curve is compared with it at the same penetration, by interpolating the simulated force there. A difference smaller than the reading bound cannot be told apart from a reading error; a larger one still has to be weighed against how much tests on similar beds differ, which the reading bound does not include.</p>
-<p>The report gives no repeat of this test. The other tests printed in the same figure ran on other beds, at other rates or densities, so the spread between them mixes those differences with the test-to-test scatter and gives only a rough idea of it.</p>
+</section>
+<section id="step-6" class="level2">
+<h2 class="anchored" data-anchor-id="step-6">Step 6: Compare the simulation with the measurement</h2>
+<p><span id="compare-with-the-measurement"></span></p>
+<p>Plot, on one graph, the load against the penetration of the cylinder’s lower end below the original soil surface, for the simulation and for the measurement.</p>
+<section id="the-measured-points" class="level3">
+<h3 class="anchored" data-anchor-id="the-measured-points">The measured points</h3>
+<p>Each row of the data file <code>observations.csv</code> of LPT 24 is one point read off curve C of Fig. 2-42. Two AI systems, Claude and Codex, read the figure separately. The table below lists the columns that a comparison uses.</p>
+<div class="table-wrap" style="--table-min: 33ch; --table-min-phone: 44ch">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 48%">
+<col style="width: 51%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Column of <code>observations.csv</code></th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>x_si</code></td>
+<td>Penetration, m</td>
+</tr>
+<tr class="even">
+<td><code>y_si</code></td>
+<td>Load, N</td>
+</tr>
+<tr class="odd">
+<td><code>x_bound_si</code></td>
+<td>Reading bound of the penetration, m</td>
+</tr>
+<tr class="even">
+<td><code>y_bound_si</code></td>
+<td>Reading bound of the load, N</td>
+</tr>
+<tr class="odd">
+<td><code>status</code></td>
+<td>How the point was checked; the <a href="../glossary/index.html#status-words">status words</a> are defined in the Glossary</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A reading bound is a plus-or-minus half-width. The reading bound says how precisely the value could be read off the printed figure; the reading bound is not the uncertainty of the experiment.</p>
+<p>The measured curve ends at a penetration of 74.0 mm, where the curve meets the frame of the plot. LPT 24 went deeper than the figure shows.</p>
+</section>
+<section id="zero-of-penetration" class="level3">
+<h3 class="anchored" data-anchor-id="zero-of-penetration">Zero of penetration</h3>
+<p>The data set assumes that the cylinder starts at the soil surface (start depth 0), but the report does not establish where the cylinder first touched the soil. Place the zero of the simulated penetration where the simulated cylinder first touches the simulated soil.</p>
+<p>The measured load leaves zero at a penetration of 1.3 mm. The report does not say whether the cylinder touched the soil at 1.3 mm or at 0 mm. A comparison states which zero it assumes. Comparing the simulation with the measured curve twice, once as plotted and once shifted so that the measured load leaves zero at 0 mm, shows how much the choice of zero matters.</p>
+</section>
+<section id="weight-of-the-cylinder" class="level3">
+<h3 class="anchored" data-anchor-id="weight-of-the-cylinder">Weight of the cylinder</h3>
+<p>The report does not document how the load cell was zeroed, so the report does not settle whether the plotted load includes the weight of the cylinder. For this comparison, assume that the plotted load is the soil reaction, that is, the axial force of the soil on the cylinder, which resists the push, and plot the simulated soil reaction the same way, as a positive load.</p>
+</section>
+<section id="worked-example-the-first-peak" class="level3">
+<h3 class="anchored" data-anchor-id="worked-example-the-first-peak">Worked example: the first peak</h3>
+<p>The first peak of the measured curve is at a penetration of 22.6 mm and a load of 4,018 N. The reading bounds of that point are ±0.54 mm in penetration and ±21 N in load. If the simulated load at 22.6 mm differs from 4,018 N by less than 21 N, the difference cannot be told apart from an error in reading the figure. This simple test works at a peak because the curve is nearly flat there, so the ±0.54 mm penetration bound changes the measured load little; on a steep part of the curve, the penetration bound matters as well.</p>
+</section>
+<section id="reporting-the-agreement" class="level3">
+<h3 class="anchored" data-anchor-id="reporting-the-agreement">Reporting the agreement</h3>
+<p>The data set gives no acceptance tolerance. A comparison reports three things at a stated penetration:</p>
+<ol type="1">
+<li>the difference between the simulated load and the measured load;</li>
+<li>the reading bounds of the measured point, in penetration and in load;</li>
+<li>the range of simulated loads at that penetration from the bracketing runs, that is, the runs at the two ends of each bracketed input.</li>
+</ol>
+</section>
+<section id="scatter-between-repeated-tests" class="level3">
+<h3 class="anchored" data-anchor-id="scatter-between-repeated-tests">Scatter between repeated tests</h3>
+<p>The report has no exact repeat of LPT 24. The nearest test is LPT 23, also plotted in Fig. 2-42. LPT 23 was run on its own bed, not on the bed of LPT 24.</p>
+<div class="table-wrap" style="--table-min: 36ch; --table-min-phone: 66ch">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 28%">
+<col style="width: 35%">
+<col style="width: 35%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Condition</th>
+<th>LPT 23</th>
+<th>LPT 24</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Soil state, as printed</td>
+<td>RS Dense</td>
+<td>RS Dense</td>
+</tr>
+<tr class="even">
+<td>Tool</td>
+<td>cylinder 101.6 mm (4 in) in diameter</td>
+<td>cylinder 101.6 mm (4 in) in diameter</td>
+</tr>
+<tr class="odd">
+<td>Penetration rate</td>
+<td>0.423 mm/s (printed as 1 in/min)</td>
+<td>0.423 mm/s (printed as 1 in/min)</td>
+</tr>
+<tr class="even">
+<td>Unit weight of the bed</td>
+<td>7.95 kN/m³ (printed as 50.6 pcf)</td>
+<td>8.09 kN/m³ (printed as 51.5 pcf)</td>
+</tr>
+<tr class="odd">
+<td>Bin</td>
+<td>not given in the report</td>
+<td>0.457 m by 0.914 m in plan (printed as 18 by 36 inches)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>LPT 23 and LPT 24 share the same nominal conditions: the same printed soil state, the same tool and the same penetration rate. The difference between the curve of LPT 23 and the curve of LPT 24 shows how much two tests under the same nominal conditions can differ.</p>
+<p>Most of the other tests in Fig. 2-42 and Fig. 2-44 differ from LPT 24 in penetration rate, bed density or bin size; the report does not give every one of those values for every test. The differences between those other tests and LPT 24 therefore do not measure the scatter between repeated tests.</p>
+</section>
 </section>
 <section id="keep-related-records-together" class="level2">
-<h2 class="anchored" data-anchor-id="keep-related-records-together">8. Keep related records together</h2>
-<p>When some tests are used to tune a model and others to check it, three kinds of relation keep records on the same side: two printings of one test (<span class="term" title="load-penetration test: a tool is pushed into a soil bed and the load is recorded against depth" tabindex="0">LPT</span> 24 is printed in Fig. 2-42 and Fig. 2-44: one test, not two); a result derived from tests, such as a failure envelope drawn from several shear tests; and tests run on one shared bed, where the report says so. Tests that only share a figure, a soil or a bin size are neighbors for comparison, not dependencies. Each test’s page lists both.</p>
+<h2 class="anchored" data-anchor-id="keep-related-records-together">Keep related records in the same group</h2>
+<p>When some records are used to tune a model and other records are used to check the model, the check is fair only if no measurement is in both groups. Three relations put two records in the same group:</p>
+<ol type="1">
+<li>One test printed in two places, in two figures or in both volumes of the report: when the data set holds such a test as two records, the two records go in the same group. LPT 24, printed in Fig. 2-42 and in Fig. 2-44, is held as one record.</li>
+<li>A result derived from tests, such as a failure envelope, and the shear tests from which the failure envelope was drawn.</li>
+<li>Tests run on one shared bed of soil, where the report says that the bed was shared.</li>
+</ol>
+<p>Tests that share only a figure, a soil or a bin size may go into different groups.</p>
+<p>The <a href="../experiments/b68-lpt-024.html#related-tests">web page of LPT 24</a> lists the records related to LPT 24 under “Related tests”. The web pages of other records have no such section. The index file <code>data/experiments/index.csv</code>, described on the <a href="../downloads/index.html">Download page</a>, has a column <code>relation</code>, but that column is filled mainly for records from Volume II of the report. An empty entry in the column <code>relation</code> therefore does not show that a record is independent of other records. No column of the index file records a shared bed.</p>
 </section>
 <section id="share-it" class="level2">
-<h2 class="anchored" data-anchor-id="share-it">9. Share it</h2>
-<p>A script that runs a virtual experiment of a test hosted here is welcome; the <a href="../contribute/index.html">Contribute</a> page says what it should state.</p>
+<h2 class="anchored" data-anchor-id="share-it">Share a virtual experiment script</h2>
+<p>Virtual experiment scripts, that is, scripts that run a virtual experiment of a test of this data set, are welcome. The <a href="../contribute/index.html">Contribute</a> page lists what a submitted script has to state.</p>
 <!-- Generated view. Inputs: `data/experiments/index.csv`, `data/materials/materials.csv`, `corpus/1968/figures.csv`, `data/experiments/b68-lpt-024/observations.csv`, `data/experiments/b68-dens-fa-3/observations.csv`. Regenerate with `python tools/build_site.py`; do not edit this file, fix the inputs. -->
 
 
 </section>
 
 <a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
-<div class="build-footer container">Release 1.0.0 of Terramechanics Reference Data (maintainers' revision <code>fce68a8</code>), rendered 2026-11-27. Every value traces to a source page, and each test page says how much of it a person has checked.</div>
+<div class="build-footer container">Terramechanics Reference Data, dataset version 1.0.1. Website text revised 2026-11-28. Every value on this website traces to a page of its source report, and the web page of each test says how many of the test's points a person has checked. (maintainers' revision <code>3402a64</code>)</div>
 
 <script>
 // Wide tables (2026-11-21, Dan: the sideways scrollbar sat below the last row of a long table, off the screen). A table

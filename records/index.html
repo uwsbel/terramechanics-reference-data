@@ -131,7 +131,8 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#coverage" id="toc-coverage" class="nav-link active" data-scroll-target="#coverage">Coverage</a></li>
+  <li><a href="#record-ids" id="toc-record-ids" class="nav-link active" data-scroll-target="#record-ids">Record ids</a></li>
+  <li><a href="#coverage" id="toc-coverage" class="nav-link" data-scroll-target="#coverage">Coverage</a></li>
   <li><a href="#five-counts-that-measure-different-things" id="toc-five-counts-that-measure-different-things" class="nav-link" data-scroll-target="#five-counts-that-measure-different-things">Five counts that measure different things</a></li>
   <li><a href="#open-decisions" id="toc-open-decisions" class="nav-link" data-scroll-target="#open-decisions">Open decisions</a></li>
   <li><a href="#recent-changes" id="toc-recent-changes" class="nav-link" data-scroll-target="#recent-changes">Recent changes</a></li>
@@ -160,18 +161,25 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>How the collection is built and checked, kept public because the project is open and invites help. None of this is needed to use the data.</p>
+<p>Terramechanics Reference Data is a data set of measured soil tests, each taken from a published source and linked to the page of the source from which it was read. This web page links the project’s working records, which show how the data set is built and checked; none of them is needed to use the data.</p>
 <ol type="1">
-<li><a href="../decisions.html">Decisions</a>: the decisions that shaped the method, with their options.</li>
-<li><a href="../review/index.html">Review</a>: the record of human checks, and every value that rests on one reading only.</li>
+<li><a href="../decisions.html">Decisions</a>: the decisions that shaped the method, with the options considered.</li>
+<li><a href="../records/source-search.html">Source search</a>: the register of documents that may hold soil-test data, how far each has been obtained, and the candidates found by a literature search.</li>
+<li><a href="../review/index.html">Review</a>: the human audits recorded, the written review of each batch of AI readings, and the entries of the experiment index (<code>data/experiments/index.csv</code>, the list of all records) that only one AI reading supplied.</li>
 <li><a href="../open-questions.html">Open questions</a>: what could not be settled, with the evidence, and how to help.</li>
-<li><a href="../methods/index.html">Methods</a>: data organization, the reading rules and how the agents work.</li>
-<li><a href="../insights/index.html">Insights</a>: judgment and caveats the report authors recorded.</li>
-<li><a href="../figures/index.html">Figures</a> and <a href="../sources/index.html">Sources</a>: every figure of the report sections indexed, and the register of sources.</li>
+<li><a href="../methods/index.html">Methods</a>: how the data set is organized, and how each value was read off the report and checked.</li>
+<li><a href="../insights/index.html">Insights</a>: notes on the report: judgment and caveats its authors recorded, and comparisons of its figures with its own tables and data sheets.</li>
+<li><a href="../figures/index.html">Figures</a>: every figure and table of the parts of the report that the data set covers, with the points of Claude’s and Codex’s AI readings drawn over each figure whose points were read.</li>
+<li><a href="../sources/index.html">Sources</a>: the reference and the BibTeX entries of each source of the records.</li>
 </ol>
+<section id="record-ids" class="level2">
+<h2 class="anchored" data-anchor-id="record-ids">Record ids</h2>
+<p>A record keeps its record id and the address of its web page from one version of the data set to the next. A record that is merged into another record or withdrawn keeps a web page that says where its data went, and the changelog of the version that made the change lists the change.</p>
+</section>
 <section id="coverage" class="level2">
 <h2 class="anchored" data-anchor-id="coverage">Coverage</h2>
-<p>Single physical tests by soil and state (rows) and test type (columns). A zero means the report documents no such test in the pages inventoried so far. A state marked <code>printed; not a numbered soil</code> is printed beside the test but is not one of the twelve soils of the report’s soil table (for example dense red scoria (<span class="term" title="red crushed volcanic scoria, narrowly graded" tabindex="0">RS</span>) at a relative density (<span class="term" title="relative density: 0 at the soil's maximum void ratio (loosest) and 1 at its minimum (densest), from the reference void-ratio limits; a bed packed past the reference densest state reads above 1" tabindex="0">Dr</span>) of 0.94 to 0.97).</p>
+<p>The table counts the records of kind <code>single</code> (each one physical test on one soil bed) by soil and state (rows) and by test type (columns); the physical tests of a run table (a printed table of runs, one test per row) are not counted. A zero means that the data set holds no record of kind <code>single</code> for that soil, state and test type; a run table can still hold such tests (every footpad drag test of the data set is a run of one of its 13 drag-test run tables, and the model drops NASA Tests 7 and 8, in loose silica sand (<span class="term" title="white silica sand (Wedron 4040), narrowly graded" tabindex="0">SS</span>), are rows of the run table of record <a href="../experiments/b68-mdrop-t5-3-ss.html">b68-mdrop-t5-3-ss</a>).</p>
+<p>The state column uses the words that <a href="../experiments/index.html">Find a test</a> defines. Of the 142 records of kind <code>single</code>, 62 are tied to a numbered soil (one of the twelve soils of the report’s soil table, Table 2-3 of Volume I, each one material at a set relative density) and carry its state; 19 carry a state that the report prints but no numbered soil (“printed; not a numbered soil”); 57 carry neither (“state not printed”); and 4 have “conflicting evidence”, two places in the report that give different soil numbers or states (the <a href="../review/index.html">Review</a> page lists all 6 such records, of every kind).</p>
 <div class="coverage">
 <div class="table-wrap" style="--table-min: 75ch; --table-min-phone: 82ch">
 <table class="caption-top table">
@@ -203,7 +211,7 @@ ul.task-list li input[type="checkbox"] {
 </thead>
 <tbody>
 <tr class="odd">
-<td><span class="term" title="broadly graded scoria (RC2) mixed with air-floated clay" tabindex="0">LSM</span></td>
+<td><span class="term" title="broadly graded scoria (RC2) mixed one to one by weight with air-floated kaolin clay, a fine, dry clay powder" tabindex="0">LSM</span></td>
 <td>dense (printed; not a numbered soil)</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
@@ -215,7 +223,7 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: right;">5</td>
 </tr>
 <tr class="even">
-<td><span class="term" title="broadly graded scoria (RC2) mixed with air-floated clay" tabindex="0">LSM</span></td>
+<td><span class="term" title="broadly graded scoria (RC2) mixed one to one by weight with air-floated kaolin clay, a fine, dry clay powder" tabindex="0">LSM</span></td>
 <td>state not printed</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
@@ -407,7 +415,7 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: right;">5</td>
 </tr>
 <tr class="even">
-<td><span class="term" title="RS mixed with crushed marble, 5 to 7 by weight, narrowly graded" tabindex="0">RSM-a</span></td>
+<td><span class="term" title="RS mixed with crushed marble, five parts of RS to seven parts of marble by weight, narrowly graded" tabindex="0">RSM-a</span></td>
 <td>state not printed</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
@@ -419,7 +427,7 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: right;">5</td>
 </tr>
 <tr class="odd">
-<td><span class="term" title="RS mixed with crushed marble, 1 to 3 by weight, narrowly graded" tabindex="0">RSM-b</span></td>
+<td><span class="term" title="RS mixed with crushed marble, one part of RS to three parts of marble by weight, narrowly graded" tabindex="0">RSM-b</span></td>
 <td>state not printed</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
@@ -494,11 +502,11 @@ ul.task-list li input[type="checkbox"] {
 </table>
 </div>
 </div>
-<p>: Test types: <code>lpt</code> load penetration, <code>ds</code> direct shear, <code>dpt</code> dynamic penetrometer, <code>dens</code> density (compaction time study), <code>gs</code> grain size, <code>tx</code> triaxial, <code>sonic</code> sonic modulus. Source: <code>data/experiments/index.csv</code>, kind = single.</p>
+<p>: Test types: <code>dens</code> density tests, <code>dpt</code> dynamic penetrometer tests, <code>ds</code> direct shear tests, <code>imp</code> footpad impact tests, <code>lpt</code> load-penetration tests, <code>mdrop</code> drops of a 1/6-scale Lunar Module model, <code>sonic</code> sonic modulus tests. Source: <code>data/experiments/index.csv</code>, records of kind <code>single</code>.</p>
 </section>
 <section id="five-counts-that-measure-different-things" class="level2">
 <h2 class="anchored" data-anchor-id="five-counts-that-measure-different-things">Five counts that measure different things</h2>
-<div class="table-wrap" style="--table-min: 42ch; --table-min-phone: 52ch">
+<div class="table-wrap" style="--table-min: 48ch; --table-min-phone: 59ch">
 <table class="caption-top table">
 <colgroup>
 <col style="width: 44%">
@@ -514,29 +522,29 @@ ul.task-list li input[type="checkbox"] {
 </thead>
 <tbody>
 <tr class="odd">
-<td>Indexed records</td>
+<td>Records</td>
 <td style="text-align: right;">348</td>
-<td>rows in the experiment index: single tests, averaged and derived series, correlations, text summaries and bin samples</td>
+<td>records of the data set, of every kind (single tests, run tables, averaged and derived series, correlations, text summaries, and soil samples taken from a test bin): the rows of the experiment index, <code>data/experiments/index.csv</code>, the list of all records</td>
 </tr>
 <tr class="even">
 <td>Single physical tests</td>
 <td style="text-align: right;">142</td>
-<td>rows of kind <code>single</code>: one physical test on one bed</td>
+<td>records of kind <code>single</code>, each one physical test on one soil bed; the physical tests in the rows of a run table are not counted here</td>
 </tr>
 <tr class="odd">
-<td>Tests with complete printed setup</td>
+<td>Records with a complete printed setup</td>
 <td style="text-align: right;">4</td>
-<td>rows whose bed state, apparatus geometry, bin and loading rate are all printed in the source</td>
+<td>records for which the report prints the bed state, the tool’s geometry, the bin (the container of the soil bed, with its size) and the loading rate: <a href="../experiments/b68-lpt-024.html">b68-lpt-024</a>, <a href="../experiments/b68-lpt-f2-40-s02.html">b68-lpt-f2-40-s02</a>, <a href="../experiments/b68-lpt-f2-40-s03.html">b68-lpt-f2-40-s03</a>, <a href="../experiments/b68-lpt-f2-40-s04.html">b68-lpt-f2-40-s04</a></td>
 </tr>
 <tr class="even">
-<td>Observation series extracted</td>
+<td>Records with points read off a figure</td>
 <td style="text-align: right;">192</td>
-<td>experiments with an <code>observations.csv</code> (digitized points) in <code>data/experiments/</code></td>
+<td>records with an <code>observations.csv</code> file under <code>data/experiments/</code>, holding points read off a figure of the report</td>
 </tr>
 <tr class="odd">
-<td>Human audits recorded</td>
+<td>Human audit answers recorded</td>
 <td style="text-align: right;">3360</td>
-<td>rows in <code>qa/audits.csv</code>; agreement between the two agents is not an audit</td>
+<td>rows of <code>qa/audits.csv</code>, each one human reviewer’s answer on one point; agreement between the two AI readings is not an audit</td>
 </tr>
 </tbody>
 </table>
@@ -544,6 +552,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="open-decisions" class="level2">
 <h2 class="anchored" data-anchor-id="open-decisions">Open decisions</h2>
+<p>Decisions not yet taken, from the <a href="../decisions.html">Decisions</a> page:</p>
 <ul>
 <li><strong>D-015</strong> (2026-10-07): Apollo-era sources only or also later simulant data? Options: Apollo era only; also later simulant data (GRC-1 and JSC-1A and successors).</li>
 </ul>
@@ -551,6 +560,7 @@ ul.task-list li input[type="checkbox"] {
 <section id="recent-changes" class="level2">
 <h2 class="anchored" data-anchor-id="recent-changes">Recent changes</h2>
 <ul>
+<li>1.0.1 (2026-11-28, website and metadata) (<code>CHANGELOG.md</code>)</li>
 <li>1.0.0 (2026-11-27, first public release) (<code>CHANGELOG.md</code>)</li>
 </ul>
 <!-- Generated view. Inputs: `data/experiments/index.csv`, `data/materials/materials.csv`, `qa/audits.csv`, `docs/decisions.csv`. Regenerate with `python tools/build_site.py`; do not edit this file, fix the inputs. -->
@@ -559,7 +569,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 
 <a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
-<div class="build-footer container">Release 1.0.0 of Terramechanics Reference Data (maintainers' revision <code>fce68a8</code>), rendered 2026-11-27. Every value traces to a source page, and each test page says how much of it a person has checked.</div>
+<div class="build-footer container">Terramechanics Reference Data, dataset version 1.0.1. Website text revised 2026-11-28. Every value on this website traces to a page of its source report, and the web page of each test says how many of the test's points a person has checked. (maintainers' revision <code>3402a64</code>)</div>
 
 <script>
 // Wide tables (2026-11-21, Dan: the sideways scrollbar sat below the last row of a long table, off the screen). A table

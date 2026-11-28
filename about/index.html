@@ -23,6 +23,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -134,8 +169,8 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#sources" id="toc-sources" class="nav-link active" data-scroll-target="#sources">Sources</a></li>
   <li><a href="#how-the-numbers-were-read-and-checked" id="toc-how-the-numbers-were-read-and-checked" class="nav-link" data-scroll-target="#how-the-numbers-were-read-and-checked">How the numbers were read and checked</a></li>
   <li><a href="#known-limitations" id="toc-known-limitations" class="nav-link" data-scroll-target="#known-limitations">Known limitations</a></li>
-  <li><a href="#using-the-data" id="toc-using-the-data" class="nav-link" data-scroll-target="#using-the-data">Using the data</a></li>
-  <li><a href="#contribute-cite-follow-the-work" id="toc-contribute-cite-follow-the-work" class="nav-link" data-scroll-target="#contribute-cite-follow-the-work">Contribute, cite, follow the work</a></li>
+  <li><a href="#how-to-cite" id="toc-how-to-cite" class="nav-link" data-scroll-target="#how-to-cite">How to cite</a></li>
+  <li><a href="#contribute-and-follow-the-work" id="toc-contribute-and-follow-the-work" class="nav-link" data-scroll-target="#contribute-and-follow-the-work">Contribute and follow the work</a></li>
   </ul>
 </nav>
     </div>
@@ -161,55 +196,64 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>Terramechanics Reference Data collects measured soil tests and the setup of each, so that a simulation of the same test can be compared with the measurement. It is maintained by the Simulation-Based Engineering Laboratory (SBEL), University of Wisconsin-Madison.</p>
+<p>Terramechanics Reference Data is a data set of measured soil tests, published so that a simulation of a test can be compared with the measurement. The tests come from the sources listed under Sources below, and include load-penetration tests, direct shear tests, dynamic penetrometer tests, footpad impact tests, drops of a 1/6-scale Lunar Module model, density tests, grain size analyses, sonic modulus tests and triaxial tests. For each test, the data set gives the setup of the test, with the page of the source for each value, and, where a figure of the source that plots the test has been read, the points read off it, in SI units, each with a reading bound (how precisely the point could be read off the printed figure) and a status word that says how the point was checked. Each entry of the data set is a record, with its own web page and record id. Of the 348 records, 142 are individual physical tests; the others are curves, tables or numbers that a source gives for a group of tests (the <a href="../glossary/index.html#kinds">Glossary</a> lists the kinds of record). The Simulation-Based Engineering Laboratory (SBEL) of the University of Wisconsin-Madison maintains the data set.</p>
 <section id="sources" class="level2">
 <h2 class="anchored" data-anchor-id="sources">Sources</h2>
-<p>The tests come from published reports. Those in this release come from the Bendix “Lunar Module (LM) Soil Mechanics Study” (NASA, 1968, report AM-68-1), in two volumes: Volume I, Sections II to V (soil selection and the basic tests, the drag and impact tests, and the 1/6-scale Lunar Module model drops) and Volume II, Appendices A to C (soil specifications, sonic moduli and the full direct shear program). NASA’s technical reports server lists it for public distribution, with public use permitted. The page images on this site come from it, courtesy of NASA; the report itself is linked, not copied: <a href="https://ntrs.nasa.gov/citations/19680021852">Volume I</a> and <a href="https://ntrs.nasa.gov/citations/19680021853">Volume II</a> (D-054). The <a href="../sources/index.html">Sources</a> page lists the 7 reports acquired for the collection and the leads being considered.</p>
+<p>The records of the data set come from the sources below. The <a href="../sources/index.html">Sources</a> page gives the full reference and BibTeX entries of each.</p>
+<ol type="1">
+<li><strong>AM-68-1 (Bendix, 1968)</strong>, 348 records. The records draw on Volume I, Section II (soil selection and the basic soil tests), Sections III and IV (footpad drag and impact tests) and Section V (drops of a 1/6-scale model of the Lunar Module), and on Volume II, Appendices A to C (soil specifications, stiffness measured with sound waves, and direct shear tests). Online copy: <a href="https://ntrs.nasa.gov/citations/19680021852">Vol. I</a>, <a href="https://ntrs.nasa.gov/citations/19680021853">Vol. II</a>. This website shows images of the pages that the records cite, made from the archived copy, but not the full document.</li>
+</ol>
 </section>
 <section id="how-the-numbers-were-read-and-checked" class="level2">
 <h2 class="anchored" data-anchor-id="how-the-numbers-were-read-and-checked">How the numbers were read and checked</h2>
-<p>Most numbers in the reports exist only as printed figures. Each figure whose numbers are in the data was read twice, separately, by two readers (the AI systems Claude and Codex), each from the scanned page and without seeing the other’s reading. In some early batches both readers also saw notes from an earlier step, so those readings were not fully independent; the review record of each batch says where. A script compared the two readings point by point. Where they disagreed, a fresh reading of the page, made without knowing which reading was whose, settled it, or the point was left marked as unsettled. Then student reviewers compare a sample of the points with the scan, and every check they make is recorded.</p>
-<p>Every point carries:</p>
-<ol type="1">
-<li>its source: the report, the figure or table, the printed page and the page of the PDF file;</li>
-<li>a reading bound: how precisely it could be read from the printed figure (not the scatter of the experiment, which the reports rarely give);</li>
-<li>a status word that says which of the checks above it passed (see the <a href="../glossary/index.html#status-words">Glossary</a>).</li>
-</ol>
-<p>Values are given in SI units, with the printed value kept beside them. On the <a href="../figures/index.html">Figures</a> page both readings are drawn over the scanned page, so any point can be checked by eye. The detailed rules are in <a href="../methods/index.html">Methods</a>.</p>
+<p>Most numbers in report AM-68-1 (Bendix, 1968) exist only as curves and plotted symbols in printed figures. Two AI systems, Claude (made by Anthropic) and Codex (made by OpenAI), each read the points off every scanned figure without seeing the other’s result (each such pass is an AI reading); a script compared the two AI readings, two new AI sessions reviewed the points where they differed without knowing which reading was whose, and human reviewers then checked a sample of the points on the scan. Each point’s status word records what happened to it: the <a href="../glossary/index.html#status-words">Glossary</a> defines the seven status words in one table, and <a href="../methods/index.html#the-two-agent-method-in-one-paragraph">Methods</a> gives the procedure, its exceptions and the counts.</p>
+<p>Numbers that the report prints in tables were typed out twice, once by Claude and once by Codex, and a script compared the two transcriptions cell by cell. In the report’s table of its twelve test soils and in the tables of test runs that the data set holds, the two transcriptions agreed on every number.</p>
+<p>The values of the data points are in SI units. Each point also keeps its coordinates in the units of the plot (for example inches and pounds-force) and its position on the scan in pixels, and each number from a table keeps its printed form. The list of all records, <code>data/experiments/index.csv</code>, keeps the setup values as the report prints them; the web page of each record gives them in SI units. The <a href="../figures/index.html">Figures</a> page draws the two AI readings of each figure over the scan.</p>
 </section>
 <section id="known-limitations" class="level2">
 <h2 class="anchored" data-anchor-id="known-limitations">Known limitations</h2>
 <ol type="1">
-<li>The numbers are read from scans more than half a century old; each point’s reading bound says how precisely.</li>
-<li>The reports rarely give the uncertainty of the experiments themselves. Tests repeated on similar beds show how much results can differ.</li>
-<li>Some setups are incomplete: the depth of a soil bed, or how it was placed, is often not printed. Each test page lists what is missing as choices left to the user.</li>
-<li>Only a sample of the points is checked by a person; each test page says how many.</li>
-<li>Where the report contradicts itself (a test labeled differently in two figures), the record says so rather than choosing. The open questions, under <a href="../records/index.html">Project records</a>, list every such case.</li>
+<li>The report rarely gives the uncertainty of its experiments. Where it repeats a test on soil beds prepared in a similar way, the repeats show how much a result varied.</li>
+<li>Many setups are incomplete: the report often does not print the depth of a soil bed or how the soil was placed. The web page of each record names the setup values that the report does not give.</li>
+<li>Where the report contradicts itself (for example, two figures label one test differently), the data state the contradiction and do not choose a side. The open questions, under <a href="../records/index.html">Project records</a>, list what could not be settled.</li>
 </ol>
 </section>
-<section id="using-the-data" class="level2">
-<h2 class="anchored" data-anchor-id="using-the-data">Using the data</h2>
+<section id="how-to-cite" class="level2">
+<h2 class="anchored" data-anchor-id="how-to-cite">How to cite</h2>
+<p>A paper that uses the data cites the version of the data set that it used and, for the numbers themselves, the source of each record used (the <a href="../sources/index.html">Sources</a> page gives each source’s reference). The reference for version 1.0.1 of the data set:</p>
+<blockquote class="blockquote">
+<p>Negrut, D., &amp; Serban, R. (2026). Terramechanics Reference Data (Version 1.0.1) [Data set]. Zenodo. <a href="https://doi.org/10.5281/zenodo.24633300" class="uri">https://doi.org/10.5281/zenodo.24633300</a></p>
+</blockquote>
+<p>The same reference as a BibTeX entry:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bibtex code-with-copy"><code class="sourceCode bibtex"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="va">@misc</span>{<span class="ot">uw</span>-<span class="ot">sbel</span>-<span class="ot">terramechanics</span>-<span class="ot">database</span>-<span class="ot">2026</span>,</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">author</span>       = {Negrut, Dan and Serban, Radu},</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">title</span>        = {{Terramechanics Reference Data}},</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">howpublished</span> = {Data set, version 1.0.1, Zenodo},</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">year</span>         = {2026},</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  <span class="dt">doi</span>          = {10.5281/zenodo.24633300},</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  <span class="dt">url</span>          = {https://doi.org/10.5281/zenodo.24633300}</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The data set has one DOI for each version and one DOI for all versions:</p>
 <ol type="1">
-<li>Find a test: <a href="../experiments/index.html">Find a test</a> lists every record; each test’s page gives its setup, its plot and its source pages.</li>
-<li>Download its values: the buttons under the plot give the points in SI (CSV) and how they were read (JSON); <a href="../downloads/index.html">Download</a> gives the index files.</li>
-<li>Trace a number: each value names the report, figure or table, printed page and PDF page; the scanned page is on the test’s page, and the <a href="../figures/index.html">Figures</a> page draws the readings over it.</li>
-<li>Cite it: the release used, the record id, and the page of the report (each test’s page shows how).</li>
+<li>The version DOI, 10.5281/zenodo.24633300, identifies version 1.0.1 only. A paper that uses numbers from the data set cites this DOI, so that a reader of the paper can retrieve the same numbers.</li>
+<li>The all-versions DOI, <a href="https://doi.org/10.5281/zenodo.24477008">10.5281/zenodo.24477008</a>, always leads to the newest version. It suits a general mention of the data set.</li>
 </ol>
+<p>To point to a single record, a citation adds the record id and the place in the report that prints the record’s numbers, for example: record <code>b68-lpt-024</code>, AM-68-1 Vol. I, Fig. 2-42, curve C, printed page 2-77, PDF page 102. In this record id, <code>b68</code> stands for the 1968 Bendix report and <code>lpt-024</code> for the report’s load-penetration test No.&nbsp;24. The web page of each record gives these items under the heading “How to cite”.</p>
 </section>
-<section id="contribute-cite-follow-the-work" class="level2">
-<h2 class="anchored" data-anchor-id="contribute-cite-follow-the-work">Contribute, cite, follow the work</h2>
+<section id="contribute-and-follow-the-work" class="level2">
+<h2 class="anchored" data-anchor-id="contribute-and-follow-the-work">Contribute and follow the work</h2>
 <ol type="1">
-<li><a href="../contribute/index.html">Contribute</a>: data from new tests, scripts that run virtual experiments, corrections.</li>
-<li><a href="../downloads/index.html">Download</a>: the files, the license and how to cite.</li>
-<li><a href="../records/index.html">Project records</a>: decisions, the review record and the open questions.</li>
+<li><a href="../contribute/index.html">Contribute</a>: how to send data from new physical tests, scripts that run virtual experiments, and corrections.</li>
+<li><a href="../downloads/index.html">Download</a>: the files that cover the whole data set, and the license of the data.</li>
+<li><a href="../records/index.html">Project records</a>: the decisions taken in the project, the log of the human reviewers’ checks and the list of open questions.</li>
 </ol>
-<!-- Generated view. Inputs: `sources/register.csv`. Regenerate with `python tools/build_site.py`; do not edit this file, fix the inputs. -->
+<!-- Generated view. Inputs: `sources/register.csv`, `CITATION.cff`, `corpus/1968/figures.csv`. Regenerate with `python tools/build_site.py`; do not edit this file, fix the inputs. -->
 
 
 </section>
 
 <a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
-<div class="build-footer container">Release 1.0.0 of Terramechanics Reference Data (maintainers' revision <code>fce68a8</code>), rendered 2026-11-27. Every value traces to a source page, and each test page says how much of it a person has checked.</div>
+<div class="build-footer container">Terramechanics Reference Data, dataset version 1.0.1. Website text revised 2026-11-28. Every value on this website traces to a page of its source report, and the web page of each test says how many of the test's points a person has checked. (maintainers' revision <code>3402a64</code>)</div>
 
 <script>
 // Wide tables (2026-11-21, Dan: the sideways scrollbar sat below the last row of a long table, off the screen). A table

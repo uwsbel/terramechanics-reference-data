@@ -160,7 +160,7 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>Provenance and review record of <a href="../experiments/b68-mdrop-t5-3-rs.html">b68-mdrop-t5-3-rs</a>. Written for the maintainers and the student auditors; the record page itself carries only what a user of the data needs.</p>
+<p>Provenance and review record of <a href="../experiments/b68-mdrop-t5-3-rs.html">b68-mdrop-t5-3-rs</a>. Written for the maintainers and the human reviewers; the record page itself carries only what a user of the data needs. A batch is a group of figures, tables or pages read together, named by its folder under <code>qa/</code> and <code>extractions/</code> in the repository; the column names are those of the experiment index, <code>data/experiments/index.csv</code>, described on the <a href="../methods/data-organization.html">Data organization</a> page.</p>
 <section id="status" class="level2">
 <h2 class="anchored" data-anchor-id="status">Status</h2>
 <div class="table-wrap" style="--table-min: 49ch; --table-min-phone: 54ch">
@@ -178,7 +178,7 @@ ul.task-list li input[type="checkbox"] {
 <tbody>
 <tr class="odd">
 <td>setup completeness</td>
-<td>incomplete: see the reproduce block on the record page</td>
+<td>incomplete: see the setup table (Reproduce this test) on the record’s web page</td>
 </tr>
 <tr class="even">
 <td>observations</td>
@@ -194,7 +194,7 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 <tr class="odd">
 <td>benchmark eligibility</td>
-<td>not yet assigned (no benchmark protocol declared)</td>
+<td>not assigned: the data set does not label records for calibration or validation (decision D-028 on the <a href="../decisions.html">Decisions</a> page); a study that uses the records makes that choice</td>
 </tr>
 </tbody>
 </table>
@@ -202,11 +202,11 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="printed-values-not-converted" class="level2">
 <h2 class="anchored" data-anchor-id="printed-values-not-converted">Printed values (not converted)</h2>
-<div class="table-wrap" style="--table-min: 24ch; --table-min-phone: 43ch">
+<div class="table-wrap" style="--table-min: 24ch; --table-min-phone: 44ch">
 <table class="caption-top table">
 <colgroup>
-<col style="width: 41%">
-<col style="width: 58%">
+<col style="width: 50%">
+<col style="width: 50%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -236,7 +236,7 @@ ul.task-list li input[type="checkbox"] {
 <td>scaled LM footpads, round (text 5-33), leg set No.&nbsp;1 instrumented (diameter not printed in Section V)</td>
 </tr>
 <tr class="even">
-<td>bin, inches</td>
+<td>bin, inches unless the value says ft</td>
 <td>18 by 12 ft (the soil bed; maximum below ground depth 5 ft; depth of soil adjusted to the test, text 5-22); RS intermediate beds 18 in thick (text 5-44); depth of the loose beds not printed</td>
 </tr>
 <tr class="odd">
@@ -253,6 +253,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="reconciliation-record-of-the-index-row" class="level2">
 <h2 class="anchored" data-anchor-id="reconciliation-record-of-the-index-row">Reconciliation record of the index row</h2>
+<p>Cell statuses: <code>agreed</code>, the two AI readings gave the same value; <code>merged</code>, the two readings’ lists of the places in the report that show the record, joined; <code>resolved</code>, settled by a recorded resolution, whose note is in the column resolution note of the table below.</p>
 <div class="table-wrap" style="--table-min: 46ch; --table-min-phone: 55ch">
 <table class="caption-top table">
 <colgroup>
@@ -376,19 +377,21 @@ ul.task-list li input[type="checkbox"] {
 </tbody>
 </table>
 </div>
-<p>Descriptive fields where the two readings differ in wording (the first is used on the record page):</p>
-<div class="table-wrap" style="--table-min: 60ch; --table-min-phone: 67ch">
+<p>Descriptive fields where the two readings differ in wording; the last column says which wording the index row (<code>data/experiments/index.csv</code>) keeps; where the record page shows one of these columns, it shows that wording:</p>
+<div class="table-wrap" style="--table-min: 71ch; --table-min-phone: 89ch">
 <table class="caption-top table">
 <colgroup>
-<col style="width: 24%">
-<col style="width: 37%">
-<col style="width: 37%">
+<col style="width: 17%">
+<col style="width: 28%">
+<col style="width: 28%">
+<col style="width: 26%">
 </colgroup>
 <thead>
 <tr class="header">
 <th>column</th>
 <th>Claude</th>
 <th>Codex</th>
+<th>kept in the index</th>
 </tr>
 </thead>
 <tbody>
@@ -396,16 +399,19 @@ ul.task-list li input[type="checkbox"] {
 <td>apparatus</td>
 <td>modified Langley-Grumman 1/6-scale dynamic model of LM (Figs. 5-1 to 5-3; honeycomb shock struts, 37 sensors) launched by the six-degree-of-freedom drop test rig (Figs. 5-12, 5-13) of the Bendix spacecraft model dynamic drop test laboratory</td>
 <td>Modified Langley-Grumman 1/6-scale dynamic LM model; six-degree-of-freedom drop test rig</td>
+<td>neither: an edited wording</td>
 </tr>
 <tr class="even">
 <td>loading</td>
 <td>free-body landing after release from the drop rig on a level landing surface (zero slope); zero angular rates, zero pitch and roll, 45-degree yaw (2-2 landings) (text 5-44); total model weight 68.4 Lbs. (text 5-22); two nominal conditions: pure vertical drop at nominal V_v ten (printed teen) feet per second, or nominal V_v five and V_h seven feet per second (text 5-44); Table 5-T2: V_V, V_H 10, 0 or 5, 7 (no unit printed), ground slope 0, yaw 45; RS beds: NASA Tests 1, 4, 6 vertical, Tests 2, 3, 5 vertical plus horizontal</td>
 <td>Free-body drop (vertical or combined vertical and horizontal), total model weight 68.4 Lbs., zero pitch and roll and zero angular rates at release, 45-degree yaw (2-2 landing), zero surface slope</td>
+<td>neither: an edited wording</td>
 </tr>
 <tr class="odd">
 <td>measured_channels</td>
 <td>per drop (table): V_v and V_h (In./Sec.) calculated from tau; tau (Sec.), release to touchdown, measured from the x accelerometer record; bed D_r, gamma (Lb./Ft.^3), phi (Deg.); Section V prints time histories only for NASA Tests 1 and 2 (Bendix drops 10 and 11): absolute footpad velocity, footpad heading theta, footpad penetration depth, axial loads on struts 1 to 3, CG vertical acceleration, velocity and displacement (Figs. 5-22 to 5-28, Test 1; Figs. 5-29 to 5-35, Test 2) and for Test 2 also CG horizontal velocity and displacement, vehicle pitch velocity and pitch angle (Figs. 5-36 to 5-39); none for Tests 3 to 6</td>
 <td>Per drop: vertical and horizontal touchdown velocities, release-to-touchdown time, soil designation, relative density, unit weight, and internal angle of friction. NASA 1 and 2 histories: absolute footpad velocity and heading, footpad penetration, axial loads on struts 1-3, and CG vertical acceleration, velocity and displacement (Figs. 5-22 to 5-28 and 5-29 to 5-35). NASA 2 also has CG horizontal velocity and displacement and vehicle pitch velocity and angle (Figs. 5-36 to 5-39). NASA 3-6 have no response histories in Section V.</td>
+<td>neither: an edited wording</td>
 </tr>
 </tbody>
 </table>
@@ -417,15 +423,13 @@ ul.task-list li input[type="checkbox"] {
 <li>Claude: 6 drops: NASA Tests 1 to 6 = Bendix drops 10, 11, 12, 13, 16, 17 (Table 5-T2: NASA Drop No.&nbsp;1 to 6); 4 on RS Loose, 2 on RS Intermediate; Test 4 duplicates Test 1 and Test 3 duplicates Test 2 (text 5-46). Printed differently: Table 5-T2 D_r 0.3 (T5-3 .3) and nominal V_V, V_H; Fig. 5-25 inset V_v = -114.93 in. sec.&nbsp;for Test 1 (T5-3 -114.9); Fig. 5-32 inset V_v = -?0.55, V_h = ?3.75 In. Sec. for Test 2 (T5-3 -60.5, 83.5; first digits broken). Bed gamma and phi differ from Table 2-3 RS Loose (41.4 pcf, 40 deg) and RS Inter. (.45, 45.9 pcf, 44.5 deg). Text 5-44: after each drop the soil was completely removed before a new bed was prepared; no reuse stated. setup_incomplete: footpad diameter and mass not printed in Section V; depth of the loose beds not printed; test gravity not stated (Table 5-T1 scale factors imply 1 g model drops); formula and g used to calculate V_v, V_h from tau not printed</li>
 <li>Codex: Six drops, NASA 1-6, Bendix 10-13 and 16-17. Table 5-T2 gives nominal ft/s and writes 0.3 for .3. Figs. 5-25 and 5-32 give different inset velocities. Loose-bed fill depth and numerical test gravity are unspecified. Fresh bed per drop.</li>
 </ul>
-<div class="generated-note">
-<p>Generated view. Inputs: <code>data/experiments/index.csv</code>, <code>data/experiments/index.json</code>, <code>qa/audits.csv</code>, <code>data/experiments/&lt;id&gt;/observations.csv</code>, <code>data/experiments/&lt;id&gt;/series.json</code>. Regenerate with <code>python tools/build_site.py</code>; do not edit this file, fix the inputs.</p>
-</div>
+<!-- Generated view. Inputs: `data/experiments/index.csv`, `data/experiments/index.json`, `qa/audits.csv`, `data/experiments/<id>/observations.csv`, `data/experiments/<id>/series.json`. Regenerate with `python tools/build_site.py`; do not edit this file, fix the inputs. -->
 
 
 </section>
 
 <a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
-<div class="build-footer container">Release 1.0.0 of Terramechanics Reference Data (maintainers' revision <code>fce68a8</code>), rendered 2026-11-27. Every value traces to a source page, and each test page says how much of it a person has checked.</div>
+<div class="build-footer container">Terramechanics Reference Data, dataset version 1.0.1. Website text revised 2026-11-28. Every value on this website traces to a page of its source report, and the web page of each test says how many of the test's points a person has checked. (maintainers' revision <code>3402a64</code>)</div>
 
 <script>
 // Wide tables (2026-11-21, Dan: the sideways scrollbar sat below the last row of a long table, off the screen). A table

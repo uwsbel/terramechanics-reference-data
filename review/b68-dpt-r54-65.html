@@ -43,9 +43,6 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="../site_libs/bootstrap/bootstrap-a0f9fd0d421825b736dc1bbcbcba2219.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
-<script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
-<link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
-<link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -135,6 +132,7 @@ ul.task-list li input[type="checkbox"] {
    
   <ul>
   <li><a href="#status" id="toc-status" class="nav-link active" data-scroll-target="#status">Status</a></li>
+  <li><a href="#review-of-the-data-points" id="toc-review-of-the-data-points" class="nav-link" data-scroll-target="#review-of-the-data-points">Review of the data points</a></li>
   <li><a href="#recovered-observations" id="toc-recovered-observations" class="nav-link" data-scroll-target="#recovered-observations">Recovered observations</a></li>
   <li><a href="#printed-values-not-converted" id="toc-printed-values-not-converted" class="nav-link" data-scroll-target="#printed-values-not-converted">Printed values (not converted)</a></li>
   <li><a href="#reconciliation-record-of-the-index-row" id="toc-reconciliation-record-of-the-index-row" class="nav-link" data-scroll-target="#reconciliation-record-of-the-index-row">Reconciliation record of the index row</a></li>
@@ -164,7 +162,7 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>Provenance and review record of <a href="../experiments/b68-dpt-r54-65.html">b68-dpt-r54-65</a>. Written for the maintainers and the student auditors; the record page itself carries only what a user of the data needs.</p>
+<p>Provenance and review record of <a href="../experiments/b68-dpt-r54-65.html">b68-dpt-r54-65</a>. Written for the maintainers and the human reviewers; the record page itself carries only what a user of the data needs. A batch is a group of figures, tables or pages read together, named by its folder under <code>qa/</code> and <code>extractions/</code> in the repository; the column names are those of the experiment index, <code>data/experiments/index.csv</code>, described on the <a href="../methods/data-organization.html">Data organization</a> page.</p>
 <section id="status" class="level2">
 <h2 class="anchored" data-anchor-id="status">Status</h2>
 <div class="table-wrap" style="--table-min: 38ch; --table-min-phone: 44ch">
@@ -182,11 +180,11 @@ ul.task-list li input[type="checkbox"] {
 <tbody>
 <tr class="odd">
 <td>conflict</td>
-<td><em>conflicting evidence</em>: RS-Dense</td>
+<td><em>conflicting evidence</em>: state: Fig. 2-54 labels this DPT record “LPT 26”, RS Dense; Fig. 2-43 plots LPT 26 under RS Intermediate</td>
 </tr>
 <tr class="even">
 <td>setup completeness</td>
-<td>incomplete: see the reproduce block on the record page</td>
+<td>incomplete: see the setup table (Reproduce this test) on the record’s web page</td>
 </tr>
 <tr class="odd">
 <td>observations</td>
@@ -202,34 +200,20 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 <tr class="even">
 <td>benchmark eligibility</td>
-<td>not yet assigned (no benchmark protocol declared)</td>
+<td>not assigned: the data set does not label records for calibration or validation (decision D-028 on the <a href="../decisions.html">Decisions</a> page); a study that uses the records makes that choice</td>
 </tr>
 </tbody>
 </table>
 </div>
 </section>
+<section id="review-of-the-data-points" class="level2">
+<h2 class="anchored" data-anchor-id="review-of-the-data-points">Review of the data points</h2>
+<p>Counted in rows of <code>observations.csv</code> (109 rows); the <a href="../glossary/index.html#status-words">Glossary</a> defines each status. The two AI readings agree within their reading bounds on 102 of the 109 rows (a reading bound is a plus-or-minus half-width: how precisely a point could be read off the printed figure, not the scatter of the test). In each of the other 7 rows, only one AI reading holds the point, and a check found the point right (usually, a new session of the AI system whose reading had omitted the point checked it on the scan). No person has yet checked any of the 109 rows against the scanned page.</p>
+</section>
 <section id="recovered-observations" class="level2">
 <h2 class="anchored" data-anchor-id="recovered-observations">Recovered observations</h2>
-<p>109 points (from F2-54) read by two readings made separately and reconciled (batch <code>curves-s2-b4</code>, rules <code>docs/CURVE-READING.md (2026-10-08)</code>). Values are SI; the printed-unit values and the pixel coordinates on the page image are kept beside them so every point can be checked against the scan. x_read_bound and y_read_bound are reading bounds in printed units: the largest change of value over the point’s pixel interval on the piecewise map, plus the location error of the two lines around it (D-025; the global calibration residual is not added, see qa/<batch>/calibration-sensitivity.md for the affine difference); x_bound_si and y_bound_si are the same in SI. They are not standard deviations.</batch></p>
-<p>Both readings drawn on the page image (filled circles: Claude’s reading; hollow squares: Codex’s; bars: pixel bounds; the canonical reading of each panel is named in the batch review). Click to enlarge.</p>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><a href="../img/overlays/F2-54-p1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Overlay F2-54-p1"><img src="../img/overlays/F2-54-p1.png" class="img-fluid figure-img" alt="Overlay F2-54-p1"></a></p>
-<figcaption>Overlay F2-54-p1</figcaption>
-</figure>
-</div>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><a href="../img/overlays/F2-54-p2.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Overlay F2-54-p2"><img src="../img/overlays/F2-54-p2.png" class="img-fluid figure-img" alt="Overlay F2-54-p2"></a></p>
-<figcaption>Overlay F2-54-p2</figcaption>
-</figure>
-</div>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><a href="../img/overlays/F2-54-p3.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Overlay F2-54-p3"><img src="../img/overlays/F2-54-p3.png" class="img-fluid figure-img" alt="Overlay F2-54-p3"></a></p>
-<figcaption>Overlay F2-54-p3</figcaption>
-</figure>
-</div>
+<p>109 points (from F2-54) read by two independent AI readings and reconciled (batch <code>curves-s2-b4</code>, rules <code>docs/CURVE-READING.md (2026-10-08)</code>). Values are SI; the values in the units of the plot and the pixel coordinates on the page image are kept beside them, so every point can be checked against the scan. Reading bounds are plus-or-minus half-widths: <code>x_read_bound</code> and <code>y_read_bound</code> in the units of the plot, <code>x_bound_si</code> and <code>y_bound_si</code> in SI. Each is the largest change of the value on the piecewise map between the verified grid lines, evaluated at the center and the four corners of the point’s pixel box with both bracketing grid lines shifted to the ends of their location-error intervals (decision D-025, as amended by D-026 on the <a href="../decisions.html">Decisions</a> page; the global calibration residual is not added). They are not standard deviations.</p>
+<p>Both AI readings drawn on the page image: <a href="../figures/index.html#check-f2-54">Fig. 2-54</a>, on the Figures page (the canonical reading of each panel is named in the batch review).</p>
 <div class="table-wrap" style="--table-min: 44ch; --table-min-phone: 69ch">
 <table class="caption-top table">
 <colgroup>
@@ -327,11 +311,11 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="printed-values-not-converted" class="level2">
 <h2 class="anchored" data-anchor-id="printed-values-not-converted">Printed values (not converted)</h2>
-<div class="table-wrap" style="--table-min: 20ch; --table-min-phone: 43ch">
+<div class="table-wrap" style="--table-min: 20ch; --table-min-phone: 44ch">
 <table class="caption-top table">
 <colgroup>
-<col style="width: 41%">
-<col style="width: 58%">
+<col style="width: 50%">
+<col style="width: 50%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -361,7 +345,7 @@ ul.task-list li input[type="checkbox"] {
 <td>2-3/4 inch ; full radius nose</td>
 </tr>
 <tr class="even">
-<td>bin, inches</td>
+<td>bin, inches unless the value says ft</td>
 <td>LPT bin</td>
 </tr>
 <tr class="odd">
@@ -378,6 +362,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="reconciliation-record-of-the-index-row" class="level2">
 <h2 class="anchored" data-anchor-id="reconciliation-record-of-the-index-row">Reconciliation record of the index row</h2>
+<p>Cell statuses: <code>agreed</code>, the two AI readings gave the same value; <code>merged</code>, the two readings’ lists of the places in the report that show the record, joined; <code>one-sided-cell</code>, a value that only one AI reading gave, kept by a recorded resolution and listed for the human audit.</p>
 <div class="table-wrap" style="--table-min: 43ch; --table-min-phone: 56ch">
 <table class="caption-top table">
 <colgroup>
@@ -476,19 +461,21 @@ ul.task-list li input[type="checkbox"] {
 </tbody>
 </table>
 </div>
-<p>Descriptive fields where the two readings differ in wording (the first is used on the record page):</p>
-<div class="table-wrap" style="--table-min: 43ch; --table-min-phone: 64ch">
+<p>Descriptive fields where the two readings differ in wording; the last column says which wording the index row (<code>data/experiments/index.csv</code>) keeps; where the record page shows one of these columns, it shows that wording:</p>
+<div class="table-wrap" style="--table-min: 54ch; --table-min-phone: 83ch">
 <table class="caption-top table">
 <colgroup>
-<col style="width: 25%">
-<col style="width: 37%">
-<col style="width: 37%">
+<col style="width: 20%">
+<col style="width: 30%">
+<col style="width: 30%">
+<col style="width: 19%">
 </colgroup>
 <thead>
 <tr class="header">
 <th>column</th>
 <th>Claude</th>
 <th>Codex</th>
+<th>kept in the index</th>
 </tr>
 </thead>
 <tbody>
@@ -496,21 +483,25 @@ ul.task-list li input[type="checkbox"] {
 <td>apparatus</td>
 <td>DPT 1.59 lb 2-3/4 inch body dropped 25.4 inch</td>
 <td>Bendix DPT; CEC accelerometer; fiberglass guide tube</td>
+<td>Claude’s</td>
 </tr>
 <tr class="even">
 <td>loading</td>
 <td>dynamic penetration (free drop)</td>
 <td>free fall; 1.59 lbs.; 25.4 inches drop</td>
+<td>Claude’s</td>
 </tr>
 <tr class="odd">
 <td>state_printed</td>
 <td>RS Dense 52.0 pcf (F2-54) vs RS Intermediate (LPT 26 caption F2-43)</td>
 <td>RS-Dense</td>
+<td>Codex’s</td>
 </tr>
 <tr class="even">
 <td>test_label_printed</td>
 <td>DPT record 54-65 (LPT 26 bed)</td>
 <td>Record No.&nbsp;54-65 LPT No.&nbsp;26</td>
+<td>Codex’s</td>
 </tr>
 </tbody>
 </table>
@@ -522,15 +513,13 @@ ul.task-list li input[type="checkbox"] {
 <li>Claude: Scale 0 to 80 g; record number printed with a hyphen</li>
 <li>Codex: Bed linked to LPT 26; conflicts with Intermediate in F2-43. Bin unspecified. Impact velocity not printed; .01 sec.&nbsp;scale bar.</li>
 </ul>
-<div class="generated-note">
-<p>Generated view. Inputs: <code>data/experiments/index.csv</code>, <code>data/experiments/index.json</code>, <code>qa/audits.csv</code>, <code>data/experiments/&lt;id&gt;/observations.csv</code>, <code>data/experiments/&lt;id&gt;/series.json</code>. Regenerate with <code>python tools/build_site.py</code>; do not edit this file, fix the inputs.</p>
-</div>
+<!-- Generated view. Inputs: `data/experiments/index.csv`, `data/experiments/index.json`, `qa/audits.csv`, `data/experiments/<id>/observations.csv`, `data/experiments/<id>/series.json`. Regenerate with `python tools/build_site.py`; do not edit this file, fix the inputs. -->
 
 
 </section>
 
 <a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
-<div class="build-footer container">Release 1.0.0 of Terramechanics Reference Data (maintainers' revision <code>fce68a8</code>), rendered 2026-11-27. Every value traces to a source page, and each test page says how much of it a person has checked.</div>
+<div class="build-footer container">Terramechanics Reference Data, dataset version 1.0.1. Website text revised 2026-11-28. Every value on this website traces to a page of its source report, and the web page of each test says how many of the test's points a person has checked. (maintainers' revision <code>3402a64</code>)</div>
 
 <script>
 // Wide tables (2026-11-21, Dan: the sideways scrollbar sat below the last row of a long table, off the screen). A table
@@ -993,38 +982,6 @@ ul.task-list li input[type="checkbox"] {
     </div>
   </div>
 </footer>
-<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
-(function() {
-  let previousOnload = window.onload;
-  window.onload = () => {
-    if (previousOnload) {
-      previousOnload();
-    }
-    lightboxQuarto.on('slide_before_load', (data) => {
-      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
-      const href = trigger.getAttribute('href');
-      if (href !== null) {
-        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
-        if (imgEl !== null) {
-          const srcAttr = imgEl.getAttribute("src");
-          if (srcAttr && srcAttr.startsWith("data:")) {
-            slideConfig.href = srcAttr;
-          }
-        }
-      } 
-    });
-  
-    lightboxQuarto.on('slide_after_load', (data) => {
-      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
-      if (window.Quarto?.typesetMath) {
-        window.Quarto.typesetMath(slideNode);
-      }
-    });
-  
-  };
-  
-})();
-          </script>
 
 
 

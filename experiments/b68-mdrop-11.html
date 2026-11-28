@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>LM model drop (1/6 scale): RS soil, loose, NASA Test No.&nbsp;2 – Terramechanics Reference Data</title>
+<title>LM model drop (1/6 scale): red scoria (RS), loose, NASA Test No.&nbsp;2 – Terramechanics Reference Data</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -146,7 +146,7 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">LM model drop (1/6 scale): RS soil, loose, NASA Test No.&nbsp;2</h1>
+<h1 class="title">LM model drop (1/6 scale): red scoria (RS), loose, NASA Test No.&nbsp;2</h1>
 </div>
 
 
@@ -163,14 +163,15 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>LM model drop (1/6 scale) test on RS soil (Red Crushed Volcanic Scoria (narrowly graded)) at relative density 0; apparatus: modified 1/6-scale LM model; six-degree-of-freedom drop test rig; loading: free drop; Total Model Weight 68.4 Lbs.; yaw 45 deg (2-2 landing), zero pitch and roll, zero angular rates; level surface (ground slope 0). Recorded: absolute footpad velocity VAP vs time; footpad heading theta vs time; footpad penetration depth vs time; strut No.&nbsp;1 axial load vs time; strut No.&nbsp;2 axial load vs time; strut No.&nbsp;3 axial load vs time; CG vertical acceleration vs time; CG vertical velocity vs time; CG vertical displacement vs time; CG horizontal velocity vs time; CG horizontal displacement vs time; vehicle pitch velocity vs time; vehicle pitch angle vs time.</p>
+<p>This record is one 1/6-scale Lunar Module model drop test on one bed of red scoria (<span class="term" title="red crushed volcanic scoria, narrowly graded" tabindex="0">RS</span>) at relative density (<span class="term" title="relative density: 0 at the soil's maximum void ratio (loosest) and 1 at its minimum (densest), from the reference void-ratio limits; a bed packed past the reference densest state reads above 1" tabindex="0">Dr</span>) 0. The relative density 0 is the value the report prints; by the report’s own definition of relative density, the printed unit weight of the bed gives 0.54 (the setup table compares the two). The record comes from Vol. I of report AM-68-1 (Bendix, 1968); the <a href="../sources/index.html">Sources page</a> gives the full reference, and “the report” below means this report.</p>
+<p><a href="../files/data/experiments/b68-mdrop-11/observations.csv" class="btn btn-primary me-2 mb-2">Download the data points (CSV)</a> <a href="#reproduce-this-test" class="btn btn-outline-primary me-2 mb-2">Go to the setup table</a></p>
 <div class="callout callout-style-simple callout-note">
 <div class="callout-body d-flex">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-body-container">
-<p>The numbers below were digitized from the published figure by two readings made separately; they agree within the stated reading bounds at 156 of the 170 points, and 6 are still under review. They have not yet been checked by a person. The test setup is incomplete: fill depth is not reported.</p>
+<p>The 170 CSV rows of this record were read off Fig. 5-31 and Fig. 5-32 of the report, one data point per row, by two AI systems, Claude and Codex, each reading the figure without seeing the other’s result (two AI readings). The two AI readings matched on 156 of 170 CSV rows. No human reviewer has checked any of the 170 rows yet (the <a href="../glossary/index.html#status-words">Glossary</a> defines the status of a row; the record’s <a href="../review/b68-mdrop-11.html">provenance page</a> counts the rows by status). The report does not give 3 of the 26 quantities in the setup table below: fill depth (the depth of soil in the bin); diameter and mass of the model’s footpads (the pads are round: Vol. I text, printed 5-33, PDF 313); apparent cohesion. It gives 1 other only in part: tool that loads the soil.</p>
 </div>
 </div>
 </div>
@@ -178,19 +179,19 @@ ul.task-list li input[type="checkbox"] {
 <h2 class="anchored" data-anchor-id="data">Data</h2>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="../img/plots/b68-mdrop-11.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="footpad penetration depth and axial load, strut No.&nbsp;3 and axial load, strut No.&nbsp;2 and axial load, strut No.&nbsp;1 against time, SI units. Error bars are reading bounds (half-widths from the digitization), not standard deviations. Filled markers were agreed by both readings, hollow ones were not."><img src="../img/plots/b68-mdrop-11.png" class="img-fluid figure-img" alt="footpad penetration depth and axial load, strut No.&nbsp;3 and axial load, strut No.&nbsp;2 and axial load, strut No.&nbsp;1 against time, SI units. Error bars are reading bounds (half-widths from the digitization), not standard deviations. Filled markers were agreed by both readings, hollow ones were not."></a></p>
-<figcaption>footpad penetration depth and axial load, strut No.&nbsp;3 and axial load, strut No.&nbsp;2 and axial load, strut No.&nbsp;1 against time, SI units. Error bars are reading bounds (half-widths from the digitization), not standard deviations. Filled markers were agreed by both readings, hollow ones were not.</figcaption>
+<p><a href="../img/plots/b68-mdrop-11.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Footpad penetration depth and axial load, strut No.&nbsp;3 and axial load, strut No.&nbsp;2 and axial load, strut No.&nbsp;1 against time, in SI units. Red: this record. Error bars on the red points: reading bounds (plus or minus, how precisely each point could be read off the printed figure, not the scatter of the test). The line joins the samples read along each drawn curve; dots are marked first points, peaks, troughs or last points, filled where the two AI readings agreed or two human reviewers confirmed the point on the scan (status agreed, audited or confirmed), hollow otherwise."><img src="../img/plots/b68-mdrop-11.png" class="img-fluid figure-img" alt="Plot of footpad penetration depth and axial load, strut No. 3 and axial load, strut No. 2 and axial load, strut No. 1 against time for record b68-mdrop-11"></a></p>
+<figcaption>Footpad penetration depth and axial load, strut No.&nbsp;3 and axial load, strut No.&nbsp;2 and axial load, strut No.&nbsp;1 against time, in SI units. Red: this record. Error bars on the red points: reading bounds (plus or minus, how precisely each point could be read off the printed figure, not the scatter of the test). The line joins the samples read along each drawn curve; dots are marked first points, peaks, troughs or last points, filled where the two AI readings agreed or two human reviewers confirmed the point on the scan (status <code>agreed</code>, <code>audited</code> or <code>confirmed</code>), hollow otherwise.</figcaption>
 </figure>
 </div>
-<p>Peak footpad penetration depth 106.90 mm at 99.6 ms time, the end of the record. Axial load, strut No.&nbsp;3 -106.9 N at the end. Axial load, strut No.&nbsp;2 224.6 N at the end. Axial load, strut No.&nbsp;1 -225 N at the end.</p>
-<p>Download: <a href="../files/data/experiments/b68-mdrop-11/observations.csv">observations.csv</a> (170 points: 0 plotted symbols, 142 samples of the drawn curve; columns <code>x_si</code>, <code>y_si</code> with bounds <code>x_bound_si</code>, <code>y_bound_si</code>; panel 1 (Fig. 5-31): footpad penetration depth in m against time in s; panel 2 (Fig. 5-32): axial load, strut No.&nbsp;3 in N against time in s; panel 3 (Fig. 5-32): axial load, strut No.&nbsp;2 in N against time in s; panel 4 (Fig. 5-32): axial load, strut No.&nbsp;1 in N against time in s; the printed-unit values, the pixel position on the scan and the review status of each point are kept in further columns) and <a href="../files/data/experiments/b68-mdrop-11/series.json">series.json</a> (units, conversion factors, how the points were read).</p>
-<p>Reading bounds on these figures (how far our reading of the printed figure may be off, not the uncertainty of the test): typical bound 0.211 ms in time, 572 micrometers in footpad penetration depth (Fig. 5-31) (0.5 percent of the peak), 4.254 N in axial load, strut No.&nbsp;3 (Fig. 5-32), 3.776 N in axial load, strut No.&nbsp;2 (Fig. 5-32), 4.225 N in axial load, strut No.&nbsp;1 (Fig. 5-32). Both independent readings agree within these bounds at 156 of the 170 points; 6 are still under review (hollow in the plot) and 8 were settled against the scan. Check the digitized points against the scan: <a href="../figures/index.html#check-f5-31">F5-31</a>, <a href="../figures/index.html#check-f5-32">F5-32</a>.</p>
+<p>The highest point of the drawn curve has a footpad penetration depth of 106.90 mm, at a time of 99.6 ms; it is also the last point of the curve. The plot of axial load, strut No.&nbsp;3 ends at -106.9 N. The plot of axial load, strut No.&nbsp;2 ends at 224.6 N. The plot of axial load, strut No.&nbsp;1 ends at -225 N.</p>
+<p><a href="../files/data/experiments/b68-mdrop-11/observations.csv">observations.csv</a> holds 170 rows, each a data point read off the report’s figures. Column <code>point_kind</code> says what a row is: <code>trace</code> (142 rows), a sample along a drawn curve; <code>feature</code> (28 rows), a marked first point, peak, trough or last point of a curve. Column <code>series_id</code> names which of the 4 curves or sets of symbols a row belongs to. For each row, column <code>panel</code> names the plot of the figure that a row belongs to, and columns <code>x_si</code> and <code>y_si</code> give, in panel 1 (Fig. 5-31), the time in s and the footpad penetration depth in m; in panel 2 (Fig. 5-32), the time in s and the axial load, strut No.&nbsp;3 in N; in panel 3 (Fig. 5-32), the time in s and the axial load, strut No.&nbsp;2 in N; in panel 4 (Fig. 5-32), the time in s and the axial load, strut No.&nbsp;1 in N, and <code>x_bound_si</code> and <code>y_bound_si</code> their reading bounds. The <a href="../downloads/index.html#files-of-each-record">Download</a> page describes the other columns; <a href="../files/data/experiments/b68-mdrop-11/series.json">series.json</a> gives the units, the conversion factors and how the points were read.</p>
+<p>Median reading bounds of the 170 points: 0.211 ms in time, 572 micrometers in footpad penetration depth in Fig. 5-31 (0.5 percent of 106.90 mm, the highest point named above), 4.254 N in axial load, strut No.&nbsp;3 in Fig. 5-32, 3.776 N in axial load, strut No.&nbsp;2 in Fig. 5-32 and 4.225 N in axial load, strut No.&nbsp;1 in Fig. 5-32. The Figures page shows both AI readings drawn over each scanned figure: <a href="../figures/index.html#check-f5-31">Fig. 5-31</a>, <a href="../figures/index.html#check-f5-32">Fig. 5-32</a>.</p>
 <p><strong>About these values.</strong> No.&nbsp;1 footpad of the 1/6-scale model, NASA Test No.&nbsp;2. The depth is a computed output, not a direct measurement: the report’s data reduction program took the 13 tape-recorded signals every 1/1000 s and calculated the footpad’s penetration by numerical integration (AM-68-1 Vol. I, Section 5.5.2, printed 5-41, PDF 321). Axial load of the strut, tension positive and compression negative, as the panel’s printed labels give it (the axis title names the sense of the trace’s main excursion); a trace beyond the panel’s 0 line changes sense. On Fig. 5-32, past 0.09 s the time is extrapolated: the 0.10 s line is too faint on the scan to anchor, and the three strut traces end at about 0.103 s in both readings. On the Strut No.&nbsp;2 panel the top load label is printed -60; the panel’s own sequence (0, +20, +40) and the (Tension) title make it +60, and both readings anchor that line at +60 lbf. Where the scan has no ink the line is left open: a break in the drawn line at about 0.0089 to 0.0091 s, about 4 px of the page with no ink; a break in the drawn line at about 0.0261 to 0.0263 s, about 4 px of the page with no ink.</p>
 </section>
 <section id="reproduce-this-test" class="level2">
 <h2 class="anchored" data-anchor-id="reproduce-this-test">Reproduce this test</h2>
-<p>Every value a simulator needs, with the printed value it was converted from and where it is printed. Fields the report does not give are marked; a few rows state our own observation and say so.</p>
-<div class="table-wrap" style="--table-min: 77ch; --table-min-phone: 103ch">
+<p>The setup table below gives what a simulation of this test needs: each value in SI units, the value as printed where the SI value is a conversion (<a href="../glossary/index.html#units">units and factors</a>), and where the report prints it (“printed 2-16, PDF 41”: printed page 2-16, PDF page 41). <em>Not reported</em>: not in the report; <em>not yet extracted</em>: in the report, not yet in this data set.</p>
+<div class="table-wrap" style="--table-min: 83ch; --table-min-phone: 105ch">
 <table class="caption-top table">
 <colgroup>
 <col style="width: 11%">
@@ -205,121 +206,149 @@ ul.task-list li input[type="checkbox"] {
 <th>quantity</th>
 <th>value</th>
 <th>as printed</th>
-<th>where</th>
+<th>where in the report</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td>material</td>
 <td>soil</td>
-<td>RS Loose, Red Crushed Volcanic Scoria (narrowly graded) (soil No.&nbsp;1 of Table 2-3)</td>
+<td>soil No.&nbsp;1 of the report’s soil table (Table 2-3): RS Loose, Red Crushed Volcanic Scoria (narrowly graded) (this data set’s match by soil and state; the report prints no soil number with this record)</td>
 <td>RS</td>
 <td>Vol. I Table 2-3, printed 2-16, PDF 41</td>
 </tr>
 <tr class="even">
 <td>material</td>
-<td>mean grain size D50</td>
+<td>median grain size (<span class="term" title="grain size that half of the soil, by weight, is finer than" tabindex="0">D50</span>) of soil No.&nbsp;1</td>
 <td>1.8 mm</td>
-<td>1.8 mm</td>
+<td></td>
 <td>Table 2-3</td>
 </tr>
 <tr class="odd">
 <td>material</td>
-<td>uniformity coefficient Cu</td>
+<td>uniformity coefficient (<span class="term" title="uniformity coefficient: D60 divided by D10; near 1 for a narrowly graded soil" tabindex="0">Cu</span>) of soil No.&nbsp;1</td>
 <td>1.7</td>
-<td>1.7</td>
+<td></td>
 <td>Table 2-3</td>
 </tr>
 <tr class="even">
 <td>material</td>
-<td>D95</td>
+<td>95 percent size (<span class="term" title="grain size that 95 percent of the soil, by weight, is finer than" tabindex="0">D95</span>) of soil No.&nbsp;1</td>
 <td>2.7 mm</td>
-<td>2.7 mm</td>
+<td></td>
 <td>Table 2-3</td>
 </tr>
 <tr class="odd">
 <td>material</td>
-<td>fines (passing No.&nbsp;200 sieve)</td>
+<td>fines of soil No.&nbsp;1 (finer than 0.075 mm, the No.&nbsp;200 sieve)</td>
 <td>under 3 percent</td>
 <td>&lt;3%</td>
 <td>Table 2-3</td>
 </tr>
 <tr class="even">
 <td>material</td>
-<td>grain size curve</td>
-<td><em>not yet extracted</em></td>
+<td>grain size curve of the soil family</td>
+<td>in record <a href="../experiments/b68-gs-fa-2.html">b68-gs-fa-2</a></td>
 <td></td>
-<td>Vol. II Appendix A (one curve per soil); Vol. I Fig. 2-14 (family averages)</td>
+<td>Vol. II Appendix A; Vol. I Fig. 2-14 (family averages)</td>
 </tr>
 <tr class="odd">
 <td>state</td>
-<td>relative density Dr</td>
+<td>relative density (<span class="term" title="relative density: 0 at the soil's maximum void ratio (loosest) and 1 at its minimum (densest), from the reference void-ratio limits; a bed packed past the reference densest state reads above 1" tabindex="0">Dr</span>)</td>
+<td>0 as printed. By the report’s definition of relative density (Eq. 2-1, printed 2-29, PDF 54), the printed unit weight of the bed (the unit weight row) and the soil family’s minimum and maximum unit weights of Fig. 2-17 give 0.54. The report found D_r from dynamic penetrometer readings taken on each bed after the drop (printed 5-44, PDF 324) and does not explain the difference; a simulation has to choose which of the two to match</td>
 <td>0</td>
-<td>0</td>
-<td>F5-10, F5-12, F5-29, F5-30, F5-31, F5-32, F5-33, F5-34, F5-35, F5-36, F5-37, F5-38, F5-39, F5-6, T-p302, T5-2, T5-3</td>
+<td>the pages listed under <a href="#source-pages">Source pages</a></td>
 </tr>
 <tr class="even">
 <td>state</td>
 <td>unit weight</td>
-<td>7367 N/m^3 (bulk density 751.3 kg/m^3)</td>
+<td>7,367 N/m³ (bulk density 751.3 kg/m³, the unit weight divided by standard gravity, 9.80665 m/s²)</td>
 <td>46.9 pcf</td>
-<td>F5-10, F5-12, F5-29, F5-30, F5-31, F5-32, F5-33, F5-34, F5-35, F5-36, F5-37, F5-38, F5-39, F5-6, T-p302, T5-2, T5-3</td>
+<td>the pages listed under <a href="#source-pages">Source pages</a></td>
 </tr>
 <tr class="odd">
 <td>state</td>
-<td>minimum and maximum density of the batch</td>
-<td><em>not yet extracted</em></td>
-<td></td>
-<td>Fig. 2-17; Vol. II Appendix A; degraded values for used soil in Figs. 2-56 to 2-58</td>
+<td>minimum and maximum unit weight of the soil family (relative density 0 and 1)</td>
+<td>6,488 to 8,310 N/m³ (bulk density 661.6 to 847.4 kg/m³); record <a href="../experiments/b68-dens-f2-17-s02.html">b68-dens-f2-17-s02</a></td>
+<td>41.3 to 52.9 pcf</td>
+<td>Vol. I Fig. 2-17</td>
 </tr>
 <tr class="even">
 <td>state</td>
-<td>moisture</td>
-<td>air dried, 0.2 to 0.3 percent by weight (occasionally 0.6)</td>
+<td>water content</td>
+<td>air dried: 0.2 to 0.3 percent water by weight, occasionally 0.6</td>
 <td>0.2 to 0.3%</td>
-<td>text 2-103, PDF 128 (applies to all soils)</td>
+<td>Vol. I text, printed 2-103, PDF 128 (all test soils)</td>
 </tr>
 <tr class="odd">
-<td>geometry</td>
-<td>tool</td>
-<td>scaled LM footpads, leg set No.&nbsp;1 instrumented (diameter not printed in Section V)</td>
-<td>scaled LM footpads, leg set No.&nbsp;1 instrumented (diameter not printed in Section V)</td>
-<td>F5-10, F5-12, F5-29, F5-30, F5-31, F5-32, F5-33, F5-34, F5-35, F5-36, F5-37, F5-38, F5-39, F5-6, T-p302, T5-2, T5-3</td>
+<td>apparatus</td>
+<td>apparatus</td>
+<td>modified 1/6-scale LM model; six-degree-of-freedom drop test rig</td>
+<td></td>
+<td>the pages listed under <a href="#source-pages">Source pages</a></td>
 </tr>
 <tr class="even">
 <td>geometry</td>
-<td>bin or mold</td>
+<td>tool that loads the soil</td>
+<td>scaled LM footpads, leg set No.&nbsp;1 instrumented (diameter not printed in Section V)</td>
+<td></td>
+<td>the pages listed under <a href="#source-pages">Source pages</a></td>
+</tr>
+<tr class="odd">
+<td>geometry</td>
+<td>soil bin or mold</td>
 <td>5.4864 m by 3.6576 m</td>
 <td>18 by 12 ft</td>
-<td>F5-10, F5-12, F5-29, F5-30, F5-31, F5-32, F5-33, F5-34, F5-35, F5-36, F5-37, F5-38, F5-39, F5-6, T-p302, T5-2, T5-3</td>
+<td>the pages listed under <a href="#source-pages">Source pages</a></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>geometry</td>
-<td>fill depth</td>
+<td>fill depth (the depth of soil in the bin)</td>
 <td><em>not reported</em></td>
 <td></td>
 <td></td>
 </tr>
-<tr class="even">
-<td>loading</td>
-<td>control</td>
-<td>free drop; Total Model Weight 68.4 Lbs.; yaw 45 deg (2-2 landing), zero pitch and roll, zero angular rates; level surface (ground slope 0)</td>
-<td></td>
-<td>F5-10, F5-12, F5-29, F5-30, F5-31, F5-32, F5-33, F5-34, F5-35, F5-36, F5-37, F5-38, F5-39, F5-6, T-p302, T5-2, T5-3</td>
-</tr>
 <tr class="odd">
+<td>loading</td>
+<td>kind of loading</td>
+<td>free drop; total model mass 31.03 kg; yaw 45 deg (2-2 landing), zero pitch and roll, zero angular rates; level surface (ground slope 0)</td>
+<td>Total Model Weight 68.4 Lbs.</td>
+<td>the pages listed under <a href="#source-pages">Source pages</a></td>
+</tr>
+<tr class="even">
 <td>loading</td>
 <td>model mass</td>
 <td>31.03 kg</td>
 <td>68.4 lb</td>
-<td>F5-10, F5-12, F5-29, F5-30, F5-31, F5-32, F5-33, F5-34, F5-35, F5-36, F5-37, F5-38, F5-39, F5-6, T-p302, T5-2, T5-3</td>
+<td>the pages listed under <a href="#source-pages">Source pages</a></td>
+</tr>
+<tr class="odd">
+<td>apparatus</td>
+<td>mass properties and geometry of the model</td>
+<td><em>not yet extracted</em>: the moments of inertia of the model and of its struts, the initial height of the center of gravity, the weight and center of gravity of the primary strut assembly, and the radius from the footpads to the model’s centerline</td>
+<td></td>
+<td>Vol. I unnumbered table, printed 5-22, PDF 302; Fig. 5-9, printed 5-15, PDF 295</td>
+</tr>
+<tr class="even">
+<td>apparatus</td>
+<td>load against stroke of the model’s shock struts</td>
+<td><em>not yet extracted</em>: the design load-stroke lines of the primary and secondary struts (Fig. 5-10); the text gives the tolerance of the struts’ crush loads and the loads measured in drops</td>
+<td></td>
+<td>Vol. I Fig. 5-10, printed 5-16, PDF 296; text, printed 5-17 and 5-18, PDF 297 and 298</td>
+</tr>
+<tr class="odd">
+<td>geometry</td>
+<td>diameter and mass of the model’s footpads (the pads are round: Vol. I text, printed 5-33, PDF 313)</td>
+<td><em>not reported</em> in Section V of the report, which describes the model. The report’s footpad impact tests used a 1/6-scale LM footpad 156.7 mm (6.17 in) in diameter (record <a href="../experiments/b68-imp-4.html">b68-imp-4</a>), one sixth of the 0.940 m (37 in) full-size footpad (record <a href="../experiments/b68-imp-fs16.html">b68-imp-fs16</a>); the report does not say that the model’s footpads are the same</td>
+<td></td>
+<td>Vol. I text, printed 5-4, PDF 283</td>
 </tr>
 <tr class="even">
 <td>loading</td>
-<td>rate</td>
+<td>rate of loading or motion</td>
 <td>Vv = -1.538 m/s; Vh = 2.127 m/s</td>
 <td>Vv = -60.55 in./sec.; Vh = 83.75 in./sec.</td>
-<td>F5-10, F5-12, F5-29, F5-30, F5-31, F5-32, F5-33, F5-34, F5-35, F5-36, F5-37, F5-38, F5-39, F5-6, T-p302, T5-2, T5-3</td>
+<td>the pages listed under <a href="#source-pages">Source pages</a></td>
 </tr>
 <tr class="odd">
 <td>loading</td>
@@ -330,45 +359,38 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 <tr class="even">
 <td>loading</td>
-<td>gravity</td>
-<td>9.81456 m/s^2, the report’s value for Earth, 32.2 ft/s^2, converted exactly; the tests ran in a laboratory on Earth</td>
+<td>acceleration of gravity</td>
+<td>9.81456 m/s²: the report’s value of Earth’s gravity, 32.2 ft/s² (glossary), converted exactly. The report does not say under which gravity the drops were made. They were made in a laboratory on Earth, and the model’s scale factors (Table 5-T1, each the ratio of full size to model: length 6, linear velocity 1, linear acceleration 1/6) fit a 1/6-scale model dropped at Earth’s gravity that stands for a full-size landing at the Moon’s gravity, about one sixth of Earth’s. Unit weights in this data set are converted to bulk density with standard gravity, 9.80665 m/s²; a simulation of this test uses the report’s g, and at a fixed bed mass the report’s g gives a bed weight 0.081 percent higher.</td>
 <td>earth = 32.2 fps²</td>
-<td>AM-68-1 Vol. I, glossary, printed 2-2, PDF 27</td>
+<td>Vol. I glossary, printed 2-2, PDF 27; Table 5-T1, printed 5-2, PDF 281</td>
 </tr>
 <tr class="odd">
-<td>measured</td>
-<td>channels</td>
-<td>absolute footpad velocity VAP vs time; footpad heading theta vs time; footpad penetration depth vs time; strut No.&nbsp;1 axial load vs time; strut No.&nbsp;2 axial load vs time; strut No.&nbsp;3 axial load vs time; CG vertical acceleration vs time; CG vertical velocity vs time; CG vertical displacement vs time; CG horizontal velocity vs time; CG horizontal displacement vs time; vehicle pitch velocity vs time; vehicle pitch angle vs time</td>
-<td></td>
-<td>F5-10, F5-12, F5-29, F5-30, F5-31, F5-32, F5-33, F5-34, F5-35, F5-36, F5-37, F5-38, F5-39, F5-6, T-p302, T5-2, T5-3</td>
-</tr>
-<tr class="even">
 <td>soil strength</td>
-<td>friction angle at this density (report’s direct shear average)</td>
+<td>friction angle of soil No.&nbsp;1 at its nominal relative density, 0 (the report’s direct shear average)</td>
 <td>40 degrees</td>
 <td>40 deg</td>
-<td>Table 2-3; Fig. 2-23 gives phi against Dr</td>
+<td>Table 2-3; Vol. I Fig. 2-23 plots the friction angle against relative density (record <a href="../experiments/b68-ds-f2-23-rs.html">b68-ds-f2-23-rs</a>)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>soil strength</td>
 <td>friction angle printed for this bed (the line above is the soil’s average at this density)</td>
 <td>41 degrees</td>
 <td>41 Deg.</td>
 <td>Table 5-T3, printed 5-45, PDF 325 (NASA Test No.&nbsp;2 of <a href="../experiments/b68-mdrop-t5-3-rs.html">b68-mdrop-t5-3-rs</a>)</td>
 </tr>
-<tr class="even">
-<td>soil strength</td>
-<td>sonic modulus E at 4 psi confinement</td>
-<td>37.9 MPa</td>
-<td></td>
-<td>Table 2-3 (measurements in Vol. II Appendix B)</td>
-</tr>
 <tr class="odd">
 <td>soil strength</td>
+<td>elastic modulus of soil No.&nbsp;1 at its nominal relative density, 0, measured with sound waves at 27.6 kPa (4 psi) confining pressure</td>
+<td>37.9 MPa</td>
+<td>5500 psi</td>
+<td>Table 2-3 (the measurements are in Vol. II Appendix B)</td>
+</tr>
+<tr class="even">
+<td>soil strength</td>
 <td>apparent cohesion</td>
-<td><em>not reported</em>: the report declines to use direct-shear apparent cohesion as a descriptor; about 0.1 psi explains the LPT size effects</td>
+<td><em>not reported</em> as a soil property. The report found that a cohesion of about 0.7 kPa (0.1 psi) is needed to explain some of the “size effects” (how bearing strength changes with the diameter of the cylinder) seen in its load-penetration tests on the scoria and pumice soils, while the apparent cohesion of its direct shear tests, about 50 times larger, put into Terzaghi’s bearing capacity equation, predicts more bearing strength than those tests showed</td>
 <td></td>
-<td>text 2-47, PDF 72</td>
+<td>Vol. I text, printed 2-47, PDF 72</td>
 </tr>
 </tbody>
 </table>
@@ -376,21 +398,39 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="source-pages" class="level2">
 <h2 class="anchored" data-anchor-id="source-pages">Source pages</h2>
-<p>F5-10, <em>Comparison of Modified 1/6-Scale Model and Present LM Loads versus Strokes</em>, AM-68-1 Vol. I, printed 5-16, PDF 296; F5-12, <em>Sketch of Six Degree of Freedom Drop Test System and Soil Bed</em>, AM-68-1 Vol. I, printed 5-23, PDF 303; F5-29, <em>Absolute Footpad Velocity versus Time (NASA Test No.&nbsp;2)</em>, AM-68-1 Vol. I, printed 5-54, PDF 334; F5-30, <em>Footpad Heading With Respect to Vertical (theta) versus Time (NASA Test No.&nbsp;2)</em>, AM-68-1 Vol. I, printed 5-55, PDF 335; F5-31, <em>Footpad Penetration Depth versus Time (NASA Test No.&nbsp;2)</em>, AM-68-1 Vol. I, printed 5-56, PDF 336; F5-32, <em>Strut Axial Load versus Time (NASA Test No.&nbsp;2)</em>, AM-68-1 Vol. I, printed 5-57, PDF 337; F5-33, <em>CG Vertical Acceleration versus Time (NASA Test No.&nbsp;2)</em>, AM-68-1 Vol. I, printed 5-58, PDF 338; F5-34, <em>CG Vertical Velocity vs.&nbsp;Time (NASA Test No.&nbsp;2)</em>, AM-68-1 Vol. I, printed 5-59, PDF 339; F5-35, <em>CG Vertical Displacement versus Time (NASA Test No.&nbsp;2)</em>, AM-68-1 Vol. I, printed 5-60, PDF 340; F5-36, <em>CG Horizontal Velocity versus Time (NASA Test No.&nbsp;2)</em>, AM-68-1 Vol. I, printed 5-61, PDF 341; F5-37, <em>CG Horizontal Displacement versus Time (NASA Test No.&nbsp;2)</em>, AM-68-1 Vol. I, printed 5-62, PDF 342; F5-38, <em>Vehicle Pitch Velocity versus Time (NASA Test No.&nbsp;2)</em>, AM-68-1 Vol. I, printed 5-63, PDF 343; F5-39, <em>Vehicle Pitch Angle versus Time (NASA Test No.&nbsp;2)</em>, AM-68-1 Vol. I, printed 5-64, PDF 344; F5-6, <em>Instrumentation to Measure Pad Forces, Moments, and Angular Displacement on Dynamic Model (This Instrumentation on Leg Set No.&nbsp;1 Only)</em>, AM-68-1 Vol. I, printed 5-11, PDF 291; T-p302, <em>(unnumbered) summary of the important physical quantities of the LM model</em>, AM-68-1 Vol. I, printed 5-22, PDF 302; T5-2, <em>List of Model Drop Tests</em>, AM-68-1 Vol. I, printed 5-28, PDF 308; T5-3, <em>Detail Correlation Drops</em>, AM-68-1 Vol. I, printed 5-45, PDF 325. Text: text 5-22 (PDF 302). Text: text 5-4 (PDF 283). Text: text 5-43 (PDF 323). Text: text 5-44 (PDF 324). Text: text 5-9 (PDF 289).</p>
+<p>The data points of this record were read off Fig. 5-31, <em>Footpad Penetration Depth versus Time (NASA Test No.&nbsp;2)</em> (AM-68-1 Vol. I, printed page 5-56, PDF page 336); Fig. 5-32, <em>Strut Axial Load versus Time (NASA Test No.&nbsp;2)</em> (AM-68-1 Vol. I, printed page 5-57, PDF page 337). Other figures and tables of AM-68-1 Vol. I that this record draws on, in the report’s order: Fig. 5-6, <em>Instrumentation to Measure Pad Forces, Moments, and Angular Displacement on Dynamic Model (This Instrumentation on Leg Set No.&nbsp;1 Only)</em> (printed 5-11, PDF 291); Fig. 5-10, <em>Comparison of Modified 1/6-Scale Model and Present LM Loads versus Strokes</em> (printed 5-16, PDF 296); unnumbered table (PDF page 302), <em>(unnumbered) summary of the important physical quantities of the LM model</em> (printed 5-22, PDF 302); Fig. 5-12, <em>Sketch of Six Degree of Freedom Drop Test System and Soil Bed</em> (printed 5-23, PDF 303); Table 5-T2, <em>List of Model Drop Tests</em> (printed 5-28, PDF 308); Table 5-T3, <em>Detail Correlation Drops</em> (printed 5-45, PDF 325); Fig. 5-29, <em>Absolute Footpad Velocity versus Time (NASA Test No.&nbsp;2)</em> (printed 5-54, PDF 334); Fig. 5-30, <em>Footpad Heading With Respect to Vertical (theta) versus Time (NASA Test No.&nbsp;2)</em> (printed 5-55, PDF 335); Fig. 5-33, <em>CG Vertical Acceleration versus Time (NASA Test No.&nbsp;2)</em> (printed 5-58, PDF 338); Fig. 5-34, <em>CG Vertical Velocity vs.&nbsp;Time (NASA Test No.&nbsp;2)</em> (printed 5-59, PDF 339); Fig. 5-35, <em>CG Vertical Displacement versus Time (NASA Test No.&nbsp;2)</em> (printed 5-60, PDF 340); Fig. 5-36, <em>CG Horizontal Velocity versus Time (NASA Test No.&nbsp;2)</em> (printed 5-61, PDF 341); Fig. 5-37, <em>CG Horizontal Displacement versus Time (NASA Test No.&nbsp;2)</em> (printed 5-62, PDF 342); Fig. 5-38, <em>Vehicle Pitch Velocity versus Time (NASA Test No.&nbsp;2)</em> (printed 5-63, PDF 343); Fig. 5-39, <em>Vehicle Pitch Angle versus Time (NASA Test No.&nbsp;2)</em> (printed 5-64, PDF 344). Passages of the text of AM-68-1 Vol. I that this record draws on: printed 5-4, PDF 283; printed 5-9, PDF 289; printed 5-22, PDF 302; printed 5-43, PDF 323; printed 5-44, PDF 324. Click a page image to enlarge it.</p>
 <div class="quarto-layout-panel" data-layout-ncol="2">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="../img/1968/p0296.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="PDF page 296"><img src="../img/1968/p0296.png" class="img-fluid figure-img" alt="PDF page 296"></a></p>
-<figcaption>PDF page 296</figcaption>
+<p><a href="../img/1968/p0291.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="PDF page 291"><img src="../img/1968/p0291.png" class="img-fluid figure-img" alt="PDF page 291"></a></p>
+<figcaption>PDF page 291</figcaption>
 </figure>
 </div>
 </div>
 <div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="../img/1968/p0303.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="PDF page 303"><img src="../img/1968/p0303.png" class="img-fluid figure-img" alt="PDF page 303"></a></p>
+<p><a href="../img/1968/p0296.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="PDF page 296"><img src="../img/1968/p0296.png" class="img-fluid figure-img" alt="PDF page 296"></a></p>
+<figcaption>PDF page 296</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../img/1968/p0302.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="PDF page 302"><img src="../img/1968/p0302.png" class="img-fluid figure-img" alt="PDF page 302"></a></p>
+<figcaption>PDF page 302</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../img/1968/p0303.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="PDF page 303"><img src="../img/1968/p0303.png" class="img-fluid figure-img" alt="PDF page 303"></a></p>
 <figcaption>PDF page 303</figcaption>
 </figure>
 </div>
@@ -400,7 +440,25 @@ ul.task-list li input[type="checkbox"] {
 <div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="../img/1968/p0334.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="PDF page 334"><img src="../img/1968/p0334.png" class="img-fluid figure-img" alt="PDF page 334"></a></p>
+<p><a href="../img/1968/p0308.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="PDF page 308"><img src="../img/1968/p0308.png" class="img-fluid figure-img" alt="PDF page 308"></a></p>
+<figcaption>PDF page 308</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../img/1968/p0325.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="PDF page 325"><img src="../img/1968/p0325.png" class="img-fluid figure-img" alt="PDF page 325"></a></p>
+<figcaption>PDF page 325</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../img/1968/p0334.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="PDF page 334"><img src="../img/1968/p0334.png" class="img-fluid figure-img" alt="PDF page 334"></a></p>
 <figcaption>PDF page 334</figcaption>
 </figure>
 </div>
@@ -408,7 +466,7 @@ ul.task-list li input[type="checkbox"] {
 <div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="../img/1968/p0335.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="PDF page 335"><img src="../img/1968/p0335.png" class="img-fluid figure-img" alt="PDF page 335"></a></p>
+<p><a href="../img/1968/p0335.png" class="lightbox" data-gallery="quarto-lightbox-gallery-9" title="PDF page 335"><img src="../img/1968/p0335.png" class="img-fluid figure-img" alt="PDF page 335"></a></p>
 <figcaption>PDF page 335</figcaption>
 </figure>
 </div>
@@ -418,7 +476,7 @@ ul.task-list li input[type="checkbox"] {
 <div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="../img/1968/p0336.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="PDF page 336"><img src="../img/1968/p0336.png" class="img-fluid figure-img" alt="PDF page 336"></a></p>
+<p><a href="../img/1968/p0336.png" class="lightbox" data-gallery="quarto-lightbox-gallery-10" title="PDF page 336"><img src="../img/1968/p0336.png" class="img-fluid figure-img" alt="PDF page 336"></a></p>
 <figcaption>PDF page 336</figcaption>
 </figure>
 </div>
@@ -426,7 +484,7 @@ ul.task-list li input[type="checkbox"] {
 <div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="../img/1968/p0337.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="PDF page 337"><img src="../img/1968/p0337.png" class="img-fluid figure-img" alt="PDF page 337"></a></p>
+<p><a href="../img/1968/p0337.png" class="lightbox" data-gallery="quarto-lightbox-gallery-11" title="PDF page 337"><img src="../img/1968/p0337.png" class="img-fluid figure-img" alt="PDF page 337"></a></p>
 <figcaption>PDF page 337</figcaption>
 </figure>
 </div>
@@ -436,7 +494,7 @@ ul.task-list li input[type="checkbox"] {
 <div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="../img/1968/p0338.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="PDF page 338"><img src="../img/1968/p0338.png" class="img-fluid figure-img" alt="PDF page 338"></a></p>
+<p><a href="../img/1968/p0338.png" class="lightbox" data-gallery="quarto-lightbox-gallery-12" title="PDF page 338"><img src="../img/1968/p0338.png" class="img-fluid figure-img" alt="PDF page 338"></a></p>
 <figcaption>PDF page 338</figcaption>
 </figure>
 </div>
@@ -444,7 +502,7 @@ ul.task-list li input[type="checkbox"] {
 <div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="../img/1968/p0339.png" class="lightbox" data-gallery="quarto-lightbox-gallery-9" title="PDF page 339"><img src="../img/1968/p0339.png" class="img-fluid figure-img" alt="PDF page 339"></a></p>
+<p><a href="../img/1968/p0339.png" class="lightbox" data-gallery="quarto-lightbox-gallery-13" title="PDF page 339"><img src="../img/1968/p0339.png" class="img-fluid figure-img" alt="PDF page 339"></a></p>
 <figcaption>PDF page 339</figcaption>
 </figure>
 </div>
@@ -454,7 +512,7 @@ ul.task-list li input[type="checkbox"] {
 <div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="../img/1968/p0340.png" class="lightbox" data-gallery="quarto-lightbox-gallery-10" title="PDF page 340"><img src="../img/1968/p0340.png" class="img-fluid figure-img" alt="PDF page 340"></a></p>
+<p><a href="../img/1968/p0340.png" class="lightbox" data-gallery="quarto-lightbox-gallery-14" title="PDF page 340"><img src="../img/1968/p0340.png" class="img-fluid figure-img" alt="PDF page 340"></a></p>
 <figcaption>PDF page 340</figcaption>
 </figure>
 </div>
@@ -462,7 +520,7 @@ ul.task-list li input[type="checkbox"] {
 <div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="../img/1968/p0341.png" class="lightbox" data-gallery="quarto-lightbox-gallery-11" title="PDF page 341"><img src="../img/1968/p0341.png" class="img-fluid figure-img" alt="PDF page 341"></a></p>
+<p><a href="../img/1968/p0341.png" class="lightbox" data-gallery="quarto-lightbox-gallery-15" title="PDF page 341"><img src="../img/1968/p0341.png" class="img-fluid figure-img" alt="PDF page 341"></a></p>
 <figcaption>PDF page 341</figcaption>
 </figure>
 </div>
@@ -472,7 +530,7 @@ ul.task-list li input[type="checkbox"] {
 <div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="../img/1968/p0342.png" class="lightbox" data-gallery="quarto-lightbox-gallery-12" title="PDF page 342"><img src="../img/1968/p0342.png" class="img-fluid figure-img" alt="PDF page 342"></a></p>
+<p><a href="../img/1968/p0342.png" class="lightbox" data-gallery="quarto-lightbox-gallery-16" title="PDF page 342"><img src="../img/1968/p0342.png" class="img-fluid figure-img" alt="PDF page 342"></a></p>
 <figcaption>PDF page 342</figcaption>
 </figure>
 </div>
@@ -480,7 +538,7 @@ ul.task-list li input[type="checkbox"] {
 <div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="../img/1968/p0343.png" class="lightbox" data-gallery="quarto-lightbox-gallery-13" title="PDF page 343"><img src="../img/1968/p0343.png" class="img-fluid figure-img" alt="PDF page 343"></a></p>
+<p><a href="../img/1968/p0343.png" class="lightbox" data-gallery="quarto-lightbox-gallery-17" title="PDF page 343"><img src="../img/1968/p0343.png" class="img-fluid figure-img" alt="PDF page 343"></a></p>
 <figcaption>PDF page 343</figcaption>
 </figure>
 </div>
@@ -490,44 +548,8 @@ ul.task-list li input[type="checkbox"] {
 <div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="../img/1968/p0344.png" class="lightbox" data-gallery="quarto-lightbox-gallery-14" title="PDF page 344"><img src="../img/1968/p0344.png" class="img-fluid figure-img" alt="PDF page 344"></a></p>
+<p><a href="../img/1968/p0344.png" class="lightbox" data-gallery="quarto-lightbox-gallery-18" title="PDF page 344"><img src="../img/1968/p0344.png" class="img-fluid figure-img" alt="PDF page 344"></a></p>
 <figcaption>PDF page 344</figcaption>
-</figure>
-</div>
-</div>
-<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><a href="../img/1968/p0291.png" class="lightbox" data-gallery="quarto-lightbox-gallery-15" title="PDF page 291"><img src="../img/1968/p0291.png" class="img-fluid figure-img" alt="PDF page 291"></a></p>
-<figcaption>PDF page 291</figcaption>
-</figure>
-</div>
-</div>
-</div>
-<div class="quarto-layout-row">
-<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><a href="../img/1968/p0302.png" class="lightbox" data-gallery="quarto-lightbox-gallery-16" title="PDF page 302"><img src="../img/1968/p0302.png" class="img-fluid figure-img" alt="PDF page 302"></a></p>
-<figcaption>PDF page 302</figcaption>
-</figure>
-</div>
-</div>
-<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><a href="../img/1968/p0308.png" class="lightbox" data-gallery="quarto-lightbox-gallery-17" title="PDF page 308"><img src="../img/1968/p0308.png" class="img-fluid figure-img" alt="PDF page 308"></a></p>
-<figcaption>PDF page 308</figcaption>
-</figure>
-</div>
-</div>
-</div>
-<div class="quarto-layout-row">
-<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><a href="../img/1968/p0325.png" class="lightbox" data-gallery="quarto-lightbox-gallery-18" title="PDF page 325"><img src="../img/1968/p0325.png" class="img-fluid figure-img" alt="PDF page 325"></a></p>
-<figcaption>PDF page 325</figcaption>
 </figure>
 </div>
 </div>
@@ -536,17 +558,14 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="how-to-cite" class="level2">
 <h2 class="anchored" data-anchor-id="how-to-cite">How to cite</h2>
-<p>Record <code>b68-mdrop-11</code> in <code>data/experiments/index.csv</code> of this repository, and the source: F5-10, <em>Comparison of Modified 1/6-Scale Model and Present LM Loads versus Strokes</em>, AM-68-1 Vol. I, printed 5-16, PDF 296; F5-12, <em>Sketch of Six Degree of Freedom Drop Test System and Soil Bed</em>, AM-68-1 Vol. I, printed 5-23, PDF 303; F5-29, <em>Absolute Footpad Velocity versus Time (NASA Test No.&nbsp;2)</em>, AM-68-1 Vol. I, printed 5-54, PDF 334; F5-30, <em>Footpad Heading With Respect to Vertical (theta) versus Time (NASA Test No.&nbsp;2)</em>, AM-68-1 Vol. I, printed 5-55, PDF 335; F5-31, <em>Footpad Penetration Depth versus Time (NASA Test No.&nbsp;2)</em>, AM-68-1 Vol. I, printed 5-56, PDF 336; F5-32, <em>Strut Axial Load versus Time (NASA Test No.&nbsp;2)</em>, AM-68-1 Vol. I, printed 5-57, PDF 337; F5-33, <em>CG Vertical Acceleration versus Time (NASA Test No.&nbsp;2)</em>, AM-68-1 Vol. I, printed 5-58, PDF 338; F5-34, <em>CG Vertical Velocity vs.&nbsp;Time (NASA Test No.&nbsp;2)</em>, AM-68-1 Vol. I, printed 5-59, PDF 339; F5-35, <em>CG Vertical Displacement versus Time (NASA Test No.&nbsp;2)</em>, AM-68-1 Vol. I, printed 5-60, PDF 340; F5-36, <em>CG Horizontal Velocity versus Time (NASA Test No.&nbsp;2)</em>, AM-68-1 Vol. I, printed 5-61, PDF 341; F5-37, <em>CG Horizontal Displacement versus Time (NASA Test No.&nbsp;2)</em>, AM-68-1 Vol. I, printed 5-62, PDF 342; F5-38, <em>Vehicle Pitch Velocity versus Time (NASA Test No.&nbsp;2)</em>, AM-68-1 Vol. I, printed 5-63, PDF 343; F5-39, <em>Vehicle Pitch Angle versus Time (NASA Test No.&nbsp;2)</em>, AM-68-1 Vol. I, printed 5-64, PDF 344; F5-6, <em>Instrumentation to Measure Pad Forces, Moments, and Angular Displacement on Dynamic Model (This Instrumentation on Leg Set No.&nbsp;1 Only)</em>, AM-68-1 Vol. I, printed 5-11, PDF 291; T-p302, <em>(unnumbered) summary of the important physical quantities of the LM model</em>, AM-68-1 Vol. I, printed 5-22, PDF 302; T5-2, <em>List of Model Drop Tests</em>, AM-68-1 Vol. I, printed 5-28, PDF 308; T5-3, <em>Detail Correlation Drops</em>, AM-68-1 Vol. I, printed 5-45, PDF 325.</p>
-<p><small>Maintainers: the <a href="../review/b68-mdrop-11.html">provenance and review record</a> of this record holds the reconciliation of the two readings, the point statuses, the calibration residuals and the audit status.</small></p>
-<div class="generated-note">
-<p>Generated view. Inputs: <code>data/experiments/index.csv</code>, <code>data/experiments/index.json</code>, <code>corpus/1968/figures.csv</code>, <code>corpus/1968-vol2/figures.csv</code>, <code>data/materials/materials.csv</code>, <code>data/experiments/&lt;id&gt;/observations.csv</code>. Regenerate with <code>python tools/build_site.py</code>; do not edit this file, fix the inputs.</p>
-</div>
+<p>To cite this record, give the version of the data set (<a href="../about/index.html#how-to-cite">How to cite</a>, on the About page), the record id <code>b68-mdrop-11</code> and the source in the report: AM-68-1 Vol. I, Fig. 5-31, printed 5-56, PDF 336; AM-68-1 Vol. I, Fig. 5-32, printed 5-57, PDF 337, with the other pages listed under <a href="#source-pages">Source pages</a> where a citation needs them.</p>
+<!-- Generated view. Inputs: `data/experiments/index.csv`, `data/experiments/index.json`, `corpus/1968/figures.csv`, `corpus/1968-vol2/figures.csv`, `data/materials/materials.csv`, `data/experiments/<id>/observations.csv`. Regenerate with `python tools/build_site.py`; do not edit this file, fix the inputs. -->
 
 
 </section>
 
 <a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
-<div class="build-footer container">Release 1.0.0 of Terramechanics Reference Data (maintainers' revision <code>fce68a8</code>), rendered 2026-11-27. Every value traces to a source page, and each test page says how much of it a person has checked.</div>
+<div class="build-footer container">Terramechanics Reference Data, dataset version 1.0.1. Website text revised 2026-11-28. Every value on this website traces to a page of its source report, and the web page of each test says how many of the test's points a person has checked. (maintainers' revision <code>3402a64</code>)</div>
 
 <script>
 // Wide tables (2026-11-21, Dan: the sideways scrollbar sat below the last row of a long table, off the screen). A table

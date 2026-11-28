@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Density measurement: RS soil, Density Versus Relative Density for RS Soil – Terramechanics Reference Data</title>
+<title>Density measurement: red scoria (RS), Density Versus Relative Density for RS Soil – Terramechanics Reference Data</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -146,7 +146,7 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Density measurement: RS soil, Density Versus Relative Density for RS Soil</h1>
+<h1 class="title">Density measurement: red scoria (RS), Density Versus Relative Density for RS Soil</h1>
 </div>
 
 
@@ -163,14 +163,15 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>Density measurement test on RS soil; apparatus: method of test suggested by D. M. Burmister (ASTM Procedures for Testing Soils 1964 pp.&nbsp;175-177). Recorded: unit weight vs relative density (average and 95% confidence limits).</p>
+<p>This record is the report’s chart of unit weight against relative density (<span class="term" title="relative density: 0 at the soil's maximum void ratio (loosest) and 1 at its minimum (densest), from the reference void-ratio limits; a bed packed past the reference densest state reads above 1" tabindex="0">Dr</span>) for red scoria (<span class="term" title="red crushed volcanic scoria, narrowly graded" tabindex="0">RS</span>): a mean curve averaged from several density tests (each finds the density a soil reaches with a given compaction, or its loosest and densest states), drawn with two curves at its 95 percent confidence limits; it is not one physical test. Such a chart converts the relative density of a bed into its unit weight, for example to set the density of a simulated bed. The record comes from Vol. II of report AM-68-1 (Bendix, 1968); the <a href="../sources/index.html">Sources page</a> gives the full reference, and “the report” below means this report.</p>
+<p><a href="../files/data/experiments/b68-dens-fa-3/observations.csv" class="btn btn-primary me-2 mb-2">Download the data points (CSV)</a> <a href="#reproduce-this-test" class="btn btn-outline-primary me-2 mb-2">Go to the setup table</a></p>
 <div class="callout callout-style-simple callout-note">
 <div class="callout-body d-flex">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-body-container">
-<p>The numbers below were digitized from the published figure by two readings made separately; they agree within the stated reading bounds at 33 of the 40 points, and the rest were settled against the scan. They have not yet been checked by a person. The test setup is incomplete: relative density Dr, tool, bin or mold, fill depth, control, rate are not reported.</p>
+<p>The 40 CSV rows of this record were read off Fig. A-3 of the report, one data point per row, by two AI systems, Claude and Codex, each reading the figure without seeing the other’s result (two AI readings). The two AI readings matched on 33 of 40 CSV rows. No human reviewer has checked any of the 40 rows yet (the <a href="../glossary/index.html#status-words">Glossary</a> defines the status of a row; the record’s <a href="../review/b68-dens-fa-3.html">provenance page</a> counts the rows by status). The report gives all 7 quantities in the setup table below.</p>
 </div>
 </div>
 </div>
@@ -178,21 +179,21 @@ ul.task-list li input[type="checkbox"] {
 <h2 class="anchored" data-anchor-id="data">Data</h2>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="../img/plots/b68-dens-fa-3.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="unit weight (minimum at Dr 0 to maximum at Dr 1.0) against relative density, SI units. Error bars are reading bounds (half-widths from the digitization), not standard deviations. Filled markers were agreed by both readings, hollow ones were not."><img src="../img/plots/b68-dens-fa-3.png" class="img-fluid figure-img" alt="unit weight (minimum at Dr 0 to maximum at Dr 1.0) against relative density, SI units. Error bars are reading bounds (half-widths from the digitization), not standard deviations. Filled markers were agreed by both readings, hollow ones were not."></a></p>
-<figcaption>unit weight (minimum at Dr 0 to maximum at Dr 1.0) against relative density, SI units. Error bars are reading bounds (half-widths from the digitization), not standard deviations. Filled markers were agreed by both readings, hollow ones were not.</figcaption>
+<p><a href="../img/plots/b68-dens-fa-3.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Unit weight against relative density, in SI units. Red: this record. The three red curves are the report’s mean curve and its two 95 percent confidence limits. Error bars on the red points: reading bounds (plus or minus, how precisely each point could be read off the printed figure, not the scatter of the test). The line joins the samples read along each drawn curve; dots are marked first points, peaks, troughs or last points, filled where the two AI readings agreed or two human reviewers confirmed the point on the scan (status agreed, audited or confirmed), hollow otherwise."><img src="../img/plots/b68-dens-fa-3.png" class="img-fluid figure-img" alt="Plot of unit weight against relative density for record b68-dens-fa-3"></a></p>
+<figcaption>Unit weight against relative density, in SI units. Red: this record. The three red curves are the report’s mean curve and its two 95 percent confidence limits. Error bars on the red points: reading bounds (plus or minus, how precisely each point could be read off the printed figure, not the scatter of the test). The line joins the samples read along each drawn curve; dots are marked first points, peaks, troughs or last points, filled where the two AI readings agreed or two human reviewers confirmed the point on the scan (status <code>agreed</code>, <code>audited</code> or <code>confirmed</code>), hollow otherwise.</figcaption>
 </figure>
 </div>
-<p>Peak unit weight (minimum at Dr 0 to maximum at Dr 1.0) 8462 N/m^3 at 1 relative density, the end of the record.</p>
-<p>Download: <a href="../files/data/experiments/b68-dens-fa-3/observations.csv">observations.csv</a> (40 points: 0 plotted symbols, 34 samples of the drawn curve; columns <code>x_si</code>, <code>y_si</code> with bounds <code>x_bound_si</code>, <code>y_bound_si</code>; panel 1: unit weight (minimum at Dr 0 to maximum at Dr 1.0) in N/m^3 against relative density (dimensionless); the printed-unit values, the pixel position on the scan and the review status of each point are kept in further columns) and <a href="../files/data/experiments/b68-dens-fa-3/series.json">series.json</a> (units, conversion factors, how the points were read).</p>
-<p>Reading bounds on this figure (how far our reading of the printed figure may be off, not the uncertainty of the test): typical bound 0.003554 in relative density, 27.96 N/m^3 in unit weight (0.3 percent of the peak). Both independent readings agree within these bounds at 33 of the 40 points; the other 7 were settled against the scan (read by one reader and verified by the other, or decided between two readings). <a href="../figures/index.html#check-fa-3">Check the digitized points against the scan</a>.</p>
+<p>Read off the drawn line, the mean curve (series <code>mean</code>) runs from 6,522 N/m³ at <span class="term" title="relative density: 0 at the soil's maximum void ratio (loosest) and 1 at its minimum (densest), from the reference void-ratio limits; a bed packed past the reference densest state reads above 1" tabindex="0">Dr</span> 0.00 to 8,289 N/m³ at <span class="term" title="relative density: 0 at the soil's maximum void ratio (loosest) and 1 at its minimum (densest), from the reference void-ratio limits; a bed packed past the reference densest state reads above 1" tabindex="0">Dr</span> 1.00; these values follow the drawn line, while at its two ends the values that the chart prints (row “unit weight” of the setup table) are the report’s own numbers for the minimum and maximum unit weight and take precedence there. In the data file, the 95 percent confidence limit with the smaller unit weights is the series <code>upper</code> and the limit with the larger unit weights is <code>lower</code>: the names give each curve’s place on the printed chart, whose unit-weight axis increases downward.</p>
+<p><a href="../files/data/experiments/b68-dens-fa-3/observations.csv">observations.csv</a> holds 40 rows, each a data point read off the report’s figure. Column <code>point_kind</code> says what a row is: <code>trace</code> (34 rows), a sample along a drawn curve; <code>feature</code> (6 rows), a marked first point, peak, trough or last point of a curve. Column <code>series_id</code> names the curve: <code>mean</code>, <code>upper</code> or <code>lower</code>. For each row, columns <code>x_si</code> and <code>y_si</code> give the relative density (dimensionless) and the unit weight in N/m³, and <code>x_bound_si</code> and <code>y_bound_si</code> their reading bounds. The <a href="../downloads/index.html#files-of-each-record">Download</a> page describes the other columns; <a href="../files/data/experiments/b68-dens-fa-3/series.json">series.json</a> gives the units, the conversion factors and how the points were read.</p>
+<p>Median reading bounds of the 40 points: 0.0036 in relative density and 27.96 N/m³ in unit weight. The <a href="../figures/index.html#check-fa-3">Figures page</a> shows both AI readings drawn over the scanned figure.</p>
 </section>
 <section id="reproduce-this-test" class="level2">
 <h2 class="anchored" data-anchor-id="reproduce-this-test">Reproduce this test</h2>
-<p>Every value a simulator needs, with the printed value it was converted from and where it is printed. Fields the report does not give are marked; a few rows state our own observation and say so.</p>
-<div class="table-wrap" style="--table-min: 62ch; --table-min-phone: 100ch">
+<p>The setup table below gives what a simulation of the tests behind this record needs: each value in SI units, the value as printed where the SI value is a conversion (<a href="../glossary/index.html#units">units and factors</a>), and where the report prints it (“printed 2-16, PDF 41”: printed page 2-16, PDF page 41). <em>Not reported</em>: not in the report; <em>not yet extracted</em>: in the report, not yet in this data set.</p>
+<div class="table-wrap" style="--table-min: 64ch; --table-min-phone: 97ch">
 <table class="caption-top table">
 <colgroup>
-<col style="width: 12%">
+<col style="width: 9%">
 <col style="width: 24%">
 <col style="width: 24%">
 <col style="width: 15%">
@@ -204,121 +205,58 @@ ul.task-list li input[type="checkbox"] {
 <th>quantity</th>
 <th>value</th>
 <th>as printed</th>
-<th>where</th>
+<th>where in the report</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td>material</td>
-<td>soil family</td>
+<td>soil</td>
+<td>red crushed volcanic scoria, narrowly graded (<span class="term" title="red crushed volcanic scoria, narrowly graded" tabindex="0">RS</span>)</td>
 <td>RS</td>
-<td>RS</td>
-<td>FA-11, FA-15, FA-3</td>
+<td>Vol. II Fig. A-3</td>
 </tr>
 <tr class="even">
 <td>material</td>
-<td>gradation</td>
-<td><em>not yet extracted</em></td>
+<td>grain size curve of the soil family</td>
+<td>in record <a href="../experiments/b68-gs-fa-2.html">b68-gs-fa-2</a></td>
 <td></td>
-<td>F2-14 average curve for the family; individual analyses in Vol. II Appendix A</td>
+<td>Vol. II Appendix A; Vol. I Fig. 2-14 (family averages)</td>
 </tr>
 <tr class="odd">
 <td>state</td>
-<td>relative density Dr</td>
-<td><em>not reported</em></td>
+<td>relative density (<span class="term" title="relative density: 0 at the soil's maximum void ratio (loosest) and 1 at its minimum (densest), from the reference void-ratio limits; a bed packed past the reference densest state reads above 1" tabindex="0">Dr</span>)</td>
+<td>on the horizontal axis of the report’s figure: each data point has its own relative density</td>
 <td></td>
-<td>FA-11, FA-15, FA-3</td>
+<td>Vol. II Fig. A-3</td>
 </tr>
 <tr class="even">
 <td>state</td>
 <td>unit weight</td>
-<td>6488 to 8310 N/m^3 (bulk density 661.6 to 847.4 kg/m^3)</td>
+<td>on the vertical axis of the report’s figure: each data point has its own unit weight. At the ends of the mean curve the chart prints 6,488 N/m³ at <span class="term" title="relative density: 0 at the soil's maximum void ratio (loosest) and 1 at its minimum (densest), from the reference void-ratio limits; a bed packed past the reference densest state reads above 1" tabindex="0">Dr</span> 0 (the minimum unit weight) and 8,310 N/m³ at <span class="term" title="relative density: 0 at the soil's maximum void ratio (loosest) and 1 at its minimum (densest), from the reference void-ratio limits; a bed packed past the reference densest state reads above 1" tabindex="0">Dr</span> 1 (the maximum)</td>
 <td>41.3 to 52.9 pcf</td>
-<td>FA-11, FA-15, FA-3</td>
+<td>Vol. II Fig. A-3</td>
 </tr>
 <tr class="odd">
 <td>state</td>
-<td>minimum and maximum density of the batch</td>
-<td><em>not yet extracted</em></td>
-<td></td>
-<td>Fig. 2-17; Vol. II Appendix A; degraded values for used soil in Figs. 2-56 to 2-58</td>
-</tr>
-<tr class="even">
-<td>state</td>
-<td>moisture</td>
-<td>air dried, 0.2 to 0.3 percent by weight (occasionally 0.6)</td>
+<td>water content</td>
+<td>air dried: 0.2 to 0.3 percent water by weight, occasionally 0.6</td>
 <td>0.2 to 0.3%</td>
-<td>text 2-103, PDF 128 (applies to all soils)</td>
-</tr>
-<tr class="odd">
-<td>geometry</td>
-<td>tool</td>
-<td><em>not reported</em></td>
-<td></td>
-<td>FA-11, FA-15, FA-3</td>
+<td>Vol. I text, printed 2-103, PDF 128 (all test soils)</td>
 </tr>
 <tr class="even">
-<td>geometry</td>
-<td>bin or mold</td>
-<td><em>not reported</em></td>
+<td>apparatus</td>
+<td>apparatus or method</td>
+<td>method of test suggested by D. M. Burmister (ASTM Procedures for Testing Soils 1964 pp.&nbsp;175-177)</td>
 <td></td>
-<td>FA-11, FA-15, FA-3</td>
-</tr>
-<tr class="odd">
-<td>geometry</td>
-<td>fill depth</td>
-<td><em>not reported</em></td>
-<td></td>
-<td></td>
-</tr>
-<tr class="even">
-<td>loading</td>
-<td>control</td>
-<td><em>not reported</em></td>
-<td></td>
-<td>FA-11, FA-15, FA-3</td>
+<td>Vol. II Fig. A-11, Fig. A-15, Fig. A-3</td>
 </tr>
 <tr class="odd">
 <td>loading</td>
-<td>start depth below surface</td>
-<td><em>not reported</em></td>
-<td></td>
-<td>FA-11, FA-15, FA-3</td>
-</tr>
-<tr class="even">
-<td>loading</td>
-<td>rate</td>
-<td><em>not reported</em></td>
-<td></td>
-<td>FA-11, FA-15, FA-3</td>
-</tr>
-<tr class="odd">
-<td>loading</td>
-<td>gravity</td>
-<td>9.81456 m/s^2, the report’s value for Earth, 32.2 ft/s^2, converted exactly; the tests ran in a laboratory on Earth</td>
+<td>acceleration of gravity</td>
+<td>9.81456 m/s²: the report’s 32.2 ft/s² for Earth, where the tests were run, converted exactly</td>
 <td>earth = 32.2 fps²</td>
-<td>AM-68-1 Vol. I, glossary, printed 2-2, PDF 27</td>
-</tr>
-<tr class="even">
-<td>measured</td>
-<td>channels</td>
-<td>unit weight vs relative density (average and 95% confidence limits)</td>
-<td></td>
-<td>FA-11, FA-15, FA-3</td>
-</tr>
-<tr class="odd">
-<td>soil strength</td>
-<td>friction angle</td>
-<td><em>not yet extracted</em></td>
-<td></td>
-<td>Fig. 2-23 for the family against Dr</td>
-</tr>
-<tr class="even">
-<td>soil strength</td>
-<td>apparent cohesion</td>
-<td><em>not reported</em>: the report declines to use direct-shear apparent cohesion as a descriptor; about 0.1 psi explains the LPT size effects</td>
-<td></td>
-<td>text 2-47, PDF 72</td>
+<td>Vol. I glossary, printed 2-2, PDF 27</td>
 </tr>
 </tbody>
 </table>
@@ -326,7 +264,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="source-pages" class="level2">
 <h2 class="anchored" data-anchor-id="source-pages">Source pages</h2>
-<p>FA-3, <em>Density Versus Relative Density for RS Soil</em>, AM-68-1 Vol. II (NASA CR-92215), printed A-7, PDF 8. Text: FA-11. Text: FA-15. Text: FA-3. Text: text A-5 (PDF 6).</p>
+<p>The data points of this record were read off Fig. A-3, <em>Density Versus Relative Density for RS Soil</em> (AM-68-1 Vol. II, NASA CR-92215, printed page A-7, PDF page 8). Other figures and tables of the report that this record draws on: Fig. A-11 (AM-68-1 Vol. II, NASA CR-92215, printed page A-22, PDF page 23; this figure reproduces Fig. A-3); Fig. A-15 (AM-68-1 Vol. II, NASA CR-92215, printed page A-30, PDF page 31; this figure reproduces Fig. A-3). Passage of the report’s text that this record draws on: AM-68-1 Vol. II, printed page A-5, PDF page 6. Click the page image to enlarge it.</p>
 <div class="quarto-layout-panel" data-layout-ncol="2">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
@@ -342,17 +280,14 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="how-to-cite" class="level2">
 <h2 class="anchored" data-anchor-id="how-to-cite">How to cite</h2>
-<p>Record <code>b68-dens-fa-3</code> in <code>data/experiments/index.csv</code> of this repository, and the source: FA-3, <em>Density Versus Relative Density for RS Soil</em>, AM-68-1 Vol. II (NASA CR-92215), printed A-7, PDF 8.</p>
-<p><small>Maintainers: the <a href="../review/b68-dens-fa-3.html">provenance and review record</a> of this record holds the reconciliation of the two readings, the point statuses, the calibration residuals and the audit status.</small></p>
-<div class="generated-note">
-<p>Generated view. Inputs: <code>data/experiments/index.csv</code>, <code>data/experiments/index.json</code>, <code>corpus/1968/figures.csv</code>, <code>corpus/1968-vol2/figures.csv</code>, <code>data/materials/materials.csv</code>, <code>data/experiments/&lt;id&gt;/observations.csv</code>. Regenerate with <code>python tools/build_site.py</code>; do not edit this file, fix the inputs.</p>
-</div>
+<p>To cite this record, give the version of the data set (<a href="../about/index.html#how-to-cite">How to cite</a>, on the About page), the record id <code>b68-dens-fa-3</code> and the source in the report: AM-68-1 Vol. II, Fig. A-3, printed A-7, PDF 8.</p>
+<!-- Generated view. Inputs: `data/experiments/index.csv`, `data/experiments/index.json`, `corpus/1968/figures.csv`, `corpus/1968-vol2/figures.csv`, `data/materials/materials.csv`, `data/experiments/<id>/observations.csv`. Regenerate with `python tools/build_site.py`; do not edit this file, fix the inputs. -->
 
 
 </section>
 
 <a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
-<div class="build-footer container">Release 1.0.0 of Terramechanics Reference Data (maintainers' revision <code>fce68a8</code>), rendered 2026-11-27. Every value traces to a source page, and each test page says how much of it a person has checked.</div>
+<div class="build-footer container">Terramechanics Reference Data, dataset version 1.0.1. Website text revised 2026-11-28. Every value on this website traces to a page of its source report, and the web page of each test says how many of the test's points a person has checked. (maintainers' revision <code>3402a64</code>)</div>
 
 <script>
 // Wide tables (2026-11-21, Dan: the sideways scrollbar sat below the last row of a long table, off the screen). A table

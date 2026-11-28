@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Footpad impact: RS soil, dense, Run No.&nbsp;12 – Terramechanics Reference Data</title>
+<title>Footpad impact: red scoria (RS), dense, Run No.&nbsp;12 – Terramechanics Reference Data</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -147,7 +147,7 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Footpad impact: RS soil, dense, Run No.&nbsp;12</h1>
+<h1 class="title">Footpad impact: red scoria (RS), dense, Run No.&nbsp;12</h1>
 </div>
 
 
@@ -164,14 +164,15 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>Footpad impact test on RS soil (Red Crushed Volcanic Scoria (narrowly graded)) at relative density 0.65; apparatus: subscale oblique impact test equipment; loading: vertical impact; moving weight not printed. Recorded: vertical force vs time; displacement vs time; vertical force vs displacement. One of 2 tests drawn from the same figures.</p>
+<p>This record is one footpad impact test on one bed of red scoria (<span class="term" title="red crushed volcanic scoria, narrowly graded" tabindex="0">RS</span>) at relative density (<span class="term" title="relative density: 0 at the soil's maximum void ratio (loosest) and 1 at its minimum (densest), from the reference void-ratio limits; a bed packed past the reference densest state reads above 1" tabindex="0">Dr</span>) 0.65. The record comes from Vol. I of report AM-68-1 (Bendix, 1968); the <a href="../sources/index.html">Sources page</a> gives the full reference, and “the report” below means this report.</p>
+<p><a href="../files/data/experiments/b68-imp-12/observations.csv" class="btn btn-primary me-2 mb-2">Download the data points (CSV)</a> <a href="#reproduce-this-test" class="btn btn-outline-primary me-2 mb-2">Go to the setup table</a></p>
 <div class="callout callout-style-simple callout-note">
 <div class="callout-body d-flex">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-body-container">
-<p>The numbers below were digitized from the published figure by two readings made separately; they agree within the stated reading bounds at 144 of the 198 points, and 17 are still under review. They have not yet been checked by a person. The test setup is incomplete: fill depth, moving mass are not reported.</p>
+<p>The 198 CSV rows of this record were read off Fig. 4-19 and Fig. 4-20 of the report, one data point per row, by two AI systems, Claude and Codex, each reading the figure without seeing the other’s result (two AI readings). The two AI readings matched on 144 of 198 CSV rows. No human reviewer has checked any of the 198 rows yet (the <a href="../glossary/index.html#status-words">Glossary</a> defines the status of a row; the record’s <a href="../review/b68-imp-12.html">provenance page</a> counts the rows by status). The report does not give 3 of the 21 quantities in the setup table below: fill depth (the depth of soil in the bin); moving mass; apparent cohesion.</p>
 </div>
 </div>
 </div>
@@ -179,19 +180,19 @@ ul.task-list li input[type="checkbox"] {
 <h2 class="anchored" data-anchor-id="data">Data</h2>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="../img/plots/b68-imp-12.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="vertical force against time; displacement against time; vertical force against displacement, SI units, this test in red and the other tests printed in Fig. 4-19 in gray. Error bars are reading bounds (half-widths from the digitization), not standard deviations. Filled markers were agreed by both readings, hollow ones were not."><img src="../img/plots/b68-imp-12.png" class="img-fluid figure-img" alt="vertical force against time; displacement against time; vertical force against displacement, SI units, this test in red and the other tests printed in Fig. 4-19 in gray. Error bars are reading bounds (half-widths from the digitization), not standard deviations. Filled markers were agreed by both readings, hollow ones were not."></a></p>
-<figcaption>vertical force against time; displacement against time; vertical force against displacement, SI units, this test in red and the other tests printed in Fig. 4-19 in gray. Error bars are reading bounds (half-widths from the digitization), not standard deviations. Filled markers were agreed by both readings, hollow ones were not.</figcaption>
+<p><a href="../img/plots/b68-imp-12.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Vertical force against time; displacement against time; vertical force against displacement, in SI units. Red: this record; gray: the other records read off Fig. 4-19. Error bars on the red points: reading bounds (plus or minus, how precisely each point could be read off the printed figure, not the scatter of the test). The line joins the samples read along each drawn curve; dots are marked first points, peaks, troughs or last points, filled where the two AI readings agreed or two human reviewers confirmed the point on the scan (status agreed, audited or confirmed), hollow otherwise."><img src="../img/plots/b68-imp-12.png" class="img-fluid figure-img" alt="Plot of vertical force against time; displacement against time; vertical force against displacement for record b68-imp-12"></a></p>
+<figcaption>Vertical force against time; displacement against time; vertical force against displacement, in SI units. Red: this record; gray: the other records read off Fig. 4-19. Error bars on the red points: reading bounds (plus or minus, how precisely each point could be read off the printed figure, not the scatter of the test). The line joins the samples read along each drawn curve; dots are marked first points, peaks, troughs or last points, filled where the two AI readings agreed or two human reviewers confirmed the point on the scan (status <code>agreed</code>, <code>audited</code> or <code>confirmed</code>), hollow otherwise.</figcaption>
 </figure>
 </div>
-<p>Peak vertical force 2616 N at 4.29 ms time; 118.2 N at 130 ms, the end of the record. Displacement 31.35 mm at the end.</p>
-<p>Download: <a href="../files/data/experiments/b68-imp-12/observations.csv">observations.csv</a> (198 points: 0 plotted symbols, 180 samples of the drawn curve; columns <code>x_si</code>, <code>y_si</code> with bounds <code>x_bound_si</code>, <code>y_bound_si</code>; panel 1 (Fig. 4-19): vertical force in N against time in s; panel 2 (Fig. 4-19): displacement in m against time in s; panel 3 (Fig. 4-20): vertical force in N against displacement in m; the printed-unit values, the pixel position on the scan and the review status of each point are kept in further columns) and <a href="../files/data/experiments/b68-imp-12/series.json">series.json</a> (units, conversion factors, how the points were read).</p>
-<p>Reading bounds on these figures (how far our reading of the printed figure may be off, not the uncertainty of the test): typical bound 0.789 ms in time, typical bound 333 micrometers in displacement, 17.4 N in vertical force (Fig. 4-19) (0.7 percent of the peak), 669 micrometers in displacement (Fig. 4-19), 15.16 N in vertical force (Fig. 4-20). Both independent readings agree within these bounds at 144 of the 198 points; 17 are still under review (hollow in the plot) and 37 were settled against the scan. Check the digitized points against the scan: <a href="../figures/index.html#check-f4-19">F4-19</a>, <a href="../figures/index.html#check-f4-20">F4-20</a>.</p>
+<p>The highest point of the drawn curve has a vertical force of 2,616 N, at a time of 4.29 ms. The last point of the curve has a vertical force of 118.2 N, at a time of 130 ms. The plot of displacement ends at 31.35 mm.</p>
+<p><a href="../files/data/experiments/b68-imp-12/observations.csv">observations.csv</a> holds 198 rows, each a data point read off the report’s figures. Column <code>point_kind</code> says what a row is: <code>trace</code> (180 rows), a sample along a drawn curve; <code>feature</code> (18 rows), a marked first point, peak, trough or last point of a curve. For each row, column <code>panel</code> names the plot of the figure that a row belongs to, and columns <code>x_si</code> and <code>y_si</code> give, in panel 1 (Fig. 4-19), the time in s and the vertical force in N; in panel 2 (Fig. 4-19), the time in s and the displacement in m; in panel 3 (Fig. 4-20), the displacement in m and the vertical force in N, and <code>x_bound_si</code> and <code>y_bound_si</code> their reading bounds. The <a href="../downloads/index.html#files-of-each-record">Download</a> page describes the other columns; <a href="../files/data/experiments/b68-imp-12/series.json">series.json</a> gives the units, the conversion factors and how the points were read.</p>
+<p>Median reading bounds of the 198 points: 0.789 ms in time, 333 micrometers in displacement, 17.4 N in vertical force in Fig. 4-19 (0.7 percent of 2,616 N, the highest point named above), 669 micrometers in displacement in Fig. 4-19 and 15.16 N in vertical force in Fig. 4-20. The Figures page shows both AI readings drawn over each scanned figure: <a href="../figures/index.html#check-f4-19">Fig. 4-19</a>, <a href="../figures/index.html#check-f4-20">Fig. 4-20</a>.</p>
 <p><strong>About these values.</strong> Past 100 ms the printed time labels skip 110: the evenly spaced lines after the 100 ms line are labeled 120, 130 and 140 and the frame after them is unlabeled. The values read those lines as 110, 120 and 130 ms and the frame as 140 ms, from the even spacing. Taken as printed, a time between the 100 ms line and the next would be up to 10 ms later (the difference grows across that interval) and every later time 10 ms later. Fig. 4-20 cannot test this: the same rescaling of both time axes leaves force against displacement unchanged. Fig. 4-20 plots the force of panel 1 against the displacement of panel 2: the same runs, cross-plotted from the same records.</p>
 </section>
 <section id="reproduce-this-test" class="level2">
 <h2 class="anchored" data-anchor-id="reproduce-this-test">Reproduce this test</h2>
-<p>Every value a simulator needs, with the printed value it was converted from and where it is printed. Fields the report does not give are marked; a few rows state our own observation and say so.</p>
-<div class="table-wrap" style="--table-min: 72ch; --table-min-phone: 103ch">
+<p>The setup table below gives what a simulation of this test needs: each value in SI units, the value as printed where the SI value is a conversion (<a href="../glossary/index.html#units">units and factors</a>), and where the report prints it (“printed 2-16, PDF 41”: printed page 2-16, PDF page 41). <em>Not reported</em>: not in the report; <em>not yet extracted</em>: in the report, not yet in this data set.</p>
+<div class="table-wrap" style="--table-min: 82ch; --table-min-phone: 103ch">
 <table class="caption-top table">
 <colgroup>
 <col style="width: 11%">
@@ -206,156 +207,156 @@ ul.task-list li input[type="checkbox"] {
 <th>quantity</th>
 <th>value</th>
 <th>as printed</th>
-<th>where</th>
+<th>where in the report</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td>material</td>
 <td>soil</td>
-<td>RS Dense, Red Crushed Volcanic Scoria (narrowly graded) (soil No.&nbsp;4 of Table 2-3)</td>
+<td>soil No.&nbsp;4 of the report’s soil table (Table 2-3): RS Dense, Red Crushed Volcanic Scoria (narrowly graded) (this data set’s match by soil and state; the report prints no soil number with this record)</td>
 <td>RS</td>
 <td>Vol. I Table 2-3, printed 2-16, PDF 41</td>
 </tr>
 <tr class="even">
 <td>material</td>
-<td>mean grain size D50</td>
+<td>median grain size (<span class="term" title="grain size that half of the soil, by weight, is finer than" tabindex="0">D50</span>) of soil No.&nbsp;4</td>
 <td>1.8 mm</td>
-<td>1.8 mm</td>
+<td></td>
 <td>Table 2-3</td>
 </tr>
 <tr class="odd">
 <td>material</td>
-<td>uniformity coefficient Cu</td>
+<td>uniformity coefficient (<span class="term" title="uniformity coefficient: D60 divided by D10; near 1 for a narrowly graded soil" tabindex="0">Cu</span>) of soil No.&nbsp;4</td>
 <td>1.7</td>
-<td>1.7</td>
+<td></td>
 <td>Table 2-3</td>
 </tr>
 <tr class="even">
 <td>material</td>
-<td>D95</td>
+<td>95 percent size (<span class="term" title="grain size that 95 percent of the soil, by weight, is finer than" tabindex="0">D95</span>) of soil No.&nbsp;4</td>
 <td>2.7 mm</td>
-<td>2.7 mm</td>
+<td></td>
 <td>Table 2-3</td>
 </tr>
 <tr class="odd">
 <td>material</td>
-<td>fines (passing No.&nbsp;200 sieve)</td>
+<td>fines of soil No.&nbsp;4 (finer than 0.075 mm, the No.&nbsp;200 sieve)</td>
 <td>under 3 percent</td>
 <td>&lt;3%</td>
 <td>Table 2-3</td>
 </tr>
 <tr class="even">
 <td>material</td>
-<td>grain size curve</td>
-<td><em>not yet extracted</em></td>
+<td>grain size curve of the soil family</td>
+<td>in record <a href="../experiments/b68-gs-fa-2.html">b68-gs-fa-2</a></td>
 <td></td>
-<td>Vol. II Appendix A (one curve per soil); Vol. I Fig. 2-14 (family averages)</td>
+<td>Vol. II Appendix A; Vol. I Fig. 2-14 (family averages)</td>
 </tr>
 <tr class="odd">
 <td>state</td>
-<td>relative density Dr</td>
+<td>relative density (<span class="term" title="relative density: 0 at the soil's maximum void ratio (loosest) and 1 at its minimum (densest), from the reference void-ratio limits; a bed packed past the reference densest state reads above 1" tabindex="0">Dr</span>)</td>
 <td>0.65</td>
-<td>0.65</td>
-<td>F3-15, F4-17, F4-18, F4-19, F4-20</td>
+<td></td>
+<td>the pages listed under <a href="#source-pages">Source pages</a></td>
 </tr>
 <tr class="even">
 <td>state</td>
 <td>unit weight of the nominal soil state</td>
-<td>7948.6 N/m^3 (810.5 kg/m^3 at Dr 0.80)</td>
+<td>7,948.6 N/m³ (810.5 kg/m³ at relative density 0.80)</td>
 <td></td>
-<td>Table 2-3; the bed’s own Dr may differ</td>
+<td>Table 2-3; the bed’s own relative density may differ</td>
 </tr>
 <tr class="odd">
 <td>state</td>
-<td>minimum and maximum density of the batch</td>
-<td><em>not yet extracted</em></td>
-<td></td>
-<td>Fig. 2-17; Vol. II Appendix A; degraded values for used soil in Figs. 2-56 to 2-58</td>
+<td>minimum and maximum unit weight of the soil family (relative density 0 and 1)</td>
+<td>6,488 to 8,310 N/m³ (bulk density 661.6 to 847.4 kg/m³, the unit weight divided by standard gravity, 9.80665 m/s²); record <a href="../experiments/b68-dens-f2-17-s02.html">b68-dens-f2-17-s02</a></td>
+<td>41.3 to 52.9 pcf</td>
+<td>Vol. I Fig. 2-17</td>
 </tr>
 <tr class="even">
 <td>state</td>
-<td>moisture</td>
-<td>air dried, 0.2 to 0.3 percent by weight (occasionally 0.6)</td>
+<td>water content</td>
+<td>air dried: 0.2 to 0.3 percent water by weight, occasionally 0.6</td>
 <td>0.2 to 0.3%</td>
-<td>text 2-103, PDF 128 (applies to all soils)</td>
+<td>Vol. I text, printed 2-103, PDF 128 (all test soils)</td>
 </tr>
 <tr class="odd">
+<td>apparatus</td>
+<td>apparatus</td>
+<td>subscale oblique impact test equipment</td>
+<td></td>
+<td>the pages listed under <a href="#source-pages">Source pages</a></td>
+</tr>
+<tr class="even">
 <td>geometry</td>
-<td>tool</td>
+<td>tool that loads the soil</td>
 <td>156.7 mm diameter instrumented 1/6-scale LM footpad</td>
 <td>6.17 inch diameter instrumented 1/6-scale LM footpad</td>
-<td>F3-15, F4-17, F4-18, F4-19, F4-20</td>
-</tr>
-<tr class="even">
-<td>geometry</td>
-<td>bin or mold</td>
-<td>three feet by eight feet by two feet deep soil bed</td>
-<td>three feet by eight feet by two feet deep soil bed</td>
-<td>F3-15, F4-17, F4-18, F4-19, F4-20</td>
+<td>the pages listed under <a href="#source-pages">Source pages</a></td>
 </tr>
 <tr class="odd">
 <td>geometry</td>
-<td>fill depth</td>
+<td>soil bin or mold</td>
+<td>914.4 mm by 2.4384 m by 609.6 mm deep soil bed</td>
+<td>three feet by eight feet by two feet deep soil bed</td>
+<td>the pages listed under <a href="#source-pages">Source pages</a></td>
+</tr>
+<tr class="even">
+<td>geometry</td>
+<td>fill depth (the depth of soil in the bin)</td>
 <td><em>not reported</em></td>
 <td></td>
 <td></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>loading</td>
-<td>control</td>
+<td>kind of loading</td>
 <td>vertical impact; moving weight not printed</td>
 <td></td>
-<td>F3-15, F4-17, F4-18, F4-19, F4-20</td>
+<td>the pages listed under <a href="#source-pages">Source pages</a></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>loading</td>
 <td>moving mass</td>
 <td><em>not reported</em></td>
 <td></td>
-<td>F3-15, F4-17, F4-18, F4-19, F4-20</td>
+<td>not given in the pages listed under <a href="#source-pages">Source pages</a></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>loading</td>
-<td>rate</td>
+<td>rate of loading or motion</td>
 <td>approx 1.829 m/s</td>
 <td>approx 6 fps</td>
-<td>F3-15, F4-17, F4-18, F4-19, F4-20</td>
-</tr>
-<tr class="odd">
-<td>loading</td>
-<td>gravity</td>
-<td>9.81456 m/s^2, the report’s value for Earth, 32.2 ft/s^2, converted exactly; the tests ran in a laboratory on Earth</td>
-<td>earth = 32.2 fps²</td>
-<td>AM-68-1 Vol. I, glossary, printed 2-2, PDF 27</td>
+<td>the pages listed under <a href="#source-pages">Source pages</a></td>
 </tr>
 <tr class="even">
-<td>measured</td>
-<td>channels</td>
-<td>vertical force vs time; displacement vs time; vertical force vs displacement</td>
-<td></td>
-<td>F3-15, F4-17, F4-18, F4-19, F4-20</td>
+<td>loading</td>
+<td>acceleration of gravity</td>
+<td>9.81456 m/s²: the report’s 32.2 ft/s² for Earth, where the tests were run, converted exactly. Unit weights in this data set are converted to bulk density with standard gravity, 9.80665 m/s²; a simulation of this test uses the report’s g, and at a fixed bed mass the report’s g gives a bed weight 0.081 percent higher.</td>
+<td>earth = 32.2 fps²</td>
+<td>Vol. I glossary, printed 2-2, PDF 27</td>
 </tr>
 <tr class="odd">
 <td>soil strength</td>
-<td>friction angle at this density (report’s direct shear average)</td>
+<td>friction angle of soil No.&nbsp;4 at its nominal relative density, 0.80 (the report’s direct shear average)</td>
 <td>47.3 degrees</td>
 <td>47.3 deg</td>
-<td>Table 2-3; Fig. 2-23 gives phi against Dr</td>
+<td>Table 2-3; Vol. I Fig. 2-23 plots the friction angle against relative density (record <a href="../experiments/b68-ds-f2-23-rs.html">b68-ds-f2-23-rs</a>)</td>
 </tr>
 <tr class="even">
 <td>soil strength</td>
-<td>sonic modulus E at 4 psi confinement</td>
+<td>elastic modulus of soil No.&nbsp;4 at its nominal relative density, 0.80, measured with sound waves at 27.6 kPa (4 psi) confining pressure</td>
 <td>75.2 MPa</td>
-<td></td>
-<td>Table 2-3 (measurements in Vol. II Appendix B)</td>
+<td>10900 psi</td>
+<td>Table 2-3 (the measurements are in Vol. II Appendix B)</td>
 </tr>
 <tr class="odd">
 <td>soil strength</td>
 <td>apparent cohesion</td>
-<td><em>not reported</em>: the report declines to use direct-shear apparent cohesion as a descriptor; about 0.1 psi explains the LPT size effects</td>
+<td><em>not reported</em> as a soil property. The report found that a cohesion of about 0.7 kPa (0.1 psi) is needed to explain some of the “size effects” (how bearing strength changes with the diameter of the cylinder) seen in its load-penetration tests on the scoria and pumice soils, while the apparent cohesion of its direct shear tests, about 50 times larger, put into Terzaghi’s bearing capacity equation, predicts more bearing strength than those tests showed</td>
 <td></td>
-<td>text 2-47, PDF 72</td>
+<td>Vol. I text, printed 2-47, PDF 72</td>
 </tr>
 </tbody>
 </table>
@@ -363,6 +364,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="the-other-tests-of-this-family" class="level2">
 <h2 class="anchored" data-anchor-id="the-other-tests-of-this-family">The other tests of this family</h2>
+<p>This test is one of 2 tests of this type for which this data set cites the same figures and tables of the report (Fig. 3-15, Fig. 4-17, Fig. 4-18, Fig. 4-19 and Fig. 4-20).</p>
 <div class="table-wrap" style="--table-min: 20ch; --table-min-phone: 34ch">
 <table class="caption-top table">
 <colgroup>
@@ -390,7 +392,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="source-pages" class="level2">
 <h2 class="anchored" data-anchor-id="source-pages">Source pages</h2>
-<p>F3-15, <em>Subscale Instrumented Footpad for Oblique Impact Tests</em>, AM-68-1 Vol. I, printed 3-24, PDF 165; F4-17, <em>Oblique Impact Test Parameter Values</em>, AM-68-1 Vol. I, printed 4-21, PDF 206; F4-18, <em>Number of Impact Tests for Each of the Soils Studied</em>, AM-68-1 Vol. I, printed 4-21, PDF 206; F4-19, <em>Force and Displacement versus Time for Vertical Impact Tests on Various RS Soils</em>, AM-68-1 Vol. I, printed 4-23, PDF 208; F4-20, <em>Force versus Displacement for Vertical Impact Tests on Various RS Soils</em>, AM-68-1 Vol. I, printed 4-24, PDF 209. Text: text 3-17 (PDF 158). Text: text 3-23 (PDF 164). Text: text 4-22 (PDF 207).</p>
+<p>The data points of this record were read off Fig. 4-19, <em>Force and Displacement versus Time for Vertical Impact Tests on Various RS Soils</em> (AM-68-1 Vol. I, printed page 4-23, PDF page 208); Fig. 4-20, <em>Force versus Displacement for Vertical Impact Tests on Various RS Soils</em> (AM-68-1 Vol. I, printed page 4-24, PDF page 209). Other figures and tables of the report that this record draws on: Fig. 3-15, <em>Subscale Instrumented Footpad for Oblique Impact Tests</em> (AM-68-1 Vol. I, printed page 3-24, PDF page 165); Fig. 4-17, <em>Oblique Impact Test Parameter Values</em> (AM-68-1 Vol. I, printed page 4-21, PDF page 206); Fig. 4-18, <em>Number of Impact Tests for Each of the Soils Studied</em> (AM-68-1 Vol. I, printed page 4-21, PDF page 206). Passages of the report’s text that this record draws on: AM-68-1 Vol. I, printed page 3-17, PDF page 158; AM-68-1 Vol. I, printed page 3-23, PDF page 164; AM-68-1 Vol. I, printed page 4-22, PDF page 207. Click a page image to enlarge it.</p>
 <div class="quarto-layout-panel" data-layout-ncol="2">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
@@ -442,17 +444,14 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="how-to-cite" class="level2">
 <h2 class="anchored" data-anchor-id="how-to-cite">How to cite</h2>
-<p>Record <code>b68-imp-12</code> in <code>data/experiments/index.csv</code> of this repository, and the source: F3-15, <em>Subscale Instrumented Footpad for Oblique Impact Tests</em>, AM-68-1 Vol. I, printed 3-24, PDF 165; F4-17, <em>Oblique Impact Test Parameter Values</em>, AM-68-1 Vol. I, printed 4-21, PDF 206; F4-18, <em>Number of Impact Tests for Each of the Soils Studied</em>, AM-68-1 Vol. I, printed 4-21, PDF 206; F4-19, <em>Force and Displacement versus Time for Vertical Impact Tests on Various RS Soils</em>, AM-68-1 Vol. I, printed 4-23, PDF 208; F4-20, <em>Force versus Displacement for Vertical Impact Tests on Various RS Soils</em>, AM-68-1 Vol. I, printed 4-24, PDF 209.</p>
-<p><small>Maintainers: the <a href="../review/b68-imp-12.html">provenance and review record</a> of this record holds the reconciliation of the two readings, the point statuses, the calibration residuals and the audit status.</small></p>
-<div class="generated-note">
-<p>Generated view. Inputs: <code>data/experiments/index.csv</code>, <code>data/experiments/index.json</code>, <code>corpus/1968/figures.csv</code>, <code>corpus/1968-vol2/figures.csv</code>, <code>data/materials/materials.csv</code>, <code>data/experiments/&lt;id&gt;/observations.csv</code>. Regenerate with <code>python tools/build_site.py</code>; do not edit this file, fix the inputs.</p>
-</div>
+<p>To cite this record, give the version of the data set (<a href="../about/index.html#how-to-cite">How to cite</a>, on the About page), the record id <code>b68-imp-12</code> and the source in the report: AM-68-1 Vol. I, Fig. 4-19, printed 4-23, PDF 208; AM-68-1 Vol. I, Fig. 4-20, printed 4-24, PDF 209, with the other pages listed under <a href="#source-pages">Source pages</a> where a citation needs them.</p>
+<!-- Generated view. Inputs: `data/experiments/index.csv`, `data/experiments/index.json`, `corpus/1968/figures.csv`, `corpus/1968-vol2/figures.csv`, `data/materials/materials.csv`, `data/experiments/<id>/observations.csv`. Regenerate with `python tools/build_site.py`; do not edit this file, fix the inputs. -->
 
 
 </section>
 
 <a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
-<div class="build-footer container">Release 1.0.0 of Terramechanics Reference Data (maintainers' revision <code>fce68a8</code>), rendered 2026-11-27. Every value traces to a source page, and each test page says how much of it a person has checked.</div>
+<div class="build-footer container">Terramechanics Reference Data, dataset version 1.0.1. Website text revised 2026-11-28. Every value on this website traces to a page of its source report, and the web page of each test says how many of the test's points a person has checked. (maintainers' revision <code>3402a64</code>)</div>
 
 <script>
 // Wide tables (2026-11-21, Dan: the sideways scrollbar sat below the last row of a long table, off the screen). A table

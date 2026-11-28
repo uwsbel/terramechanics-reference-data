@@ -134,8 +134,21 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#virtual-experiment-card" id="toc-virtual-experiment-card" class="nav-link active" data-scroll-target="#virtual-experiment-card">Virtual experiment card</a></li>
-  <li><a href="#measured-data" id="toc-measured-data" class="nav-link" data-scroll-target="#measured-data">Measured data</a></li>
+  <li><a href="#measured-data" id="toc-measured-data" class="nav-link active" data-scroll-target="#measured-data">The measured curve</a></li>
+  <li><a href="#the-data-points" id="toc-the-data-points" class="nav-link" data-scroll-target="#the-data-points">The data points</a>
+  <ul class="collapse">
+  <li><a href="#main-columns-of-observations.csv" id="toc-main-columns-of-observations.csv" class="nav-link" data-scroll-target="#main-columns-of-observations.csv">Main columns of observations.csv</a></li>
+  </ul></li>
+  <li><a href="#virtual-experiment-card" id="toc-virtual-experiment-card" class="nav-link" data-scroll-target="#virtual-experiment-card">Virtual experiment card</a>
+  <ul class="collapse">
+  <li><a href="#soil" id="toc-soil" class="nav-link" data-scroll-target="#soil">Soil</a></li>
+  <li><a href="#bed" id="toc-bed" class="nav-link" data-scroll-target="#bed">Bed</a></li>
+  <li><a href="#tool" id="toc-tool" class="nav-link" data-scroll-target="#tool">Tool</a></li>
+  <li><a href="#motion" id="toc-motion" class="nav-link" data-scroll-target="#motion">Motion</a></li>
+  <li><a href="#environment" id="toc-environment" class="nav-link" data-scroll-target="#environment">Environment</a></li>
+  <li><a href="#measured-quantities" id="toc-measured-quantities" class="nav-link" data-scroll-target="#measured-quantities">Measured quantities</a></li>
+  <li><a href="#left-to-the-user-8-inputs" id="toc-left-to-the-user-8-inputs" class="nav-link" data-scroll-target="#left-to-the-user-8-inputs">Left to the user (8 inputs)</a></li>
+  </ul></li>
   <li><a href="#source-pages" id="toc-source-pages" class="nav-link" data-scroll-target="#source-pages">Source pages</a></li>
   <li><a href="#related-tests" id="toc-related-tests" class="nav-link" data-scroll-target="#related-tests">Related tests</a></li>
   <li><a href="#how-to-cite" id="toc-how-to-cite" class="nav-link" data-scroll-target="#how-to-cite">How to cite</a></li>
@@ -148,7 +161,7 @@ ul.task-list li input[type="checkbox"] {
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Load-penetration test (LPT) 24: 4-inch (102 mm) cylinder pushed into dense red scoria (RS)</h1>
-<p class="subtitle lead">LPT No.&nbsp;24 in the report; record b68-lpt-024</p>
+<p class="subtitle lead">Called LPT No.&nbsp;24 in the 1968 report; record id b68-lpt-024 in this data set</p>
 </div>
 
 
@@ -165,182 +178,455 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>A cylinder 101.6 mm (4 in) in diameter was pushed into a bed of dense red scoria (<span class="term" title="red crushed volcanic scoria, narrowly graded" tabindex="0">RS</span>), and the load on it was recorded against its penetration. This is a load-penetration test (<span class="term" title="load-penetration test: a tool is pushed into a soil bed and the load is recorded against depth" tabindex="0">LPT</span>), run at 0.423 mm/s in a bed of bulk density 825 kg/m³.</p>
+<p>In load-penetration test 24, a cylinder 101.6 mm (4 in) in diameter was pushed at a constant 0.423 mm/s (printed as 1 in/min) into a bed of dense red scoria, and the load on the cylinder was recorded against the penetration of the cylinder into the bed. Red scoria (abbreviated <span class="term" title="red crushed volcanic scoria, narrowly graded" tabindex="0">RS</span> in the report) is crushed red volcanic scoria, narrowly graded.</p>
+<p>The test comes from the report “Lunar Module (LM) Soil Mechanics Study”, NASA report AM-68-1, Volumes I and II, written by the Bendix Corporation in 1968 for the Apollo Lunar Module. The record id of LPT 24 in the data set behind this website is <code>b68-lpt-024</code>.</p>
+<p>A virtual experiment is a simulation of a physical test. LPT 24 is the worked example of this website: the test chosen to show how the data are meant to be used with a simulator. The web page of LPT 24 is the only test page with a virtual experiment card, a table of the inputs of a simulation of the test on which the report gives or says something. The <a href="../simulate/index.html">Simulate a test</a> page explains, step by step, how to set up a simulation of LPT 24 and how to compare the simulation with the measured curve.</p>
+<p><a href="../files/data/experiments/b68-lpt-024/observations.csv" class="btn btn-primary me-2 mb-2">Download the data points (CSV)</a> <a href="../files/data/experiments/b68-lpt-024/series.json" class="btn btn-outline-primary me-2 mb-2">Download series.json</a> <a href="#virtual-experiment-card" class="btn btn-outline-primary me-2 mb-2">Virtual experiment card</a> <a href="../simulate/index.html" class="btn btn-outline-primary me-2 mb-2">Simulate a test</a></p>
 <div class="callout callout-style-simple callout-note">
 <div class="callout-body d-flex">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-body-container">
-<p><strong>Data available:</strong> 26 points read from the printed figure. One of them is still under review. Student reviewers have checked 7 of them on the scan, and two reviewers confirmed 6.</p>
+<p>The file <code>observations.csv</code> holds 26 rows of LPT 24, one point read off the curve per row (<a href="#the-data-points">The data points</a> counts the distinct points). The file <code>series.json</code> gives the units, the conversion factors and the reading method of those rows. The data points were read off the report’s figure by two AI systems, Claude and Codex, each working without seeing the other’s result; human reviewers checked a sample of the points on the scanned figure (<a href="#the-data-points">The data points</a> gives the counts).</p>
 </div>
 </div>
 </div>
-<section id="virtual-experiment-card" class="level2">
-<h2 class="anchored" data-anchor-id="virtual-experiment-card">Virtual experiment card</h2>
-<p>What one would need to set up the same test in a simulator. Each value carries one of three marks: <span class="vk vk-test">reported</span> given by the report for this test or its apparatus, or for the procedure of these tests in general where the text says so; <span class="vk vk-ref">soil reference</span> a property of the soil from another table of the report, for the soil’s nominal state; <span class="vk vk-choice">left to the user</span> an input the report does not give, with what it says around it. Each citation opens the page of the report, AM-68-1 Volume I unless noted: the printed page number, then the page of the PDF file in parentheses.</p>
-<div class="vx-card">
-<div class="table-wrap">
-<table class="caption-top own-widths table">
+<p>Citations to the report on this web page give the printed page number, then the page number in the PDF file of the report, as in “p.&nbsp;2-77 (PDF 102)”. A citation refers to Volume I of the report unless “Vol. II” is named. Each citation is a link that opens an image of the cited page of the report.</p>
+<section id="measured-data" class="level2">
+<h2 class="anchored" data-anchor-id="measured-data">The measured curve</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../img/plots/b68-lpt-024.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="The plot shows the load on the cylinder against the penetration of the cylinder, in SI units. The red curve is LPT 24. The gray curves are the other three tests plotted in the same report figure, Fig. 2-42: LPT 22, LPT 23 and LPT 25."><img src="../img/plots/b68-lpt-024.png" class="img-fluid figure-img" alt="Plot of load against penetration for load-penetration test 24 and the other tests of Fig. 2-42"></a></p>
+<figcaption>The plot shows the load on the cylinder against the penetration of the cylinder, in SI units. The red curve is LPT 24. The gray curves are the other three tests plotted in the same report figure, Fig. 2-42: LPT 22, LPT 23 and LPT 25.</figcaption>
+</figure>
+</div>
+<ol type="1">
+<li><strong>Error bars on the red curve</strong> show the reading bound of each point: how precisely the point could be read off the printed figure (defined under <a href="#the-data-points">The data points</a>).</li>
+<li><strong>Lines</strong> join the points read along each drawn curve.</li>
+<li><strong>Dots</strong> mark the first point, the peaks, the troughs and the last point of each curve. A dot is filled where the two AI readings of the point agreed or where two human reviewers confirmed the point on the scanned figure. A dot is hollow otherwise.</li>
+<li><strong>The two hollow dots near 39 mm penetration</strong> on the red curve are two readings of one trough of the LPT 24 curve. The two AI readings put this trough at different positions, and which position to keep is not settled.</li>
+</ol>
+<p>Clicking the plot enlarges it.</p>
+<p>On the LPT 24 curve, the plotted load leaves zero at a penetration of 1.3 mm, where the points read begin. The load on the cylinder rises to a first peak of 4,018 N at a penetration of 22.6 mm, passes the trough near 39 mm, and reaches 5,764 N at 74.0 mm, the last point read. At 74.0 mm the plotted curve meets the frame of the plot, so the test went further than the figure shows.</p>
+</section>
+<section id="the-data-points" class="level2">
+<h2 class="anchored" data-anchor-id="the-data-points">The data points</h2>
+<p>For LPT 24, each row of the data file <code>observations.csv</code> is one point read off the plotted curve of LPT 24 in Fig. 2-42 of the report, <a href="../img/1968/p0102.png" class="nw">p.&nbsp;2-77 (PDF 102)</a>. In the legend of Fig. 2-42, the curve of test 24 is labeled “C”. The file has 26 rows.</p>
+<p>Two AI systems, Claude and Codex, read the points off Fig. 2-42, each without seeing the other’s result. Human reviewers then checked a sample of the rows on the scanned figure. The table below counts the rows of <code>observations.csv</code> at each stage.</p>
+<div class="table-wrap" style="--table-min: 31ch; --table-min-phone: 44ch">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 53%">
+<col style="width: 46%">
+</colgroup>
 <thead>
 <tr class="header">
-<th></th>
-<th>what the record gives</th>
-<th>where printed</th>
+<th>Stage</th>
+<th>Rows of <code>observations.csv</code></th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><strong>Soil</strong></td>
-<td><span class="vk vk-test">reported</span> red crushed volcanic scoria, narrowly graded (<span class="term" title="red crushed volcanic scoria, narrowly graded" tabindex="0">RS</span>), dense; printed as <em>RS Dense</em></td>
-<td><a href="../img/1968/p0102.png" class="nw">Fig. 2-42, p.&nbsp;2-77 (PDF 102)</a>; <a href="../img/1968/p0104.png" class="nw">Fig. 2-44, p.&nbsp;2-79 (PDF 104)</a></td>
+<td>Rows in the file</td>
+<td>26</td>
 </tr>
 <tr class="even">
-<td></td>
-<td><span class="vk vk-test">reported</span> bulk density 825 kg/m³ (unit weight 51.5 pcf as printed)</td>
-<td><a href="../img/1968/p0102.png" class="nw">Fig. 2-42, p.&nbsp;2-77 (PDF 102)</a></td>
+<td>Rows on which the two AI readings matched</td>
+<td>20 of the 26 rows</td>
 </tr>
 <tr class="odd">
-<td></td>
-<td><span class="vk vk-test">reported</span> dynamic penetrometer reading (<span class="term" title="peak deceleration of the dynamic penetrometer, in g: the report's index of the density and uniformity of a bed" tabindex="0">Gp</span>) 83 g</td>
-<td><a href="../img/1968/p0102.png" class="nw">Fig. 2-42, p.&nbsp;2-77 (PDF 102)</a>; <a href="../img/1968/p0104.png" class="nw">Fig. 2-44, p.&nbsp;2-79 (PDF 104)</a></td>
+<td>Rows checked by human reviewers on the scanned figure</td>
+<td>7 of the 26 rows</td>
 </tr>
 <tr class="even">
-<td></td>
-<td><span class="vk vk-ref">soil reference</span> <a href="../materials/index.html">soil No.&nbsp;4</a> of the report’s soil table, <em>RS Dense</em> (matched to the test by the soil and its state, not printed with it), at its nominal state: relative density 0.80, bulk density 810.5 kg/m³, mean grain size (<span class="term" title="grain size that half of the soil, by weight, is finer than" tabindex="0">D50</span>) 1.8 mm, uniformity coefficient (<span class="term" title="uniformity coefficient: D60 divided by D10; near 1 for a narrowly graded soil" tabindex="0">Cu</span>) 1.7, 95 percent size (<span class="term" title="grain size that 95 percent of the soil, by weight, is finer than" tabindex="0">D95</span>) 2.7 mm, fines (finer than 0.075 mm) under 3 percent</td>
-<td><a href="../img/1968/p0041.png" class="nw">Table 2-3, p.&nbsp;2-16 (PDF 41)</a></td>
-</tr>
-<tr class="odd">
-<td></td>
-<td><span class="vk vk-ref">soil reference</span> at that nominal state: friction angle 47.3 degrees (direct shear); modulus 75.2 MPa, measured with sound waves at 27.6 kPa (4 psi) confinement. The report warns that static and wave-based moduli can differ by an order of magnitude</td>
-<td><a href="../img/1968/p0041.png" class="nw">Table 2-3, p.&nbsp;2-16 (PDF 41)</a>; <a href="../img/1968-vol2/p0104.png" class="nw">Vol. II, App. B, p.&nbsp;1 (PDF 104)</a></td>
-</tr>
-<tr class="even">
-<td></td>
-<td><span class="vk vk-ref">soil reference</span> air dried, as were all the test soils: 0.2 to 0.3 percent water by weight, occasionally 0.6</td>
-<td><a href="../img/1968/p0128.png" class="nw">p.&nbsp;2-103 (PDF 128)</a></td>
-</tr>
-<tr class="odd">
-<td><strong>Bed</strong></td>
-<td><span class="vk vk-test">reported</span> bin 0.457 m by 0.914 m in plan (18 by 36 in as printed)</td>
-<td><a href="../img/1968/p0104.png" class="nw">Fig. 2-44, p.&nbsp;2-79 (PDF 104)</a></td>
-</tr>
-<tr class="even">
-<td></td>
-<td><span class="vk vk-test">reported</span> the load-penetration bin: a box of 25 mm (1 in) plywood, 0.457 m wide, 0.914 m long and 0.914 m deep, with a front of plate glass 25 mm (1 in) thick and 0.457 m (18 in) deep, standing on load cells that weigh the soil</td>
-<td><a href="../img/1968/p0081.png" class="nw">Sec. 2.6.1, p.&nbsp;2-56 (PDF 81)</a></td>
-</tr>
-<tr class="odd">
-<td><strong>Tool</strong></td>
-<td><span class="vk vk-test">reported</span> cylinder, 101.6 mm (4 in) in diameter, pushed down into the bed by a hydraulic cylinder</td>
-<td><a href="../img/1968/p0102.png" class="nw">Fig. 2-42, p.&nbsp;2-77 (PDF 102)</a>; <a href="../img/1968/p0104.png" class="nw">Fig. 2-44, p.&nbsp;2-79 (PDF 104)</a>; <a href="../img/1968/p0081.png" class="nw">Sec. 2.6.1, p.&nbsp;2-56 (PDF 81)</a></td>
-</tr>
-<tr class="even">
-<td></td>
-<td><span class="vk vk-test">reported</span> in the standard setup the nearest wall of the bin is 229 mm (9 in, 4.5 radii) from the axis of a 101.6 mm cylinder, so the cylinder sits midway across the bin’s width</td>
-<td><a href="../img/1968/p0084.png" class="nw">p.&nbsp;2-59 (PDF 84)</a></td>
-</tr>
-<tr class="odd">
-<td><strong>Motion</strong></td>
-<td><span class="vk vk-test">reported</span> starts at the soil surface (start depth 0 in the test’s record)</td>
-<td></td>
-</tr>
-<tr class="even">
-<td></td>
-<td><span class="vk vk-test">reported</span> pushed at a constant 0.423 mm/s (1 in/min as printed); the operator keeps the rate by making the plotting pen follow a line of penetration against time</td>
-<td><a href="../img/1968/p0102.png" class="nw">Fig. 2-42, p.&nbsp;2-77 (PDF 102)</a>; <a href="../img/1968/p0082.png" class="nw">p.&nbsp;2-57 (PDF 82)</a>; <a href="../img/1968/p0084.png" class="nw">p.&nbsp;2-59 (PDF 84)</a></td>
-</tr>
-<tr class="odd">
-<td></td>
-<td><span class="vk vk-test">reported</span> the procedure pushes the cylinder 203 mm (8 in), or until the hydraulic supply reaches its capacity; how far this test went is not printed</td>
-<td><a href="../img/1968/p0084.png" class="nw">p.&nbsp;2-59 (PDF 84)</a></td>
-</tr>
-<tr class="even">
-<td><strong>Environment</strong></td>
-<td><span class="vk vk-test">reported</span> laboratory test on Earth</td>
-<td></td>
-</tr>
-<tr class="odd">
-<td></td>
-<td><span class="vk vk-test">reported</span> gravity: 9.81456 m/s², the report’s value for Earth, 32.2 ft/s², converted exactly</td>
-<td><a href="../img/1968/p0027.png" class="nw">glossary, p.&nbsp;2-2 (PDF 27)</a></td>
-</tr>
-<tr class="even">
-<td><strong>Measured</strong></td>
-<td><span class="vk vk-test">reported</span> the load on the cylinder, from the test load cell, against its penetration, from a stroke wire, both drawn by an x-y plotter</td>
-<td><a href="../img/1968/p0081.png" class="nw">Sec. 2.6.1, p.&nbsp;2-56 (PDF 81)</a></td>
-</tr>
-<tr class="odd">
-<td></td>
-<td><span class="vk vk-test">reported</span> the printed curve, read into the data, runs from 1.3 to 74.0 mm of penetration (where it meets the frame of the plot)</td>
-<td><a href="../img/1968/p0102.png" class="nw">Fig. 2-42, p.&nbsp;2-77 (PDF 102)</a></td>
-</tr>
-<tr class="even">
-<td><strong>Missing: choices left to the user</strong></td>
-<td><span class="vk vk-choice">left to the user</span> fill depth: not printed. The procedure fills the box in stages and weighs the bed at six volume marks up to the full box (13.78 cubic feet, 0.390 m³) to check that its density is uniform</td>
-<td><a href="../img/1968/p0082.png" class="nw">Sec. 2.6.2, p.&nbsp;2-57 (PDF 82)</a></td>
-</tr>
-<tr class="odd">
-<td></td>
-<td><span class="vk vk-choice">left to the user</span> how the bed was placed and compacted: not printed for this test. The dense beds of these tests were generally made with a vibratory plate compactor, three passes per layer about 76 mm (3 in) thick, giving relative densities of 0.85 to 0.95</td>
-<td><a href="../img/1968/p0138.png" class="nw">p.&nbsp;2-113 (PDF 138)</a></td>
-</tr>
-<tr class="even">
-<td></td>
-<td><span class="vk vk-choice">left to the user</span> the zero of penetration: the printed load leaves zero at 1.3 mm; whether the cylinder touched the surface there or at zero is not stated</td>
-<td><a href="../img/1968/p0102.png" class="nw">Fig. 2-42, p.&nbsp;2-77 (PDF 102)</a></td>
-</tr>
-<tr class="odd">
-<td></td>
-<td><span class="vk vk-choice">left to the user</span> relative density of this bed: not printed. The tests of Fig. 2-44, this one among them, average about 0.96. Read at this bed’s density on the report’s density chart for the soil, it is about 0.90 (0.82 to above 1 within the chart’s 95 percent limits). The soil table’s 0.80 belongs to the soil’s nominal state, not to this bed</td>
-<td><a href="../img/1968/p0104.png" class="nw">Fig. 2-44, p.&nbsp;2-79 (PDF 104)</a>; <a href="../img/1968/p0099.png" class="nw">p.&nbsp;2-74 (PDF 99)</a>; <a href="../img/1968-vol2/p0008.png" class="nw">Vol. II, Fig. A-3, p.&nbsp;A-7 (PDF 8)</a>; <a href="../img/1968/p0041.png" class="nw">Table 2-3, p.&nbsp;2-16 (PDF 41)</a></td>
-</tr>
-<tr class="even">
-<td></td>
-<td><span class="vk vk-choice">left to the user</span> soil strength at this bed’s density: the report plots friction angle against relative density</td>
-<td><a href="../img/1968/p0071.png" class="nw">Fig. 2-23, p.&nbsp;2-46 (PDF 71)</a></td>
-</tr>
-<tr class="odd">
-<td></td>
-<td><span class="vk vk-choice">left to the user</span> cohesion: a bearing-capacity interpretation in the report, not a measured input. It found that the apparent cohesion of its shear tests predicts higher bearing loads than observed, and that about 0.7 kPa (0.1 psi), some 50 times less, explains some of the size effects in these tests</td>
-<td><a href="../img/1968/p0072.png" class="nw">p.&nbsp;2-47 (PDF 72)</a></td>
-</tr>
-<tr class="even">
-<td></td>
-<td><span class="vk vk-choice">left to the user</span> the cylinder’s end shape, length, material and surface, and where it stood along the bin: not printed</td>
-<td></td>
-</tr>
-<tr class="odd">
-<td></td>
-<td><span class="vk vk-choice">left to the user</span> friction between the soil and the cylinder, and between the soil and the walls (plywood, glass): not reported</td>
-<td></td>
-</tr>
-<tr class="even">
-<td></td>
-<td><span class="vk vk-choice">left to the user</span> any model parameter the report does not measure, such as a static stiffness or the properties of grains</td>
-<td></td>
+<td>Rows confirmed by two human reviewers</td>
+<td>6 of those 7 rows</td>
 </tr>
 </tbody>
 </table>
 </div>
+<p>Each row has a status that records these checks. The <a href="../glossary/index.html#status-words">Glossary page</a> defines the status words, and the <a href="../review/b68-lpt-024.html">provenance page</a> of record <code>b68-lpt-024</code>, a separate page on how the record was made, counts the rows of LPT 24 by status. The <a href="../figures/index.html#check-f2-42">Figures page</a> draws both AI readings over the scanned Fig. 2-42.</p>
+<p>Two of the 26 rows, near 39 mm penetration, stand for one point: the trough of the curve whose position the two AI readings disagree on. Both rows are in the file, so the 26 rows describe 25 distinct points of the curve. Which of the two rows to keep is not settled.</p>
+<section id="main-columns-of-observations.csv" class="level3">
+<h3 class="anchored" data-anchor-id="main-columns-of-observations.csv">Main columns of observations.csv</h3>
+<p>The table below lists the main columns of <code>observations.csv</code>; the <a href="../downloads/index.html#files-of-each-record">Download page</a> describes the other columns, including the status of each row.</p>
+<div class="table-wrap" style="--table-min: 30ch; --table-min-phone: 41ch">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 24%">
+<col style="width: 61%">
+<col style="width: 14%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Column</th>
+<th>Content</th>
+<th>Unit</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>x_si</code></td>
+<td>penetration of the cylinder into the bed</td>
+<td>m</td>
+</tr>
+<tr class="even">
+<td><code>y_si</code></td>
+<td>load on the cylinder</td>
+<td>N</td>
+</tr>
+<tr class="odd">
+<td><code>x_native</code></td>
+<td>penetration of the cylinder, in the units of the plot</td>
+<td>in</td>
+</tr>
+<tr class="even">
+<td><code>y_native</code></td>
+<td>load on the cylinder, in the units of the plot</td>
+<td>lbf</td>
+</tr>
+<tr class="odd">
+<td><code>x_bound_si</code></td>
+<td>reading bound of the penetration</td>
+<td>m</td>
+</tr>
+<tr class="even">
+<td><code>y_bound_si</code></td>
+<td>reading bound of the load</td>
+<td>N</td>
+</tr>
+<tr class="odd">
+<td><code>point_kind</code></td>
+<td><code>trace</code> or <code>feature</code> (see below)</td>
+<td>none</td>
+</tr>
+</tbody>
+</table>
 </div>
-<p>Codes on this card: RS, red crushed volcanic scoria, narrowly graded; Gp, peak deceleration of the dynamic penetrometer, in g; D50, grain size that half of the soil, by weight, is finer than; D95, grain size that 95 percent of the soil, by weight, is finer than; Cu, uniformity coefficient.</p>
-<p>A simulation of this test is compared with the measurement through the axial force the soil exerts on the cylinder, the force the load cell measured, against the cylinder’s penetration below the original soil surface. A comparison states where it puts the zero of force and of penetration, and whether the cylinder’s own weight is included. The <a href="../simulate/index.html">Simulate a test</a> page walks through the steps.</p>
+<p>A reading bound is a plus-or-minus half-width that says how precisely the point could be read off the printed figure. A reading bound is not the scatter of the test. For the points of LPT 24, the median reading bound is 0.55 mm in penetration and 21 N in load.</p>
+<p>The column <code>point_kind</code> says what kind of point a row is:</p>
+<ol type="1">
+<li><code>trace</code> (21 of the 26 rows): a sample taken along the drawn curve.</li>
+<li><code>feature</code> (5 of the 26 rows): a marked point of the curve, namely the first point, a peak, a trough or the last point.</li>
+</ol>
+<p>A second file, <code>series.json</code>, gives the units, the conversion factors and the reading method.</p>
 </section>
-<section id="measured-data" class="level2">
-<h2 class="anchored" data-anchor-id="measured-data">Measured data</h2>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><a href="../img/plots/b68-lpt-024.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Load against penetration: this test in red, the other tests printed in Fig. 2-42 in gray. The error bars on the red curve are its reading bounds. The round markers are the curve’s marked features (start, peaks, troughs, end); filled ones were agreed by both readings, hollow ones were not. The two hollow markers near 39 mm are competing readings of the same trough, still being settled; they are one feature, not two. Click to enlarge."><img src="../img/plots/b68-lpt-024.png" class="img-fluid figure-img" alt="Load against penetration: this test in red, the other tests printed in Fig. 2-42 in gray. The error bars on the red curve are its reading bounds. The round markers are the curve’s marked features (start, peaks, troughs, end); filled ones were agreed by both readings, hollow ones were not. The two hollow markers near 39 mm are competing readings of the same trough, still being settled; they are one feature, not two. Click to enlarge."></a></p>
-<figcaption>Load against penetration: this test in red, the other tests printed in Fig. 2-42 in gray. The error bars on the red curve are its reading bounds. The round markers are the curve’s marked features (start, peaks, troughs, end); filled ones were agreed by both readings, hollow ones were not. The two hollow markers near 39 mm are competing readings of the same trough, still being settled; they are one feature, not two. Click to enlarge.</figcaption>
-</figure>
+</section>
+<section id="virtual-experiment-card" class="level2">
+<h2 class="anchored" data-anchor-id="virtual-experiment-card">Virtual experiment card</h2>
+<p>The virtual experiment card lists the inputs of a simulation of LPT 24 on which the report gives or says something, one input per row, with the source of each entry in the report; <a href="../simulate/index.html#step-3">Simulate a test</a> names one more input to choose, a static stiffness of the soil. Each row carries one of three marks:</p>
+<ol type="1">
+<li><span class="vk vk-test">reported</span>: the report gives the entry for this test, for its apparatus, or for the procedure of all its load-penetration tests.</li>
+<li><span class="vk vk-ref">soil reference</span>: the entry is a property of the soil in general, from the report’s soil table or text, not a property of this particular bed.</li>
+<li><span class="vk vk-choice">left to the user</span>: the report does not give the input. The row says what the report does say about the input.</li>
+</ol>
+<p>An entry marked reported may have been converted to SI by this data set, or read off the report’s figure of LPT 24; the row says so where that is the case.</p>
+<section id="soil" class="level3">
+<h3 class="anchored" data-anchor-id="soil">Soil</h3>
+<div class="table-wrap" style="--table-min: 51ch; --table-min-phone: 82ch">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 28%">
+<col style="width: 28%">
+<col style="width: 15%">
+<col style="width: 28%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Input</th>
+<th>Entry</th>
+<th>Mark</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Soil</td>
+<td>Red crushed volcanic scoria, narrowly graded (<span class="term" title="red crushed volcanic scoria, narrowly graded" tabindex="0">RS</span>), dense; printed as “RS Dense”.</td>
+<td><span class="vk vk-test">reported</span></td>
+<td><a href="../img/1968/p0102.png" class="nw">Fig. 2-42, p.&nbsp;2-77 (PDF 102)</a>; <a href="../img/1968/p0104.png" class="nw">Fig. 2-44, p.&nbsp;2-79 (PDF 104)</a></td>
+</tr>
+<tr class="even">
+<td>Bulk density of the bed</td>
+<td>825 kg/m³. Calculated by this data set: the printed unit weight of the bed, 8,090 N/m³ (51.5 pcf), divided by standard gravity, 9.80665 m/s², the g that defines the pound-force.</td>
+<td><span class="vk vk-test">reported</span></td>
+<td><a href="../img/1968/p0102.png" class="nw">Fig. 2-42, p.&nbsp;2-77 (PDF 102)</a></td>
+</tr>
+<tr class="odd">
+<td>Dynamic penetrometer reading of the bed, <span class="term" title="peak deceleration of the dynamic penetrometer, in g: the report's index of the density and uniformity of a bed" tabindex="0">Gp</span></td>
+<td>83 times standard gravity (printed 83 g). Gp is the peak deceleration of the dynamic penetrometer, the report’s index of the density and uniformity of a bed.</td>
+<td><span class="vk vk-test">reported</span></td>
+<td><a href="../img/1968/p0102.png" class="nw">Fig. 2-42, p.&nbsp;2-77 (PDF 102)</a>; <a href="../img/1968/p0104.png" class="nw">Fig. 2-44, p.&nbsp;2-79 (PDF 104)</a></td>
+</tr>
+<tr class="even">
+<td>Soil in the report’s soil table</td>
+<td><a href="../materials/index.html">Soil No.&nbsp;4</a>, RS Dense. The report prints no soil number with LPT 24; this data set matched LPT 24 to soil No.&nbsp;4 by the soil and its state of packing.</td>
+<td><span class="vk vk-ref">soil reference</span></td>
+<td><a href="../img/1968/p0041.png" class="nw">Table 2-3, p.&nbsp;2-16 (PDF 41)</a></td>
+</tr>
+<tr class="odd">
+<td>Nominal state and grain sizes of soil No.&nbsp;4</td>
+<td>The nominal state is the state listed for soil No.&nbsp;4 in the report’s soil table, not the state of the LPT 24 bed. Nominal state: relative density 0.80; bulk density 810.5 kg/m³; median grain size <span class="term" title="grain size that half of the soil, by weight, is finer than" tabindex="0">D50</span> 1.8 mm; uniformity coefficient <span class="term" title="uniformity coefficient: D60 divided by D10; near 1 for a narrowly graded soil" tabindex="0">Cu</span> = <span class="term" title="the grain size that 60 percent of the soil, by weight, is finer than" tabindex="0">D60</span>/<span class="term" title="effective size: the grain size that 10 percent of the soil, by weight, is finer than" tabindex="0">D10</span> = 1.7; <span class="term" title="grain size that 95 percent of the soil, by weight, is finer than" tabindex="0">D95</span> 2.7 mm; fines (grains finer than 0.075 mm) under 3 percent.</td>
+<td><span class="vk vk-ref">soil reference</span></td>
+<td><a href="../img/1968/p0041.png" class="nw">Table 2-3, p.&nbsp;2-16 (PDF 41)</a></td>
+</tr>
+<tr class="even">
+<td>Friction angle of soil No.&nbsp;4</td>
+<td>47.3 degrees in the nominal state, from direct shear tests.</td>
+<td><span class="vk vk-ref">soil reference</span></td>
+<td><a href="../img/1968/p0041.png" class="nw">Table 2-3, p.&nbsp;2-16 (PDF 41)</a></td>
+</tr>
+<tr class="odd">
+<td>Elastic modulus of soil No.&nbsp;4</td>
+<td>75.2 MPa in the nominal state, measured with sound waves at a confining pressure of 27.6 kPa (4 psi). The report warns that static moduli and sound-wave moduli can differ by an order of magnitude.</td>
+<td><span class="vk vk-ref">soil reference</span></td>
+<td><a href="../img/1968/p0041.png" class="nw">Table 2-3, p.&nbsp;2-16 (PDF 41)</a>; <a href="../img/1968-vol2/p0104.png" class="nw">Vol. II, App. B, p.&nbsp;1 (PDF 104)</a></td>
+</tr>
+<tr class="even">
+<td>Water content</td>
+<td>All test soils of the report were air dried: water content 0.2 to 0.3 percent by weight, occasionally 0.6 percent.</td>
+<td><span class="vk vk-ref">soil reference</span></td>
+<td><a href="../img/1968/p0128.png" class="nw">p.&nbsp;2-103 (PDF 128)</a></td>
+</tr>
+</tbody>
+</table>
 </div>
-<p><a href="../files/data/experiments/b68-lpt-024/observations.csv" class="btn btn-primary me-2 mb-2">Download the points (CSV)</a> <a href="../files/data/experiments/b68-lpt-024/series.json" class="btn btn-outline-primary me-2 mb-2">Download the reading record (JSON)</a></p>
-<p>The CSV file gives penetration in m (<code>x_si</code>) and load in N (<code>y_si</code>), each with its reading bound (<code>x_bound_si</code>, <code>y_bound_si</code>), and the status of each point. The JSON file gives the units, the conversion factors and how the points were read. A reading bound says how precisely a point could be read from the printed figure, typically 0.55 mm in penetration and 21 N in load here. It is not the scatter of the experiment, which the report does not give. <a href="../figures/index.html#check-f2-42">Both readings drawn over the scanned figure</a>.</p>
+</section>
+<section id="bed" class="level3">
+<h3 class="anchored" data-anchor-id="bed">Bed</h3>
+<div class="table-wrap" style="--table-min: 47ch; --table-min-phone: 65ch">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 12%">
+<col style="width: 37%">
+<col style="width: 13%">
+<col style="width: 37%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Input</th>
+<th>Entry</th>
+<th>Mark</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Soil bin</td>
+<td>0.457 m by 0.914 m in plan (printed 18 by 36 in), the standard bin of the report’s load-penetration tests. The bin is a plywood box with walls 25 mm thick, 0.914 m deep, standing on load cells that weigh the soil. One wall, the “glass front”, has a plate of glass 25 mm thick and 0.457 m (18 in) high. The report does not say which wall is the glass front or where on the 0.914 m height of the bin the glass sits.</td>
+<td><span class="vk vk-test">reported</span></td>
+<td><a href="../img/1968/p0104.png" class="nw">Fig. 2-44, p.&nbsp;2-79 (PDF 104)</a>; <a href="../img/1968/p0081.png" class="nw">Sec. 2.6.1, p.&nbsp;2-56 (PDF 81)</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="tool" class="level3">
+<h3 class="anchored" data-anchor-id="tool">Tool</h3>
+<div class="table-wrap" style="--table-min: 45ch; --table-min-phone: 77ch">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 29%">
+<col style="width: 29%">
+<col style="width: 10%">
+<col style="width: 29%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Input</th>
+<th>Entry</th>
+<th>Mark</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Tool</td>
+<td>A cylinder 101.6 mm (4 in) in diameter, pushed down into the bed by a hydraulic ram (the report’s “hydraulic cylinder”).</td>
+<td><span class="vk vk-test">reported</span></td>
+<td><a href="../img/1968/p0102.png" class="nw">Fig. 2-42, p.&nbsp;2-77 (PDF 102)</a>; <a href="../img/1968/p0104.png" class="nw">Fig. 2-44, p.&nbsp;2-79 (PDF 104)</a>; <a href="../img/1968/p0081.png" class="nw">Sec. 2.6.1, p.&nbsp;2-56 (PDF 81)</a></td>
+</tr>
+<tr class="even">
+<td>Position of the cylinder across the bin</td>
+<td>In the report’s standard setup, the axis of a 101.6 mm cylinder is 229 mm (9 in, or 4.5 cylinder radii) from the nearest wall, so the cylinder sits midway across the 0.457 m width of the bin. The position along the length of the bin is not printed (see Left to the user).</td>
+<td><span class="vk vk-test">reported</span></td>
+<td><a href="../img/1968/p0084.png" class="nw">p.&nbsp;2-59 (PDF 84)</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="motion" class="level3">
+<h3 class="anchored" data-anchor-id="motion">Motion</h3>
+<div class="table-wrap" style="--table-min: 46ch; --table-min-phone: 73ch">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 33%">
+<col style="width: 12%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Input</th>
+<th>Entry</th>
+<th>Mark</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Penetration rate</td>
+<td>Constant, 0.423 mm/s (printed 1 in/min).</td>
+<td><span class="vk vk-test">reported</span></td>
+<td><a href="../img/1968/p0102.png" class="nw">Fig. 2-42, p.&nbsp;2-77 (PDF 102)</a>; <a href="../img/1968/p0082.png" class="nw">p.&nbsp;2-57 (PDF 82)</a>; <a href="../img/1968/p0084.png" class="nw">p.&nbsp;2-59 (PDF 84)</a></td>
+</tr>
+<tr class="even">
+<td>Stroke</td>
+<td>The report’s procedure pushes the cylinder 203 mm (8 in) into the bed, or until the hydraulic supply reaches its capacity. The report does not print how far the cylinder went in LPT 24.</td>
+<td><span class="vk vk-test">reported</span></td>
+<td><a href="../img/1968/p0084.png" class="nw">p.&nbsp;2-59 (PDF 84)</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="environment" class="level3">
+<h3 class="anchored" data-anchor-id="environment">Environment</h3>
+<div class="table-wrap" style="--table-min: 50ch; --table-min-phone: 77ch">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 26%">
+<col style="width: 31%">
+<col style="width: 11%">
+<col style="width: 31%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Input</th>
+<th>Entry</th>
+<th>Mark</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Acceleration of gravity</td>
+<td>9.81456 m/s², the exact conversion of the report’s 32.2 ft/s². LPT 24 was run in a laboratory on Earth. This data set converts unit weights to bulk densities with standard gravity, 9.80665 m/s²; a simulation of LPT 24 uses the report’s 9.81456 m/s². For a fixed bed mass, the report’s gravity gives a bed weight 0.081 percent higher than standard gravity does.</td>
+<td><span class="vk vk-test">reported</span></td>
+<td><a href="../img/1968/p0027.png" class="nw">the report’s glossary, p.&nbsp;2-2 (PDF 27)</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="measured-quantities" class="level3">
+<h3 class="anchored" data-anchor-id="measured-quantities">Measured quantities</h3>
+<div class="table-wrap" style="--table-min: 49ch; --table-min-phone: 77ch">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 26%">
+<col style="width: 30%">
+<col style="width: 11%">
+<col style="width: 30%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Input</th>
+<th>Entry</th>
+<th>Mark</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Load and penetration</td>
+<td>The load on the cylinder was measured by the report’s “test load cell” (not the load cells under the bin that weigh the soil). The penetration was measured by a resistance wire (the report’s “stroke wire”). An x-y plotter drew the load against the penetration.</td>
+<td><span class="vk vk-test">reported</span></td>
+<td><a href="../img/1968/p0081.png" class="nw">Sec. 2.6.1, p.&nbsp;2-56 (PDF 81)</a></td>
+</tr>
+<tr class="even">
+<td>Range of the points read</td>
+<td>The points read off the curve run from 1.3 mm to 74.0 mm of penetration. At 74.0 mm the curve meets the frame of the plot.</td>
+<td><span class="vk vk-test">reported</span></td>
+<td><a href="../img/1968/p0102.png" class="nw">Fig. 2-42, p.&nbsp;2-77 (PDF 102)</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="left-to-the-user-8-inputs" class="level3">
+<h3 class="anchored" data-anchor-id="left-to-the-user-8-inputs">Left to the user (8 inputs)</h3>
+<p>The report does not give the following 8 inputs. Each row says what the report does say about the input.</p>
+<div class="table-wrap" style="--table-min: 42ch; --table-min-phone: 66ch">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Input</th>
+<th>What the report says</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Fill depth (depth of soil in the bin)</td>
+<td>Not printed. The procedure weighs the soil at six volume marks up to the full box and takes the average unit weight of the bed from the full box, which, in the reading of this data set, suggests a bed filled to the top, 0.914 m deep. The report gives the volume of the full box as 0.390 m³ (13.78 cubic feet), whereas the printed dimensions of the box give 0.382 m³ (13.5 cubic feet).</td>
+<td><a href="../img/1968/p0082.png" class="nw">Sec. 2.6.2, p.&nbsp;2-57 (PDF 82)</a></td>
+</tr>
+<tr class="even">
+<td>Placement and compaction of the bed</td>
+<td>Not printed for LPT 24. The report says that the dense beds of its load-penetration tests were generally made with a vibratory plate compactor, three passes per layer, layers about 76 mm (3 in) thick, giving relative densities of 0.85 to 0.95.</td>
+<td><a href="../img/1968/p0138.png" class="nw">p.&nbsp;2-113 (PDF 138)</a></td>
+</tr>
+<tr class="odd">
+<td>Start depth and zero of penetration</td>
+<td>This data set assumes that the cylinder starts at the soil surface (start depth 0), but the report does not establish where the cylinder first touched the soil. The plotted load leaves zero at 1.3 mm of penetration; the report does not say whether the cylinder touched the surface at 1.3 mm or at 0 mm.</td>
+<td><a href="../img/1968/p0102.png" class="nw">Fig. 2-42, p.&nbsp;2-77 (PDF 102)</a></td>
+</tr>
+<tr class="even">
+<td>Relative density of this bed</td>
+<td>Not printed. Three estimates: (a) 0.90, on the mean curve of the report’s chart of unit weight against relative density for this soil, read at the unit weight of this bed; (b) 0.82, on one of the two 95 percent confidence limits of the same chart (the other limit gives no clear value); (c) about 0.96, the report’s average relative density for the tests of Fig. 2-44, which include LPT 24. The relative density of 0.80 in the soil table belongs to the nominal state of soil No.&nbsp;4, not to this bed. The card’s baseline for a simulation: 0.90, bracketed from 0.82 to 0.96. Step 5 of the <a href="../simulate/index.html#step-5">Simulate a test</a> page explains the three estimates.</td>
+<td><a href="../img/1968-vol2/p0008.png" class="nw">Vol. II, Fig. A-3, p.&nbsp;A-7 (PDF 8)</a>; <a href="../img/1968/p0104.png" class="nw">Fig. 2-44, p.&nbsp;2-79 (PDF 104)</a>; <a href="../img/1968/p0099.png" class="nw">p.&nbsp;2-74 (PDF 99)</a>; <a href="../img/1968/p0041.png" class="nw">Table 2-3, p.&nbsp;2-16 (PDF 41)</a></td>
+</tr>
+<tr class="odd">
+<td>Strength of the soil at the density of this bed</td>
+<td>Not given for this bed. The report plots friction angle against relative density.</td>
+<td><a href="../img/1968/p0071.png" class="nw">Fig. 2-23, p.&nbsp;2-46 (PDF 71)</a></td>
+</tr>
+<tr class="even">
+<td>Cohesion</td>
+<td>Not a measured input. The report found that a cohesion of about 0.7 kPa (0.1 psi) is needed to explain some “size effects” in its load-penetration tests on the scoria and pumice soils; a size effect is a change of bearing strength with cylinder diameter. The apparent cohesion from the report’s direct shear tests is about 50 times larger, and, put into Terzaghi’s bearing capacity equation, that apparent cohesion predicts more bearing strength than the load-penetration tests showed.</td>
+<td><a href="../img/1968/p0072.png" class="nw">p.&nbsp;2-47 (PDF 72)</a></td>
+</tr>
+<tr class="odd">
+<td>Shape and surface of the cylinder</td>
+<td>The end shape, length, material and surface finish of the cylinder, and the position of the cylinder along the length of the bin, are not printed.</td>
+<td>no source</td>
+</tr>
+<tr class="even">
+<td>Friction between the soil and the cylinder, and between the soil and the bin walls (plywood, glass)</td>
+<td>Not reported.</td>
+<td>no source</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
 </section>
 <section id="source-pages" class="level2">
 <h2 class="anchored" data-anchor-id="source-pages">Source pages</h2>
-<p>Fig. 2-42, <em>Load-Penetration Curves for Four-Inch Cylinder in RS Dense at Different Rates of Penetration</em>, AM-68-1 Vol. I, Fig. 2-42, printed 2-77, PDF 102; Fig. 2-44, <em>Load-Penetration Curves for Four-Inch Cylinder in RS Dense Soil in Bins of Various Sizes</em>, AM-68-1 Vol. I, Fig. 2-44, printed 2-79, PDF 104. The points were read from Fig. 2-42. Click a page to enlarge it.</p>
+<p>The report shows LPT 24 in two figures:</p>
+<ol type="1">
+<li>Fig. 2-42, “Load-Penetration Curves for Four-Inch Cylinder in RS Dense at Different Rates of Penetration”, Vol. I, printed page 2-77, PDF page 102. The data points of LPT 24 were read off Fig. 2-42.</li>
+<li>Fig. 2-44, “Load-Penetration Curves for Four-Inch Cylinder in RS Dense Soil in Bins of Various Sizes”, Vol. I, printed page 2-79, PDF page 104.</li>
+</ol>
+<p>The images below show both report pages. Clicking an image enlarges it.</p>
 <div class="quarto-layout-panel" data-layout-ncol="2">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
@@ -364,27 +650,95 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="related-tests" class="level2">
 <h2 class="anchored" data-anchor-id="related-tests">Related tests</h2>
-<p>Kept together whenever some tests tune a model and others check it:</p>
-<ol type="1">
-<li>This test is printed twice, in Fig. 2-42 and Fig. 2-44: one test, one record.</li>
-</ol>
-<p>Printed in the same figures, and useful for comparison. They are other tests, on other beds, and may differ in rate, density or bin; they are not repeats of this test:</p>
-<ol type="1">
-<li>In Fig. 2-42 (Load-Penetration Curves for Four-Inch Cylinder in RS Dense at Different Rates of Penetration): <a href="../experiments/b68-lpt-022.html"><span class="term" title="load-penetration test: a tool is pushed into a soil bed and the load is recorded against depth" tabindex="0">LPT</span> 22</a>, <a href="../experiments/b68-lpt-023.html"><span class="term" title="load-penetration test: a tool is pushed into a soil bed and the load is recorded against depth" tabindex="0">LPT</span> 23</a>, <a href="../experiments/b68-lpt-025.html"><span class="term" title="load-penetration test: a tool is pushed into a soil bed and the load is recorded against depth" tabindex="0">LPT</span> 25</a>.</li>
-<li>In Fig. 2-44 (Load-Penetration Curves for Four-Inch Cylinder in RS Dense Soil in Bins of Various Sizes): <a href="../experiments/b68-lpt-064a.html"><span class="term" title="load-penetration test: a tool is pushed into a soil bed and the load is recorded against depth" tabindex="0">LPT</span> 64A</a>, <a href="../experiments/b68-lpt-069.html"><span class="term" title="load-penetration test: a tool is pushed into a soil bed and the load is recorded against depth" tabindex="0">LPT</span> 69</a>, <a href="../experiments/b68-lpt-073.html"><span class="term" title="load-penetration test: a tool is pushed into a soil bed and the load is recorded against depth" tabindex="0">LPT</span> 73</a>, <a href="../experiments/b68-lpt-074.html"><span class="term" title="load-penetration test: a tool is pushed into a soil bed and the load is recorded against depth" tabindex="0">LPT</span> 74</a>.</li>
-</ol>
+<p>When some tests are used to tune a model and others to check the model, no test may be counted in both groups. The notes below say which tests in the report are the same physical test as LPT 24 and which are not.</p>
+<p>Fig. 2-42 and Fig. 2-44 both show the same physical test 24. This data set holds LPT 24 as one record.</p>
+<p>The same two figures plot other tests. Each of those tests was run on its own soil bed, and none of them is test 24 printed again.</p>
+<div class="table-wrap" style="--table-min: 19ch; --table-min-phone: 33ch">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 26%">
+<col style="width: 73%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Figure</th>
+<th>Other tests plotted in the figure</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Fig. 2-42</td>
+<td><a href="../experiments/b68-lpt-022.html"><span class="term" title="load-penetration test: a tool is pushed into a soil bed and the load is recorded against depth" tabindex="0">LPT</span> 22</a>, <a href="../experiments/b68-lpt-023.html"><span class="term" title="load-penetration test: a tool is pushed into a soil bed and the load is recorded against depth" tabindex="0">LPT</span> 23</a>, <a href="../experiments/b68-lpt-025.html"><span class="term" title="load-penetration test: a tool is pushed into a soil bed and the load is recorded against depth" tabindex="0">LPT</span> 25</a></td>
+</tr>
+<tr class="even">
+<td>Fig. 2-44</td>
+<td><a href="../experiments/b68-lpt-064a.html"><span class="term" title="load-penetration test: a tool is pushed into a soil bed and the load is recorded against depth" tabindex="0">LPT</span> 64A</a>, <a href="../experiments/b68-lpt-069.html"><span class="term" title="load-penetration test: a tool is pushed into a soil bed and the load is recorded against depth" tabindex="0">LPT</span> 69</a>, <a href="../experiments/b68-lpt-073.html"><span class="term" title="load-penetration test: a tool is pushed into a soil bed and the load is recorded against depth" tabindex="0">LPT</span> 73</a>, <a href="../experiments/b68-lpt-074.html"><span class="term" title="load-penetration test: a tool is pushed into a soil bed and the load is recorded against depth" tabindex="0">LPT</span> 74</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Most of these 7 tests differ from LPT 24 in penetration rate, bed density or bin size.</p>
+<p><a href="../experiments/b68-lpt-023.html"><span class="term" title="load-penetration test: a tool is pushed into a soil bed and the load is recorded against depth" tabindex="0">LPT</span> 23</a> is the nearest the report comes to a repeat of LPT 24. The table below compares the two tests.</p>
+<div class="table-wrap" style="--table-min: 36ch; --table-min-phone: 66ch">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 28%">
+<col style="width: 35%">
+<col style="width: 35%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Condition</th>
+<th>LPT 24</th>
+<th>LPT 23</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Soil state, as printed</td>
+<td>RS Dense</td>
+<td>RS Dense</td>
+</tr>
+<tr class="even">
+<td>Tool</td>
+<td>cylinder 101.6 mm (4 in) in diameter</td>
+<td>cylinder 101.6 mm (4 in) in diameter</td>
+</tr>
+<tr class="odd">
+<td>Penetration rate</td>
+<td>0.423 mm/s (1 in/min)</td>
+<td>0.423 mm/s (1 in/min)</td>
+</tr>
+<tr class="even">
+<td>Soil bin, in plan</td>
+<td>0.457 m by 0.914 m (18 by 36 in), given in Fig. 2-44</td>
+<td>not given in the report; LPT 23 is not plotted in Fig. 2-44</td>
+</tr>
+<tr class="odd">
+<td>Unit weight of the bed</td>
+<td>8,090 N/m³ (51.5 pcf)</td>
+<td>7,949 N/m³ (50.6 pcf)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The difference between the curve of LPT 23 and the curve of LPT 24 shows how much two tests run in the same printed soil state, with the same tool and at the same penetration rate, can differ.</p>
 </section>
 <section id="how-to-cite" class="level2">
 <h2 class="anchored" data-anchor-id="how-to-cite">How to cite</h2>
-<p>Cite the release of this collection used, the record id <code>b68-lpt-024</code>, and the source: the points come from AM-68-1 Vol. I, Fig. 2-42, printed 2-77, PDF 102; the same test is also printed in AM-68-1 Vol. I, Fig. 2-44, printed 2-79, PDF 104.</p>
-<p><small>The full review record of these points (both readings, the decisions, the checks) is on the <a href="../review/b68-lpt-024.html">provenance page</a>.</small></p>
+<p>A citation of LPT 24 names three things:</p>
+<ol type="1">
+<li>the version of the data set (<a href="../about/index.html#how-to-cite">How to cite</a> on the About page gives the reference);</li>
+<li>the record id, <code>b68-lpt-024</code>;</li>
+<li>the source in the report: AM-68-1 Vol. I, Fig. 2-42, curve C, printed page 2-77, PDF page 102.</li>
+</ol>
 <!-- Generated view. Inputs: `data/experiments/index.csv`, `data/materials/materials.csv`, `corpus/1968/figures.csv`, `corpus/1968/pages/`, `data/experiments/<id>/observations.csv`. Regenerate with `python tools/build_site.py`; do not edit this file, fix the inputs. -->
 
 
 </section>
 
 <a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
-<div class="build-footer container">Release 1.0.0 of Terramechanics Reference Data (maintainers' revision <code>fce68a8</code>), rendered 2026-11-27. Every value traces to a source page, and each test page says how much of it a person has checked.</div>
+<div class="build-footer container">Terramechanics Reference Data, dataset version 1.0.1. Website text revised 2026-11-28. Every value on this website traces to a page of its source report, and the web page of each test says how many of the test's points a person has checked. (maintainers' revision <code>3402a64</code>)</div>
 
 <script>
 // Wide tables (2026-11-21, Dan: the sideways scrollbar sat below the last row of a long table, off the screen). A table

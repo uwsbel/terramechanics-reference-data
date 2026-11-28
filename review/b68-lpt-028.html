@@ -160,7 +160,7 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>Provenance and review record of <a href="../experiments/b68-lpt-028.html">b68-lpt-028</a>. Written for the maintainers and the student auditors; the record page itself carries only what a user of the data needs.</p>
+<p>Provenance and review record of <a href="../experiments/b68-lpt-028.html">b68-lpt-028</a>. Written for the maintainers and the human reviewers; the record page itself carries only what a user of the data needs. A batch is a group of figures, tables or pages read together, named by its folder under <code>qa/</code> and <code>extractions/</code> in the repository; the column names are those of the experiment index, <code>data/experiments/index.csv</code>, described on the <a href="../methods/data-organization.html">Data organization</a> page.</p>
 <section id="status" class="level2">
 <h2 class="anchored" data-anchor-id="status">Status</h2>
 <div class="table-wrap" style="--table-min: 36ch; --table-min-phone: 44ch">
@@ -178,7 +178,7 @@ ul.task-list li input[type="checkbox"] {
 <tbody>
 <tr class="odd">
 <td>setup completeness</td>
-<td>incomplete: see the reproduce block on the record page</td>
+<td>incomplete: see the setup table (Reproduce this test) on the record’s web page</td>
 </tr>
 <tr class="even">
 <td>observations</td>
@@ -194,7 +194,7 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 <tr class="odd">
 <td>benchmark eligibility</td>
-<td>not yet assigned (no benchmark protocol declared)</td>
+<td>not assigned: the data set does not label records for calibration or validation (decision D-028 on the <a href="../decisions.html">Decisions</a> page); a study that uses the records makes that choice</td>
 </tr>
 </tbody>
 </table>
@@ -202,11 +202,11 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="printed-values-not-converted" class="level2">
 <h2 class="anchored" data-anchor-id="printed-values-not-converted">Printed values (not converted)</h2>
-<div class="table-wrap" style="--table-min: 24ch; --table-min-phone: 38ch">
+<div class="table-wrap" style="--table-min: 24ch; --table-min-phone: 44ch">
 <table class="caption-top table">
 <colgroup>
-<col style="width: 55%">
-<col style="width: 44%">
+<col style="width: 50%">
+<col style="width: 50%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -236,7 +236,7 @@ ul.task-list li input[type="checkbox"] {
 <td>4 inch cylinder</td>
 </tr>
 <tr class="even">
-<td>bin, inches</td>
+<td>bin, inches unless the value says ft</td>
 <td><em>not reported</em></td>
 </tr>
 <tr class="odd">
@@ -245,7 +245,7 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 <tr class="even">
 <td>start depth, inches</td>
-<td>0</td>
+<td>0, not printed: the index writes 0 as this data set’s assumption that the tool starts at the soil surface; the report does not establish where the tool first touched the soil</td>
 </tr>
 </tbody>
 </table>
@@ -253,6 +253,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="reconciliation-record-of-the-index-row" class="level2">
 <h2 class="anchored" data-anchor-id="reconciliation-record-of-the-index-row">Reconciliation record of the index row</h2>
+<p>Cell statuses: <code>agreed</code>, the two AI readings gave the same value; <code>normalized</code>, the same value once the spelling of units and tools is made uniform (the uniform form is kept); <code>rule</code>, settled by a written pattern rule of the tool that builds the index (<code>tools/build_experiments.py</code>).</p>
 <div class="table-wrap" style="--table-min: 41ch; --table-min-phone: 57ch">
 <table class="caption-top table">
 <colgroup>
@@ -351,19 +352,21 @@ ul.task-list li input[type="checkbox"] {
 </tbody>
 </table>
 </div>
-<p>Descriptive fields where the two readings differ in wording (the first is used on the record page):</p>
-<div class="table-wrap" style="--table-min: 40ch; --table-min-phone: 62ch">
+<p>Descriptive fields where the two readings differ in wording; the last column says which wording the index row (<code>data/experiments/index.csv</code>) keeps; where the record page shows one of these columns, it shows that wording:</p>
+<div class="table-wrap" style="--table-min: 51ch; --table-min-phone: 81ch">
 <table class="caption-top table">
 <colgroup>
-<col style="width: 31%">
-<col style="width: 31%">
-<col style="width: 37%">
+<col style="width: 24%">
+<col style="width: 24%">
+<col style="width: 28%">
+<col style="width: 22%">
 </colgroup>
 <thead>
 <tr class="header">
 <th>column</th>
 <th>Claude</th>
 <th>Codex</th>
+<th>kept in the index</th>
 </tr>
 </thead>
 <tbody>
@@ -371,16 +374,19 @@ ul.task-list li input[type="checkbox"] {
 <td>apparatus</td>
 <td>LPT fixture</td>
 <td>hydraulic LPT</td>
+<td>Claude’s</td>
 </tr>
 <tr class="even">
 <td>loading</td>
 <td>static penetration</td>
 <td>continuous penetration</td>
+<td>Claude’s</td>
 </tr>
 <tr class="odd">
 <td>test_label_printed</td>
 <td>LPT 28</td>
 <td>LPT No.&nbsp;28</td>
+<td>Codex’s</td>
 </tr>
 </tbody>
 </table>
@@ -392,15 +398,13 @@ ul.task-list li input[type="checkbox"] {
 <li>Claude: Curve A of F2-41</li>
 <li>Codex: Test-specific bin and numerical bed density missing.</li>
 </ul>
-<div class="generated-note">
-<p>Generated view. Inputs: <code>data/experiments/index.csv</code>, <code>data/experiments/index.json</code>, <code>qa/audits.csv</code>, <code>data/experiments/&lt;id&gt;/observations.csv</code>, <code>data/experiments/&lt;id&gt;/series.json</code>. Regenerate with <code>python tools/build_site.py</code>; do not edit this file, fix the inputs.</p>
-</div>
+<!-- Generated view. Inputs: `data/experiments/index.csv`, `data/experiments/index.json`, `qa/audits.csv`, `data/experiments/<id>/observations.csv`, `data/experiments/<id>/series.json`. Regenerate with `python tools/build_site.py`; do not edit this file, fix the inputs. -->
 
 
 </section>
 
 <a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
-<div class="build-footer container">Release 1.0.0 of Terramechanics Reference Data (maintainers' revision <code>fce68a8</code>), rendered 2026-11-27. Every value traces to a source page, and each test page says how much of it a person has checked.</div>
+<div class="build-footer container">Terramechanics Reference Data, dataset version 1.0.1. Website text revised 2026-11-28. Every value on this website traces to a page of its source report, and the web page of each test says how many of the test's points a person has checked. (maintainers' revision <code>3402a64</code>)</div>
 
 <script>
 // Wide tables (2026-11-21, Dan: the sideways scrollbar sat below the last row of a long table, off the screen). A table
