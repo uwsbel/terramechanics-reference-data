@@ -301,8 +301,12 @@ def main():
                           "to the ink, then the first submission), " if piecewise else
                           "canonical reading chosen by the smaller calibration residual, ") +
                       "never averaged; status agreed where the two readings matched within the sum of their bounds, resolved where a "
-                      "page re-read settled a disagreement (qa/<batch>/decisions*.csv), one-sided-verified where only one "
-                      "reading holds the point and the other agent verified it on the page, one-sided where nobody has; "
+                      # the one-sided-verified wording agreed in the site text revision of 2026-11-28 (BRIEF-ROUND2,
+                      # "corroborated"): the other AI system checked some points against its own reading, not the scan;
+                      # written to series.json at the next data version (v1.1.0), not regenerated into v1.0.0's files
+                      "page re-read settled a disagreement (qa/<batch>/decisions*.csv), one-sided-verified where one AI "
+                      "reading supplied the point and the other AI system corroborated the point using the scan or its own "
+                      "reading, one-sided where the other AI system has not corroborated it; "
                       "`source` names the reading each point comes from and whose numbering `sequence` is",
             "panels": {p: panel_entry(p) for p in panels},
             "calibrations": cal,
@@ -315,12 +319,20 @@ def main():
                               "a rule, a re-read or one reading); the earlier status is in the note; any other outcome is noted "
                               "and leaves the status as the readings left it; a verdict on a reading a decision has since "
                               "replaced is kept as history (superseded) and not applied"},
-            "bounds": ("x_read_bound and y_read_bound are reading bounds in printed units: the largest change of value over the "
-                       "point's pixel interval on the piecewise map, plus the location error of the two lines around it (D-025; the "
+            # Until 2026-11-28 the piecewise sentence read "the largest change of value over the point's pixel interval on the
+            # piecewise map, plus the location error of the two lines around it": inexact (Codex's fact check of the site
+            # text), since tools/calibrate_axes.py varies the point and the two lines together and adds nothing afterwards.
+            # A value read off a curve was never printed, so the unit is "the units of the plot", not "printed units".
+            # Written to series.json at the next data version (v1.1.0); v1.0.0's files are not regenerated.
+            # From 2026-11-28 (Codex's phase-2 fact check) the sentence names the finite set of evaluations made by
+            # tools/calibrate_axes.py (interval_ends): "anywhere in its pixel interval" had suggested a continuous search.
+            "bounds": ("x_read_bound and y_read_bound are reading bounds in the units of the plot: the largest change of the "
+                       "value over the center and the four corners of the point's pixel box, each evaluated on the piecewise "
+                       "map with both bracketing lines shifted to the ends of their location-error intervals (D-025; the "
                        "global calibration residual is not added, see qa/<batch>/calibration-sensitivity.md for the affine "
                        "difference)" if piecewise else
-                       "x_read_bound and y_read_bound are reading bounds in printed units (pixel bound times the local scale plus "
-                       "the calibration RMS residual)") + "; x_bound_si and y_bound_si are the same in SI. They are not standard deviations.",
+                       "x_read_bound and y_read_bound are reading bounds in the units of the plot (pixel bound times the local "
+                       "scale plus the calibration RMS residual)") + "; x_bound_si and y_bound_si are the same in SI. They are not standard deviations.",
             "pixel_frame": (f"pixel_u, pixel_v refer to the unrotated 300 dpi rendering of PDF page of {parts[0][0]} "
                             if not multi else
                             "pixel_u, pixel_v refer to the unrotated 300 dpi rendering of the PDF page of the panel's figure "

@@ -1,17 +1,17 @@
 ---
 title: "b68-mdrop-t5-3-ss: provenance"
 ---
-Provenance and review record of [b68-mdrop-t5-3-ss](../experiments/b68-mdrop-t5-3-ss.qmd). Written for the maintainers and the student auditors; the record page itself carries only what a user of the data needs.
+Provenance and review record of [b68-mdrop-t5-3-ss](../experiments/b68-mdrop-t5-3-ss.qmd). Written for the maintainers and the human reviewers; the record page itself carries only what a user of the data needs. A batch is a group of figures, tables or pages read together, named by its folder under `qa/` and `extractions/` in the repository; the column names are those of the experiment index, `data/experiments/index.csv`, described on the [Data organization](../methods/data-organization.qmd) page.
 
 ## Status
 
 | aspect | state |
 | --- | --- |
-| setup completeness | incomplete: see the reproduce block on the record page |
+| setup completeness | incomplete: see the setup table (Reproduce this test) on the record's web page |
 | observations | 2 runs transcribed from the printed table (`runs.csv`), agreed 2; batch review `qa/tables-s5-b1/review.md`, arithmetic check `qa/tables-s5-b1/arithmetic.md` |
 | index row reconciliation | [resolved]{.status .status-resolved}: agreed 15, merged 1, resolved 5 |
 | human audit | No human audit recorded |
-| benchmark eligibility | not yet assigned (no benchmark protocol declared) |
+| benchmark eligibility | not assigned: the data set does not label records for calibration or validation (decision D-028 on the [Decisions](../decisions.qmd) page); a study that uses the records makes that choice |
 
 ## Printed values (not converted)
 
@@ -22,11 +22,13 @@ Provenance and review record of [b68-mdrop-t5-3-ss](../experiments/b68-mdrop-t5-
 | unit weight, pcf | 96.0 |
 | Gp, g | *not reported* |
 | tool | scaled LM footpads, round (text 5-33), leg set No. 1 instrumented (diameter not printed in Section V) |
-| bin, inches | 18 by 12 ft (the soil bed; maximum below ground depth 5 ft; depth of soil adjusted to the test, text 5-22); depth of the SS loose beds not printed |
+| bin, inches unless the value says ft | 18 by 12 ft (the soil bed; maximum below ground depth 5 ft; depth of soil adjusted to the test, text 5-22); depth of the SS loose beds not printed |
 | rate | V_v -118.0 to -60.0 in/s; V_h 0 to 84.0 in/s |
 | start depth, inches | *not reported* |
 
 ## Reconciliation record of the index row
+
+Cell statuses: `agreed`, the two AI readings gave the same value; `merged`, the two readings' lists of the places in the report that show the record, joined; `resolved`, settled by a recorded resolution, whose note is in the column resolution note of the table below.
 
 | column | status | resolution note |
 | --- | --- | --- |
@@ -52,20 +54,18 @@ Provenance and review record of [b68-mdrop-t5-3-ss](../experiments/b68-mdrop-t5-
 | test_type | [agreed]{.status .status-agreed} |  |
 | unit_weight_printed_pcf | [agreed]{.status .status-agreed} |  |
 
-Descriptive fields where the two readings differ in wording (the first is used on the record page):
+Descriptive fields where the two readings differ in wording; the last column says which wording the index row (`data/experiments/index.csv`) keeps; where the record page shows one of these columns, it shows that wording:
 
-| column | Claude | Codex |
-| --- | --- | --- |
-| apparatus | modified Langley-Grumman 1/6-scale dynamic model of LM (Figs. 5-1 to 5-3; honeycomb shock struts, 37 sensors) launched by the six-degree-of-freedom drop test rig (Figs. 5-12, 5-13) of the Bendix spacecraft model dynamic drop test laboratory | Modified Langley-Grumman 1/6-scale dynamic LM model; six-degree-of-freedom drop test rig |
-| loading | free-body landing after release from the drop rig on a level landing surface (zero slope); zero angular rates, zero pitch and roll, 45-degree yaw (2-2 landings) (text 5-44); total model weight 68.4 Lbs. (text 5-22); two nominal conditions: pure vertical drop at nominal V_v ten (printed teen) feet per second, or nominal V_v five and V_h seven feet per second (text 5-44); Table 5-T2: V_V, V_H 10, 0 or 5, 7 (no unit printed), ground slope 0, yaw 45; SS beds: NASA Test 8 vertical, Test 7 vertical plus horizontal | Free-body drop (vertical or combined vertical and horizontal), total model weight 68.4 Lbs., zero pitch and roll and zero angular rates at release, 45-degree yaw (2-2 landing), zero surface slope |
-| measured_channels | per drop (table): V_v and V_h (In./Sec.) calculated from tau; tau (Sec.), release to touchdown, measured from the x accelerometer record; bed D_r, gamma (Lb./Ft.^3), phi (Deg.); Section V prints no loads, penetration or accelerations for Tests 7 and 8 | Per drop: vertical and horizontal touchdown velocities, release-to-touchdown time, soil designation, relative density, unit weight, and internal angle of friction. Section V prints no load, penetration, or acceleration histories for NASA 7 or 8. |
+| column | Claude | Codex | kept in the index |
+| --- | --- | --- | --- |
+| apparatus | modified Langley-Grumman 1/6-scale dynamic model of LM (Figs. 5-1 to 5-3; honeycomb shock struts, 37 sensors) launched by the six-degree-of-freedom drop test rig (Figs. 5-12, 5-13) of the Bendix spacecraft model dynamic drop test laboratory | Modified Langley-Grumman 1/6-scale dynamic LM model; six-degree-of-freedom drop test rig | neither: an edited wording |
+| loading | free-body landing after release from the drop rig on a level landing surface (zero slope); zero angular rates, zero pitch and roll, 45-degree yaw (2-2 landings) (text 5-44); total model weight 68.4 Lbs. (text 5-22); two nominal conditions: pure vertical drop at nominal V_v ten (printed teen) feet per second, or nominal V_v five and V_h seven feet per second (text 5-44); Table 5-T2: V_V, V_H 10, 0 or 5, 7 (no unit printed), ground slope 0, yaw 45; SS beds: NASA Test 8 vertical, Test 7 vertical plus horizontal | Free-body drop (vertical or combined vertical and horizontal), total model weight 68.4 Lbs., zero pitch and roll and zero angular rates at release, 45-degree yaw (2-2 landing), zero surface slope | neither: an edited wording |
+| measured_channels | per drop (table): V_v and V_h (In./Sec.) calculated from tau; tau (Sec.), release to touchdown, measured from the x accelerometer record; bed D_r, gamma (Lb./Ft.^3), phi (Deg.); Section V prints no loads, penetration or accelerations for Tests 7 and 8 | Per drop: vertical and horizontal touchdown velocities, release-to-touchdown time, soil designation, relative density, unit weight, and internal angle of friction. Section V prints no load, penetration, or acceleration histories for NASA 7 or 8. | neither: an edited wording |
 
 ## Notes from the two readings
 
 - Claude: 2 drops: NASA Tests 7 and 8 = Bendix drops 20 and 21 (Table 5-T2: NASA Drop No. 7 and 8), SS Loose. soil_no 7 matched by family and state (Table 2-3 SS Loose); T5-3 gamma 96.0 and phi 30 differ from Table 2-3 soil 7 (94.7 pcf, 29 deg). Table 5-T2 prints the same D_r, gamma, phi and nominal V_V, V_H 5, 7 and 10, 0; the repeated SS Loose drops 18 (Bad recording) and 19 (Bad release) print 95.2 pcf. Text 5-44: after each drop the soil was completely removed before a new bed was prepared; no reuse stated. setup_incomplete: footpad diameter and mass not printed in Section V; depth of the loose beds not printed; test gravity not stated (Table 5-T1 scale factors imply 1 g model drops); formula and g used to calculate V_v, V_h from tau not printed
 - Codex: Two drops, NASA 7-8, Bendix 20-21. Table 5-T2 gives nominal ft/s. Table 2-3 soil No. 7 is a family-and-state match. Fill depth and numerical test gravity are unspecified. Fresh bed per drop.
 
-::: {.generated-note}
-Generated view. Inputs: `data/experiments/index.csv`, `data/experiments/index.json`, `qa/audits.csv`, `data/experiments/<id>/observations.csv`, `data/experiments/<id>/series.json`. Regenerate with `python tools/build_site.py`; do not edit this file, fix the inputs.
-:::
+<!-- Generated view. Inputs: `data/experiments/index.csv`, `data/experiments/index.json`, `qa/audits.csv`, `data/experiments/<id>/observations.csv`, `data/experiments/<id>/series.json`. Regenerate with `python tools/build_site.py`; do not edit this file, fix the inputs. -->
 

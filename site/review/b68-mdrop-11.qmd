@@ -1,31 +1,27 @@
 ---
 title: "b68-mdrop-11: provenance"
 ---
-Provenance and review record of [b68-mdrop-11](../experiments/b68-mdrop-11.qmd). Written for the maintainers and the student auditors; the record page itself carries only what a user of the data needs.
+Provenance and review record of [b68-mdrop-11](../experiments/b68-mdrop-11.qmd). Written for the maintainers and the human reviewers; the record page itself carries only what a user of the data needs. A batch is a group of figures, tables or pages read together, named by its folder under `qa/` and `extractions/` in the repository; the column names are those of the experiment index, `data/experiments/index.csv`, described on the [Data organization](../methods/data-organization.qmd) page.
 
 ## Status
 
 | aspect | state |
 | --- | --- |
-| setup completeness | incomplete: see the reproduce block on the record page |
+| setup completeness | incomplete: see the setup table (Reproduce this test) on the record's web page |
 | observations | 170 points recovered, agreed 156, one-sided 5, one-sided-verified 6, pending-review 1, resolved 2 |
 | index row reconciliation | [resolved]{.status .status-resolved}: agreed 14, merged 1, normalized 1, resolved 2 |
 | human audit | No human audit recorded |
-| benchmark eligibility | not yet assigned (no benchmark protocol declared) |
+| benchmark eligibility | not assigned: the data set does not label records for calibration or validation (decision D-028 on the [Decisions](../decisions.qmd) page); a study that uses the records makes that choice |
+
+## Review of the data points
+
+Counted in rows of `observations.csv` (170 rows); the [Glossary](../glossary/index.qmd#status-words) defines each status. The two AI readings agree within their reading bounds on 156 of the 170 rows (a reading bound is a plus-or-minus half-width: how precisely a point could be read off the printed figure, not the scatter of the test). Of the other 14 rows: in 2 rows, the two AI readings disagreed, and a further examination of the scanned page settled the disagreement; in 6 rows, only one AI reading holds the point, and a check found the point right (usually, a new session of the AI system whose reading had omitted the point checked it on the scan); in 5 rows, only one AI reading holds the point, and no check has found the point right; in 1 row, the two AI readings disagree, and the disagreement is not settled yet. No person has yet checked any of the 170 rows against the scanned page.
 
 ## Recovered observations
 
-170 points (40 from F5-31; 130 from F5-32) read by two readings made separately and reconciled (batch `curves-s5-b1`, rules `docs/CURVE-READING.md (2026-10-08)`). Values are SI; the printed-unit values and the pixel coordinates on the page image are kept beside them so every point can be checked against the scan. x_read_bound and y_read_bound are reading bounds in printed units: the largest change of value over the point's pixel interval on the piecewise map, plus the location error of the two lines around it (D-025; the global calibration residual is not added, see qa/<batch>/calibration-sensitivity.md for the affine difference); x_bound_si and y_bound_si are the same in SI. They are not standard deviations.
+170 points (40 from F5-31; 130 from F5-32) read by two independent AI readings and reconciled (batch `curves-s5-b1`, rules `docs/CURVE-READING.md (2026-10-08)`). Values are SI; the values in the units of the plot and the pixel coordinates on the page image are kept beside them, so every point can be checked against the scan. Reading bounds are plus-or-minus half-widths: `x_read_bound` and `y_read_bound` in the units of the plot, `x_bound_si` and `y_bound_si` in SI. Each is the largest change of the value on the piecewise map between the verified grid lines, evaluated at the center and the four corners of the point's pixel box with both bracketing grid lines shifted to the ends of their location-error intervals (decision D-025, as amended by D-026 on the [Decisions](../decisions.qmd) page; the global calibration residual is not added). They are not standard deviations.
 
-Both readings drawn on the page image (filled circles: Claude's reading; hollow squares: Codex's; bars: pixel bounds; the canonical reading of each panel is named in the batch review). Click to enlarge.
-
-![Overlay F5-31-p1](../img/overlays/F5-31-p1.png){.lightbox}
-
-![Overlay F5-32-p1](../img/overlays/F5-32-p1.png){.lightbox}
-
-![Overlay F5-32-p2](../img/overlays/F5-32-p2.png){.lightbox}
-
-![Overlay F5-32-p3](../img/overlays/F5-32-p3.png){.lightbox}
+Both AI readings drawn on the page image: [Fig. 5-31](../figures/index.qmd#check-f5-31); [Fig. 5-32](../figures/index.qmd#check-f5-32), on the Figures page (the canonical reading of each panel is named in the batch review).
 
 | panel | quantity (x) | quantity (y) | points |
 | --- | --- | --- | --- |
@@ -77,11 +73,13 @@ Files: [observations.csv](../files/data/experiments/b68-mdrop-11/observations.cs
 | unit weight, pcf | 46.9 |
 | Gp, g | *not reported* |
 | tool | scaled LM footpads, leg set No. 1 instrumented (diameter not printed in Section V) |
-| bin, inches | 18 by 12 ft |
+| bin, inches unless the value says ft | 18 by 12 ft |
 | rate | Vv = -60.55 in./sec.; Vh = 83.75 in./sec. |
 | start depth, inches | *not reported* |
 
 ## Reconciliation record of the index row
+
+Cell statuses: `agreed`, the two AI readings gave the same value; `normalized`, the same value once the spelling of units and tools is made uniform (the uniform form is kept); `merged`, the two readings' lists of the places in the report that show the record, joined; `resolved`, settled by a recorded resolution, whose note is in the column resolution note of the table below.
 
 | column | status | resolution note |
 | --- | --- | --- |
@@ -104,20 +102,18 @@ Files: [observations.csv](../files/data/experiments/b68-mdrop-11/observations.cs
 | test_type | [agreed]{.status .status-agreed} |  |
 | unit_weight_printed_pcf | [agreed]{.status .status-agreed} |  |
 
-Descriptive fields where the two readings differ in wording (the first is used on the record page):
+Descriptive fields where the two readings differ in wording; the last column says which wording the index row (`data/experiments/index.csv`) keeps; where the record page shows one of these columns, it shows that wording:
 
-| column | Claude | Codex |
-| --- | --- | --- |
-| apparatus | modified 1/6-scale LM model; six-degree-of-freedom drop test rig | six-degree-of-freedom drop rig; modified 1/6-scale LM model |
-| loading | free drop; Total Model Weight 68.4 Lbs.; yaw 45 deg (2-2 landing), zero pitch and roll, zero angular rates; level surface (ground slope 0) | oblique free drop; 45-degree yaw (2-2 landing); 0 deg ground slope; zero initial pitch and roll and angular rates; 68.4 Lbs. total model weight |
-| measured_channels | absolute footpad velocity VAP vs time; footpad heading theta vs time; footpad penetration depth vs time; strut No. 1 axial load vs time; strut No. 2 axial load vs time; strut No. 3 axial load vs time; CG vertical acceleration vs time; CG vertical velocity vs time; CG vertical displacement vs time; CG horizontal velocity vs time; CG horizontal displacement vs time; vehicle pitch velocity vs time; vehicle pitch angle vs time | absolute footpad velocity vs time; footpad heading relative to vertical vs time; footpad penetration depth vs time; strut No. 3 axial load (compression) vs time; strut No. 2 axial load (tension) vs time; strut No. 1 axial load (compression) vs time; CG vertical acceleration vs time; CG vertical velocity vs time; CG vertical displacement vs time; CG horizontal velocity vs time; CG horizontal displacement vs time; vehicle pitch velocity vs time; vehicle pitch angle vs time |
+| column | Claude | Codex | kept in the index |
+| --- | --- | --- | --- |
+| apparatus | modified 1/6-scale LM model; six-degree-of-freedom drop test rig | six-degree-of-freedom drop rig; modified 1/6-scale LM model | Claude's |
+| loading | free drop; Total Model Weight 68.4 Lbs.; yaw 45 deg (2-2 landing), zero pitch and roll, zero angular rates; level surface (ground slope 0) | oblique free drop; 45-degree yaw (2-2 landing); 0 deg ground slope; zero initial pitch and roll and angular rates; 68.4 Lbs. total model weight | Claude's |
+| measured_channels | absolute footpad velocity VAP vs time; footpad heading theta vs time; footpad penetration depth vs time; strut No. 1 axial load vs time; strut No. 2 axial load vs time; strut No. 3 axial load vs time; CG vertical acceleration vs time; CG vertical velocity vs time; CG vertical displacement vs time; CG horizontal velocity vs time; CG horizontal displacement vs time; vehicle pitch velocity vs time; vehicle pitch angle vs time | absolute footpad velocity vs time; footpad heading relative to vertical vs time; footpad penetration depth vs time; strut No. 3 axial load (compression) vs time; strut No. 2 axial load (tension) vs time; strut No. 1 axial load (compression) vs time; CG vertical acceleration vs time; CG vertical velocity vs time; CG vertical displacement vs time; CG horizontal velocity vs time; CG horizontal displacement vs time; vehicle pitch velocity vs time; vehicle pitch angle vs time | Claude's |
 
 ## Notes from the two readings
 
 - Claude: Bendix drop No. 11 (7-19-67, test type C) is NASA Test No. 2; the T5-2 remark prints NASA Drop No. 2. The F5-32 inset is a degraded scan: read Vv = -60.55 and Vh = 83.75 In. Sec. with the leading digits uncertain; T5-3 prints VV -60.5 and Vh 83.5 In./Sec., T5-2 prints 5 and 7 with no unit, text 5-44 nominal five and seven ft/s; F5-34 and F5-36 start near -60 and 84 in/s. Release to touchdown time .177 sec (T5-3). Dr 0 printed with 46.9 pcf and phi 41 (T5-2 and T5-3) whereas soil 1 RS Loose is Dr 0 at 41.4 pcf and phi 40 in Table 2-3; soil 1 mapped by state only. Loose bed depth not printed. NASA Test No. 3 (drop 12) duplicates this condition.
 - Codex: NASA Test No. 2. F5-32 reads -60.55 and 83.75 in./sec. T5-3 gives -60.5 and 83.5 In./Sec. T5-2 nominal Vv 5 and Vh 7 fps. Impact-path angle not tabulated. Loose-bed fill depth, model pad diameter and run Gp unreported. Earth gravity inferred.
 
-::: {.generated-note}
-Generated view. Inputs: `data/experiments/index.csv`, `data/experiments/index.json`, `qa/audits.csv`, `data/experiments/<id>/observations.csv`, `data/experiments/<id>/series.json`. Regenerate with `python tools/build_site.py`; do not edit this file, fix the inputs.
-:::
+<!-- Generated view. Inputs: `data/experiments/index.csv`, `data/experiments/index.json`, `qa/audits.csv`, `data/experiments/<id>/observations.csv`, `data/experiments/<id>/series.json`. Regenerate with `python tools/build_site.py`; do not edit this file, fix the inputs. -->
 

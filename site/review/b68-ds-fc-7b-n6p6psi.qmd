@@ -1,25 +1,27 @@
 ---
 title: "b68-ds-fc-7b-n6p6psi: provenance"
 ---
-Provenance and review record of [b68-ds-fc-7b-n6p6psi](../experiments/b68-ds-fc-7b-n6p6psi.qmd). Written for the maintainers and the student auditors; the record page itself carries only what a user of the data needs.
+Provenance and review record of [b68-ds-fc-7b-n6p6psi](../experiments/b68-ds-fc-7b-n6p6psi.qmd). Written for the maintainers and the human reviewers; the record page itself carries only what a user of the data needs. A batch is a group of figures, tables or pages read together, named by its folder under `qa/` and `extractions/` in the repository; the column names are those of the experiment index, `data/experiments/index.csv`, described on the [Data organization](../methods/data-organization.qmd) page.
 
 ## Status
 
 | aspect | state |
 | --- | --- |
-| setup completeness | incomplete: see the reproduce block on the record page |
+| setup completeness | incomplete: see the setup table (Reproduce this test) on the record's web page |
 | observations | 16 points recovered, agreed 10, audited 5, confirmed 1 |
 | index row reconciliation | [resolved]{.status .status-resolved}: agreed 17, rule 1 |
-| human audit | 6 points sampled by the student reviewers, 6 confirmed by two of them (status audited or confirmed); see the audits table on the Review page |
-| benchmark eligibility | not yet assigned (no benchmark protocol declared) |
+| human audit | 6 points sampled by the human reviewers, 6 confirmed by two of them (status audited or confirmed); each answer is a row of `qa/audits.csv` whose column `object` begins with `FC-7B/1/n6p6psi/` (figure, panel and series of this record's points; the [Review](index.qmd) page explains the file) |
+| benchmark eligibility | not assigned: the data set does not label records for calibration or validation (decision D-028 on the [Decisions](../decisions.qmd) page); a study that uses the records makes that choice |
+
+## Review of the data points
+
+Counted in rows of `observations.csv` (16 rows); the [Glossary](../glossary/index.qmd#status-words) defines each status. The two AI readings agree within their reading bounds on 15 of the 16 rows (a reading bound is a plus-or-minus half-width: how precisely a point could be read off the printed figure, not the scatter of the test). In the other row, the two AI readings disagreed, and a further examination of the scanned page settled the disagreement. Human reviewers have checked 6 of the 16 rows against the scanned page. Two reviewers confirmed all 6, which then took the status `audited` (5 rows on which the two AI readings had agreed) or `confirmed` (1 row that the AI readings had not simply agreed on).
 
 ## Recovered observations
 
-16 points (from FC-7B) read by two readings made separately and reconciled (batch `curves-appc-b4`, rules `docs/CURVE-READING.md (2026-10-08)`). Values are SI; the printed-unit values and the pixel coordinates on the page image are kept beside them so every point can be checked against the scan. x_read_bound and y_read_bound are reading bounds in printed units: the largest change of value over the point's pixel interval on the piecewise map, plus the location error of the two lines around it (D-025; the global calibration residual is not added, see qa/<batch>/calibration-sensitivity.md for the affine difference); x_bound_si and y_bound_si are the same in SI. They are not standard deviations.
+16 points (from FC-7B) read by two independent AI readings and reconciled (batch `curves-appc-b4`, rules `docs/CURVE-READING.md (2026-10-08)`). Values are SI; the values in the units of the plot and the pixel coordinates on the page image are kept beside them, so every point can be checked against the scan. Reading bounds are plus-or-minus half-widths: `x_read_bound` and `y_read_bound` in the units of the plot, `x_bound_si` and `y_bound_si` in SI. Each is the largest change of the value on the piecewise map between the verified grid lines, evaluated at the center and the four corners of the point's pixel box with both bracketing grid lines shifted to the ends of their location-error intervals (decision D-025, as amended by D-026 on the [Decisions](../decisions.qmd) page; the global calibration residual is not added). They are not standard deviations.
 
-Both readings drawn on the page image (filled circles: Claude's reading; hollow squares: Codex's; bars: pixel bounds; the canonical reading of each panel is named in the batch review). Click to enlarge.
-
-![Overlay FC-7B-p1](../img/overlays/FC-7B-p1.png){.lightbox}
+Both AI readings drawn on the page image: [Fig. C-7B](../figures/index.qmd#check-fc-7b), on the Figures page (the canonical reading of each panel is named in the batch review).
 
 | panel | quantity (x) | quantity (y) | points |
 | --- | --- | --- | --- |
@@ -45,11 +47,13 @@ Files: [observations.csv](../files/data/experiments/b68-ds-fc-7b-n6p6psi/observa
 | unit weight, pcf | 89 |
 | Gp, g | *not reported* |
 | tool | *not reported* |
-| bin, inches | *not reported* |
+| bin, inches unless the value says ft | *not reported* |
 | rate | *not reported* |
 | start depth, inches | *not reported* |
 
 ## Reconciliation record of the index row
+
+Cell statuses: `agreed`, the two AI readings gave the same value; `rule`, settled by a written pattern rule of the tool that builds the index (`tools/build_experiments.py`).
 
 | column | status | resolution note |
 | --- | --- | --- |
@@ -72,21 +76,19 @@ Files: [observations.csv](../files/data/experiments/b68-ds-fc-7b-n6p6psi/observa
 | test_type | [agreed]{.status .status-agreed} |  |
 | unit_weight_printed_pcf | [agreed]{.status .status-agreed} |  |
 
-Descriptive fields where the two readings differ in wording (the first is used on the record page):
+Descriptive fields where the two readings differ in wording; the last column says which wording the index row (`data/experiments/index.csv`) keeps; where the record page shows one of these columns, it shows that wording:
 
-| column | Claude | Codex |
-| --- | --- | --- |
-| apparatus | direct shear (University of Notre Dame) | direct shear (Notre Dame) |
-| loading | normal load 6.6 psi | shear; normal stress 6.6 PSI |
-| measured_channels | horizontal load vs horizontal motion (markers only) | shear stress vs shear displacement |
-| test_label_printed | 6.6 PSI, 89 PCF | sigma 6.6 PSI, gamma 89 PCF |
+| column | Claude | Codex | kept in the index |
+| --- | --- | --- | --- |
+| apparatus | direct shear (University of Notre Dame) | direct shear (Notre Dame) | Claude's |
+| loading | normal load 6.6 psi | shear; normal stress 6.6 PSI | Claude's |
+| measured_channels | horizontal load vs horizontal motion (markers only) | shear stress vs shear displacement | Claude's |
+| test_label_printed | 6.6 PSI, 89 PCF | sigma 6.6 PSI, gamma 89 PCF | Codex's |
 
 ## Notes from the two readings
 
 - Claude: soil name and Dr printed only in the FC-7A legend (gamma 89); psi units; markers only, no fitted curves and no dilation panel; box geometry and shear rate not printed in App. C
 - Codex: Geometry and rate missing; Dr from C-7A; no dilation panel; state outside Table 2-3; ID decimal encoded with hyphen. AM-68-1 Vol. II, Fig. C-7B, printed C-22, PDF 136
 
-::: {.generated-note}
-Generated view. Inputs: `data/experiments/index.csv`, `data/experiments/index.json`, `qa/audits.csv`, `data/experiments/<id>/observations.csv`, `data/experiments/<id>/series.json`. Regenerate with `python tools/build_site.py`; do not edit this file, fix the inputs.
-:::
+<!-- Generated view. Inputs: `data/experiments/index.csv`, `data/experiments/index.json`, `qa/audits.csv`, `data/experiments/<id>/observations.csv`, `data/experiments/<id>/series.json`. Regenerate with `python tools/build_site.py`; do not edit this file, fix the inputs. -->
 

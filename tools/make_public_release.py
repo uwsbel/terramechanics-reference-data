@@ -13,7 +13,9 @@ a two-letter token such as BR is a variable (a bottom-right corner), never a rev
 replaced in them. A final scan fails the build if any reviewer's name, first name, last name, e-mail
 address or ORCID iD is left anywhere in the tree, with one exception (Dan, 2026-11-21): a reviewer who
 accepted co-authorship is named in the data set's author list, that is in CITATION.cff and in the BibTeX
-the site builds from it (CITATION_FILES), in those citation forms only. The audit records keep the codes.
+the site builds from it (CITATION_FILES), in those citation forms only. A second exception (Dan, 2026-11-28): a reviewer
+listed in docs/contributors.csv is named, by full name, in that list and on the landing page (CONTRIBUTOR_FILES), as the
+Zenodo record names the contributors (D-055). The audit records keep the codes.
 Three more rules since v1.0.0 (D-052, 2026-11-23):
 
 1. The decision log is the curated one: docs/decisions-public.csv says for every decision whether it is published as it is
@@ -45,6 +47,7 @@ import io
 import json
 import re
 import shutil
+import os
 import subprocess
 import sys
 import tarfile
@@ -95,6 +98,13 @@ TEXT = {".csv", ".md", ".json", ".qmd", ".txt", ".yml", ".yaml", ".html", ".tsv"
 # a code to a person. Only these files may carry such a name, and only in a citation form (see main: `cited`).
 CITATION_FILES = ("CITATION.cff", "site/downloads/index.qmd", "site/_site/downloads/index.html", "site/_site/search.json",
                   "site/.quarto/idx/downloads/index.qmd.json")   # the last: Quarto's index of the page, from a render
+# The contributors list (Dan, 2026-11-28: the landing page names the data set's contributors, as the Zenodo record does,
+# D-055). A reviewer listed in docs/contributors.csv keeps the full name, "Given Family", in these files only: the list
+# itself and the landing page with its search index. The list has names and roles, never a code, and is in family-name
+# order, so it does not tie a name to a code; any other form or file still fails the build, and a code within 80
+# characters of "contributor" or "curator" fails it too (tie_re).
+CONTRIBUTOR_FILES = ("docs/contributors.csv", "site/index.qmd", "site/_site/index.html", "site/_site/search.json",
+                     "site/.quarto/idx/index.qmd.json")
 
 
 def decode(data):
@@ -187,7 +197,7 @@ def curated_decisions(commit):
             sys.exit(f"docs/decisions-public.csv: {r['id']}: publish is '{c['publish']}', not as-is or edited")
         e = c["publish"] == "edited"
         fields = ("question", "options", "decision")
-        # an edited row gives every field: its public text, or "=" to keep the original (docs/DATA-ORGANIZATION.md), so a
+        # an edited row gives every field: its public text, or "=" to keep the original (docs/MAINTAINING.md), so a
         # field left empty by mistake can never bring back the private text (Codex's review, round 2); an edited row
         # that keeps everything, or an as-is row with text, is a mistake too
         if e and any(not c[k].strip() for k in fields):
@@ -239,12 +249,16 @@ def render(out, commit, version):
             manifest.update(f"{rel}:{hashlib.sha256(t.read_bytes()).hexdigest()}\n".encode("utf-8"))
             n += 1
     (site / "_footer.html").write_text(
-        f'<div class="build-footer container">Release {version} of Terramechanics Reference Data (maintainers\' '
-        f"revision <code>{commit[:7]}</code>), rendered {date.today().isoformat()}. Every value traces to a source page, and "
-        "each test page says how much of it a person has checked.</div>\n", encoding="utf-8")
+        f'<div class="build-footer container">Terramechanics Reference Data, dataset version {version}. Website text revised '
+        f"{date.today().isoformat()}. Every value on this website traces to a page of its source report, and the web page "
+        "of each test says how many of the test's points a person has checked. (maintainers' revision "
+        f"<code>{commit[:7]}</code>)</div>\n", encoding="utf-8")
     heads = [l[3:].strip() for l in (out / "CHANGELOG.md").read_text(encoding="utf-8").splitlines() if l.startswith("## ")]
     (site / "_changes.md").write_text("\n".join(f"- {h} (`CHANGELOG.md`)" for h in heads) + "\n", encoding="utf-8")
-    r = subprocess.run(["quarto", "render", str(site)], cwd=out, shell=True)
+    # QUARTO_PYTHON: the site's post-render step (site/_post_render.py) runs with this interpreter; without it Quarto
+    # looks for "python" on PATH, which on Windows can be the Microsoft Store stub (render failed, 2026-11-28)
+    r = subprocess.run(["quarto", "render", str(site)], cwd=out, shell=True,
+                       env={**os.environ, "QUARTO_PYTHON": sys.executable})
     if r.returncode:
         sys.exit(f"quarto render failed (exit {r.returncode})")
     copy_data_files(out, site)   # from the release tree, so a linked file carries the reviewer codes, not names
@@ -298,6 +312,9 @@ def main():
     cited = [(a, r) for a in read_cff(git("show", f"{commit}:CITATION.cff").decode("utf-8"))[1] for r in roster
              if f"{a.get('given-names', '')} {a.get('family-names', '')}" == r["name"]]
     bib_forms = [f"{a['family-names']}, {a['given-names']}" for a, _ in cited]
+    contrib = list(csv.DictReader(io.StringIO(git("show", f"{commit}:docs/contributors.csv").decode("utf-8-sig"))))
+    roster_names = {r["name"] for r in roster}
+    contrib_forms = [x["name"] for x in contrib if x["name"] in roster_names]   # a misspelled name matches nobody: safe
     cff_lines = [re.compile(rf'(-\s+)?{k}:\s*"?{re.escape(v)}"?') for a, r in cited for k, v in
                  [("family-names", a["family-names"]), ("given-names", a["given-names"])]
                  + ([("orcid", f"https://orcid.org/{r['orcid']}")] if r.get("orcid") else [])]
@@ -305,7 +322,7 @@ def main():
     # of the name, next to a CITATION.cff that names the authors, and so ties the code to a person (a draft of the 11-21
     # roadmap note did): a code within 80 characters of an authorship word fails the build too (a window, not the line: a
     # search index holds a whole page on one line).
-    codes, words = "|".join(code.values()), r"(?i:co-?author|authorship|author list|orcid)"
+    codes, words = "|".join(code.values()), r"(?i:co-?author|authorship|author list|orcid|contributor|curator)"
     tie_re = re.compile(rf"\b({codes})\b.{{0,80}}{words}|{words}.{{0,80}}\b({codes})\b")
 
     tar = tarfile.open(fileobj=io.BytesIO(git("archive", "--format=tar", commit)))
@@ -343,7 +360,8 @@ def main():
         reviewer_text = Path(path).suffix.lower() in TEXT and not path.startswith("extractions/")
         if Path(path).suffix.lower() in TEXT | {".py"}:
             (text, enc), n = decode(data), 0
-            held = bib_forms if path in CITATION_FILES else []   # the author list's names, set aside while codes go in
+            # the author list's and the contributors list's names, set aside while codes go in
+            held = (bib_forms if path in CITATION_FILES else []) + (contrib_forms if path in CONTRIBUTOR_FILES else [])
             for i, f in enumerate(held):
                 text = text.replace(f, f"\0{i}\0")
             for rx, c in name_re:
@@ -392,6 +410,9 @@ def main():
                     seen = line
                     if rel in CITATION_FILES:
                         for f in bib_forms:
+                            seen = seen.replace(f, "")
+                    if rel in CONTRIBUTOR_FILES:
+                        for f in contrib_forms:
                             seen = seen.replace(f, "")
                         if rel == "CITATION.cff" and any(rx.fullmatch(line.strip()) for rx in cff_lines):
                             seen = ""

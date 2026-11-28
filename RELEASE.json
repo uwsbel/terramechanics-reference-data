@@ -1,12 +1,12 @@
 {
-  "commit": "fce68a80a3a70fd06968f87b4699244b7bc4c40e",
-  "built": "2026-11-27",
+  "commit": "3402a64f8279649cf948aaff9a65029fcac0059f",
+  "built": "2026-11-28",
   "tool": "tools/make_public_release.py",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "rendered": true,
   "site_images": {
     "files": 749,
-    "sha256": "7f0bc8392ae9b873260e9fd1ce29f1265437c3723b03a95ca9ddcb1fc47166b1"
+    "sha256": "e1e8be9d4c2a49a46cabaeb957659e50bff29cef93a0380b2442c6c3a12097cd"
   },
   "excluded": {
     "AGENTS.md": 1,
@@ -45,14 +45,14 @@
   ],
   "reviewers_named_as_authors": 0,
   "renamed_files": 0,
-  "files_with_replacements": 184,
+  "files_with_replacements": 181,
   "dirty_working_copy": false,
   "local_paths_scrubbed": {
     "extractions": 3620,
     "qa": 1579,
     "tools": 1
   },
-  "decisions_published": 58,
+  "decisions_published": 59,
   "files_naming_a_left_out_file": {
     "AGENTS.md": [
       "docs/CURVE-READING.md",
@@ -112,15 +112,9 @@
       "site/decisions.qmd",
       "site/methods/data-organization.qmd"
     ],
-    "docs/decisions-public.csv": [
+    "tools/make_audit_packet.py": [
       "docs/DATA-ORGANIZATION.md",
-      "site/.quarto/idx/methods/data-organization.qmd.json",
-      "site/_site/methods/data-organization.html",
-      "site/_site/search.json",
-      "site/methods/data-organization.qmd"
-    ],
-    "docs/audit/README.md": [
-      "docs/DATA-ORGANIZATION.md",
+      "docs/MAINTAINING.md",
       "site/.quarto/idx/methods/data-organization.qmd.json",
       "site/_site/methods/data-organization.html",
       "site/_site/search.json",
@@ -142,6 +136,12 @@
     "nasa-reports/wes-m71-10-rpt2/": [
       "site/_site/files/sources/register.csv",
       "sources/register.csv"
+    ],
+    "docs/decisions-public.csv": [
+      "docs/MAINTAINING.md"
+    ],
+    "docs/audit/README.md": [
+      "docs/MAINTAINING.md"
     ]
   }
 }

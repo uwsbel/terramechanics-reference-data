@@ -1,26 +1,30 @@
 ---
-title: "Materials"
+title: "Soils"
 ---
-The twelve test soils of Table 2-3 (Bendix AM-68-1 Vol. I, Table 2-3, printed 2-16, PDF 41). SI canonical; the printed values are in the traceability table below.
+Terramechanics Reference Data is a data set of measured soil tests, each taken from a published source and linked to the page of the source from which it was read. On this web page, "the report" means Bendix Corporation, "Lunar Module (LM) Soil Mechanics Study", Volumes I and II, NASA report AM-68-1 (NASA-CR-92208 and NASA-CR-92215), Energy Controls Division, South Bend, Indiana, 1968. This web page gives the report's table of its 12 test soils, numbered 1 to 12 (Volume I, Table 2-3, printed 2-16, PDF 41). Each numbered soil is one soil material in one state of compaction, set by its relative density. The 7 materials are red scoria ([RS]{.term title="red crushed volcanic scoria, narrowly graded" tabindex="0"}), white pumice ([PS]{.term title="white crushed pumice, narrowly graded" tabindex="0"}), broadly graded red scoria ([RC2]{.term title="red crushed volcanic scoria, broadly graded" tabindex="0"}), silica sand ([SS]{.term title="white silica sand (Wedron 4040), narrowly graded" tabindex="0"}), scoria and clay mix ([LSM]{.term title="broadly graded scoria (RC2) mixed one to one by weight with air-floated kaolin clay, a fine, dry clay powder" tabindex="0"}), and two mixes of red scoria and crushed marble: [RSM-a]{.term title="RS mixed with crushed marble, five parts of RS to seven parts of marble by weight, narrowly graded" tabindex="0"} (soil 5) and [RSM-b]{.term title="RS mixed with crushed marble, one part of RS to three parts of marble by weight, narrowly graded" tabindex="0"} (soil 12). The column material gives the code of the data file `materials.csv`, which files both mixes under RSM; the column designation keeps the report's name of each soil, such as `RSM-a Loose`. The [Glossary](../glossary/index.qmd#soils) describes each material.
 
-| no. | designation | family | state | [Dr]{.term title="relative density: 0 at the soil's maximum void ratio (loosest) and 1 at its minimum (densest), from the reference void-ratio limits; a bed packed past the reference densest state reads above 1" tabindex="0"} | unit weight, N/m^3 | bulk density, kg/m^3 | [phi]{.term title="angle of internal friction of the soil" tabindex="0"}, deg | E, Pa | [D50]{.term title="grain size that half of the soil, by weight, is finer than" tabindex="0"}, mm | [Cu]{.term title="uniformity coefficient: D60 divided by D10; near 1 for a narrowly graded soil" tabindex="0"} | passing No. 200 | [D95]{.term title="grain size that 95 percent of the soil, by weight, is finer than" tabindex="0"}, mm | status |
+The first table gives the soil table's values in SI units, one row per soil; the second gives the values as printed, for checking against the scan.
+
+| no. | designation | material | state | [Dr]{.term title="relative density: 0 at the soil's maximum void ratio (loosest) and 1 at its minimum (densest), from the reference void-ratio limits; a bed packed past the reference densest state reads above 1" tabindex="0"} | unit weight (N/m³) | bulk density (kg/m³) | [phi]{.term title="angle of internal friction of the soil" tabindex="0"} (deg) | E (MPa) | [D50]{.term title="grain size that half of the soil, by weight, is finer than" tabindex="0"} (mm) | [Cu]{.term title="uniformity coefficient: D60 divided by D10; near 1 for a narrowly graded soil" tabindex="0"} | passing No. 200 | [D95]{.term title="grain size that 95 percent of the soil, by weight, is finer than" tabindex="0"} (mm) | status |
 | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | ---: | --- |
-| 1 | RS Loose | RS | loose | 0 | 6503.4 | 663.2 | 40 | 37921165 | 1.8 | 1.7 | <3% | 2.7 | [resolved-with-notes]{.status .status-resolved-with-notes} |
-| 2 | PS Loose | PS | loose | 0 | 3738.7 | 381.2 | 43 | 31026408 | 1.8 | 1.7 | <3% | 2.7 | [agreed]{.status .status-agreed} |
-| 3 | RS Inter. | RS | intermediate | 0.45 | 7210.3 | 735.2 | 44.5 | 59294913 | 1.8 | 1.7 | <3% | 2.7 | [agreed]{.status .status-agreed} |
-| 4 | RS Dense | RS | dense | 0.80 | 7948.6 | 810.5 | 47.3 | 75152854 | 1.8 | 1.7 | <3% | 2.7 | [agreed]{.status .status-agreed} |
-| 5 | RSM-a Loose | RSM | loose | 0 | 9142.5 | 932.3 | 37 | 53779107 | 2.4 | 1.6 | <3% | 2.7 | [agreed]{.status .status-agreed} |
-| 6 | RC2 Loose | RC2 | loose | 0 | 9645.2 | 983.5 | 43 | 55158058 | 1.1 | 17.0 | 11% | 4.7 | [agreed]{.status .status-agreed} |
-| 7 | SS Loose | SS | loose | 0 | 14876.2 | 1516.9 | 29 | 68947573 | 0.4 | 1.3 | 0% | 0.52 | [resolved-with-notes]{.status .status-resolved-with-notes} |
-| 8 | SS Inter. | SS | intermediate | 0.53 | 16337.1 | 1665.9 | 36.8 | 124105631 | 0.4 | 1.3 | 0% | 0.52 | [resolved-with-notes]{.status .status-resolved-with-notes} |
-| 9 | SS Dense | SS | dense | 0.69 | 16808.4 | 1714.0 | 39 | 165474175 | 0.4 | 1.3 | 0% | 0.52 | [resolved-with-notes]{.status .status-resolved-with-notes} |
-| 10 | LSM Inter. | LSM | intermediate | 0.50 | 12174.3 | 1241.4 | 42 | 27579029 | 0.07 | large | 51% | 4 | [resolved-with-notes]{.status .status-resolved-with-notes} |
-| 11 | LSM Dense | LSM | dense | 0.70 | 12881.2 | 1313.5 | 42 | 41368544 | 0.07 | large | 51% | 4 | [resolved-with-notes]{.status .status-resolved-with-notes} |
-| 12 | RSM-b Dense | RSM | dense | 0.75 | 13352.4 | 1361.6 | 48 | 137895146 | 2.15 | 1.87 | <1% | 2.9 | [agreed]{.status .status-agreed} |
+| 1 | RS Loose | [RS]{.term title="red crushed volcanic scoria, narrowly graded" tabindex="0"} | loose | 0 | 6503.4 | 663.2 | 40 | 37.9 | 1.8 | 1.7 | <3% | 2.7 | [resolved-with-notes]{.status .status-resolved-with-notes} |
+| 2 | PS Loose | [PS]{.term title="white crushed pumice, narrowly graded" tabindex="0"} | loose | 0 | 3738.7 | 381.2 | 43 | 31.0 | 1.8 | 1.7 | <3% | 2.7 | [agreed]{.status .status-agreed} |
+| 3 | RS Inter. | [RS]{.term title="red crushed volcanic scoria, narrowly graded" tabindex="0"} | intermediate | 0.45 | 7210.3 | 735.2 | 44.5 | 59.3 | 1.8 | 1.7 | <3% | 2.7 | [agreed]{.status .status-agreed} |
+| 4 | RS Dense | [RS]{.term title="red crushed volcanic scoria, narrowly graded" tabindex="0"} | dense | 0.80 | 7948.6 | 810.5 | 47.3 | 75.2 | 1.8 | 1.7 | <3% | 2.7 | [agreed]{.status .status-agreed} |
+| 5 | RSM-a Loose | [RSM]{.term title="RS mixed with crushed marble (RSM-a or RSM-b)" tabindex="0"} | loose | 0 | 9142.5 | 932.3 | 37 | 53.8 | 2.4 | 1.6 | <3% | 2.7 | [agreed]{.status .status-agreed} |
+| 6 | RC2 Loose | [RC2]{.term title="red crushed volcanic scoria, broadly graded" tabindex="0"} | loose | 0 | 9645.2 | 983.5 | 43 | 55.2 | 1.1 | 17.0 | 11% | 4.7 | [agreed]{.status .status-agreed} |
+| 7 | SS Loose | [SS]{.term title="white silica sand (Wedron 4040), narrowly graded" tabindex="0"} | loose | 0 | 14876.2 | 1516.9 | 29 | 68.9 | 0.4 | 1.3 | 0% | 0.52 | [resolved-with-notes]{.status .status-resolved-with-notes} |
+| 8 | SS Inter. | [SS]{.term title="white silica sand (Wedron 4040), narrowly graded" tabindex="0"} | intermediate | 0.53 | 16337.1 | 1665.9 | 36.8 | 124.1 | 0.4 | 1.3 | 0% | 0.52 | [resolved-with-notes]{.status .status-resolved-with-notes} |
+| 9 | SS Dense | [SS]{.term title="white silica sand (Wedron 4040), narrowly graded" tabindex="0"} | dense | 0.69 | 16808.4 | 1714.0 | 39 | 165.5 | 0.4 | 1.3 | 0% | 0.52 | [resolved-with-notes]{.status .status-resolved-with-notes} |
+| 10 | LSM Inter. | [LSM]{.term title="broadly graded scoria (RC2) mixed one to one by weight with air-floated kaolin clay, a fine, dry clay powder" tabindex="0"} | intermediate | 0.50 | 12174.3 | 1241.4 | 42 | 27.6 | 0.07 | large | 51% | 4 | [resolved-with-notes]{.status .status-resolved-with-notes} |
+| 11 | LSM Dense | [LSM]{.term title="broadly graded scoria (RC2) mixed one to one by weight with air-floated kaolin clay, a fine, dry clay powder" tabindex="0"} | dense | 0.70 | 12881.2 | 1313.5 | 42 | 41.4 | 0.07 | large | 51% | 4 | [resolved-with-notes]{.status .status-resolved-with-notes} |
+| 12 | RSM-b Dense | [RSM]{.term title="RS mixed with crushed marble (RSM-a or RSM-b)" tabindex="0"} | dense | 0.75 | 13352.4 | 1361.6 | 48 | 137.9 | 2.15 | 1.87 | <1% | 2.9 | [agreed]{.status .status-agreed} |
 
-: Source: `data/materials/materials.csv`. E is the initial tangent modulus by sonic means at 4 psi confinement.
+: Source: [`data/materials/materials.csv`](../files/data/materials/materials.csv), which gives E in pascals. Bulk density is the unit weight divided by standard gravity, 9.80665 m/s². Table 2-3 does not say how its friction angles were measured; the soil specifications of Volume II, Appendix A, chart each soil's friction angle against relative density "as determined by the direct shear test" (for example Fig. A-4, printed A-8, PDF 9, for RS). E is the initial tangent modulus at a confining pressure of 27.6 kPa (4 psi), measured by sonic means, except for soils 5, 10 and 12: the report determined no modulus for those three soils, and the soil specifications give their moduli, 53.8 MPa (7,800 psi), 27.6 MPa (4,000 psi) and about 138 MPa (20,000 psi), as estimates based on tests of other soils or, for soil 10, of the same material (LSM, RC2-type cinders mixed with clay) at a relative density of 0.77 (AM-68-1 Vol. II, printed A-41, PDF 42; printed A-79, PDF 80; printed A-93, PDF 94). Passing No. 200: the percent by weight passing a No. 200 sieve, as printed. Status: `agreed` when the two AI readings of the table (Claude's and Codex's) matched in every cell of the row; `resolved-with-notes` for soil 1, where both readings gave the same value for a cell but flagged it as hard to read (the column read flags of the second table names the cell); and soils 7, 8, 9, 10 and 11, whose description the printed table breaks across two lines at a hyphen (the second table shows it joined), where the two readings differed only in that hyphen or space and the written rule keeps the printed hyphen.
 
-## Traceability: values as printed
+## Values as printed in the soil table
+
+Unit weight and modulus with their printed units (pcf: pounds-force per cubic foot; psi: pounds-force per square inch). Read flags are notes the AI readings attached to a hard-to-read or unusual cell. The printed descriptions of soils 10 and 11 say RC for the broadly graded red scoria that the data set calls RC2.
 
 | no. | description as printed | unit weight | modulus | read flags | source |
 | --- | --- | --- | --- | --- | --- |
@@ -37,14 +41,17 @@ The twelve test soils of Table 2-3 (Bendix AM-68-1 Vol. I, Table 2-3, printed 2-
 | 11 | Mixture of RC and Air-Floated Clay | 82 pcf | 6000 psi | uniformity_<wbr>coeff_<wbr>given_<wbr>as_<wbr>word | 1968 AM-68-1 Table 2-3, printed 2-16, PDF 41, row 11 |
 | 12 | Mixture of RS and Crushed Marbel (MS) (narrowly graded) | 85 pcf | 20000 psi | description_<wbr>spelling_<wbr>as_<wbr>printed_<wbr>Marbel | 1968 AM-68-1 Table 2-3, printed 2-16, PDF 41, row 12 |
 
-## Conversion factors and source inconsistencies
+## Conversion factors
 
-- `pcf->N_m3`: 157.08746384624618
-- `pcf->kg_m3`: 16.018463373960138
-- `psi->Pa`: 6894.757293168
-- Soil 4, unit_weight_native: canonical 50.6 (Table 2-3) against 50.5 in Table 1-1, printed 1-6, PDF 20 (found by Codex, inventory-s2-b1, 2026-10-07).
+The factors that convert the printed values to SI units:
 
-::: {.generated-note}
-Generated view. Inputs: `data/materials/materials.csv`, `data/materials/materials.json`. Regenerate with `python tools/build_site.py`; do not edit this file, fix the inputs.
-:::
+- `pcf->N_m3` (pcf to newtons per cubic meter, for unit weight): 157.08746384624618
+- `pcf->kg_m3` (pcf to kilograms per cubic meter, for bulk density under standard gravity): 16.018463373960138
+- `psi->Pa` (psi to pascals, for the modulus): 6894.757293168
+
+## Where the report gives two values
+
+- Soil 4, unit weight: the soil table (Table 2-3) prints 50.6 pcf, the value the data set uses; Table 1-1 (printed 1-6, PDF 20) prints 50.5 pcf.
+
+<!-- Generated view. Inputs: `data/materials/materials.csv`, `data/materials/materials.json`. Regenerate with `python tools/build_site.py`; do not edit this file, fix the inputs. -->
 

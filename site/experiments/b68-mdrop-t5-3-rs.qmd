@@ -1,5 +1,5 @@
 ---
-title: "LM model drop (1/6 scale): RS soil, loose and intermediate, Detail Correlation Drops"
+title: "LM model drop (1/6 scale): red scoria (RS), loose and intermediate, Detail Correlation Drops"
 record: "b68-mdrop-t5-3-rs"
 kind: "run-table"
 test-type: "LM model drop (1/6 scale)"
@@ -12,23 +12,36 @@ record-status: "resolved"
 priority: "1"
 mcc: "no"
 ---
-LM model drop (1/6 scale) test on RS soil at relative density 0 to 0.3; apparatus: modified Langley-Grumman 1/6-scale dynamic model of LM (Figs. 5-1 to 5-3); six-degree-of-freedom drop test rig (Figs. 5-12, 5-13) of the Bendix spacecraft model dynamic drop test laboratory (text 5-22); loading: free-body landing after release from the drop rig; total model weight 68.4 Lbs. (text 5-22); zero angular rates, zero pitch and roll, 45-degree yaw, 2-2 landings (text 5-44); level landing surface, zero slope (text 5-43; Table 5-T2); nominal V_v 10 and V_h 0 ft/s for NASA Tests 1, 4 and 6, 5 and 7 ft/s for Tests 2, 3 and 5 (text 5-44, printed teen for ten; Fig. 6-10 gives fps). Recorded: per drop (Table 5-T3): touchdown velocities V_v and V_h, calculated using the measured interval tau between release and ground contact; tau; the bed's D_r, gamma and phi. Time histories: Section V prints those of NASA Tests 1 and 2 (Figs. 5-22 to 5-39; records b68-mdrop-10, b68-mdrop-11); Section VI plots the measured histories of Tests 1 to 6 against the report's simulation (Figs. 6-11, 6-13 to 6-17, printed 6-17 to 6-45, PDF 375 to 403), not yet extracted.
+This record is a printed table of 1/6-scale Lunar Module model drop tests on red scoria ([RS]{.term title="red crushed volcanic scoria, narrowly graded" tabindex="0"}) at relative density ([Dr]{.term title="relative density: 0 at the soil's maximum void ratio (loosest) and 1 at its minimum (densest), from the reference void-ratio limits; a bed packed past the reference densest state reads above 1" tabindex="0"}) 0 to 0.3, with one physical test in each row. The relative density 0 to 0.3 is the value the report prints; by the report's own definition of relative density, the printed unit weights of the beds give 0.54 to 1.01 (the Data section compares the two). The record comes from Vol. I of report AM-68-1 (Bendix, 1968); the [Sources page](../sources/index.qmd) gives the full reference, and "the report" below means this report.
+
+[Download the runs (CSV)](../files/data/experiments/b68-mdrop-t5-3-rs/runs.csv){.btn .btn-primary .me-2 .mb-2} [Go to the setup table](#reproduce-this-test){.btn .btn-outline-primary .me-2 .mb-2}
 
 ::: {.callout-note appearance="simple"}
-The 6 drops below were transcribed from the printed table by two readings made separately, which agree in every cell. No person has yet checked the values of these drops against the scan. The test setup is incomplete: fill depth of the loose beds is not reported.
+The 6 drops below were transcribed from the printed table by two independent AI transcriptions, which agree in every cell. No person has yet checked the values of these drops against the scan. The report does not give 2 of the 21 quantities in the setup table below: diameter and mass of the model's footpads (the pads are round: Vol. I text, printed 5-33, PDF 313); apparent cohesion. It gives 2 others only in part: tool that loads the soil; fill depth.
 :::
 
 ## Data
 
-Download: [runs.csv](../files/data/experiments/b68-mdrop-t5-3-rs/runs.csv) (6 drops, one physical drop per row: every printed value in SI and as printed, and the record of the drop's time histories where this collection holds one) and [runs.json](../files/data/experiments/b68-mdrop-t5-3-rs/runs.json) (units, conversion factors, how the table was read).
+Download: [runs.csv](../files/data/experiments/b68-mdrop-t5-3-rs/runs.csv) holds the 6 drops of this record, one physical drop per row: every value the table prints for the drop, in SI units and as printed, and, for a drop whose time histories the data set holds, the record id of those histories. [runs.json](../files/data/experiments/b68-mdrop-t5-3-rs/runs.json) gives the units, the conversion factors and how the table was read.
 
 The table's legend: V_v is the vertical velocity, V_h the horizontal velocity, tau the time interval between model release and touchdown, D_r the soil relative density, gamma the soil density (printed in Lb./Ft.^3, a unit weight) and phi the internal angle of friction (Table 5-T3, printed 5-45, PDF 325). The velocities "were calculated based on the exact time interval between the instant of model release to the instant of ground contact", measured from the readings of the accelerometer in the x direction (printed 5-44, PDF 324), into whose output a pulse was injected at release (printed 5-39, PDF 319); no formula is printed. Signs are as printed; the report's fixed axes point up from the ground and along the horizontal velocity (printed 5-18, PDF 298). Every drop had zero angular rates, zero pitch and roll and a 45-degree yaw (a 2-2 landing) (printed 5-44, PDF 324), on a level bed (printed 5-43, PDF 323). A new bed was prepared for every drop; dynamic penetrometer readings were taken on it after the drop, away from the footpads, and the report points to the correlation of D_r with those readings (Paragraph 2.7.1) and to Section II for the other properties (printed 5-44, PDF 324). Section V prints the time histories of NASA Tests No. 1 and 2 (Figs. 5-22 to 5-39); Section VI plots the measured histories of all eight drops against the report's computer simulation (Figs. 6-11 and 6-13 to 6-19, printed 6-17 to 6-53, PDF 375 to 411), with the drop conditions again in Fig. 6-10 (printed 6-15, PDF 373).
 
-Our arithmetic, not the report's, over all 8 drops of the table, against |V_v| = g tau (the speed of a free fall from rest over tau) within the rounding of both printed numbers. With the report's g for Earth, 32.2 ft/s² (9.81456 m/s²; glossary, printed 2-2, PDF 27), 3 of the 4 vertical drops (V_h 0) and 0 of the 4 drops with a horizontal velocity are consistent with it; with standard gravity, 9.80665 m/s², 4 of 4 and 1 of 4 (NASA Test No. 3). The two values of g differ by 0.08 percent, about the rounding of a printed tau, so at this precision the verdicts depend on the g used. This shows consistency, not the method, which the report does not state.
+A check of the printed velocities, made for this data set (the report describes no such check): a model that leaves the rig with no vertical velocity and falls freely for the time tau reaches the vertical speed |V_v| = g tau. The table below compares the printed |V_v| with g tau for the 8 drops of Table 5-T3 (the 6 of this record and the 2 of [b68-mdrop-t5-3-ss](b68-mdrop-t5-3-ss.qmd)), with the report's g for Earth, 9.81456 m/s² (32.2 ft/s², glossary, printed 2-2, PDF 27). A drop is within rounding when |V_v| lies in the interval that g tau takes over the rounding of the printed tau (printed to 0.001 s), allowing |V_v| its own rounding (printed to 0.1 in/s, 0.00254 m/s); the last column gives the same verdict with standard gravity, 9.80665 m/s², 0.08 percent less. NASA Tests No. 2 and 5 differ by far more than any rounding or the choice of g. NASA Test No. 7 lies just outside the rounding with either value of g. The report says that it calculated the velocities from the time between the model's release and its contact with the ground, measured with the model's x-direction accelerometer (AM-68-1 Vol. I, printed 5-44, PDF 324), but it does not give the formula; agreement with g tau is therefore consistent with free fall over that time but does not prove that the report computed |V_v| = g tau.
 
-Time histories: NASA Test No. 1 in [b68-mdrop-10](b68-mdrop-10.qmd); NASA Test No. 2 in [b68-mdrop-11](b68-mdrop-11.qmd); for the other drops they are not yet extracted (the report plots them against its simulation in Section VI).
+| NASA Test No. | record | printed vertical speed, in SI (m/s) | g tau (m/s) | printed speed minus g tau (percent of g tau) | within rounding (report's g; standard g) |
+| --- | --- | ---: | ---: | ---: | --- |
+| 1 | this record | 2.918 | 2.925 | -0.2 | no; yes |
+| 2 | this record | 1.537 | 1.737 | -11.5 | no; no |
+| 3 | this record | 1.524 | 1.531 | -0.5 | no; yes |
+| 4 | this record | 2.979 | 2.984 | -0.1 | yes; yes |
+| 5 | this record | 1.544 | 1.433 | +7.8 | no; no |
+| 6 | this record | 2.974 | 2.974 | +0.0 | yes; yes |
+| 7 | [b68-mdrop-t5-3-ss](b68-mdrop-t5-3-ss.qmd) | 1.524 | 1.512 | +0.8 | no; no |
+| 8 | [b68-mdrop-t5-3-ss](b68-mdrop-t5-3-ss.qmd) | 2.997 | 3.003 | -0.2 | yes; yes |
 
-| NASA test (Bendix drop) | bed as printed ([Dr]{.term title="relative density: 0 at the soil's maximum void ratio (loosest) and 1 at its minimum (densest), from the reference void-ratio limits; a bed packed past the reference densest state reads above 1" tabindex="0"}) | [V_v]{.term title="vertical velocity of the LM model at touchdown; Table 5-T3 prints it negative, the downward direction" tabindex="0"} (m/s) | [V_h]{.term title="horizontal velocity of the LM model at touchdown" tabindex="0"} (m/s) | [tau]{.term title="time from the release of the LM model to its touchdown, measured from an accelerometer record" tabindex="0"} (s) | bulk density (kg/m^3) | [phi]{.term title="angle of internal friction of the soil" tabindex="0"} (deg) |
+Relative density of the beds, a comparison made for this data set: the report's definition of relative density (Eq. 2-1, printed 2-29, PDF 54), written with unit weights, is D_r = gamma_max (gamma - gamma_min) / (gamma (gamma_max - gamma_min)). With the average minimum and maximum unit weights of this soil in Fig. 2-17, 6,488 N/m³ and 8,310 N/m³ (41.3 and 52.9 pcf; record [b68-dens-f2-17-s02](b68-dens-f2-17-s02.qmd)), the printed unit weights give D_r 0.54 to 0.56 for the 4 beds printed as D_r 0 (unit weight 7,367 N/m³ to 7,399 N/m³, 46.9 to 47.1 pcf); and D_r 1.01 for the 2 beds printed as D_r 0.3 (unit weight 8,326 N/m³, 53.0 pcf). The report does not say which minimum and maximum unit weights it used for these beds: it says that it found D_r from dynamic penetrometer readings taken on each bed after the drop, through the correlation of its Paragraph 2.7.1 (printed 5-44, PDF 324). The cause of the difference is not known; this data set keeps the printed values.
+
+| NASA Test No. (Bendix drop No.) | bed as printed ([Dr]{.term title="relative density: 0 at the soil's maximum void ratio (loosest) and 1 at its minimum (densest), from the reference void-ratio limits; a bed packed past the reference densest state reads above 1" tabindex="0"}) | [V_v]{.term title="vertical velocity of the LM model at touchdown; Table 5-T3 prints it negative, the downward direction" tabindex="0"} (m/s) | [V_h]{.term title="horizontal velocity of the LM model at touchdown" tabindex="0"} (m/s) | [tau]{.term title="time from the release of the LM model to its touchdown, measured from an accelerometer record" tabindex="0"} (s) | bulk density (kg/m³) | [phi]{.term title="angle of internal friction of the soil" tabindex="0"} (deg) |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 (10) | RS Loose (0) | -2.918 | 0 | 0.298 | 751.3 | 41 |
 | 2 (11) | RS Loose (0) | -1.537 | 2.121 | 0.177 | 751.3 | 41 |
@@ -39,51 +52,69 @@ Time histories: NASA Test No. 1 in [b68-mdrop-10](b68-mdrop-10.qmd); NASA Test N
 
 ## Reproduce this test
 
-Every value a simulator needs, with the printed value it was converted from and where it is printed. Fields the report does not give are marked; a few rows state our own observation and say so.
+The setup table below gives what a simulation of the tests of this record needs: each value in SI units, the value as printed where the SI value is a conversion ([units and factors](../glossary/index.qmd#units)), and where the report prints it ("printed 2-16, PDF 41": printed page 2-16, PDF page 41). *Not reported*: not in the report; *not yet extracted*: in the report, not yet in this data set.
 
-| group | quantity | value | as printed | where |
+| group | quantity | value | as printed | where in the report |
 | --- | --- | --- | --- | --- |
-| material | soil family | RS | RS | F5-1, F5-10, F5-11, F5-12, F5-13, F5-14, F5-2, F5-2-p285, F5-21, F5-22, F5-23, F5-24, F5-25, F5-26, F5-27, F5-28, F5-29, F5-3, F5-30, F5-31, F5-32, F5-33, F5-34, F5-35, F5-36, F5-37, F5-38, F5-39, F5-5, F5-6, F5-9, T-p302, T2-3, T5-1, T5-2, T5-2-p309, T5-3 |
-| material | gradation | *not yet extracted* |  | F2-14 average curve for the family; individual analyses in Vol. II Appendix A |
-| state | relative density Dr | 0 to 0.3 | 0 to 0.3 | F5-1, F5-10, F5-11, F5-12, F5-13, F5-14, F5-2, F5-2-p285, F5-21, F5-22, F5-23, F5-24, F5-25, F5-26, F5-27, F5-28, F5-29, F5-3, F5-30, F5-31, F5-32, F5-33, F5-34, F5-35, F5-36, F5-37, F5-38, F5-39, F5-5, F5-6, F5-9, T-p302, T2-3, T5-1, T5-2, T5-2-p309, T5-3 |
-| state | unit weight | 7367 to 8326 N/m^3 (bulk density 751.3 to 849.0 kg/m^3) | 46.9 to 53.0 pcf | F5-1, F5-10, F5-11, F5-12, F5-13, F5-14, F5-2, F5-2-p285, F5-21, F5-22, F5-23, F5-24, F5-25, F5-26, F5-27, F5-28, F5-29, F5-3, F5-30, F5-31, F5-32, F5-33, F5-34, F5-35, F5-36, F5-37, F5-38, F5-39, F5-5, F5-6, F5-9, T-p302, T2-3, T5-1, T5-2, T5-2-p309, T5-3 |
-| state | minimum and maximum density of the batch | *not yet extracted* |  | Fig. 2-17; Vol. II Appendix A; degraded values for used soil in Figs. 2-56 to 2-58 |
-| state | moisture | air dried, 0.2 to 0.3 percent by weight (occasionally 0.6) | 0.2 to 0.3% | text 2-103, PDF 128 (applies to all soils) |
-| geometry | tool | scaled LM footpads, round (text 5-33), leg set No. 1 instrumented (diameter not printed in Section V) | scaled LM footpads, round (text 5-33), leg set No. 1 instrumented (diameter not printed in Section V) | F5-1, F5-10, F5-11, F5-12, F5-13, F5-14, F5-2, F5-2-p285, F5-21, F5-22, F5-23, F5-24, F5-25, F5-26, F5-27, F5-28, F5-29, F5-3, F5-30, F5-31, F5-32, F5-33, F5-34, F5-35, F5-36, F5-37, F5-38, F5-39, F5-5, F5-6, F5-9, T-p302, T2-3, T5-1, T5-2, T5-2-p309, T5-3 |
-| geometry | bin or mold | 5.4864 m by 3.6576 m (the soil bed; maximum below ground depth 1.5240 m; depth of soil adjusted to the test, text 5-22); RS intermediate beds 457.2 mm thick (text 5-44); depth of the loose beds not printed | 18 by 12 ft (the soil bed; maximum below ground depth 5 ft; depth of soil adjusted to the test, text 5-22); RS intermediate beds 18 in thick (text 5-44); depth of the loose beds not printed | F5-1, F5-10, F5-11, F5-12, F5-13, F5-14, F5-2, F5-2-p285, F5-21, F5-22, F5-23, F5-24, F5-25, F5-26, F5-27, F5-28, F5-29, F5-3, F5-30, F5-31, F5-32, F5-33, F5-34, F5-35, F5-36, F5-37, F5-38, F5-39, F5-5, F5-6, F5-9, T-p302, T2-3, T5-1, T5-2, T5-2-p309, T5-3 |
-| geometry | fill depth | 457.2 mm for the RS intermediate beds; not reported for the loose beds | 18 in | text 5-44 |
-| loading | control | free-body landing after release from the drop rig; total model weight 68.4 Lbs. (text 5-22); zero angular rates, zero pitch and roll, 45-degree yaw, 2-2 landings (text 5-44); level landing surface, zero slope (text 5-43; Table 5-T2); nominal V_v 10 and V_h 0 ft/s for NASA Tests 1, 4 and 6, 5 and 7 ft/s for Tests 2, 3 and 5 (text 5-44, printed teen for ten; Fig. 6-10 gives fps) |  | F5-1, F5-10, F5-11, F5-12, F5-13, F5-14, F5-2, F5-2-p285, F5-21, F5-22, F5-23, F5-24, F5-25, F5-26, F5-27, F5-28, F5-29, F5-3, F5-30, F5-31, F5-32, F5-33, F5-34, F5-35, F5-36, F5-37, F5-38, F5-39, F5-5, F5-6, F5-9, T-p302, T2-3, T5-1, T5-2, T5-2-p309, T5-3 |
-| loading | model mass | 31.03 kg | 68.4 lb | F5-1, F5-10, F5-11, F5-12, F5-13, F5-14, F5-2, F5-2-p285, F5-21, F5-22, F5-23, F5-24, F5-25, F5-26, F5-27, F5-28, F5-29, F5-3, F5-30, F5-31, F5-32, F5-33, F5-34, F5-35, F5-36, F5-37, F5-38, F5-39, F5-5, F5-6, F5-9, T-p302, T2-3, T5-1, T5-2, T5-2-p309, T5-3 |
-| loading | rate | V_v -2.979 to -1.524 m/s; V_h 0 to 2.134 m/s | V_v -117.3 to -60.0 in/s; V_h 0 to 84.0 in/s | F5-1, F5-10, F5-11, F5-12, F5-13, F5-14, F5-2, F5-2-p285, F5-21, F5-22, F5-23, F5-24, F5-25, F5-26, F5-27, F5-28, F5-29, F5-3, F5-30, F5-31, F5-32, F5-33, F5-34, F5-35, F5-36, F5-37, F5-38, F5-39, F5-5, F5-6, F5-9, T-p302, T2-3, T5-1, T5-2, T5-2-p309, T5-3 |
-| loading | gravity | 9.81456 m/s^2, the report's value for Earth, 32.2 ft/s^2, converted exactly; the tests ran in a laboratory on Earth | earth = 32.2 fps² | AM-68-1 Vol. I, glossary, printed 2-2, PDF 27 |
-| measured | channels | per drop (Table 5-T3): touchdown velocities V_v and V_h, calculated using the measured interval tau between release and ground contact; tau; the bed's D_r, gamma and phi. Time histories: Section V prints those of NASA Tests 1 and 2 (Figs. 5-22 to 5-39; records b68-mdrop-10, b68-mdrop-11); Section VI plots the measured histories of Tests 1 to 6 against the report's simulation (Figs. 6-11, 6-13 to 6-17, printed 6-17 to 6-45, PDF 375 to 403), not yet extracted |  | F5-1, F5-10, F5-11, F5-12, F5-13, F5-14, F5-2, F5-2-p285, F5-21, F5-22, F5-23, F5-24, F5-25, F5-26, F5-27, F5-28, F5-29, F5-3, F5-30, F5-31, F5-32, F5-33, F5-34, F5-35, F5-36, F5-37, F5-38, F5-39, F5-5, F5-6, F5-9, T-p302, T2-3, T5-1, T5-2, T5-2-p309, T5-3 |
+| material | soil | red crushed volcanic scoria, narrowly graded ([RS]{.term title="red crushed volcanic scoria, narrowly graded" tabindex="0"}) | RS | Vol. I Table 5-T3 |
+| material | grain size curve of the soil family | in record [b68-gs-fa-2](b68-gs-fa-2.qmd) |  | Vol. II Appendix A; Vol. I Fig. 2-14 (family averages) |
+| state | relative density ([Dr]{.term title="relative density: 0 at the soil's maximum void ratio (loosest) and 1 at its minimum (densest), from the reference void-ratio limits; a bed packed past the reference densest state reads above 1" tabindex="0"}) | 0 to 0.3 as printed. By the report's definition of relative density (Eq. 2-1, printed 2-29, PDF 54), the printed unit weights of the beds (the unit weight row) and the soil family's minimum and maximum unit weights of Fig. 2-17 give 0.54 to 1.01. The report found D_r from dynamic penetrometer readings taken on each bed after the drop (printed 5-44, PDF 324) and does not explain the difference; a simulation has to choose which of the two to match | 0 to 0.3 | Vol. I Table 5-T3 |
+| state | unit weight | 7,367 to 8,326 N/m³ (bulk density 751.3 to 849.0 kg/m³, the unit weight divided by standard gravity, 9.80665 m/s²) | 46.9 to 53.0 pcf | Vol. I Table 5-T3 |
+| state | minimum and maximum unit weight of the soil family (relative density 0 and 1) | 6,488 to 8,310 N/m³ (bulk density 661.6 to 847.4 kg/m³); record [b68-dens-f2-17-s02](b68-dens-f2-17-s02.qmd) | 41.3 to 52.9 pcf | Vol. I Fig. 2-17 |
+| state | the soil table's values for the soil states of these beds | soil No. 1, RS Loose: relative density 0, unit weight 6,503 N/m³ (41.4 pcf), friction angle 40 degrees; the 4 beds printed as RS Loose in Table 5-T3: unit weight 7,367 to 7,399 N/m³ (46.9 to 47.1 pcf), friction angle 41 degrees; soil No. 3, RS Inter.: relative density 0.45, unit weight 7,210 N/m³ (45.9 pcf), friction angle 44.5 degrees; the 2 beds printed as RS Intermediate in Table 5-T3: unit weight 8,326 N/m³ (53.0 pcf), friction angle 42.5 degrees. The beds of the drops are denser than the soil table's description of the same soil and state. |  | Vol. I Table 2-3, printed 2-16, PDF 41; Table 5-T3 |
+| state | water content | air dried: 0.2 to 0.3 percent water by weight, occasionally 0.6 | 0.2 to 0.3% | Vol. I text, printed 2-103, PDF 128 (all test soils) |
+| apparatus | apparatus | modified Langley-Grumman 1/6-scale dynamic model of LM (Figs. 5-1 to 5-3); six-degree-of-freedom drop test rig (Figs. 5-12, 5-13) of the Bendix spacecraft model dynamic drop test laboratory (text 5-22) |  | Vol. I Figs. 5-1 to 5-3; Figs. 5-12, 5-13; text, printed 5-22, PDF 302 |
+| geometry | tool that loads the soil | scaled LM footpads, round (text 5-33), leg set No. 1 instrumented (diameter not printed in Section V) |  | Vol. I text, printed 5-33, PDF 313 |
+| geometry | soil bin or mold | 5.4864 m by 3.6576 m (the soil bed; maximum below ground depth 1.524 m; depth of soil adjusted to the test, text 5-22); RS intermediate beds 457.2 mm thick (text 5-44); depth of the loose beds not printed | 18 by 12 ft (the soil bed; maximum below ground depth 5 ft; depth of soil adjusted to the test, text 5-22); RS intermediate beds 18 in thick (text 5-44); depth of the loose beds not printed | Vol. I text, printed 5-22, PDF 302; text, printed 5-44, PDF 324 |
+| geometry | fill depth | 457.2 mm for the RS intermediate beds; *not reported* for the loose beds | 18 in | Vol. I text, printed 5-44, PDF 324 |
+| loading | kind of loading | free-body landing after release from the drop rig; total model mass 31.03 kg (text 5-22); zero angular rates, zero pitch and roll, 45-degree yaw, 2-2 landings (text 5-44); level landing surface, zero slope (text 5-43; Table 5-T2); nominal V_v 3.048 and V_h 0 m/s for NASA Tests 1, 4 and 6, 1.524 and 2.134 m/s for Tests 2, 3 and 5 (text 5-44, which misprints ten as "teen"; Fig. 6-10 lists the same nominal velocities, drop by drop, in fps) | total model weight 68.4 Lbs.; V_v 10 and V_h 0 ft/s; 5 and 7 ft/s | Vol. I text, printed 5-22, PDF 302; text, printed 5-44, PDF 324; text, printed 5-43, PDF 323; Table 5-T2; Fig. 6-10 |
+| loading | model mass | 31.03 kg | 68.4 lb | Vol. I text, printed 5-22, PDF 302 |
+| apparatus | mass properties and geometry of the model | *not yet extracted*: the moments of inertia of the model and of its struts, the initial height of the center of gravity, the weight and center of gravity of the primary strut assembly, and the radius from the footpads to the model's centerline |  | Vol. I unnumbered table, printed 5-22, PDF 302; Fig. 5-9, printed 5-15, PDF 295 |
+| apparatus | load against stroke of the model's shock struts | *not yet extracted*: the design load-stroke lines of the primary and secondary struts (Fig. 5-10); the text gives the tolerance of the struts' crush loads and the loads measured in drops |  | Vol. I Fig. 5-10, printed 5-16, PDF 296; text, printed 5-17 and 5-18, PDF 297 and 298 |
+| geometry | diameter and mass of the model's footpads (the pads are round: Vol. I text, printed 5-33, PDF 313) | *not reported* in Section V of the report, which describes the model. The report's footpad impact tests used a 1/6-scale LM footpad 156.7 mm (6.17 in) in diameter (record [b68-imp-4](b68-imp-4.qmd)), one sixth of the 0.940 m (37 in) full-size footpad (record [b68-imp-fs16](b68-imp-fs16.qmd)); the report does not say that the model's footpads are the same |  | Vol. I text, printed 5-4, PDF 283 |
+| loading | rate of loading or motion | V_v -2.979 to -1.524 m/s; V_h 0 to 2.134 m/s | V_v -117.3 to -60.0 in/s; V_h 0 to 84.0 in/s | Vol. I Table 5-T3 |
+| loading | acceleration of gravity | 9.81456 m/s²: the report's value of Earth's gravity, 32.2 ft/s² (glossary), converted exactly. The report does not say under which gravity the drops were made. They were made in a laboratory on Earth, and the model's scale factors (Table 5-T1, each the ratio of full size to model: length 6, linear velocity 1, linear acceleration 1/6) fit a 1/6-scale model dropped at Earth's gravity that stands for a full-size landing at the Moon's gravity, about one sixth of Earth's. Unit weights in this data set are converted to bulk density with standard gravity, 9.80665 m/s²; a simulation of the tests of this record uses the report's g, and at a fixed bed mass the report's g gives a bed weight 0.081 percent higher. | earth = 32.2 fps² | Vol. I glossary, printed 2-2, PDF 27; Table 5-T1, printed 5-2, PDF 281 |
+| measured | quantities that the report gives | per drop (Table 5-T3): touchdown velocities V_v and V_h, calculated using the measured interval tau between release and ground contact; tau; the bed's D_r, gamma and phi. Time histories: Section V prints those of NASA Tests 1 and 2 (Figs. 5-22 to 5-39; records b68-mdrop-10, b68-mdrop-11); Section VI plots the measured histories of Tests 1 to 6 against the report's simulation (Figs. 6-11, 6-13 to 6-17, printed 6-17 to 6-45, PDF 375 to 403), not yet extracted |  | Vol. I Table 5-T3; Figs. 5-22 to 5-39; Figs. 6-11, 6-13 to 6-17 |
 | soil strength | friction angle of each bed | 41 to 42.5 degrees (each drop's value is in the table above) |  | Table 5-T3, printed 5-45, PDF 325 |
-| soil strength | apparent cohesion | *not reported*: the report declines to use direct-shear apparent cohesion as a descriptor; about 0.1 psi explains the LPT size effects |  | text 2-47, PDF 72 |
+| soil strength | apparent cohesion | *not reported* as a soil property. The report found that a cohesion of about 0.7 kPa (0.1 psi) is needed to explain some of the "size effects" (how bearing strength changes with the diameter of the cylinder) seen in its load-penetration tests on the scoria and pumice soils, while the apparent cohesion of its direct shear tests, about 50 times larger, put into Terzaghi's bearing capacity equation, predicts more bearing strength than those tests showed |  | Vol. I text, printed 2-47, PDF 72 |
+
+## Related tests
+
+Repeated drops and other records of the same drops (when some tests tune a model and others check it, no test may be counted twice):
+
+1. NASA Test No. 4 was made as a duplicate of Test No. 1, and Test No. 3 as a duplicate of Test No. 2: "These duplicate drops were made to check the repeatability of the test equipment and procedure with due allowance for the slight variation of individual RS loose soil beds." Tests No. 5 and 6 "repeated the two test conditions on RS intermediate soil" (AM-68-1 Vol. I, printed 5-46, PDF 326). Each drop had a bed of its own, so a duplicate is a second physical test under the same nominal conditions, not the same test printed twice.
+2. NASA Test No. 1 (Bendix drop No. 10) is also the record [b68-mdrop-10](b68-mdrop-10.qmd), which holds four of its time histories read off Section V of the report: the footpad's penetration and the loads of three struts (Section V prints more histories of each drop). That record takes the touchdown velocities from the inset of the drop's strut-load figure (Fig. 5-25): V_v -2.919 m/s (-114.93 in/s), V_h 0 m/s (0 in/s), where this table prints V_v -2.918 m/s (-114.9 in/s), V_h 0 m/s (0 in/s).
+3. NASA Test No. 2 (Bendix drop No. 11) is also the record [b68-mdrop-11](b68-mdrop-11.qmd), which holds four of its time histories read off Section V of the report: the footpad's penetration and the loads of three struts (Section V prints more histories of each drop). That record takes the touchdown velocities from the inset of the drop's strut-load figure (Fig. 5-32): V_v -1.538 m/s (-60.55 in/s), V_h 2.127 m/s (83.75 in/s), where this table prints V_v -1.537 m/s (-60.5 in/s), V_h 2.121 m/s (83.5 in/s).
+4. The time histories of the other drops of this record are not yet extracted (the report plots them against its simulation in Section VI).
 
 ## Source pages
 
-F5-1, *Langley-Grumman 1/6-Scale Dynamic Model of LM Before Modification*, AM-68-1 Vol. I, printed 5-3, PDF 282; F5-10, *Comparison of Modified 1/6-Scale Model and Present LM Loads versus Strokes*, AM-68-1 Vol. I, printed 5-16, PDF 296; F5-11, *LM Model Coordinate System*, AM-68-1 Vol. I, printed 5-19, PDF 299; F5-12, *Sketch of Six Degree of Freedom Drop Test System and Soil Bed*, AM-68-1 Vol. I, printed 5-23, PDF 303; F5-13, *Six Degree of Freedom Drop Test Rig*, AM-68-1 Vol. I, printed 5-24, PDF 304; F5-14, *LM Model Drop Test Instrumentation*, AM-68-1 Vol. I, printed 5-26, PDF 306; F5-2, *Modified LM Model*, AM-68-1 Vol. I, printed 5-5, PDF 284; F5-2-p285, *Modified LM Model*, AM-68-1 Vol. I, printed 5-5, PDF 285; F5-21, *Flow Chart - Data Reduction Program*, AM-68-1 Vol. I, printed 5-42, PDF 322; F5-22, *Absolute Footpad Velocity vs. Time (NASA Test No. 1)*, AM-68-1 Vol. I, printed 5-47, PDF 327; F5-23, *Footpad Heading With Respect to Vertical (theta) versus Time (NASA Test No. 1)*, AM-68-1 Vol. I, printed 5-48, PDF 328; F5-24, *Footpad Penetration Depth versus Time (NASA Test No. 1)*, AM-68-1 Vol. I, printed 5-49, PDF 329; F5-25, *Strut Axial Load versus Time (NASA Test No. 1)*, AM-68-1 Vol. I, printed 5-50, PDF 330; F5-26, *CG Vertical Acceleration versus Time (NASA Test No. 1)*, AM-68-1 Vol. I, printed 5-51, PDF 331; F5-27, *CG Vertical Velocity versus Time (NASA Test No. 1)*, AM-68-1 Vol. I, printed 5-52, PDF 332; F5-28, *CG Vertical Displacement versus Time (NASA Test No. 1)*, AM-68-1 Vol. I, printed 5-53, PDF 333; F5-29, *Absolute Footpad Velocity versus Time (NASA Test No. 2)*, AM-68-1 Vol. I, printed 5-54, PDF 334; F5-3, *General View of Partly Assembled Modified Model*, AM-68-1 Vol. I, printed 5-6, PDF 286; F5-30, *Footpad Heading With Respect to Vertical (theta) versus Time (NASA Test No. 2)*, AM-68-1 Vol. I, printed 5-55, PDF 335; F5-31, *Footpad Penetration Depth versus Time (NASA Test No. 2)*, AM-68-1 Vol. I, printed 5-56, PDF 336; F5-32, *Strut Axial Load versus Time (NASA Test No. 2)*, AM-68-1 Vol. I, printed 5-57, PDF 337; F5-33, *CG Vertical Acceleration versus Time (NASA Test No. 2)*, AM-68-1 Vol. I, printed 5-58, PDF 338; F5-34, *CG Vertical Velocity vs. Time (NASA Test No. 2)*, AM-68-1 Vol. I, printed 5-59, PDF 339; F5-35, *CG Vertical Displacement versus Time (NASA Test No. 2)*, AM-68-1 Vol. I, printed 5-60, PDF 340; F5-36, *CG Horizontal Velocity versus Time (NASA Test No. 2)*, AM-68-1 Vol. I, printed 5-61, PDF 341; F5-37, *CG Horizontal Displacement versus Time (NASA Test No. 2)*, AM-68-1 Vol. I, printed 5-62, PDF 342; F5-38, *Vehicle Pitch Velocity versus Time (NASA Test No. 2)*, AM-68-1 Vol. I, printed 5-63, PDF 343; F5-39, *Vehicle Pitch Angle versus Time (NASA Test No. 2)*, AM-68-1 Vol. I, printed 5-64, PDF 344; F5-5, *LM Model - Leg and Footpad Identification*, AM-68-1 Vol. I, printed 5-10, PDF 290; F5-6, *Instrumentation to Measure Pad Forces, Moments, and Angular Displacement on Dynamic Model (This Instrumentation on Leg Set No. 1 Only)*, AM-68-1 Vol. I, printed 5-11, PDF 291; F5-9, *Comparison of Modified 1/6-Scale Model with Present LM Configuration*, AM-68-1 Vol. I, printed 5-15, PDF 295; T-p302, *(unnumbered) summary of the important physical quantities of the LM model*, AM-68-1 Vol. I, printed 5-22, PDF 302; T2-3, *Test Soils and Properties*, AM-68-1 Vol. I, printed 2-16, PDF 41; T5-1, *Basic Model Scale Factors*, AM-68-1 Vol. I, printed 5-2, PDF 281; T5-2, *List of Model Drop Tests*, AM-68-1 Vol. I, printed 5-28, PDF 308; T5-2-p309, *List of Model Drop Tests (Cont.)*, AM-68-1 Vol. I, printed 5-29, PDF 309; T5-3, *Detail Correlation Drops*, AM-68-1 Vol. I, printed 5-45, PDF 325.
-Text: text 5-17 (PDF 297).
-Text: text 5-18 (PDF 298).
-Text: text 5-2 (PDF 281).
-Text: text 5-22 (PDF 302).
-Text: text 5-25 (PDF 305).
-Text: text 5-33 (PDF 313).
-Text: text 5-38 (PDF 318).
-Text: text 5-39 (PDF 319).
-Text: text 5-4 (PDF 283).
-Text: text 5-41 (PDF 321).
-Text: text 5-43 (PDF 323).
-Text: text 5-44 (PDF 324).
-Text: text 5-46 (PDF 326).
-Text: text 5-9 (PDF 289).
+Figures and tables of AM-68-1 Vol. I that this record draws on, in the report's order: Table 2-3, *Test Soils and Properties* (printed 2-16, PDF 41); Table 5-T1, *Basic Model Scale Factors* (printed 5-2, PDF 281); Fig. 5-1, *Langley-Grumman 1/6-Scale Dynamic Model of LM Before Modification* (printed 5-3, PDF 282); Fig. 5-2, *Modified LM Model* (printed 5-5, PDF 284); Fig. 5-2 (continued on PDF page 285), *Modified LM Model* (printed 5-5, PDF 285); Fig. 5-3, *General View of Partly Assembled Modified Model* (printed 5-6, PDF 286); Fig. 5-5, *LM Model - Leg and Footpad Identification* (printed 5-10, PDF 290); Fig. 5-6, *Instrumentation to Measure Pad Forces, Moments, and Angular Displacement on Dynamic Model (This Instrumentation on Leg Set No. 1 Only)* (printed 5-11, PDF 291); Fig. 5-9, *Comparison of Modified 1/6-Scale Model with Present LM Configuration* (printed 5-15, PDF 295); Fig. 5-10, *Comparison of Modified 1/6-Scale Model and Present LM Loads versus Strokes* (printed 5-16, PDF 296); Fig. 5-11, *LM Model Coordinate System* (printed 5-19, PDF 299); unnumbered table (PDF page 302), *(unnumbered) summary of the important physical quantities of the LM model* (printed 5-22, PDF 302); Fig. 5-12, *Sketch of Six Degree of Freedom Drop Test System and Soil Bed* (printed 5-23, PDF 303); Fig. 5-13, *Six Degree of Freedom Drop Test Rig* (printed 5-24, PDF 304); Fig. 5-14, *LM Model Drop Test Instrumentation* (printed 5-26, PDF 306); Table 5-T2, *List of Model Drop Tests* (printed 5-28, PDF 308); Table 5-T2 (continued on PDF page 309), *List of Model Drop Tests (Cont.)* (printed 5-29, PDF 309); Fig. 5-21, *Flow Chart - Data Reduction Program* (printed 5-42, PDF 322); Table 5-T3, *Detail Correlation Drops* (printed 5-45, PDF 325); Fig. 5-22, *Absolute Footpad Velocity vs. Time (NASA Test No. 1)* (printed 5-47, PDF 327); Fig. 5-23, *Footpad Heading With Respect to Vertical (theta) versus Time (NASA Test No. 1)* (printed 5-48, PDF 328); Fig. 5-24, *Footpad Penetration Depth versus Time (NASA Test No. 1)* (printed 5-49, PDF 329); Fig. 5-25, *Strut Axial Load versus Time (NASA Test No. 1)* (printed 5-50, PDF 330); Fig. 5-26, *CG Vertical Acceleration versus Time (NASA Test No. 1)* (printed 5-51, PDF 331); Fig. 5-27, *CG Vertical Velocity versus Time (NASA Test No. 1)* (printed 5-52, PDF 332); Fig. 5-28, *CG Vertical Displacement versus Time (NASA Test No. 1)* (printed 5-53, PDF 333); Fig. 5-29, *Absolute Footpad Velocity versus Time (NASA Test No. 2)* (printed 5-54, PDF 334); Fig. 5-30, *Footpad Heading With Respect to Vertical (theta) versus Time (NASA Test No. 2)* (printed 5-55, PDF 335); Fig. 5-31, *Footpad Penetration Depth versus Time (NASA Test No. 2)* (printed 5-56, PDF 336); Fig. 5-32, *Strut Axial Load versus Time (NASA Test No. 2)* (printed 5-57, PDF 337); Fig. 5-33, *CG Vertical Acceleration versus Time (NASA Test No. 2)* (printed 5-58, PDF 338); Fig. 5-34, *CG Vertical Velocity vs. Time (NASA Test No. 2)* (printed 5-59, PDF 339); Fig. 5-35, *CG Vertical Displacement versus Time (NASA Test No. 2)* (printed 5-60, PDF 340); Fig. 5-36, *CG Horizontal Velocity versus Time (NASA Test No. 2)* (printed 5-61, PDF 341); Fig. 5-37, *CG Horizontal Displacement versus Time (NASA Test No. 2)* (printed 5-62, PDF 342); Fig. 5-38, *Vehicle Pitch Velocity versus Time (NASA Test No. 2)* (printed 5-63, PDF 343); Fig. 5-39, *Vehicle Pitch Angle versus Time (NASA Test No. 2)* (printed 5-64, PDF 344). Passages of the text of AM-68-1 Vol. I that this record draws on: printed 5-2, PDF 281; printed 5-4, PDF 283; printed 5-9, PDF 289; printed 5-17, PDF 297; printed 5-18, PDF 298; printed 5-22, PDF 302; printed 5-25, PDF 305; printed 5-33, PDF 313; printed 5-38, PDF 318; printed 5-39, PDF 319; printed 5-41, PDF 321; printed 5-43, PDF 323; printed 5-44, PDF 324; printed 5-46, PDF 326. Click a page image to enlarge it.
 
 ::: {layout-ncol=2}
+![PDF page 41](../img/1968/p0041.png){.lightbox}
+
+![PDF page 281](../img/1968/p0281.png){.lightbox}
+
 ![PDF page 282](../img/1968/p0282.png){.lightbox}
+
+![PDF page 284](../img/1968/p0284.png){.lightbox}
+
+![PDF page 285](../img/1968/p0285.png){.lightbox}
+
+![PDF page 286](../img/1968/p0286.png){.lightbox}
+
+![PDF page 290](../img/1968/p0290.png){.lightbox}
+
+![PDF page 291](../img/1968/p0291.png){.lightbox}
+
+![PDF page 295](../img/1968/p0295.png){.lightbox}
 
 ![PDF page 296](../img/1968/p0296.png){.lightbox}
 
 ![PDF page 299](../img/1968/p0299.png){.lightbox}
+
+![PDF page 302](../img/1968/p0302.png){.lightbox}
 
 ![PDF page 303](../img/1968/p0303.png){.lightbox}
 
@@ -91,11 +122,13 @@ Text: text 5-9 (PDF 289).
 
 ![PDF page 306](../img/1968/p0306.png){.lightbox}
 
-![PDF page 284](../img/1968/p0284.png){.lightbox}
+![PDF page 308](../img/1968/p0308.png){.lightbox}
 
-![PDF page 285](../img/1968/p0285.png){.lightbox}
+![PDF page 309](../img/1968/p0309.png){.lightbox}
 
 ![PDF page 322](../img/1968/p0322.png){.lightbox}
+
+![PDF page 325](../img/1968/p0325.png){.lightbox}
 
 ![PDF page 327](../img/1968/p0327.png){.lightbox}
 
@@ -112,8 +145,6 @@ Text: text 5-9 (PDF 289).
 ![PDF page 333](../img/1968/p0333.png){.lightbox}
 
 ![PDF page 334](../img/1968/p0334.png){.lightbox}
-
-![PDF page 286](../img/1968/p0286.png){.lightbox}
 
 ![PDF page 335](../img/1968/p0335.png){.lightbox}
 
@@ -135,33 +166,13 @@ Text: text 5-9 (PDF 289).
 
 ![PDF page 344](../img/1968/p0344.png){.lightbox}
 
-![PDF page 290](../img/1968/p0290.png){.lightbox}
-
-![PDF page 291](../img/1968/p0291.png){.lightbox}
-
-![PDF page 295](../img/1968/p0295.png){.lightbox}
-
-![PDF page 302](../img/1968/p0302.png){.lightbox}
-
-![PDF page 41](../img/1968/p0041.png){.lightbox}
-
-![PDF page 281](../img/1968/p0281.png){.lightbox}
-
-![PDF page 308](../img/1968/p0308.png){.lightbox}
-
-![PDF page 309](../img/1968/p0309.png){.lightbox}
-
-![PDF page 325](../img/1968/p0325.png){.lightbox}
-
 :::
 
 ## How to cite
 
-Record `b68-mdrop-t5-3-rs` in `data/experiments/index.csv` of this repository, and the source: F5-1, *Langley-Grumman 1/6-Scale Dynamic Model of LM Before Modification*, AM-68-1 Vol. I, printed 5-3, PDF 282; F5-10, *Comparison of Modified 1/6-Scale Model and Present LM Loads versus Strokes*, AM-68-1 Vol. I, printed 5-16, PDF 296; F5-11, *LM Model Coordinate System*, AM-68-1 Vol. I, printed 5-19, PDF 299; F5-12, *Sketch of Six Degree of Freedom Drop Test System and Soil Bed*, AM-68-1 Vol. I, printed 5-23, PDF 303; F5-13, *Six Degree of Freedom Drop Test Rig*, AM-68-1 Vol. I, printed 5-24, PDF 304; F5-14, *LM Model Drop Test Instrumentation*, AM-68-1 Vol. I, printed 5-26, PDF 306; F5-2, *Modified LM Model*, AM-68-1 Vol. I, printed 5-5, PDF 284; F5-2-p285, *Modified LM Model*, AM-68-1 Vol. I, printed 5-5, PDF 285; F5-21, *Flow Chart - Data Reduction Program*, AM-68-1 Vol. I, printed 5-42, PDF 322; F5-22, *Absolute Footpad Velocity vs. Time (NASA Test No. 1)*, AM-68-1 Vol. I, printed 5-47, PDF 327; F5-23, *Footpad Heading With Respect to Vertical (theta) versus Time (NASA Test No. 1)*, AM-68-1 Vol. I, printed 5-48, PDF 328; F5-24, *Footpad Penetration Depth versus Time (NASA Test No. 1)*, AM-68-1 Vol. I, printed 5-49, PDF 329; F5-25, *Strut Axial Load versus Time (NASA Test No. 1)*, AM-68-1 Vol. I, printed 5-50, PDF 330; F5-26, *CG Vertical Acceleration versus Time (NASA Test No. 1)*, AM-68-1 Vol. I, printed 5-51, PDF 331; F5-27, *CG Vertical Velocity versus Time (NASA Test No. 1)*, AM-68-1 Vol. I, printed 5-52, PDF 332; F5-28, *CG Vertical Displacement versus Time (NASA Test No. 1)*, AM-68-1 Vol. I, printed 5-53, PDF 333; F5-29, *Absolute Footpad Velocity versus Time (NASA Test No. 2)*, AM-68-1 Vol. I, printed 5-54, PDF 334; F5-3, *General View of Partly Assembled Modified Model*, AM-68-1 Vol. I, printed 5-6, PDF 286; F5-30, *Footpad Heading With Respect to Vertical (theta) versus Time (NASA Test No. 2)*, AM-68-1 Vol. I, printed 5-55, PDF 335; F5-31, *Footpad Penetration Depth versus Time (NASA Test No. 2)*, AM-68-1 Vol. I, printed 5-56, PDF 336; F5-32, *Strut Axial Load versus Time (NASA Test No. 2)*, AM-68-1 Vol. I, printed 5-57, PDF 337; F5-33, *CG Vertical Acceleration versus Time (NASA Test No. 2)*, AM-68-1 Vol. I, printed 5-58, PDF 338; F5-34, *CG Vertical Velocity vs. Time (NASA Test No. 2)*, AM-68-1 Vol. I, printed 5-59, PDF 339; F5-35, *CG Vertical Displacement versus Time (NASA Test No. 2)*, AM-68-1 Vol. I, printed 5-60, PDF 340; F5-36, *CG Horizontal Velocity versus Time (NASA Test No. 2)*, AM-68-1 Vol. I, printed 5-61, PDF 341; F5-37, *CG Horizontal Displacement versus Time (NASA Test No. 2)*, AM-68-1 Vol. I, printed 5-62, PDF 342; F5-38, *Vehicle Pitch Velocity versus Time (NASA Test No. 2)*, AM-68-1 Vol. I, printed 5-63, PDF 343; F5-39, *Vehicle Pitch Angle versus Time (NASA Test No. 2)*, AM-68-1 Vol. I, printed 5-64, PDF 344; F5-5, *LM Model - Leg and Footpad Identification*, AM-68-1 Vol. I, printed 5-10, PDF 290; F5-6, *Instrumentation to Measure Pad Forces, Moments, and Angular Displacement on Dynamic Model (This Instrumentation on Leg Set No. 1 Only)*, AM-68-1 Vol. I, printed 5-11, PDF 291; F5-9, *Comparison of Modified 1/6-Scale Model with Present LM Configuration*, AM-68-1 Vol. I, printed 5-15, PDF 295; T-p302, *(unnumbered) summary of the important physical quantities of the LM model*, AM-68-1 Vol. I, printed 5-22, PDF 302; T2-3, *Test Soils and Properties*, AM-68-1 Vol. I, printed 2-16, PDF 41; T5-1, *Basic Model Scale Factors*, AM-68-1 Vol. I, printed 5-2, PDF 281; T5-2, *List of Model Drop Tests*, AM-68-1 Vol. I, printed 5-28, PDF 308; T5-2-p309, *List of Model Drop Tests (Cont.)*, AM-68-1 Vol. I, printed 5-29, PDF 309; T5-3, *Detail Correlation Drops*, AM-68-1 Vol. I, printed 5-45, PDF 325.
+To cite this record, give the version of the data set ([How to cite](../about/index.qmd#how-to-cite), on the About page), the record id `b68-mdrop-t5-3-rs` and the source in the report: AM-68-1 Vol. I, Table 5-T3, printed 5-45, PDF 325, with the other pages listed under [Source pages](#source-pages) where a citation needs them.
 
-<small>Maintainers: the [provenance and review record](../review/b68-mdrop-t5-3-rs.qmd) of this record holds the reconciliation of the two readings, the point statuses, the calibration residuals and the audit status.</small>
+<small>For the maintainers: the [provenance page](../review/b68-mdrop-t5-3-rs.qmd) of this record gives the values the report prints for it and how the two AI readings of them were reconciled.</small>
 
-::: {.generated-note}
-Generated view. Inputs: `data/experiments/index.csv`, `data/experiments/index.json`, `corpus/1968/figures.csv`, `corpus/1968-vol2/figures.csv`, `data/materials/materials.csv`, `data/experiments/<id>/observations.csv`. Regenerate with `python tools/build_site.py`; do not edit this file, fix the inputs.
-:::
+<!-- Generated view. Inputs: `data/experiments/index.csv`, `data/experiments/index.json`, `corpus/1968/figures.csv`, `corpus/1968-vol2/figures.csv`, `data/materials/materials.csv`, `data/experiments/<id>/observations.csv`. Regenerate with `python tools/build_site.py`; do not edit this file, fix the inputs. -->
 

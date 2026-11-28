@@ -4,6 +4,34 @@ Each release is a fixed snapshot. Values can change between releases (a re-readi
 or an audit can correct a point); every change is listed here with the decision or review that made
 it, and `docs/decisions.csv` holds the decisions themselves.
 
+## 1.0.1 (2026-11-28, website and metadata)
+
+The data are those of 1.0.0: no value, status or record changed. This release carries the revised website and the
+metadata that the website now reads.
+
+1. **Website:** the text of every page revised so that it reads without guessing; the landing page summarizes the
+   tests by kind and source, and names the authors and the contributors; the page of load-penetration test 24 and
+   Simulate a test rewritten (Simulate a test now names load-penetration test 23 as the nearest the report comes to a
+   repeat of test 24); "human reviewer" for the people who check points; every page number of Find a test shown.
+2. **Sources:** `sources/register.csv` gains the columns the website reads to name each source (work, kind, label,
+   citation, DOI, volume, scope, locator, method, page images, data license, contributor, first version); the BibTeX
+   of each source is in `sources/bib/`. The website names every record's source from the register.
+3. **Citation:** the BibTeX key of the data set is `uw-sbel-terramechanics-database-2026`; the README's citation
+   section follows the release.
+4. **Decision log:** D-004 and D-057 published with edited text (the private repository's name and the release
+   schedule left out); D-059 added (this release, before v1.1.0; it amends D-058). `docs/decision-status.csv` says
+   whether each decision is in force, amended, superseded, historical or moved out; the Decisions page shows it.
+5. **Contributors:** `docs/contributors.csv` lists the people credited as contributors (data curators); the landing
+   page names them, and the README says how the release treats reviewers' names.
+6. **Plots:** a point that two human reviewers confirmed is drawn with a filled marker, as the caption says; 100 of
+   the 192 plot images changed.
+7. **Documents and tools:** `docs/DATA-ORGANIZATION.md` rewritten as a data dictionary; `docs/MAINTAINING.md` added
+   (the maintainers' procedures, moved out of it); the Insights notes and `docs/OPEN-QUESTIONS.md` revised. In
+   `tools/`, the site and release builders follow the changes above, and `tools/build_observations.py` carries
+   corrected wording for the `series.json` files, which the next data version writes (the 1.0.0 files are unchanged);
+   `tools/diff_tables.py` has a corrected docstring, and `tools/render_site.py` writes the preview footer and tells
+   Quarto which Python runs the site's post-render step. `RELEASE.json` records this release's build.
+
 ## 1.0.0 (2026-11-27, first public release)
 
 The first public release, DOI 10.5281/zenodo.24477009. It is a first step and not a finished product

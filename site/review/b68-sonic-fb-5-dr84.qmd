@@ -1,25 +1,27 @@
 ---
 title: "b68-sonic-fb-5-dr84: provenance"
 ---
-Provenance and review record of [b68-sonic-fb-5-dr84](../experiments/b68-sonic-fb-5-dr84.qmd). Written for the maintainers and the student auditors; the record page itself carries only what a user of the data needs.
+Provenance and review record of [b68-sonic-fb-5-dr84](../experiments/b68-sonic-fb-5-dr84.qmd). Written for the maintainers and the human reviewers; the record page itself carries only what a user of the data needs. A batch is a group of figures, tables or pages read together, named by its folder under `qa/` and `extractions/` in the repository; the column names are those of the experiment index, `data/experiments/index.csv`, described on the [Data organization](../methods/data-organization.qmd) page.
 
 ## Status
 
 | aspect | state |
 | --- | --- |
-| setup completeness | incomplete: see the reproduce block on the record page |
+| setup completeness | incomplete: see the setup table (Reproduce this test) on the record's web page |
 | observations | 21 points recovered, agreed 17, one-sided 2, one-sided-verified 2 |
 | index row reconciliation | [resolved]{.status .status-resolved}: agreed 16, merged 1, rule 1 |
-| human audit | 8 points sampled by the student reviewers, 0 confirmed by two of them (status audited or confirmed); see the audits table on the Review page |
-| benchmark eligibility | not yet assigned (no benchmark protocol declared) |
+| human audit | 8 points sampled by the human reviewers, 0 confirmed by two of them (status audited or confirmed); each answer is a row of `qa/audits.csv` whose column `object` begins with `FB-5/1/dr84/` (figure, panel and series of this record's points; the [Review](index.qmd) page explains the file) |
+| benchmark eligibility | not assigned: the data set does not label records for calibration or validation (decision D-028 on the [Decisions](../decisions.qmd) page); a study that uses the records makes that choice |
+
+## Review of the data points
+
+Counted in rows of `observations.csv` (21 rows); the [Glossary](../glossary/index.qmd#status-words) defines each status. The two AI readings agree within their reading bounds on 17 of the 21 rows (a reading bound is a plus-or-minus half-width: how precisely a point could be read off the printed figure, not the scatter of the test). Of the other 4 rows: in 2 rows, only one AI reading holds the point, and a check found the point right (usually, a new session of the AI system whose reading had omitted the point checked it on the scan); in 2 rows, only one AI reading holds the point, and no check has found the point right. Human reviewers have checked 8 of the 21 rows against the scanned page. None is yet confirmed by two reviewers: each has one reviewer's answer so far (8 found correct).
 
 ## Recovered observations
 
-21 points (from FB-5) read by two readings made separately and reconciled (batch `curves-appb-b1`, rules `docs/CURVE-READING.md (2026-10-08)`). Values are SI; the printed-unit values and the pixel coordinates on the page image are kept beside them so every point can be checked against the scan. x_read_bound and y_read_bound are reading bounds in printed units: the largest change of value over the point's pixel interval on the piecewise map, plus the location error of the two lines around it (D-025; the global calibration residual is not added, see qa/<batch>/calibration-sensitivity.md for the affine difference); x_bound_si and y_bound_si are the same in SI. They are not standard deviations.
+21 points (from FB-5) read by two independent AI readings and reconciled (batch `curves-appb-b1`, rules `docs/CURVE-READING.md (2026-10-08)`). Values are SI; the values in the units of the plot and the pixel coordinates on the page image are kept beside them, so every point can be checked against the scan. Reading bounds are plus-or-minus half-widths: `x_read_bound` and `y_read_bound` in the units of the plot, `x_bound_si` and `y_bound_si` in SI. Each is the largest change of the value on the piecewise map between the verified grid lines, evaluated at the center and the four corners of the point's pixel box with both bracketing grid lines shifted to the ends of their location-error intervals (decision D-025, as amended by D-026 on the [Decisions](../decisions.qmd) page; the global calibration residual is not added). They are not standard deviations.
 
-Both readings drawn on the page image (filled circles: Claude's reading; hollow squares: Codex's; bars: pixel bounds; the canonical reading of each panel is named in the batch review). Click to enlarge.
-
-![Overlay FB-5-p1](../img/overlays/FB-5-p1.png){.lightbox}
+Both AI readings drawn on the page image: [Fig. B-5](../figures/index.qmd#check-fb-5), on the Figures page (the canonical reading of each panel is named in the batch review).
 
 | panel | quantity (x) | quantity (y) | points |
 | --- | --- | --- | --- |
@@ -45,11 +47,13 @@ Files: [observations.csv](../files/data/experiments/b68-sonic-fb-5-dr84/observat
 | unit weight, pcf | *not reported* |
 | Gp, g | *not reported* |
 | tool | *not reported* |
-| bin, inches | *not reported* |
+| bin, inches unless the value says ft | *not reported* |
 | rate | *not reported* |
 | start depth, inches | *not reported* |
 
 ## Reconciliation record of the index row
+
+Cell statuses: `agreed`, the two AI readings gave the same value; `rule`, settled by a written pattern rule of the tool that builds the index (`tools/build_experiments.py`); `merged`, the two readings' lists of the places in the report that show the record, joined.
 
 | column | status | resolution note |
 | --- | --- | --- |
@@ -72,20 +76,18 @@ Files: [observations.csv](../files/data/experiments/b68-sonic-fb-5-dr84/observat
 | test_type | [agreed]{.status .status-agreed} |  |
 | unit_weight_printed_pcf | [agreed]{.status .status-agreed} |  |
 
-Descriptive fields where the two readings differ in wording (the first is used on the record page):
+Descriptive fields where the two readings differ in wording; the last column says which wording the index row (`data/experiments/index.csv`) keeps; where the record page shows one of these columns, it shows that wording:
 
-| column | Claude | Codex |
-| --- | --- | --- |
-| apparatus | shock tube using compressed air; piezoelectric stress gages at each end of a triaxial specimen; oscilloscope arrival times | compressed-air shock tube; triaxial specimen; piezoelectric stress gages; oscilloscope |
-| loading | stress wave from the shock tube driver pressurized to the same pressure each time (peak stress somewhat less than 2 psi); confining pressure by partial vacuum inside a rubber diaphragm | partial-vacuum confinement; axial stress wave with peak stress somewhat less than 2 psi |
-| test_label_printed | Dense Dr = o.84 | Dense, Dr = o.84 |
+| column | Claude | Codex | kept in the index |
+| --- | --- | --- | --- |
+| apparatus | shock tube using compressed air; piezoelectric stress gages at each end of a triaxial specimen; oscilloscope arrival times | compressed-air shock tube; triaxial specimen; piezoelectric stress gages; oscilloscope | Claude's |
+| loading | stress wave from the shock tube driver pressurized to the same pressure each time (peak stress somewhat less than 2 psi); confining pressure by partial vacuum inside a rubber diaphragm | partial-vacuum confinement; axial stress wave with peak stress somewhat less than 2 psi | Claude's |
+| test_label_printed | Dense Dr = o.84 | Dense, Dr = o.84 | Codex's |
 
 ## Notes from the two readings
 
 - Claude: Printed o.84 with a letter o for the zero. Dense specimen vibrated with a small vibrating plate (text 2). Markers about 1.8 to 9.4 psi. One specimen per printed Dr assumed (text 2: several measurements on each sample at different confining pressures); paired markers at one pressure may be repeat shots. E = ρc² with no Poisson correction; mass density and specimen size not printed.
 - Codex: Density group with repeated stress-wave measurements; E = ρc²; no Poisson correction. Specimen dimensions and pulse duration missing. Leading o retained as printed; ID uses 0.84. AM-68-1 Vol. II, Fig. 5, printed 8, PDF 111
 
-::: {.generated-note}
-Generated view. Inputs: `data/experiments/index.csv`, `data/experiments/index.json`, `qa/audits.csv`, `data/experiments/<id>/observations.csv`, `data/experiments/<id>/series.json`. Regenerate with `python tools/build_site.py`; do not edit this file, fix the inputs.
-:::
+<!-- Generated view. Inputs: `data/experiments/index.csv`, `data/experiments/index.json`, `qa/audits.csv`, `data/experiments/<id>/observations.csv`, `data/experiments/<id>/series.json`. Regenerate with `python tools/build_site.py`; do not edit this file, fix the inputs. -->
 

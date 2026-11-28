@@ -12,7 +12,10 @@ matters. Rows present in only one reading, and columns present in only one readi
 Output: a Markdown report (stdout or --out) listing agreement statistics and every disagreement,
 and optionally --agreed, a CSV holding the rows and cells where both readings agree, with a
 `status` column set to `agreed`, and disagreeing cells left empty so they cannot be mistaken for
-data. The reviewer's confirmed values are merged back later by tools/ingest_review.py.
+data. Student reviewers' verdicts on table cells are recorded by tools/ingest_review.py in
+qa/audits.csv; on regeneration, tools/build_run_table.py carries them into the `audit` column of
+runs.csv and the audit summary of runs.json. A verdict changes neither the table value nor the
+run's status, which stay as the two transcriptions left them.
 """
 
 import argparse

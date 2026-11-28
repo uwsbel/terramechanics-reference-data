@@ -9,7 +9,8 @@ experiments (default: the experiment ids).
 
 One PNG with one subplot per panel (panel 1 top: shear stress versus shear displacement; panel 2:
 dilation versus shear displacement, or whatever series.json names). Each experiment is one color;
-`agreed` points are filled, every other status hollow; the reading bounds are drawn as error
+points of status `agreed`, `audited` or `confirmed` are filled, every other status hollow (FILLED); the reading
+bounds are drawn as error
 bars (they are bounds, not standard deviations, and the caption says so). Axes are SI (m, Pa).
 Produced from data/experiments/<id>/observations.csv and series.json only; the figure carries the
 file names so a reader can check every point.
@@ -38,6 +39,12 @@ import matplotlib.pyplot as plt  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 UNIT_LABEL = {"m_s2": "m/s²", "N_m3": "N/m³", "kg_m3": "kg/m³", "m_s": "m/s"}   # the SI unit codes as printed on an axis
+# The statuses drawn as filled markers: the two AI readings agreed (`agreed`), or two students confirmed the point on the
+# scan (`audited`, after the readings agreed; `confirmed`, after any other status). Every other status is hollow. Until
+# 2026-11-28 only `agreed` was filled, so a point that two students had confirmed was drawn hollow like a disputed one,
+# which every cold reader of the site read as backward (round 4 of the site text, decided with Codex). The web captions
+# (tools/build_site.py, marker_legend) and the footnote below say the same; change the three together.
+FILLED = ("agreed", "audited", "confirmed")
 COLORS = ["#b00000", "#008c00", "#0000dc", "#c87800", "#960096", "#009696", "#783c00", "#ff0078", "#5a5a5a"]
 
 
@@ -138,7 +145,7 @@ def main():
                 y = [float(r["y_si"]) * sy for r in subset]
                 xe = [float(r["x_bound_si"]) * sx for r in subset]
                 ye = [float(r["y_bound_si"]) * sy for r in subset]
-                agreed = [r["status"] == "agreed" for r in subset]
+                agreed = [r["status"] in FILLED for r in subset]
                 if not a.highlight or exp == a.highlight:
                     ax.errorbar(x, y, xerr=xe, yerr=ye, fmt="none", ecolor=col, elinewidth=0.6, alpha=0.6)
                 # the legend entry goes on the first artist of this experiment that has data
@@ -175,7 +182,7 @@ def main():
         fig.tight_layout(rect=(0, 0, 1, 0.97))
     else:
         fig.text(0.01, 0.004, "Plotted from data/experiments/<id>/observations.csv (SI). Error bars are reading bounds, not standard "
-                 "deviations; filled markers were agreed by both readings, hollow ones were not (one-sided-verified, resolved, pending review).", fontsize=6.5, ha="left", va="bottom",
+                 "deviations; filled markers: the two AI readings agreed, or two students confirmed the point (agreed, audited, confirmed); hollow: any other status (resolved, one-sided-verified, one-sided, pending-review).", fontsize=6.5, ha="left", va="bottom",
                  wrap=True)   # wrapped to the figure width: on one line it ran past the right edge (2026-11-19)
         fig.tight_layout(rect=(0, 0.035, 1, 0.97))
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)

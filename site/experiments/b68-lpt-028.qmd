@@ -1,5 +1,5 @@
 ---
-title: "Load penetration: RS soil, intermediate, LPT No. 28"
+title: "Load penetration: red scoria (RS), intermediate, LPT No. 28"
 record: "b68-lpt-028"
 kind: "single"
 test-type: "Load penetration"
@@ -12,42 +12,47 @@ record-status: "resolved"
 priority: "2"
 mcc: "no"
 ---
-Load penetration test on RS soil (Red Crushed Volcanic Scoria (narrowly graded)), intermediate; apparatus: LPT fixture; loading: static penetration. Recorded: load vs penetration. One of 2 tests drawn from the same figures.
+This record is one load-penetration test on one bed of red scoria ([RS]{.term title="red crushed volcanic scoria, narrowly graded" tabindex="0"}), in the intermediate state. The record comes from Vol. I of report AM-68-1 (Bendix, 1968); the [Sources page](../sources/index.qmd) gives the full reference, and "the report" below means this report.
+
+[Go to the setup table](#reproduce-this-test){.btn .btn-outline-primary .me-2 .mb-2}
 
 ::: {.callout-note appearance="simple"}
-The measurements of this test have not been digitized yet; the setup and the source pages are indexed. The setup below rests on two agent readings of the report that were reconciled; no person has checked it yet. The test setup is incomplete: relative density Dr, bin or mold, fill depth are not reported.
+This data set does not hold data points of this record yet. The setup below rests on two AI readings of the report, reconciled; no person has checked it yet. The report does not give 6 of the 23 quantities in the setup table below: relative density ([Dr]{.term title="relative density: 0 at the soil's maximum void ratio (loosest) and 1 at its minimum (densest), from the reference void-ratio limits; a bed packed past the reference densest state reads above 1" tabindex="0"}); dynamic penetrometer reading ([Gp]{.term title="peak deceleration of the dynamic penetrometer, in g: the report's index of the density and uniformity of a bed" tabindex="0"}) of the bed; soil bin or mold; fill depth (the depth of soil in the bin); depth below the soil surface at which the tool starts; apparent cohesion.
 :::
 
 ## Reproduce this test
 
-Every value a simulator needs, with the printed value it was converted from and where it is printed. Fields the report does not give are marked; a few rows state our own observation and say so.
+The setup table below gives what a simulation of this test needs: each value in SI units, the value as printed where the SI value is a conversion ([units and factors](../glossary/index.qmd#units)), and where the report prints it ("printed 2-16, PDF 41": printed page 2-16, PDF page 41). *Not reported*: not in the report; *not yet extracted*: in the report, not yet in this data set.
 
-| group | quantity | value | as printed | where |
+| group | quantity | value | as printed | where in the report |
 | --- | --- | --- | --- | --- |
-| material | soil | RS Inter., Red Crushed Volcanic Scoria (narrowly graded) (soil No. 3 of Table 2-3) | RS | Vol. I Table 2-3, printed 2-16, PDF 41 |
-| material | mean grain size D50 | 1.8 mm | 1.8 mm | Table 2-3 |
-| material | uniformity coefficient Cu | 1.7 | 1.7 | Table 2-3 |
-| material | D95 | 2.7 mm | 2.7 mm | Table 2-3 |
-| material | fines (passing No. 200 sieve) | under 3 percent | <3% | Table 2-3 |
-| material | grain size curve | *not yet extracted* |  | Vol. II Appendix A (one curve per soil); Vol. I Fig. 2-14 (family averages) |
-| state | relative density Dr | *not reported* |  | F2-41 |
-| state | unit weight of the nominal soil state | 7210.3 N/m^3 (735.2 kg/m^3 at Dr 0.45) |  | Table 2-3; the bed's own Dr may differ |
-| state | minimum and maximum density of the batch | *not yet extracted* |  | Fig. 2-17; Vol. II Appendix A; degraded values for used soil in Figs. 2-56 to 2-58 |
-| state | DPT index Gp | *not reported* |  | F2-41; density read through the Fig. 2-55 correlation |
-| state | moisture | air dried, 0.2 to 0.3 percent by weight (occasionally 0.6) | 0.2 to 0.3% | text 2-103, PDF 128 (applies to all soils) |
-| geometry | tool | 101.6 mm cylinder | 4 inch cylinder | F2-41 |
-| geometry | bin or mold | *not reported* |  | F2-41; the report's standard LPT container is 18 by 36 in (0.457 by 0.914 m) and 36 in (0.914 m) deep (text 2-56, PDF 81); this test's bin is not stated |
-| geometry | fill depth | *not reported* |  |  |
-| loading | control | static penetration |  | F2-41 |
-| loading | start depth below surface | 0 m (started at the surface) | 0 in | F2-41 |
-| loading | rate | 0.212 mm/s | 0.5 in/min | F2-41 |
-| loading | gravity | 9.81456 m/s^2, the report's value for Earth, 32.2 ft/s^2, converted exactly; the tests ran in a laboratory on Earth | earth = 32.2 fps² | AM-68-1 Vol. I, glossary, printed 2-2, PDF 27 |
-| measured | channels | load vs penetration |  | F2-41 |
-| soil strength | friction angle at this density (report's direct shear average) | 44.5 degrees | 44.5 deg | Table 2-3; Fig. 2-23 gives phi against Dr |
-| soil strength | sonic modulus E at 4 psi confinement | 59.3 MPa |  | Table 2-3 (measurements in Vol. II Appendix B) |
-| soil strength | apparent cohesion | *not reported*: the report declines to use direct-shear apparent cohesion as a descriptor; about 0.1 psi explains the LPT size effects |  | text 2-47, PDF 72 |
+| material | soil | soil No. 3 of the report's soil table (Table 2-3): RS Inter. (Inter.: the report's intermediate state of packing), Red Crushed Volcanic Scoria (narrowly graded) (this data set's match by soil and state; the report prints no soil number with this record) | RS | Vol. I Table 2-3, printed 2-16, PDF 41 |
+| material | median grain size ([D50]{.term title="grain size that half of the soil, by weight, is finer than" tabindex="0"}) of soil No. 3 | 1.8 mm |  | Table 2-3 |
+| material | uniformity coefficient ([Cu]{.term title="uniformity coefficient: D60 divided by D10; near 1 for a narrowly graded soil" tabindex="0"}) of soil No. 3 | 1.7 |  | Table 2-3 |
+| material | 95 percent size ([D95]{.term title="grain size that 95 percent of the soil, by weight, is finer than" tabindex="0"}) of soil No. 3 | 2.7 mm |  | Table 2-3 |
+| material | fines of soil No. 3 (finer than 0.075 mm, the No. 200 sieve) | under 3 percent | <3% | Table 2-3 |
+| material | grain size curve of the soil family | in record [b68-gs-fa-2](b68-gs-fa-2.qmd) |  | Vol. II Appendix A; Vol. I Fig. 2-14 (family averages) |
+| state | relative density ([Dr]{.term title="relative density: 0 at the soil's maximum void ratio (loosest) and 1 at its minimum (densest), from the reference void-ratio limits; a bed packed past the reference densest state reads above 1" tabindex="0"}) | *not reported* |  | not given in Vol. I Fig. 2-41 |
+| state | unit weight of the nominal soil state | 7,210.3 N/m³ (735.2 kg/m³ at relative density 0.45) |  | Table 2-3; the bed's own relative density may differ |
+| state | minimum and maximum unit weight of the soil family (relative density 0 and 1) | 6,488 to 8,310 N/m³ (bulk density 661.6 to 847.4 kg/m³, the unit weight divided by standard gravity, 9.80665 m/s²); record [b68-dens-f2-17-s02](b68-dens-f2-17-s02.qmd) | 41.3 to 52.9 pcf | Vol. I Fig. 2-17 |
+| state | dynamic penetrometer reading ([Gp]{.term title="peak deceleration of the dynamic penetrometer, in g: the report's index of the density and uniformity of a bed" tabindex="0"}) of the bed | *not reported* |  | not given in Vol. I Fig. 2-41; density read through the Fig. 2-55 correlation |
+| state | water content | air dried: 0.2 to 0.3 percent water by weight, occasionally 0.6 | 0.2 to 0.3% | Vol. I text, printed 2-103, PDF 128 (all test soils) |
+| apparatus | apparatus | [LPT]{.term title="load-penetration test: a tool is pushed into a soil bed and the load is recorded against depth" tabindex="0"} fixture |  | Vol. I Fig. 2-41 |
+| geometry | tool that loads the soil | 101.6 mm cylinder | 4 inch cylinder | Vol. I Fig. 2-41 |
+| geometry | soil bin or mold | *not reported* |  | not given in Vol. I Fig. 2-41; the report's standard [LPT]{.term title="load-penetration test: a tool is pushed into a soil bed and the load is recorded against depth" tabindex="0"} container is 18 by 36 in (0.457 by 0.914 m) and 36 in (0.914 m) deep (text 2-56, PDF 81); this test's bin is not stated |
+| geometry | fill depth (the depth of soil in the bin) | *not reported* |  |  |
+| loading | kind of loading | static penetration |  | Vol. I Fig. 2-41 |
+| loading | depth below the soil surface at which the tool starts | *not reported*; this data set assumes 0 m (the tool starting at the soil surface), but the report does not establish where the tool first touched the soil |  |  |
+| loading | rate of loading or motion | 0.212 mm/s | 0.5 in/min | Vol. I Fig. 2-41 |
+| loading | acceleration of gravity | 9.81456 m/s²: the report's 32.2 ft/s² for Earth, where the tests were run, converted exactly. Unit weights in this data set are converted to bulk density with standard gravity, 9.80665 m/s²; a simulation of this test uses the report's g, and at a fixed bed mass the report's g gives a bed weight 0.081 percent higher. | earth = 32.2 fps² | Vol. I glossary, printed 2-2, PDF 27 |
+| measured | quantities that the report gives | load vs penetration |  | Vol. I Fig. 2-41 |
+| soil strength | friction angle of soil No. 3 at its nominal relative density, 0.45 (the report's direct shear average) | 44.5 degrees | 44.5 deg | Table 2-3; Vol. I Fig. 2-23 plots the friction angle against relative density (record [b68-ds-f2-23-rs](b68-ds-f2-23-rs.qmd)) |
+| soil strength | elastic modulus of soil No. 3 at its nominal relative density, 0.45, measured with sound waves at 27.6 kPa (4 psi) confining pressure | 59.3 MPa | 8600 psi | Table 2-3 (the measurements are in Vol. II Appendix B) |
+| soil strength | apparent cohesion | *not reported* as a soil property. The report found that a cohesion of about 0.7 kPa (0.1 psi) is needed to explain some of the "size effects" (how bearing strength changes with the diameter of the cylinder) seen in its load-penetration tests on the scoria and pumice soils, while the apparent cohesion of its direct shear tests, about 50 times larger, put into Terzaghi's bearing capacity equation, predicts more bearing strength than those tests showed |  | Vol. I text, printed 2-47, PDF 72 |
 
 ## The other tests of this family
+
+This test is one of 2 tests of this type for which this data set cites the same figures and tables of the report (Fig. 2-41).
 
 | test | record |
 | --- | --- |
@@ -56,7 +61,7 @@ Every value a simulator needs, with the printed value it was converted from and 
 
 ## Source pages
 
-F2-41, *Load-Penetration Curves for Four-Inch Cylinder in RS Intermediate at Different Rates of Penetration*, AM-68-1 Vol. I, printed 2-76, PDF 101.
+Figures and tables of the report that this record draws on: Fig. 2-41, *Load-Penetration Curves for Four-Inch Cylinder in RS Intermediate at Different Rates of Penetration* (AM-68-1 Vol. I, printed page 2-76, PDF page 101). Click the page image to enlarge it.
 
 ::: {layout-ncol=2}
 ![PDF page 101](../img/1968/p0101.png){.lightbox}
@@ -65,11 +70,9 @@ F2-41, *Load-Penetration Curves for Four-Inch Cylinder in RS Intermediate at Dif
 
 ## How to cite
 
-Record `b68-lpt-028` in `data/experiments/index.csv` of this repository, and the source: F2-41, *Load-Penetration Curves for Four-Inch Cylinder in RS Intermediate at Different Rates of Penetration*, AM-68-1 Vol. I, printed 2-76, PDF 101.
+To cite this record, give the version of the data set ([How to cite](../about/index.qmd#how-to-cite), on the About page), the record id `b68-lpt-028` and the source in the report: AM-68-1 Vol. I, Fig. 2-41, printed 2-76, PDF 101.
 
-<small>Maintainers: the [provenance and review record](../review/b68-lpt-028.qmd) of this record holds the reconciliation of the two readings, the point statuses, the calibration residuals and the audit status.</small>
+<small>For the maintainers: the [provenance page](../review/b68-lpt-028.qmd) of this record gives the values the report prints for it and how the two AI readings of them were reconciled.</small>
 
-::: {.generated-note}
-Generated view. Inputs: `data/experiments/index.csv`, `data/experiments/index.json`, `corpus/1968/figures.csv`, `corpus/1968-vol2/figures.csv`, `data/materials/materials.csv`, `data/experiments/<id>/observations.csv`. Regenerate with `python tools/build_site.py`; do not edit this file, fix the inputs.
-:::
+<!-- Generated view. Inputs: `data/experiments/index.csv`, `data/experiments/index.json`, `corpus/1968/figures.csv`, `corpus/1968-vol2/figures.csv`, `data/materials/materials.csv`, `data/experiments/<id>/observations.csv`. Regenerate with `python tools/build_site.py`; do not edit this file, fix the inputs. -->
 

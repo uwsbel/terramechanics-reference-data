@@ -34,13 +34,19 @@ words; `docs/DATA-ORGANIZATION.md` describes every file and column.
 
 ## How the numbers were read and checked
 
-Most numbers in the reports exist only as printed figures. Each figure whose numbers are in the data
-was read twice, separately, by two readers (the AI systems Claude and Codex), each from the scanned page
-and without seeing the other's reading. In some early batches both readers also saw notes from an earlier
-step, so those readings were not fully independent; the review of each batch under `qa/` records where. A script compared the two readings point by point. Where they disagreed, a fresh
-reading of the page, made without knowing which reading was whose, settled it, or the point was left
-marked as unsettled. Then student reviewers compare a sample of the points with the scan, and every
-check they make is recorded. Each point's status says which of these checks it passed.
+Most numbers in the report exist only as printed figures. Each figure whose numbers are in the data
+was read twice, separately, by two AI systems, Claude (Anthropic) and Codex (OpenAI), each from the
+scanned page and without seeing the other's reading. In some early batches both AI systems also saw
+notes from an earlier step, so those readings were not fully independent; the review of each batch
+under `qa/` records where. A script compared the two readings point by point. Points on which the
+readings disagreed, and points that only one reading had, went to a blind review unless a written
+reading rule decided them: a new Claude session and a new Codex session judged each point on the scan,
+with the two readings under neutral labels, and a point they did not settle stays in the data marked
+as unsettled. One figure is an exception: for Fig. C-1B of Volume II, the first figure read, part of
+the differences were settled before the blind review existed, by a Claude re-reading of the page that
+knew which reading was whose. Human reviewers then compare a sample of the points with the scan, and
+every answer they give is recorded in `qa/audits.csv`. Each point's status says which of these checks
+it passed.
 
 ## What the data can and cannot say
 
@@ -51,12 +57,34 @@ check they make is recorded. Each point's status says which of these checks it p
 3. `docs/OPEN-QUESTIONS.md` lists what could not be settled, with the evidence. Reading it before
    drawing conclusions from a single figure is recommended.
 
-## Citing
+## How to cite
 
-Cite the release used, by its DOI: version 1.0.0 is https://doi.org/10.5281/zenodo.24477009
-(`CITATION.cff` holds the full entry). For a single test, add its record id and the page of the
-report, for example: record `b68-lpt-024`, AM-68-1 Vol. I, Fig. 2-42, printed page 2-77, PDF page 102.
-Each release is a fixed snapshot; `CHANGELOG.md` lists what changed from one release to the next.
+To cite the data set in a paper or a report, use this reference (version 1.0.1):
+
+> Negrut, D., & Serban, R. (2026). *Terramechanics Reference Data* (Version 1.0.1) [Data set]. Zenodo.
+> https://doi.org/10.5281/zenodo.24633300
+
+The same reference in BibTeX:
+
+```bibtex
+@misc{uw-sbel-terramechanics-database-2026,
+  author       = {Negrut, Dan and Serban, Radu},
+  title        = {{Terramechanics Reference Data}},
+  howpublished = {Data set, version 1.0.1, Zenodo},
+  year         = {2026},
+  doi          = {10.5281/zenodo.24633300},
+  url          = {https://doi.org/10.5281/zenodo.24633300}
+}
+```
+
+Each version has its own DOI: 10.5281/zenodo.24633300 identifies version 1.0.1, and 10.5281/zenodo.24477009
+version 1.0.0, which holds the same numbers; cite the DOI of the version whose numbers were used. The DOI 10.5281/zenodo.24477008 stands for all versions of the data set and always leads to the
+newest version; it suits a general mention of the data set. GitHub's "Cite this repository" link, in the right
+sidebar of the repository's page, generates APA and BibTeX citations from the file `CITATION.cff`.
+
+To point to one test, add the test's record id and the place in the source report where the test is printed, for
+example: record `b68-lpt-024`, AM-68-1 Vol. I, Fig. 2-42, curve C, printed page 2-77, PDF page 102. Each release is a fixed
+snapshot; the file `CHANGELOG.md` lists what changed from one release to the next.
 
 ## The source reports
 
@@ -98,8 +126,9 @@ with its source, like every other number here.
 
 Each public release is built from the maintainers' repository, without its history. It leaves out:
 
-1. the student reviewers' names and e-mail addresses, and the e-mails sent to them; in the audit records each
-   reviewer is a code, R1 to R4;
+1. the human reviewers' e-mail addresses and the e-mails sent to them, and any link between a reviewer's name and
+   the reviewer's answers: in the audit records each reviewer is a code, R1 to R4; the people who contributed are
+   credited by name only in the list of contributors (`docs/contributors.csv`, shown on the website's landing page);
 2. the audit program's working files: the answer keys, the sample of points still to be asked, who has which
    chunk, the returns as sent and the report on each return (the outcomes are in `qa/audits.csv`), and, while
    the audit runs, its manual and the tool that builds its packets;

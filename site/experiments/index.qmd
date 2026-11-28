@@ -1,5 +1,5 @@
 ---
-title: "Experiments"
+title: "Find a test"
 listing:
   id: experiments-listing
   contents:
@@ -12,28 +12,46 @@ listing:
   fields: [record, title, kind, test-type, family, state, printed-label, setup, record-status, priority]
   field-display-names:
     record: id
-    title: test
+    title: title
     test-type: type
     printed-label: printed label
-    record-status: status
-    priority: pri
+    record-status: row status
+    priority: priority
 ---
-One row per indexed record; click the test name for the record's page. `kind` says what a row is: a single physical test, a series averaged from unidentified tests, a series derived from identified tests, an author's correlation, a text-only summary, or a bin sample. Rows are not independent tests unless `kind` is `single`. Sort by any column; the filter box matches any field, including printed labels such as `LPT 27` or `SSD 4-18`.
+Terramechanics Reference Data is a data set of measured soil tests, each taken from a published source and linked to the page of the source from which it was read. This web page lists its 348 records, one per row; a record is one entry of the data set, with its own web page, which its title links. Any column can be sorted, and the filter box matches any field, including the labels the sources print, such as `LPT 27` (load-penetration test 27) or `SSD 4-18` (a soil sample labeled with subscale drag test 4-18).
 
-| kind | rows |
-| --- | ---: |
-| averaged-series | 44 |
-| correlation | 17 |
-| derived-series | 86 |
-| run-table | 15 |
-| sample | 13 |
-| single | 142 |
-| summary | 31 |
+| kind | records | with data points | with runs | index only | what one record is |
+| --- | ---: | ---: | ---: | ---: | --- |
+| single | 142 | 126 | 0 | 16 | one physical test on one soil bed |
+| averaged-series | 44 | 13 | 0 | 31 | a curve the report says is averaged from several tests |
+| derived-series | 86 | 52 | 0 | 34 | a result the authors drew from identified tests, such as a failure envelope |
+| correlation | 17 | 1 | 0 | 16 | a fitted curve drawn without the points behind it |
+| summary | 31 | 0 | 0 | 31 | a number that exists only in the report's text |
+| sample | 13 | 0 | 0 | 13 | a sample from a soil bin, analyzed for grain size and density |
+| run-table | 15 | 0 | 3 | 12 | a printed table of separate runs, one physical test per row |
+
+With data points: the record has a file `observations.csv` of points read off a figure of the report. With runs: a file `runs.csv`, the runs of a printed table, typed out. The record's web page links the file. Index only: no data file; the web page gives what the report prints about the record (the setup and, for a summary, the number in the text) and where.
+
+Physical tests appear in two forms: the 142 records of kind `single`, each one test, and the rows of the run tables, each one run: 40 rows in the 3 run tables with a `runs.csv` file (the runs of the other 12 run tables are not typed out). The two counts are of records and of rows, not of distinct tests, and they overlap: 2 rows name, in the column `same_test_as` of `runs.csv`, a record of kind `single` that is the same test. The [Glossary](../glossary/index.qmd#kinds) says more about each kind of record.
+
+The columns of the list below:
+
+1. id and title: the record id, such as `b68-lpt-024` (`b68` for the 1968 Bendix report, `lpt-024` for its load-penetration test No. 24), and what the record holds.
+2. kind and type: the kind of record (table above) and the type of test; "LM model drop" is a drop of a 1/6-scale model of the Lunar Module.
+3. family: the code of the soil material ([Glossary](../glossary/index.qmd#soils)), such as red scoria ([RS]{.term title="red crushed volcanic scoria, narrowly graded" tabindex="0"}), or `all` for a record about all soils. [RSM-a]{.term title="RS mixed with crushed marble, five parts of RS to seven parts of marble by weight, narrowly graded" tabindex="0"} and [RSM-b]{.term title="RS mixed with crushed marble, one part of RS to three parts of marble by weight, narrowly graded" tabindex="0"} are the two mixes of red scoria and crushed marble, soils 5 and 12 of the report's soil table; [RSM]{.term title="RS mixed with crushed marble (RSM-a or RSM-b)" tabindex="0"} (7 records, `b68-drag-f4-10` among them) is the family code of a record whose mix the report does not name, except `b68-drag-f4-10`: the report prints soil No. 5, RSM-a, for that record, and its family code should be RSM-a (an error of the index, to be corrected in a later version).
+4. state: the state of the soil bed:
+    - "loose", "intermediate" or "dense" (157 records): the state of the numbered soil to which the record is tied, one of the twelve soils of the report's soil table (Table 2-3 of Volume I, web page [Soils](../materials/index.qmd)). The soil table describes each soil at one nominal relative density (soil 4, dense red scoria: 0.80). The tie names the soil and its state, not the density of the record's bed: 54 of these records print a relative density more than 0.1 from their soil's nominal value, and the record's web page gives what the report says about the bed.
+    - "loose (printed; not a numbered soil)" and the like (36 records): a state printed beside the test, for a record not tied to a numbered soil, because the report names none or because the AI readings that built the index withheld the tie (for example load-penetration tests 64a, 69 and 73 to 76, on dense red scoria at a relative density of 0.94 to 0.97).
+    - "all densities (the chart spans relative density 0 to 1)" (8 records): a chart of a numbered soil whose axis is the relative density, so the chart covers every state of the soil.
+    - "state not printed" (141 records): no state word from the report and no numbered soil; a relative density that the report prints for the test is on the record's web page.
+    - "conflicting evidence" (6 records): two places in the report give the test different soil numbers or states (web page [Review](../review/index.qmd)).
+5. printed label: the test's name as the report prints it.
+6. setup: `complete` when the report prints the bed state, the tool's geometry, the bin (the container of the soil bed, with its size) and the loading rate; `incomplete` when some of these are missing (the record's web page names them); `tests not identified` for a series whose underlying tests the report does not identify. A `complete` setup still leaves inputs to the user, such as the fill depth or the friction between the soil and the tool; the record's web page lists them.
+7. row status: how the record's row of the experiment index ([`data/experiments/index.csv`](../files/data/experiments/index.csv), the list of all records) was reconciled between two independent AI readings of the report's tests, one by Claude (made by Anthropic) and one by Codex (made by OpenAI); Claude settled the differences in the written review of each batch, a group of pages read together: `agreed` when every compared cell matched; `resolved` when a cell needed a written rule, a convention, a recorded decision, a value that only one reading gave, or the joining of the two readings' lists of the places in the report that show the test; `one-sided` when only one AI reading listed the record, and a recorded decision kept it (a status of the index row; the statuses of data points, such as `one-sided-verified`, are in the [Glossary](../glossary/index.qmd#status-words)).
+8. priority: 1, 2 or 3, judged by both AI systems when they listed the records (decision D-008 on the [Decisions](../decisions.qmd) page): 1 for a record that matters most for the first comparisons of a simulator with the tests, 2 for setup and interpretation, 3 for context only. It set the order of the extraction (1 first); it is not a grade of the data, and it does not label a record for calibration or for validation (D-028).
 
 ::: {#experiments-listing}
 :::
 
-::: {.generated-note}
-Generated view. Inputs: `data/experiments/index.csv`, `data/experiments/index.json`. Regenerate with `python tools/build_site.py`; do not edit this file, fix the inputs.
-:::
+<!-- Generated view. Inputs: `data/experiments/index.csv`, `data/experiments/index.json`. Regenerate with `python tools/build_site.py`; do not edit this file, fix the inputs. -->
 

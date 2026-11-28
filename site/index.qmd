@@ -3,41 +3,71 @@ title: "Terramechanics Reference Data"
 subtitle: "Measured soil tests for judging terramechanics simulations."
 toc: false
 ---
-This site provides laboratory soil tests as numbers: for example, the force needed to push a cylinder into sand as it goes deeper, or the stress at which a soil sample fails in shear. Each test comes with what one would need to set up the same test in a simulator (the soil, how its bed was prepared, the tool and how it moved), and states what the original report leaves out. Every number links to the page of the report it was read from.
+This website contains terramechanics physical test results: for example, the force needed to push a cylinder into sand as the cylinder goes deeper, or the stress at which a soil sample fails in shear. Each test comes with what a simulator needs to set up the same test: the soil, how the soil bed was prepared, the tool, and how the tool moved. Where the source report leaves part of that setup out, the site says which part is missing. Every number links to the page of the source report from which the number was read.
 
-This is the beginning of an effort to collect, curate and share well-documented test data that can be used to judge the simulation tools used in terramechanics. To that end, the site also shows how the data are meant to be used with an open-source simulator to gauge its accuracy.
-
-For instance, one set of tests comes from a 1968 NASA study for the Apollo Lunar Module, in which twelve soil conditions were tested on Earth to predict how the lander's footpads would behave on the Moon.
-
-The collection will grow with further tests, and contributions are welcome of two kinds: data from new physical tests, and scripts that run virtual experiments mirroring the physical tests hosted here.
+The purpose of the site is to collect, curate and share well-documented test data that can be used to judge the simulation tools used in terramechanics. The site also shows how the data are meant to be used with a simulator to gauge the simulator's accuracy.
 
 [Find a test](experiments/index.qmd){.btn .btn-primary .me-2 .mb-2} [Simulate a test](simulate/index.qmd){.btn .btn-outline-primary .me-2 .mb-2} [Contribute](contribute/index.qmd){.btn .btn-outline-primary .me-2 .mb-2} [How the numbers were read and checked](about/index.qmd#how-the-numbers-were-read-and-checked){.btn .btn-outline-primary .me-2 .mb-2}
 
-## Start here
+## What the data set holds
 
-One test, from its setup to its citation: [[LPT]{.term title="load-penetration test: a tool is pushed into a soil bed and the load is recorded against depth" tabindex="0"} 24](experiments/b68-lpt-024.qmd), a 4-inch (102 mm) cylinder pushed into a bed of dense red scoria.
+The data set holds a record of its own for each physical test (a test carried out on real soil) that the source reports on its own; tests that a source prints together in a table of runs share one record. For some tests the record also holds points read off the figures of the source report. The table counts the tests that have a record of their own, by kind and source report.
 
-1. Its page gives the setup as a virtual experiment card: the soil, the bed, the tool and the motion, each value with the page it is printed on, and what the report leaves out.
-2. Its points are in [observations.csv](files/data/experiments/b68-lpt-024/observations.csv): load against penetration in SI units, with the value as printed kept beside each one.
-3. Each point carries a reading bound, how precisely it could be read off the printed figure (not the scatter of the experiment), and a status that says how it was checked; the [Glossary](glossary/index.qmd) defines both.
-4. Each point traces to the scan: the [Figures](figures/index.qmd#check-f2-42) page draws the two readings over the printed figure, Fig. 2-42.
-5. To cite it: the release by its DOI, and the record by its id and source page, for example record `b68-lpt-024`, AM-68-1 Vol. I, Fig. 2-42, printed 2-77, PDF 102 ([Download](downloads/index.qmd#how-to-cite) gives the entries).
+| Kind of test | Source report | Physical tests with a record | Tests whose record also holds points read off figures |
+| --- | --- | --- | --- |
+| Direct shear | [AM-68-1 (Bendix, 1968)](sources/index.qmd) | 85 | 85 |
+| Load-penetration | [AM-68-1 (Bendix, 1968)](sources/index.qmd) | 30 | 22 |
+| Sonic modulus | [AM-68-1 (Bendix, 1968)](sources/index.qmd) | 11 | 11 |
+| Footpad impact | [AM-68-1 (Bendix, 1968)](sources/index.qmd) | 7 | 3 |
+| Dynamic penetrometer | [AM-68-1 (Bendix, 1968)](sources/index.qmd) | 4 | 3 |
+| Drop of a 1/6-scale Lunar Module model | [AM-68-1 (Bendix, 1968)](sources/index.qmd) | 2 | 2 |
+| Density | [AM-68-1 (Bendix, 1968)](sources/index.qmd) | 3 | 0 |
+| **All kinds** |  | **142** | **126** |
 
-[Simulate a test](simulate/index.qmd) walks through setting this test up in a simulator.
+Besides the 142 test records, the data set holds 206 records that are not single tests, such as failure envelopes, density charts and tables of runs. The [Glossary page](glossary/index.qmd#tests) lists those other records and says what each kind of test measures. The [Sources page](sources/index.qmd) describes each source report.
 
-## In the collection
+The tests used 7 soils, in 12 soil conditions (one soil at one state of packing: loose, intermediate or dense). The [Soils page](materials/index.qmd) lists them with their properties.
 
-Measured data for 85 direct shear tests, 22 load-penetration tests, 11 sonic modulus tests, 3 dynamic penetrometer tests, 3 footpad impact tests and 2 drops of a 1/6-scale Lunar Module model, on these test soils:
+Each record has a record id; for example, `b68-lpt-024` is the record id of load-penetration test 24. A citation of the data names the version of the data set and the record id. The full form of a citation is under [How to cite](about/index.qmd#how-to-cite).
 
-| code | soil |
-| --- | --- |
-| [RS]{.term title="red crushed volcanic scoria, narrowly graded" tabindex="0"} | red crushed volcanic scoria, narrowly graded |
-| [PS]{.term title="white crushed pumice, narrowly graded" tabindex="0"} | white crushed pumice, narrowly graded |
-| [RSM-a]{.term title="RS mixed with crushed marble, 5 to 7 by weight, narrowly graded" tabindex="0"} | RS mixed with crushed marble, 5 to 7 by weight, narrowly graded |
-| [RC2]{.term title="red crushed volcanic scoria, broadly graded" tabindex="0"} | red crushed volcanic scoria, broadly graded |
-| [SS]{.term title="white silica sand (Wedron 4040), narrowly graded" tabindex="0"} | white silica sand (Wedron 4040), narrowly graded |
-| [LSM]{.term title="broadly graded scoria (RC2) mixed with air-floated clay" tabindex="0"} | broadly graded scoria (RC2) mixed with air-floated clay |
-| [RSM-b]{.term title="RS mixed with crushed marble, 1 to 3 by weight, narrowly graded" tabindex="0"} | RS mixed with crushed marble, 1 to 3 by weight, narrowly graded |
+## One example use case: load-penetration test 24
 
-<!-- Generated view. Inputs: `data/experiments/index.csv`, `data/materials/materials.csv`. Regenerate with `python tools/build_site.py`; do not edit this file, fix the inputs. -->
+Load-penetration test 24 ([[LPT]{.term title="load-penetration test: a tool is pushed into a soil bed and the load is recorded against depth" tabindex="0"} 24](experiments/b68-lpt-024.qmd)), from report AM-68-1 (Bendix, 1968), pushed a cylinder 102 mm (4 in) in diameter into dense red scoria, a crushed volcanic rock (soil condition No. 4 of the report's soil table, to which this data set assigns the test: the report prints no soil number with it).
+
+The [web page of LPT 24](experiments/b68-lpt-024.qmd) lists what a simulation of LPT 24 needs: the soil, the soil bed, the cylinder and the cylinder's motion. For each value that the report gives, the web page names the printed page of the report where the value appears. The web page also lists the values that the report does not give.
+
+The data file of LPT 24 on this site, [`data/experiments/b68-lpt-024/observations.csv`](files/data/experiments/b68-lpt-024/observations.csv), has 26 rows. Each row is one point read off the curve of LPT 24 in Fig. 2-42 of the report; two of the rows are the two AI readings of one point, so the rows describe 25 distinct points. A row gives the cylinder's penetration depth and the force on the cylinder, both in SI units (meters, newtons) and in the units of the plot (inches, pounds-force).
+
+The [Simulate a test](simulate/index.qmd) page sets up LPT 24 as a virtual experiment, that is, a simulation of the physical test. The steps on the Simulate a test page do not depend on which simulator is used.
+
+## Contributing
+
+The collection will grow with further tests. Two kinds of contributions are welcome: data from new physical tests, and scripts that run virtual experiments mirroring the physical tests on this site. See the [Contribute](contribute/index.qmd) page.
+
+## How to cite
+
+A paper that uses the data cites the version of the data set that it used. The reference for version 1.0.1:
+
+> Negrut, D., & Serban, R. (2026). Terramechanics Reference Data (Version 1.0.1) [Data set]. Zenodo. <https://doi.org/10.5281/zenodo.24633300>
+
+The same reference as a BibTeX entry:
+
+```bibtex
+@misc{uw-sbel-terramechanics-database-2026,
+  author       = {Negrut, Dan and Serban, Radu},
+  title        = {{Terramechanics Reference Data}},
+  howpublished = {Data set, version 1.0.1, Zenodo},
+  year         = {2026},
+  doi          = {10.5281/zenodo.24633300},
+  url          = {https://doi.org/10.5281/zenodo.24633300}
+}
+```
+
+[How to cite](about/index.qmd#how-to-cite) on the About page explains the two DOIs of the data set and how to point to one test.
+
+## Authors and contributors
+
+Authors of the data set: Dan Negrut and Radu Serban, Simulation-Based Engineering Laboratory, University of Wisconsin-Madison. Contributors (data curators): Ryan Drahozal, Brandon Mortimore, Khailanii Slaton and Sheryl Wang.
+
+<!-- Generated view. Inputs: `data/experiments/index.csv`, `data/materials/materials.csv`, `sources/register.csv`, `CITATION.cff`, `docs/contributors.csv`. Regenerate with `python tools/build_site.py`; do not edit this file, fix the inputs. -->
 

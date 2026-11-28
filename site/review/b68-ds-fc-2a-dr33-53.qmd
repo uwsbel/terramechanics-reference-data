@@ -1,25 +1,27 @@
 ---
 title: "b68-ds-fc-2a-dr33-53: provenance"
 ---
-Provenance and review record of [b68-ds-fc-2a-dr33-53](../experiments/b68-ds-fc-2a-dr33-53.qmd). Written for the maintainers and the student auditors; the record page itself carries only what a user of the data needs.
+Provenance and review record of [b68-ds-fc-2a-dr33-53](../experiments/b68-ds-fc-2a-dr33-53.qmd). Written for the maintainers and the human reviewers; the record page itself carries only what a user of the data needs. A batch is a group of figures, tables or pages read together, named by its folder under `qa/` and `extractions/` in the repository; the column names are those of the experiment index, `data/experiments/index.csv`, described on the [Data organization](../methods/data-organization.qmd) page.
 
 ## Status
 
 | aspect | state |
 | --- | --- |
-| setup completeness | incomplete: see the reproduce block on the record page |
+| setup completeness | incomplete: see the setup table (Reproduce this test) on the record's web page |
 | observations | 26 points recovered, agreed 19, audited 5, one-sided-verified 2 |
 | index row reconciliation | [agreed]{.status .status-agreed}: agreed 18 |
-| human audit | 15 points sampled by the student reviewers, 5 confirmed by two of them (status audited or confirmed); see the audits table on the Review page |
-| benchmark eligibility | not yet assigned (no benchmark protocol declared) |
+| human audit | 15 points sampled by the human reviewers, 5 confirmed by two of them (status audited or confirmed); each answer is a row of `qa/audits.csv` whose column `object` begins with `FC-2A/1/dr33-53/` (figure, panel and series of this record's points; the [Review](index.qmd) page explains the file) |
+| benchmark eligibility | not assigned: the data set does not label records for calibration or validation (decision D-028 on the [Decisions](../decisions.qmd) page); a study that uses the records makes that choice |
+
+## Review of the data points
+
+Counted in rows of `observations.csv` (26 rows); the [Glossary](../glossary/index.qmd#status-words) defines each status. The two AI readings agree within their reading bounds on 24 of the 26 rows (a reading bound is a plus-or-minus half-width: how precisely a point could be read off the printed figure, not the scatter of the test). In each of the other 2 rows, only one AI reading holds the point, and a check found the point right (usually, a new session of the AI system whose reading had omitted the point checked it on the scan). Human reviewers have checked 15 of the 26 rows against the scanned page. Two reviewers confirmed 5 of those 15 rows, which then took the status `audited` (5 rows on which the two AI readings had agreed). Of the other 10 rows: in 2 rows, one reviewer found the point correct, and the other reviewer's answer could not be read as ok, problem or cannot tell; in 8 rows, one reviewer found the point correct and the other marked a problem.
 
 ## Recovered observations
 
-26 points (from FC-2A) read by two readings made separately and reconciled (batch `curves-appc-b5`, rules `docs/CURVE-READING.md (2026-10-08)`). Values are SI; the printed-unit values and the pixel coordinates on the page image are kept beside them so every point can be checked against the scan. x_read_bound and y_read_bound are reading bounds in printed units: the largest change of value over the point's pixel interval on the piecewise map, plus the location error of the two lines around it (D-025; the global calibration residual is not added, see qa/<batch>/calibration-sensitivity.md for the affine difference); x_bound_si and y_bound_si are the same in SI. They are not standard deviations.
+26 points (from FC-2A) read by two independent AI readings and reconciled (batch `curves-appc-b5`, rules `docs/CURVE-READING.md (2026-10-08)`). Values are SI; the values in the units of the plot and the pixel coordinates on the page image are kept beside them, so every point can be checked against the scan. Reading bounds are plus-or-minus half-widths: `x_read_bound` and `y_read_bound` in the units of the plot, `x_bound_si` and `y_bound_si` in SI. Each is the largest change of the value on the piecewise map between the verified grid lines, evaluated at the center and the four corners of the point's pixel box with both bracketing grid lines shifted to the ends of their location-error intervals (decision D-025, as amended by D-026 on the [Decisions](../decisions.qmd) page; the global calibration residual is not added). They are not standard deviations.
 
-Both readings drawn on the page image (filled circles: Claude's reading; hollow squares: Codex's; bars: pixel bounds; the canonical reading of each panel is named in the batch review). Click to enlarge.
-
-![Overlay FC-2A-p1](../img/overlays/FC-2A-p1.png){.lightbox}
+Both AI readings drawn on the page image: [Fig. C-2A](../figures/index.qmd#check-fc-2a), on the Figures page (the canonical reading of each panel is named in the batch review).
 
 | panel | quantity (x) | quantity (y) | points |
 | --- | --- | --- | --- |
@@ -45,11 +47,13 @@ Files: [observations.csv](../files/data/experiments/b68-ds-fc-2a-dr33-53/observa
 | unit weight, pcf | 25.6 to 26.8 |
 | Gp, g | *not reported* |
 | tool | *not reported* |
-| bin, inches | *not reported* |
+| bin, inches unless the value says ft | *not reported* |
 | rate | *not reported* |
 | start depth, inches | *not reported* |
 
 ## Reconciliation record of the index row
+
+Cell statuses: `agreed`, the two AI readings gave the same value.
 
 | column | status | resolution note |
 | --- | --- | --- |
@@ -72,19 +76,17 @@ Files: [observations.csv](../files/data/experiments/b68-ds-fc-2a-dr33-53/observa
 | test_type | [agreed]{.status .status-agreed} |  |
 | unit_weight_printed_pcf | [agreed]{.status .status-agreed} |  |
 
-Descriptive fields where the two readings differ in wording (the first is used on the record page):
+Descriptive fields where the two readings differ in wording; the last column says which wording the index row (`data/experiments/index.csv`) keeps; where the record page shows one of these columns, it shows that wording:
 
-| column | Claude | Codex |
-| --- | --- | --- |
-| apparatus | direct shear (University of Notre Dame) | direct shear (Notre Dame) |
-| test_label_printed | gamma = 25.6 to 26.8 Lb./Ft.3 (Dr = .33 to .53) | gamma 25.6 to 26.8 Lb./Ft.^3 (Dr = .33 to .53) |
+| column | Claude | Codex | kept in the index |
+| --- | --- | --- | --- |
+| apparatus | direct shear (University of Notre Dame) | direct shear (Notre Dame) | Claude's |
+| test_label_printed | gamma = 25.6 to 26.8 Lb./Ft.3 (Dr = .33 to .53) | gamma 25.6 to 26.8 Lb./Ft.^3 (Dr = .33 to .53) | Codex's |
 
 ## Notes from the two readings
 
 - Claude: legend gives this label the square, but the squares (49.5 deg line) are the FC-2C peaks; the FC-2B peaks are the circles on the 46.7 deg line, and FC-17 plots 46.7 deg at this Dr range; box geometry and shear rate not printed in App. C
 - Codex: Geometry and rate missing. phi 49.5 degrees. State outside Table 2-3. Symbols appear reversed relative to C-2B/C-2C maxima; link follows printed Dr. AM-68-1 Vol. II, Fig. C-2A, printed C-6, PDF 120
 
-::: {.generated-note}
-Generated view. Inputs: `data/experiments/index.csv`, `data/experiments/index.json`, `qa/audits.csv`, `data/experiments/<id>/observations.csv`, `data/experiments/<id>/series.json`. Regenerate with `python tools/build_site.py`; do not edit this file, fix the inputs.
-:::
+<!-- Generated view. Inputs: `data/experiments/index.csv`, `data/experiments/index.json`, `qa/audits.csv`, `data/experiments/<id>/observations.csv`, `data/experiments/<id>/series.json`. Regenerate with `python tools/build_site.py`; do not edit this file, fix the inputs. -->
 

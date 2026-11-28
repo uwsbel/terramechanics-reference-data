@@ -1,5 +1,5 @@
 ---
-title: "Dynamic penetration (DPT): RSM soil, RSM Soil"
+title: "Dynamic penetration (DPT): scoria and marble mix (RSM), RSM Soil"
 record: "b68-dpt-f2-55-rsm"
 kind: "correlation"
 test-type: "Dynamic penetration (DPT)"
@@ -12,40 +12,40 @@ record-status: "resolved"
 priority: "1"
 mcc: "yes"
 ---
-Dynamic penetration (DPT) test on RSM soil; apparatus: DPT; loading: dynamic penetration (free drop). Recorded: Gp vs Dr.
+This record is a fitted curve that the report draws for dynamic penetrometer tests on scoria and marble mix ([RSM]{.term title="RS mixed with crushed marble (RSM-a or RSM-b)" tabindex="0"}), without the points behind the curve; it is not one physical test. The record comes from Vol. I of report AM-68-1 (Bendix, 1968); the [Sources page](../sources/index.qmd) gives the full reference, and "the report" below means this report.
+
+[Go to the setup table](#reproduce-this-test){.btn .btn-outline-primary .me-2 .mb-2}
 
 ::: {.callout-note appearance="simple"}
-The measurements of this test have not been digitized yet; the setup and the source pages are indexed. The setup below rests on two agent readings of the report that were reconciled; no person has checked it yet. The test setup is incomplete: relative density Dr, unit weight, fill depth, rate are not reported.
+This data set does not hold data points of this record yet. The setup below rests on two AI readings of the report, reconciled; no person has checked it yet. The report does not give 3 of the 16 quantities in the setup table below: unit weight; fill depth (the depth of soil in the bin); apparent cohesion.
 :::
 
 ## Reproduce this test
 
-Every value a simulator needs, with the printed value it was converted from and where it is printed. Fields the report does not give are marked; a few rows state our own observation and say so.
+The setup table below gives what a simulation of the tests behind this record needs: each value in SI units, the value as printed where the SI value is a conversion ([units and factors](../glossary/index.qmd#units)), and where the report prints it ("printed 2-16, PDF 41": printed page 2-16, PDF page 41). *Not reported*: not in the report; *not yet extracted*: in the report, not yet in this data set.
 
-| group | quantity | value | as printed | where |
+| group | quantity | value | as printed | where in the report |
 | --- | --- | --- | --- | --- |
-| material | soil family | RSM | RSM | F2-53, F2-55 |
-| material | gradation | *not yet extracted* |  | F2-14 average curve for the family; individual analyses in Vol. II Appendix A |
-| state | relative density Dr | *not reported* |  | F2-53, F2-55 |
-| state | unit weight | *not reported* |  | F2-53, F2-55 |
-| state | minimum and maximum density of the batch | *not yet extracted* |  | Fig. 2-17; Vol. II Appendix A; degraded values for used soil in Figs. 2-56 to 2-58 |
-| state | DPT index Gp | *not reported* |  | F2-53, F2-55; density read through the Fig. 2-55 correlation |
-| state | moisture | air dried, 0.2 to 0.3 percent by weight (occasionally 0.6) | 0.2 to 0.3% | text 2-103, PDF 128 (applies to all soils) |
-| geometry | tool | 69.8 mm ; full radius nose | 2-3/4 inch ; full radius nose | F2-53, F2-55 |
-| geometry | bin or mold | calibration bins | calibration bins | F2-53, F2-55 |
-| geometry | fill depth | *not reported* |  |  |
-| loading | control | dynamic penetration (free drop) |  | F2-53, F2-55 |
-| loading | start depth below surface | *not reported* |  | F2-53, F2-55 |
-| loading | rate | *not reported* |  | F2-53, F2-55 |
-| loading | gravity | 9.81456 m/s^2, the report's value for Earth, 32.2 ft/s^2, converted exactly; the tests ran in a laboratory on Earth | earth = 32.2 fps² | AM-68-1 Vol. I, glossary, printed 2-2, PDF 27 |
-| measured | channels | Gp vs Dr |  | F2-53, F2-55 |
-| soil strength | friction angle | *not yet extracted* |  | Fig. 2-23 for the family against Dr |
-| soil strength | apparent cohesion | *not reported*: the report declines to use direct-shear apparent cohesion as a descriptor; about 0.1 psi explains the LPT size effects |  | text 2-47, PDF 72 |
+| material | soil | RSM |  | Vol. I Fig. 2-53, Fig. 2-55 |
+| material | grain size curve of the soil family | *not yet extracted* |  | Vol. II Appendix A; Vol. I Fig. 2-14 (family averages) |
+| state | relative density ([Dr]{.term title="relative density: 0 at the soil's maximum void ratio (loosest) and 1 at its minimum (densest), from the reference void-ratio limits; a bed packed past the reference densest state reads above 1" tabindex="0"}) | on the horizontal axis of the report's figure: each data point has its own relative density |  | Vol. I Fig. 2-53, Fig. 2-55 |
+| state | unit weight | *not reported* |  | not given in Vol. I Fig. 2-53, Fig. 2-55 |
+| state | minimum and maximum unit weight of the soil family (relative density 0 and 1) | *not yet extracted* |  | Vol. I Fig. 2-17; Vol. II Appendix A; for soil degraded by use, Vol. I Figs. 2-56 to 2-58 |
+| state | dynamic penetrometer reading ([Gp]{.term title="peak deceleration of the dynamic penetrometer, in g: the report's index of the density and uniformity of a bed" tabindex="0"}) | on the vertical axis of the report's figure: each data point has its own reading |  | Vol. I Fig. 2-53, Fig. 2-55 |
+| state | water content | air dried: 0.2 to 0.3 percent water by weight, occasionally 0.6 | 0.2 to 0.3% | Vol. I text, printed 2-103, PDF 128 (all test soils) |
+| apparatus | apparatus | [DPT]{.term title="dynamic penetrometer test: a probe of fixed mass falls from a fixed height into the bed and its peak deceleration is recorded" tabindex="0"} |  | Vol. I Fig. 2-53, Fig. 2-55 |
+| geometry | tool that loads the soil | 69.8 mm ; full radius nose | 2-3/4 inch ; full radius nose | Vol. I Fig. 2-53, Fig. 2-55 |
+| geometry | soil bin or mold | calibration bins |  | Vol. I Fig. 2-53, Fig. 2-55 |
+| geometry | fill depth (the depth of soil in the bin) | *not reported* |  |  |
+| loading | kind of loading | dynamic penetration (free drop) |  | Vol. I Fig. 2-53, Fig. 2-55 |
+| loading | acceleration of gravity | 9.81456 m/s²: the report's 32.2 ft/s² for Earth, where the tests were run, converted exactly | earth = 32.2 fps² | Vol. I glossary, printed 2-2, PDF 27 |
+| measured | quantities that the report gives | Gp vs Dr |  | Vol. I Fig. 2-53, Fig. 2-55 |
+| soil strength | friction angle against relative density | *not yet extracted* |  | Vol. I Fig. 2-23 |
+| soil strength | apparent cohesion | *not reported* as a soil property. The report found that a cohesion of about 0.7 kPa (0.1 psi) is needed to explain some of the "size effects" (how bearing strength changes with the diameter of the cylinder) seen in its load-penetration tests on the scoria and pumice soils, while the apparent cohesion of its direct shear tests, about 50 times larger, put into Terzaghi's bearing capacity equation, predicts more bearing strength than those tests showed |  | Vol. I text, printed 2-47, PDF 72 |
 
 ## Source pages
 
-F2-53, *Dynamic Penetrometer (DPT) and Schematic*, AM-68-1 Vol. I, printed 2-91, PDF 116; F2-55, *LM Soil Mechanics Study Dynamic Penetrometer Test Correlation*, AM-68-1 Vol. I, printed 2-93, PDF 118.
-Text: text 2-90 (PDF 115).
+Figures and tables of the report that this record draws on: Fig. 2-53, *Dynamic Penetrometer (DPT) and Schematic* (AM-68-1 Vol. I, printed page 2-91, PDF page 116); Fig. 2-55, *LM Soil Mechanics Study Dynamic Penetrometer Test Correlation* (AM-68-1 Vol. I, printed page 2-93, PDF page 118). Passage of the report's text that this record draws on: AM-68-1 Vol. I, printed page 2-90, PDF page 115. Click a page image to enlarge it.
 
 ::: {layout-ncol=2}
 ![PDF page 116](../img/1968/p0116.png){.lightbox}
@@ -56,11 +56,9 @@ Text: text 2-90 (PDF 115).
 
 ## How to cite
 
-Record `b68-dpt-f2-55-rsm` in `data/experiments/index.csv` of this repository, and the source: F2-53, *Dynamic Penetrometer (DPT) and Schematic*, AM-68-1 Vol. I, printed 2-91, PDF 116; F2-55, *LM Soil Mechanics Study Dynamic Penetrometer Test Correlation*, AM-68-1 Vol. I, printed 2-93, PDF 118.
+To cite this record, give the version of the data set ([How to cite](../about/index.qmd#how-to-cite), on the About page), the record id `b68-dpt-f2-55-rsm` and the source in the report: AM-68-1 Vol. I, Fig. 2-53, printed 2-91, PDF 116; AM-68-1 Vol. I, Fig. 2-55, printed 2-93, PDF 118.
 
-<small>Maintainers: the [provenance and review record](../review/b68-dpt-f2-55-rsm.qmd) of this record holds the reconciliation of the two readings, the point statuses, the calibration residuals and the audit status.</small>
+<small>For the maintainers: the [provenance page](../review/b68-dpt-f2-55-rsm.qmd) of this record gives the values the report prints for it and how the two AI readings of them were reconciled.</small>
 
-::: {.generated-note}
-Generated view. Inputs: `data/experiments/index.csv`, `data/experiments/index.json`, `corpus/1968/figures.csv`, `corpus/1968-vol2/figures.csv`, `data/materials/materials.csv`, `data/experiments/<id>/observations.csv`. Regenerate with `python tools/build_site.py`; do not edit this file, fix the inputs.
-:::
+<!-- Generated view. Inputs: `data/experiments/index.csv`, `data/experiments/index.json`, `corpus/1968/figures.csv`, `corpus/1968-vol2/figures.csv`, `data/materials/materials.csv`, `data/experiments/<id>/observations.csv`. Regenerate with `python tools/build_site.py`; do not edit this file, fix the inputs. -->
 

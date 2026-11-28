@@ -1,29 +1,27 @@
 ---
 title: "b68-imp-12: provenance"
 ---
-Provenance and review record of [b68-imp-12](../experiments/b68-imp-12.qmd). Written for the maintainers and the student auditors; the record page itself carries only what a user of the data needs.
+Provenance and review record of [b68-imp-12](../experiments/b68-imp-12.qmd). Written for the maintainers and the human reviewers; the record page itself carries only what a user of the data needs. A batch is a group of figures, tables or pages read together, named by its folder under `qa/` and `extractions/` in the repository; the column names are those of the experiment index, `data/experiments/index.csv`, described on the [Data organization](../methods/data-organization.qmd) page.
 
 ## Status
 
 | aspect | state |
 | --- | --- |
-| setup completeness | incomplete: see the reproduce block on the record page |
+| setup completeness | incomplete: see the setup table (Reproduce this test) on the record's web page |
 | observations | 198 points recovered, agreed 144, one-sided 16, one-sided-verified 36, pending-review 1, resolved 1 |
 | index row reconciliation | [resolved]{.status .status-resolved}: agreed 15, merged 1, resolved 2 |
 | human audit | No human audit recorded |
-| benchmark eligibility | not yet assigned (no benchmark protocol declared) |
+| benchmark eligibility | not assigned: the data set does not label records for calibration or validation (decision D-028 on the [Decisions](../decisions.qmd) page); a study that uses the records makes that choice |
+
+## Review of the data points
+
+Counted in rows of `observations.csv` (198 rows); the [Glossary](../glossary/index.qmd#status-words) defines each status. The two AI readings agree within their reading bounds on 144 of the 198 rows (a reading bound is a plus-or-minus half-width: how precisely a point could be read off the printed figure, not the scatter of the test). Of the other 54 rows: in 1 row, the two AI readings disagreed, and a further examination of the scanned page settled the disagreement; in 36 rows, only one AI reading holds the point, and a check found the point right (usually, a new session of the AI system whose reading had omitted the point checked it on the scan); in 16 rows, only one AI reading holds the point, and no check has found the point right; in 1 row, the two AI readings disagree, and the disagreement is not settled yet. No person has yet checked any of the 198 rows against the scanned page.
 
 ## Recovered observations
 
-198 points (143 from F4-19; 55 from F4-20) read by two readings made separately and reconciled (batch `curves-s4-b1`, rules `docs/CURVE-READING.md (2026-10-08)`). Values are SI; the printed-unit values and the pixel coordinates on the page image are kept beside them so every point can be checked against the scan. x_read_bound and y_read_bound are reading bounds in printed units: the largest change of value over the point's pixel interval on the piecewise map, plus the location error of the two lines around it (D-025; the global calibration residual is not added, see qa/<batch>/calibration-sensitivity.md for the affine difference); x_bound_si and y_bound_si are the same in SI. They are not standard deviations.
+198 points (143 from F4-19; 55 from F4-20) read by two independent AI readings and reconciled (batch `curves-s4-b1`, rules `docs/CURVE-READING.md (2026-10-08)`). Values are SI; the values in the units of the plot and the pixel coordinates on the page image are kept beside them, so every point can be checked against the scan. Reading bounds are plus-or-minus half-widths: `x_read_bound` and `y_read_bound` in the units of the plot, `x_bound_si` and `y_bound_si` in SI. Each is the largest change of the value on the piecewise map between the verified grid lines, evaluated at the center and the four corners of the point's pixel box with both bracketing grid lines shifted to the ends of their location-error intervals (decision D-025, as amended by D-026 on the [Decisions](../decisions.qmd) page; the global calibration residual is not added). They are not standard deviations.
 
-Both readings drawn on the page image (filled circles: Claude's reading; hollow squares: Codex's; bars: pixel bounds; the canonical reading of each panel is named in the batch review). Click to enlarge.
-
-![Overlay F4-19-p1](../img/overlays/F4-19-p1.png){.lightbox}
-
-![Overlay F4-19-p2](../img/overlays/F4-19-p2.png){.lightbox}
-
-![Overlay F4-20-p1](../img/overlays/F4-20-p1.png){.lightbox}
+Both AI readings drawn on the page image: [Fig. 4-19](../figures/index.qmd#check-f4-19); [Fig. 4-20](../figures/index.qmd#check-f4-20), on the Figures page (the canonical reading of each panel is named in the batch review).
 
 | panel | quantity (x) | quantity (y) | points |
 | --- | --- | --- | --- |
@@ -61,11 +59,13 @@ Files: [observations.csv](../files/data/experiments/b68-imp-12/observations.csv)
 | unit weight, pcf | *not reported* |
 | Gp, g | *not reported* |
 | tool | 6.17 inch diameter instrumented 1/6-scale LM footpad |
-| bin, inches | three feet by eight feet by two feet deep soil bed |
+| bin, inches unless the value says ft | three feet by eight feet by two feet deep soil bed |
 | rate | approx 6 fps |
 | start depth, inches | *not reported* |
 
 ## Reconciliation record of the index row
+
+Cell statuses: `agreed`, the two AI readings gave the same value; `merged`, the two readings' lists of the places in the report that show the record, joined; `resolved`, settled by a recorded resolution, whose note is in the column resolution note of the table below.
 
 | column | status | resolution note |
 | --- | --- | --- |
@@ -88,19 +88,17 @@ Files: [observations.csv](../files/data/experiments/b68-imp-12/observations.csv)
 | test_type | [agreed]{.status .status-agreed} |  |
 | unit_weight_printed_pcf | [agreed]{.status .status-agreed} |  |
 
-Descriptive fields where the two readings differ in wording (the first is used on the record page):
+Descriptive fields where the two readings differ in wording; the last column says which wording the index row (`data/experiments/index.csv`) keeps; where the record page shows one of these columns, it shows that wording:
 
-| column | Claude | Codex |
-| --- | --- | --- |
-| apparatus | subscale oblique impact test equipment | subscale oblique impact rig |
-| loading | vertical impact; moving weight not printed | vertical; 0 degrees |
+| column | Claude | Codex | kept in the index |
+| --- | --- | --- | --- |
+| apparatus | subscale oblique impact test equipment | subscale oblique impact rig | Claude's |
+| loading | vertical impact; moving weight not printed | vertical; 0 degrees | Claude's |
 
 ## Notes from the two readings
 
 - Claude: State from text 4-22 by legend order. Dr 0.65 differs from soil 4 RS Dense at Dr 0.80 in Table 2-3 (Fig. 4-40, printed 4-53, PDF 238, also lists impact tests as RS Dense Dr = .65). Moving weight M1 not printed. Velocity only about six fps; unit weight, gp and gravity not printed.
 - Codex: Moving weight unreported. Text says six-inch pad. Exact impact speed, bed unit weight and Gp unreported. Earth gravity inferred.
 
-::: {.generated-note}
-Generated view. Inputs: `data/experiments/index.csv`, `data/experiments/index.json`, `qa/audits.csv`, `data/experiments/<id>/observations.csv`, `data/experiments/<id>/series.json`. Regenerate with `python tools/build_site.py`; do not edit this file, fix the inputs.
-:::
+<!-- Generated view. Inputs: `data/experiments/index.csv`, `data/experiments/index.json`, `qa/audits.csv`, `data/experiments/<id>/observations.csv`, `data/experiments/<id>/series.json`. Regenerate with `python tools/build_site.py`; do not edit this file, fix the inputs. -->
 

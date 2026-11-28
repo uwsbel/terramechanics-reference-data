@@ -1,7 +1,7 @@
 ---
 title: "b68-gs-fa-6: provenance"
 ---
-Provenance and review record of [b68-gs-fa-6](../experiments/b68-gs-fa-6.qmd). Written for the maintainers and the student auditors; the record page itself carries only what a user of the data needs.
+Provenance and review record of [b68-gs-fa-6](../experiments/b68-gs-fa-6.qmd). Written for the maintainers and the human reviewers; the record page itself carries only what a user of the data needs. A batch is a group of figures, tables or pages read together, named by its folder under `qa/` and `extractions/` in the repository; the column names are those of the experiment index, `data/experiments/index.csv`, described on the [Data organization](../methods/data-organization.qmd) page.
 
 ## Status
 
@@ -11,15 +11,17 @@ Provenance and review record of [b68-gs-fa-6](../experiments/b68-gs-fa-6.qmd). W
 | observations | 174 points recovered, agreed 124, one-sided 22, one-sided-verified 10, pending-review 2, resolved 16 |
 | index row reconciliation | [agreed]{.status .status-agreed}: agreed 18 |
 | human audit | No human audit recorded |
-| benchmark eligibility | not yet assigned (no benchmark protocol declared) |
+| benchmark eligibility | not assigned: the data set does not label records for calibration or validation (decision D-028 on the [Decisions](../decisions.qmd) page); a study that uses the records makes that choice |
+
+## Review of the data points
+
+Counted in rows of `observations.csv` (174 rows); the [Glossary](../glossary/index.qmd#status-words) defines each status. The two AI readings agree within their reading bounds on 124 of the 174 rows (a reading bound is a plus-or-minus half-width: how precisely a point could be read off the printed figure, not the scatter of the test). Of the other 50 rows: in 16 rows, the two AI readings disagreed, and a further examination of the scanned page settled the disagreement; in 10 rows, only one AI reading holds the point, and a check found the point right (usually, a new session of the AI system whose reading had omitted the point checked it on the scan); in 22 rows, only one AI reading holds the point, and no check has found the point right; in 2 rows, the two AI readings disagree, and the disagreement is not settled yet. No person has yet checked any of the 174 rows against the scanned page.
 
 ## Recovered observations
 
-174 points (from FA-6) read by two readings made separately and reconciled (batch `curves-appa-b2`, rules `docs/CURVE-READING.md (2026-10-08)`). Values are SI; the printed-unit values and the pixel coordinates on the page image are kept beside them so every point can be checked against the scan. x_read_bound and y_read_bound are reading bounds in printed units: the largest change of value over the point's pixel interval on the piecewise map, plus the location error of the two lines around it (D-025; the global calibration residual is not added, see qa/<batch>/calibration-sensitivity.md for the affine difference); x_bound_si and y_bound_si are the same in SI. They are not standard deviations.
+174 points (from FA-6) read by two independent AI readings and reconciled (batch `curves-appa-b2`, rules `docs/CURVE-READING.md (2026-10-08)`). Values are SI; the values in the units of the plot and the pixel coordinates on the page image are kept beside them, so every point can be checked against the scan. Reading bounds are plus-or-minus half-widths: `x_read_bound` and `y_read_bound` in the units of the plot, `x_bound_si` and `y_bound_si` in SI. Each is the largest change of the value on the piecewise map between the verified grid lines, evaluated at the center and the four corners of the point's pixel box with both bracketing grid lines shifted to the ends of their location-error intervals (decision D-025, as amended by D-026 on the [Decisions](../decisions.qmd) page; the global calibration residual is not added). They are not standard deviations.
 
-Both readings drawn on the page image (filled circles: Claude's reading; hollow squares: Codex's; bars: pixel bounds; the canonical reading of each panel is named in the batch review). Click to enlarge.
-
-![Overlay FA-6-p1](../img/overlays/FA-6-p1.png){.lightbox}
+Both AI readings drawn on the page image: [Fig. A-6](../figures/index.qmd#check-fa-6), on the Figures page (the canonical reading of each panel is named in the batch review).
 
 | panel | quantity (x) | quantity (y) | points |
 | --- | --- | --- | --- |
@@ -45,11 +47,13 @@ Files: [observations.csv](../files/data/experiments/b68-gs-fa-6/observations.csv
 | unit weight, pcf | *not reported* |
 | Gp, g | *not reported* |
 | tool | *not reported* |
-| bin, inches | *not reported* |
+| bin, inches unless the value says ft | *not reported* |
 | rate | *not reported* |
 | start depth, inches | *not reported* |
 
 ## Reconciliation record of the index row
+
+Cell statuses: `agreed`, the two AI readings gave the same value.
 
 | column | status | resolution note |
 | --- | --- | --- |
@@ -72,18 +76,16 @@ Files: [observations.csv](../files/data/experiments/b68-gs-fa-6/observations.csv
 | test_type | [agreed]{.status .status-agreed} |  |
 | unit_weight_printed_pcf | [agreed]{.status .status-agreed} |  |
 
-Descriptive fields where the two readings differ in wording (the first is used on the record page):
+Descriptive fields where the two readings differ in wording; the last column says which wording the index row (`data/experiments/index.csv`) keeps; where the record page shows one of these columns, it shows that wording:
 
-| column | Claude | Codex |
-| --- | --- | --- |
-| apparatus | sieve analysis (U.S. Std. Sieve No. axis of the chart) |  |
+| column | Claude | Codex | kept in the index |
+| --- | --- | --- | --- |
+| apparatus | sieve analysis (U.S. Std. Sieve No. axis of the chart) |  | Claude's |
 
 ## Notes from the two readings
 
 - Claude: Inset D50 1.8 mm; D10 1.2 mm; Cu 1.6; D95 2.7 mm; all ranges printed ---; the average crosses 50 percent near 1.8 mm on the chart. Table 2-3 prints Cu 1.7. At page scale the F2-14 arrow labeled PS points to the square-marker curve crossing 50 percent near 2.4 mm (the RSM-a D50 of FA-18): F2-14 curve identity to be checked.
 - Codex: Three samples; parameter ranges are blank; individual sample identities missing. AM-68-1 Vol. II, Fig. A-6, printed A-13, PDF 14
 
-::: {.generated-note}
-Generated view. Inputs: `data/experiments/index.csv`, `data/experiments/index.json`, `qa/audits.csv`, `data/experiments/<id>/observations.csv`, `data/experiments/<id>/series.json`. Regenerate with `python tools/build_site.py`; do not edit this file, fix the inputs.
-:::
+<!-- Generated view. Inputs: `data/experiments/index.csv`, `data/experiments/index.json`, `qa/audits.csv`, `data/experiments/<id>/observations.csv`, `data/experiments/<id>/series.json`. Regenerate with `python tools/build_site.py`; do not edit this file, fix the inputs. -->
 

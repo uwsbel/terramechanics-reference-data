@@ -1,105 +1,258 @@
 ---
 title: "Data organization and conventions"
 ---
-This is the data dictionary for the repository. It is updated in the same commit as any change to
-the layout, file formats or vocabularies, so it never lags the data. Version 1, 2026-10-07.
+This document describes the files of the Terramechanics Reference Data set: the folders, each data file's columns
+and the values a column may take, the identifiers, the units, and the status words that say how each value was
+checked. It is updated in the same commit as any change to a file layout, a column or a vocabulary. How the files are
+rebuilt, the working files that each batch (a group of figures, tables or pages read together) keeps under `qa/`, the
+details of the human audit and the rules of this website are in a separate document, `docs/MAINTAINING.md` in the
+repository, which is not shown on the website. The download of version 1.0.0 predates `docs/MAINTAINING.md`; in that
+download, the same instructions are part of `docs/DATA-ORGANIZATION.md`.
 
 ## Purpose, in one paragraph
 
-Physical soil-test data from Apollo-era NASA contractor reports is recovered from scanned pages
-into machine-readable files (SI units), with the test setup, the provenance of every number and the
-uncertainty of reading it from the page recorded (the experimental uncertainty is known only where
-repeat tests show it), so that anyone with a simulator can set up these experiments as virtual
-experiments, as far as the recorded setup allows, and judge the simulator against them (Project
-Chrono's soil models are our own first use, in separate repositories since 2026-11-18, D-046). The same organized corpus lets an agent answer questions from the source material with page
-citations.
+This repository recovers physical soil-test data from Apollo-era NASA contractor reports, read from scanned pages
+into machine-readable files in SI units. With each value the files record where in the report the value came from
+and how precisely the value could be read from the page (its reading bound, defined below). The experimental
+uncertainty is known only where the report shows repeat tests. The aim is that anyone with a simulator can set up
+these tests as virtual experiments, as far as the recorded setup allows, and judge the simulator against the
+measurements. The first such use is the evaluation of Project Chrono's soil models, in separate repositories since
+2026-11-18 (project decision D-046; "Terms used here" explains the numbers). The page transcriptions and indexes under `corpus/` also let an AI agent answer questions from
+the report with page citations.
 
-### Calibration and validation are the user's choice, not a property of the data (D-028)
+## Where to find what
 
-Almost any test can serve to calibrate a model or to validate it; which one is a choice made in a
-particular study, for a particular claim, with a particular model, and others may choose otherwise.
-The data therefore carries no such roles. It records, for every experiment, the facts any split
-needs:
+1. **The list of all records**: `data/experiments/index.csv`, one row per record (a test, a series of tests or a
+   printed value), with the setup quantities as printed in the report (inches, pounds per cubic foot).
+2. **Points read off a figure**, in SI: `data/experiments/<record id>/observations.csv`, with `series.json` beside it
+   for the units and conversion factors of each panel (one set of axes of a figure). 192 records have such points at version 1.0.0.
+3. **Runs of a printed table of runs**, in SI: `data/experiments/<record id>/runs.csv`, with `runs.json`. Three
+   records have such runs at version 1.0.0.
+4. **The test soils**, in SI: `data/materials/materials.csv` (Table 2-3 of Volume I) and
+   `data/materials/specifications.csv` (the soil specifications of Volume II, Appendix A).
+5. **The setup of a test in SI** (bed, penetrator, rate, gravity): no single data file holds it at version 1.0.0.
+   For the three records with runs, `runs.csv` gives some setup fields of each run in SI, such as the bed's relative
+   density, unit weight and bulk density. The web page of each record assembles the setup in SI where the report
+   gives it, in its table "Reproduce this test" (on the web page of the pilot record `b68-lpt-024`, the table
+   "Virtual experiment card"); `tools/build_site.py` computes that table from the row of `index.csv`, the soil tables and the page
+   transcriptions. A per-record file `setup.json` is planned to hold the setup in SI; no record has one at version
+   1.0.0.
+6. **The report itself**: page transcriptions under `corpus/`, and the scanned PDF files, which the public copy links
+   rather than copies (see Folder layout).
 
-1. **What kind of test it is**: an element test, in which the soil is in a nearly uniform, known
-   state (direct shear, density limits, grain size), or a boundary-value test, whose response mixes
-   many properties (static load-penetration, dynamic penetrometer); a derived series (an envelope, a
-   friction-angle chart) is a reduction of other tests, not an experiment of its own.
-2. **What was measured and how well**: the setup and how complete it is (`setup_status`), the
-   response, and its uncertainty (reading bounds; the scatter of repeat tests where they exist).
-3. **How tests depend on each other**: same soil, same bed state, same laboratory, and the hard
-   dependencies (`relation`: `same-as`, `derived-from`) that any split must respect so that no data
-   is used on both sides of it.
+## Terms used here
 
-Notes on what a given test can and cannot pin down for a given kind of model (for example, a direct
-shear peak constrains a continuum model's friction coefficient, through a model-specific conversion,
-but not its stiffness, while a push test mixes friction, density, stiffness and dilation) are documented beside the data, so whoever chooses a
-split knows what each choice can show. Example splits, with their reasons, belong to studies and to
-the benchmark's documentation, never to the data files.
+1. **report**: the 1968 report "Lunar Module Soil Mechanics Study", AM-68-1, Volumes I and II, written by the Bendix
+   Corporation (Energy Controls Division) for NASA (`bendix-1968-vol1` and `bendix-1968-vol2` in
+   `sources/register.csv`), unless another source is named. LM stands for the Apollo Lunar Module. A page of the
+   report is a "printed page" (the number printed on it, such as 2-35) or a "PDF page" (its place in the PDF file;
+   see Page identity); a "web page" is a page of this website.
+2. **record**: one entry of the data set, that is, one row of `data/experiments/index.csv`, with its record id
+   (column `experiment_id`; the file and folder names say "experiment" for the same thing) and its own web page. In
+   the record id `b68-lpt-024`, `b68` stands for the 1968 Bendix report and `lpt-024` for load-penetration test
+   No. 24. The column `kind` says what a record is; kind `single` is one physical test.
+3. **AI reading**: the set of values that one AI system, Claude (made by Anthropic) or Codex (made by OpenAI), read
+   from the report for one batch without seeing the other system's result; for a figure, the points that one system
+   read off it. "The other reading" is the other system's AI reading of the same figure or table. The files name the
+   two systems `claude` and `codex`, and call each one an "agent" or a "reader".
+4. **submission**: the files one AI system delivered for one batch, kept unchanged under
+   `extractions/<agent>/<batch>/`; a correction goes into a later batch. An **inventory** is a submission that lists
+   the report's figures and tables (for the figures index) or its tests (for `index.csv`).
+5. **batch**: a group of figures, tables or pages read together, with its own folder under `extractions/` and `qa/`.
+   A batch name says what was read, where, and which batch of that kind it is: `curves-s2-b3` is the third batch of
+   points read off figures (`curves`) of Section II of Volume I (`s2`), and holds Figs. 2-42 and 2-44. The first part
+   is `pages` (page transcriptions), `inventory` (the figures index), `experiments` (rows of `index.csv`), `curves`
+   (points off figures), `tables` (runs of printed tables), `materials` (Table 2-3) or `leads-screen` (candidate
+   sources). The middle part names the part of the report: `s2`, `s3s5`, `s4`, `s5`, `s6` for sections of Volume I;
+   `vol2`, `vol2ab`, `vol2c`, `vol2-ab`, `appa`, `appb`, `appc` for Volume II or its Appendices A, B and C; `drag` and
+   `t5-3` for the drag tables and Table 5-T3. `materials-b1` has no middle part (it read one table). In the batches
+   `pages-pilot-b1` and `curves-pilot-b1` the word `pilot` replaces the middle part; `curves-pilot-b1` read Fig. C-1B
+   of Volume II, the first figure read. Three folders of `qa/` are not batches: `qa/specifications/` (a report of
+   `tools/build_specifications.py`), `qa/adjudication-<date>/` (one round of blind adjudication, defined under
+   `observations.csv`) and `qa/audits/` (the human audit).
+6. **canonical reading**: for each panel of a figure (one set of axes), the AI reading whose points
+   `tools/diff_curves.py` keeps, whether the two readings agree on a point or not. The other reading's value replaces
+   a canonical point only where a settlement says so, and points that only the other reading holds are added. The rule
+   that chooses the canonical reading is given under `series.json` below.
+7. **decision**: either the recorded settlement of one disagreement between the two AI readings (a row of a batch's
+   decisions file, `qa/<batch>/decisions*.csv`; called a settlement below) or a project decision `D-nnn` of
+   `docs/decisions.csv`. This document cites project decisions by number, as in D-025; the Decisions web page lists
+   them. A row decision is a settlement that keeps or drops a whole row that only one AI system listed.
+8. **reading bound**: a half-width (plus or minus): how precisely a value could be read off the printed figure, not
+   the uncertainty of the experiment (`observations.csv` columns `x_read_bound`, `y_read_bound` in the units of the
+   plot, `x_bound_si`, `y_bound_si` in SI).
+9. **status**: the word in a row's `status` column. The same word can mean different things in different files; the
+   next section lists every status column.
+10. **sidecar**: a JSON file beside a CSV file with the same base name (`index.json` beside `index.csv`), which
+    records the units, the conversion factors, the rules applied and the status of each cell.
+11. **human reviewers**: the four human reviewers who check a sample of the values against the scanned page (the audit).
+    The public copy names each by a code, R1 to R4. The audit cuts its sample into chunks of about 60 points; each
+    reviewer of a chunk receives the chunk as a packet, and each reviewer's packets are lettered A, B, C and so on. **The project lead** is Dan Negrut, who decides the questions the
+    two AI systems leave open.
+12. **repository** and **public copy**: the repository is the full set of files kept in git by the project; the public
+    copy is the file tree published for each version of the data set, which leaves out some working files (Folder
+    layout says which).
+
+## Status words, file by file
+
+A status word belongs to its file. In particular `confirmed` has three meanings: a point status of
+`observations.csv`, a pair outcome (the combined answer of two human reviewers on one point, computed by
+`tools/ingest_review.py` and written into the point's `note` in `observations.csv` and the totals of `series.json`),
+and the answer a person gives on a cell of `materials.csv` in
+`qa/materials-b1/confirmed.csv`. This document names which one it means every time.
+
+| File and column | Values | Defined under |
+|---|---|---|
+| `data/experiments/index.csv`, `status` (index row status) | `agreed`, `resolved`, `one-sided`, `pending-review` | Experiments, `index.csv` |
+| `observations.csv`, `status` (point status) | `agreed`, `resolved`, `one-sided-verified`, `one-sided`, `pending-review`, `audited`, `confirmed` | Experiments, `observations.csv` |
+| `runs.csv`, `status` (run status) | `agreed`, `pending-review` | Experiments, `runs.csv` |
+| `qa/audits.csv`, `outcome` (one human reviewer's answer) | `ok`, `problem`, `cannot tell`, `unreadable` | Reviewer audits |
+| pair outcome (computed from `qa/audits.csv`; written into the point notes and the `series.json` totals) | `confirmed`, `flagged`, `split`, `cannot-tell`, mixes such as `ok + cannot tell`, `single (...)` | Reviewer audits |
+| `corpus/<source>/figures.csv`, `status` (figures index row status), and cell statuses in `figures.json` | `agreed`, `resolved`, `provisional`, `pending-review`, `one-sided-verified`; cells also `vocabulary-resolved`, `convention`, `rule` | Figures index |
+| `data/materials/materials.csv`, `status` (materials row status), and cell statuses in `materials.json` | rows `agreed`, `resolved-with-notes`, `partial`; cells `agreed`, `typography-resolved`, `uncertain`, `pending-review` | Cell and row status vocabulary |
+| `data/materials/specifications.csv`, `status` (the source page's status) | `agreed`, `resolved` | Corpus pages |
+| page files `corpus/<source>/pages/pNNNN.md`, `review_status` | `agreed`, `resolved`, `pending` | Corpus pages |
+| `sources/register.csv`, `status` (register status) | `lead`, `located`, `acquired`, `screened`, `eligible`, `extracted`, `not-located` | Source identifiers |
+
+## Calibration and validation are the user's choice, not a property of the data (D-028)
+
+Almost any test can serve to calibrate a model or to validate it; the choice belongs to a particular study, claim and
+model. The data therefore assigns no such roles. For every record it gives the facts that any split into calibration
+and validation sets needs:
+
+1. **What kind of test the record is.** In an element test the soil is in a nearly uniform, known state: direct
+   shear (`ds` in the column `test_type`), triaxial (`tx`), density limits (`dens`), grain size (`gs`) and sonic
+   modulus (`sonic`). In a boundary-value test the response mixes many soil properties: static load-penetration
+   (`lpt`), dynamic penetrometer (`dpt`), footpad impact (`imp`), footpad drag (`drag`) and the drops of a 1/6-scale
+   model of the Lunar Module (`mdrop`). No column stores this class; it follows from `test_type`. A record of kind
+   `derived-series`, `averaged-series` or `correlation` is drawn from other tests, and a record of kind `summary` is a
+   value printed in the text or a table (the values of `kind` are under Experiments).
+2. **What was measured and how well.** The setup and how complete it is (`setup_status`), the response, and its
+   uncertainty: the reading bound of each point. No scatter of repeat tests is stored, and no column groups repeat
+   tests; where the report gives repeat tests one by one, their records share the soil number, the bed state and the
+   test type, and the scatter can be computed from those records.
+3. **How records depend on each other.** Records can share the soil (`soil_no`), the bed state (`state_printed`) and
+   the source (`source_id`). The hard dependencies are in `relation`: `same-as` (one test printed in two places) or
+   `derived-from` (a reduction of other records), with the other record ids in `relation_target`. A link is written
+   on one of the two rows only, so a split looks for a record id in both columns, `experiment_id` and
+   `relation_target`, and keeps records joined by `relation` on the same side of the split.
+
+What a test can and cannot pin down depends on the model: for example, a direct shear peak constrains a continuum
+model's friction coefficient, through a model-specific conversion, but not its stiffness, while a load-penetration
+test mixes friction, density, stiffness and dilation. At version 1.0.0 no file collects such notes. Example splits
+belong to studies, never to the data files.
 
 ## Folder layout
 
-| Folder | Holds | Tracked |
+The public copy is the tree published for each version on Zenodo and GitHub; the last column says what it keeps.
+
+| Folder or file | Holds | In the public copy |
 |---|---|---|
-| `AGENTS.md` | How an agent navigates, answers and cites from this repo | yes |
-| `docs/` | This document, `KNOWN-LIMITATIONS.md`, release notes | yes |
-| `sources/` | `register.csv` (acquired and screened sources, rights evidence, checksums); `leads.csv` (the broad hunt: every candidate source graded for rights, data form and setup recoverability, with both agents' grades and `found_by`); `searches-log.csv` (every search run, including the ones that found nothing) | yes |
-| `nasa-reports/` | The source reports and data sets, each with its rights evidence in `sources/register.csv` (public use permitted), and the project lead's planning note; the public release keeps only the Planetary Data System bundles and links the NTRS reports by their records (D-054) | yes |
-| `corpus/<source>/` | `page-map.csv`, `pages/pNNNN.md` transcriptions, `contents.csv`, `symbols.csv`, `figures.csv`, `equations.csv`, `glossary.csv`; `images/` rendered pages (regenerable) | yes, except `images/` |
-| `insights/` | Short cited notes capturing judgment, caveats and recommendations found in the text | yes |
-| `extractions/<agent>/<batch>/` | Immutable independent submissions from each agent, exactly as produced | yes |
-| `data/materials/` | Soils: families, mixtures, batches, density states | yes |
-| `data/experiments/<id>/` | One physical test: `setup.json`, `observations.csv`, `series.json`; `index.csv` at the folder root | yes |
-| `data/derived/` | Reductions and conversions computed from `data/experiments` by scripts in `tools/` | yes |
-| `qa/<batch>/` | Review packets: overlays, discrepancies, decisions, canonical points, `audit-meta.json` (what a reviewer is told about each figure) | yes, except images |
-| `qa/audits/` | The reviewer audit program: `reviewers.csv`, `assignments.csv` (chunks, pairs, deadlines), `sample.csv`, `keys/` (answer keys, never sent), `table-controls.csv` (the controls `plan` chose for chunks of table cells, never sent), `returns/`, `returns-log.csv`, `voided.csv`, `withdrawn.csv`, `status.md`, `reports/`, `digests/`; the audit rows themselves are in `qa/audits.csv`. The public release keeps `qa/audits.csv` and `voided.csv` only | yes |
-| `schemas/` | JSON Schema for every sidecar and the CSV column contracts | yes |
-| `paper/notes/` | Findings written for the manuscripts, one topic per file, each paragraph cited | yes |
-| `tools/` | All scripts; nothing in `data/` is produced by hand | yes |
-| `.agent-related/` | Agent working records (plans, run folders, consultation records) | no |
+| `README.md`, `CHANGELOG.md`, `CITATION.cff` | What the data set is, the notes of each version, how to cite it | yes |
+| `AGENTS.md` | How an AI agent finds, answers and cites from this repository | no |
+| `docs/` | This document, `docs/MAINTAINING.md`, the reading and transcription rules (`CURVE-READING.md`, `PAGE-TRANSCRIPTION.md`), open questions, the project decisions (`decisions.csv`), the guide the human reviewers read (`audit/AUDIT-GUIDE.md`), the roadmap, and the maintainers' manual of the audit (`audit/README.md`) | yes, without the roadmap, the audit manual and the e-mails to reviewers; `decisions.csv` without its `who` and `note` columns |
+| `sources/` | `register.csv` (sources acquired or screened, rights evidence, checksums); `leads.csv` (every candidate source found, graded for rights, data form and how much of the setup can be recovered, with both AI systems' grades and `found_by`); `searches-log.csv` (every search run, including those that found nothing) | yes |
+| `nasa-reports/` | The source reports and data sets, each with its rights evidence in `sources/register.csv`, and the project lead's planning note | only the Planetary Data System (PDS) bundles, public-domain data sets of the Apollo 15 and 16 soil mechanics measurements; the reports from NASA's Technical Reports Server (NTRS) are linked, not copied (D-054) |
+| `corpus/<source>/` | Per report volume (`1968` for Volume I, `1968-vol2` for Volume II): `page-map.csv`, page transcriptions `pages/pNNNN.md`, and the indexes `contents.csv`, `symbols.csv`, `figures.csv`, `equations.csv`, `glossary.csv` (Volume I only); `images/` rendered pages | yes, without `images/` (rendered again by `tools/render_pages.py`) |
+| `insights/` | Short cited notes on the judgment, caveats and recommendations the report's authors wrote, and on the project's checks of figures against tables | yes |
+| `extractions/<agent>/<batch>/` | The submissions of each AI system (`claude`, `codex`), exactly as delivered | yes |
+| `data/materials/` | The test soils (see Materials) | yes |
+| `data/experiments/` | `index.csv` and `index.json`, and one folder per record whose numbers have been read (see Experiments) | yes |
+| `data/derived/` | Reductions and conversions computed from `data/experiments` by scripts in `tools/`; planned, holds only `.gitkeep` at version 1.0.0 | yes |
+| `qa/<batch>/` | Review files of one batch: overlays, differences between the two AI readings, decisions, canonical points, what a human reviewer is told about each figure | yes, without images |
+| `qa/audits.csv`, `qa/audits/` | The human reviewers' answers (`qa/audits.csv`), the answers voided (`qa/audits/voided.csv`), and the audit program's working files | `qa/audits.csv` and `qa/audits/voided.csv` only |
+| `schemas/` | JSON Schema for the sidecars and the CSV column contracts; empty at version 1.0.0 | yes |
+| `paper/notes/` | The data paper's plan and findings | no |
+| `site/` | The website's pages, generated by `tools/build_site.py` | yes |
+| `tools/` | All scripts; nothing in `data/` is produced by hand | yes, without the audit packet tool |
+
+The PDF page numbers of this data set refer to the PDF files the project downloaded. `sources/register.csv` gives,
+for each report, its NTRS link (`url`), the local file name (`local_file`) and its SHA-256 checksum (`sha256`), so a
+copy downloaded from NTRS can be checked against the file the project read.
 
 ## Source identifiers
 
-`source_id` in `sources/register.csv` is a short slug: `bendix-1968-vol1`, `bendix-1968-vol2`,
-`mdac-1970-cr66914`. The corpus folder for a source is named by year and volume where that is
-unambiguous (`corpus/1968/` for Volume I; Volume II will be `corpus/1968-vol2/`).
+`source_id` in `sources/register.csv` is a short name such as `bendix-1968-vol1`, `bendix-1968-vol2` or
+`mdac-1970-cr66914` (a 1970 McDonnell Douglas report, NASA CR-66914). A source's corpus folder is named by year, and by volume where needed: `corpus/1968/`
+(Volume I), `corpus/1968-vol2/` (Volume II).
 
-Register statuses: `lead` (identified, not located), `located` (found, not in hand), `acquired`
-(file in `nasa-reports/`, checksummed), `screened` (contents inspected and summarized),
-`eligible` (holds data in scope), `extracted`. Dead ends are kept with status `not-located` and a
-note of where was searched.
+Register statuses (`sources/register.csv`, column `status`) record how far the acquisition of a source has come, in
+order: `lead` (identified, not located), `located` (found, not in hand), `acquired` (file in `nasa-reports/`,
+checksummed), `screened` (contents inspected and summarized), `eligible` (holds data in scope), `extracted` (data read
+into the data set). A dead end is kept with status `not-located` and a note of where was searched. At version 1.0.0
+the register holds 8 rows `lead`, 19 `located` and 7 `acquired`, and no other status. The register status was not
+advanced after acquisition: the two volumes of the report, whose data are in this data set, are still `acquired`.
 
-Leads move from `sources/leads.csv` into the register through a screening batch:
-`tools/promote_leads.py <screened.csv> <leads.csv> <register.csv> --agent <who> --date <when>`
-writes one `located` row per screened lead (identity fields as the screen confirmed or corrected
-them against the archive record, the lead's relation to the Bendix study, and the screening verdict
-`acquire | acquire-with-caveat | lead-only` with the setup and text-layer assessment in `notes`).
-A row becomes `acquired` only when the file is downloaded and checksummed:
-`tools/acquire_source.py <source_id> <url>... [--crawl] --date <when>` saves the files under
-`nasa-reports/<source_id>/` (a PDS bundle is crawled from its directory listing and kept with its
-relative paths), writes the SHA-256 digests, page counts and local path into the row and sets the
-status; a re-run of `promote_leads.py` keeps those acquisition fields. A single file's digest goes
-in the row; a bundle gets `nasa-reports/<source_id>/SHA256SUMS.txt` (one line per file) and the
-row holds the digest of that manifest. Videos and high-resolution scans inside a bundle are not
-tracked by git (`.gitignore`) but are in the manifest, so the acquisition is reproducible and
-checkable. The screening submission
-lives under `extractions/<agent>/leads-screen-b<n>/` with its review in
-`qa/leads-screen-b<n>/review.md`.
+### Source register: the website columns
+
+Since 2026-11-28 the register also says how the website and the citations name each source, so that a new source
+(a report, a paper, a contributed data set) needs a register row, not new code. The columns are filled for every
+source that holds records of the data set; the site generator stops with the row named when one is empty. Other rows
+leave them empty.
+
+| column | content |
+| --- | --- |
+| `work_id` | the work a source document belongs to; the volumes of one work share it (`bendix-1968` for both volumes of AM-68-1); a single document uses its own `source_id` |
+| `kind` | `report`, `paper`, `thesis`, `data-bundle` or `contributed-data` |
+| `work_label` | the short name shown on the website, for example `AM-68-1 (Bendix, 1968)` or `Smith and Lee (2015)` |
+| `work_citation` | the full reference of the work, as the Sources page prints it |
+| `doi` | the work's DOI when it has one (papers); empty otherwise |
+| `volume_label` | the volume of a multi-volume work (`Vol. I`), empty otherwise |
+| `scope` | the parts of the work that the records draw on, as the About page prints it (the same on every row of one work) |
+| `locator` | how a place in the source is cited: `printed-and-pdf-page` (printed page and page of the PDF file), `table-and-pdf-page` (table or figure number and page of the PDF file, for a source without printed page numbers on its tables), `page` (printed page only), `figure-table` (figure or table number only), `file-row` (file and row of contributed data) |
+| `method` | how the numbers were obtained, not whether people checked them (each record's page reports the recorded checks): `two-ai-readings` (read twice off the scans by two AI systems and compared), `transcribed` (transcribed from published tables and figures by a maintainer), `supplied` (supplied by the contributor in the data set's format) |
+| `page_images` | `yes` if the source's rights allow the website to show images of its pages (public-domain NASA reports), `no` otherwise (a copyrighted paper: the data are facts and may be used, the page images may not be shown) |
+| `data_license` | the terms under which the source's data may be redistributed (for a NASA report, its NTRS public-use determination; for contributed data, the license the contributor grants) |
+| `contributor` | who added the source's data, for a source whose data were supplied or transcribed outside the two-reading method |
+| `first_version` | the version of the data set in which the source's records first appeared |
+
+The BibTeX entries of a work are in `sources/bib/<work_id>.bib`, one file per work. The site generator checks, for
+every source that holds records, that these columns are filled and in their vocabulary, that each `source_id` appears
+once, that the rows of one work agree on `work_label`, `work_citation`, `kind` and `first_version`, and that the work's
+BibTeX file exists.
 
 ## Page identity
 
-Every page has two identities: `pdf_page` (1-based page in the file we hold) and `printed_label`
-(the label printed on the page, for example `2-35`). Both are always given together. The map is
-`corpus/<source>/page-map.csv` (`pdf_page, printed_label, label_source, inferred_label,
-appendix_heading`); `inferred_label` is the authoritative printed label (OCR misreads are
-outvoted by the per-section offset). A citation reads: `AM-68-1 Vol. I, Fig. 2-21, printed
-2-43, PDF 68`.
+Every page of a source has two identities, and a citation gives both: the PDF page (the page's number, from 1, in
+the PDF file) and the printed page (the label printed on the page, for example `2-35`). The map between the two is
+`corpus/<source>/page-map.csv`, with the columns:
+
+1. `pdf_page`: the PDF page.
+2. `printed_label`: the label that `tools/page_map.py` found in the OCR text of the scan (OCR, optical character
+   recognition, is the machine reading of the scanned image's text), or `unknown`.
+3. `label_source`: where the tool found the label, such as `section-bottom` (a section-style label like 2-35 at the
+   bottom of the page), `roman-bottom`, `plain-top`, `no-match` (no label found), `blank-ocr` (no OCR text), or
+   `corrected` (a label read from the page image, listed in `corpus/1968-vol2/page-map-corrections.csv`, which only
+   Volume II has).
+4. `inferred_label`: the printed page to cite. Within a section the printed number advances one per PDF page, so the
+   section's most common offset between the printed page number and the PDF page number outvotes OCR misreads (PDF 41 of Volume I: `printed_label` `ii`,
+   `inferred_label` `2-16`).
+5. `appendix_heading`: the appendix heading printed on the page (such as `APPENDIX A`), on the few pages that carry
+   one.
+
+A citation reads: `AM-68-1 Vol. I, Fig. 2-21, printed 2-43, PDF 68`.
 
 ## Units
 
-SI is canonical. Every quantity in `data/` has an SI column; the value as printed is kept in a
-`*_native` column with its unit named in the sidecar, for traceability only, and is never used
-downstream. Conversions are done by `tools/to_si.py` from this table (exact or CODATA values):
+SI is canonical: analyses use the SI columns. Beside each SI value, a `*_native` column (in `runs.csv`, a column named
+by its unit, such as `gamma_pcf`) keeps the value it came from, for checking against the report only: a number as
+printed, or, for a point read off a plot, the value in the units of the plot; a unit column or the sidecar names its
+unit. The exceptions:
+
+1. Angles stay in degrees and grain sizes in millimeters, also in columns otherwise in SI (their conversion factor
+   is 1): the `y_si` of a friction-angle chart (record `b68-ds-fa-48`, for example) is in degrees, and the grain sizes
+   of `data/materials/` (`value_si` of `specifications.csv`, the `_mm` columns of `materials.csv`) are in millimeters.
+2. In `materials.csv`, `percent_passing_200` keeps the printed text, numbers such as `11%` as well as `<3%`, with no
+   fraction column, and `uniformity_coeff` keeps the word `large` that the report prints for soils 10 and 11.
+3. A run-table value printed in an SI unit, in degrees or without a unit has a single column, with no `*_native`
+   twin (in the model-drop tables `tau_s`, the time from release to touchdown in seconds, `Dr` and `phi_deg`).
+4. The `*_printed` columns of `index.csv` keep the printed text, to find and match records.
+5. Relative density Dr is a fraction from 0 to 1 (0.65, not 65) in `materials.csv`, `specifications.csv` and
+   `runs.csv`; `dr_printed` in `index.csv` keeps the printed decimal, and a record id writes it in hundredths
+   (`dr50-57` for Dr 0.50 to 0.57).
+
+The conversion factors are those of `tools/to_si.py`, which the build tools use. Every factor is exact; the table
+rounds the two pcf factors.
 
 | From | To | Factor |
 |---|---|---|
@@ -116,620 +269,688 @@ downstream. Conversions are done by `tools/to_si.py` from this table (exact or C
 | in/s | m/s | 0.0254 |
 | ft/s | m/s | 0.3048 |
 | in/s^2 | m/s^2 | 0.0254 |
-| g (acceleration) | m/s^2 | 9.80665 |
+| g (standard gravity, as a unit of acceleration) | m/s^2 | 9.80665 |
 | ms | s | 0.001 |
 | s | s | 1 |
 | mm | m | 0.001 |
+| mm | mm | 1 |
 | mil (thousandths of an inch) | m | 0.0000254 |
 | deg (angle) | deg | 1 |
 | deg/s (angular rate) | deg/s | 1 |
 | none (dimensionless, e.g. relative density Dr) | none | 1 |
 | percent (e.g. percent finer) | none (a fraction) | 0.01 |
 
-Unit weight and mass density are distinct quantities and both are reported; the report's "unit
-weight gamma, pcf" is converted to N/m^3 and, under standard gravity, to kg/m^3 with the column
-name saying which. Normalized quantities (pressure parameter, relative depth) keep the report's
-definition, recorded in `glossary.csv`, together with every quantity needed to undo the
-normalization.
+Unit weight and mass density are distinct quantities. The report's unit weight gamma in pcf (pounds per cubic foot)
+becomes a unit weight in N/m^3 or, under standard gravity, a mass density in kg/m^3, and the column name says which
+(`unit_weight_N_m3`, `bulk_density_kg_m3`).
+
+A normalized quantity keeps the report's definition. Besides relative density, the data set has two dimensionless
+ones: the drag tables' F_D/(d gamma A_ft) and V_H/sqrt(d g), defined in `runs.json`; the report prints no formula for
+the frontal area A_ft. `glossary.csv` holds abbreviations, not these definitions.
 
 ## Materials (`data/materials/`)
 
-`materials.csv`: one row per soil number as the report defines it (a material in a density state).
-Columns: `soil_no, bendix_designation, description_verbatim, family, state, relative_density,
-unit_weight_native, unit_weight_unit, unit_weight_N_m3, bulk_density_kg_m3, friction_angle_deg,
-elastic_modulus_native, elastic_modulus_unit, elastic_modulus_Pa, mean_grain_size_mm,
-uniformity_coeff, percent_passing_200, d95_mm, read_flags, source_locator, status`.
-Families are the report's: RS, PS, RSM (a and b are different mixtures and stay separate), RC2, SS,
-LSM. `source_locator` names table, printed page, PDF page and row.
+`materials.csv`: one row per soil number of the report (soils 1 to 12; a soil number is a material in a density
+state), read from Table 2-3 of Volume I (printed 2-16, PDF 41) by both AI systems; the sidecar `materials.json` gives
+units, factors and each cell's status. Columns: `soil_no, bendix_designation, description_verbatim, family, state,
+relative_density, unit_weight_native, unit_weight_unit, unit_weight_N_m3, bulk_density_kg_m3, friction_angle_deg,
+elastic_modulus_native, elastic_modulus_unit, elastic_modulus_Pa, mean_grain_size_mm, uniformity_coeff,
+percent_passing_200, d95_mm, read_flags, source_locator, status`. Families are the report's: RS (red crushed volcanic
+scoria, narrowly graded), RC2 (the same scoria, broadly graded), PS (white crushed pumice), SS (white silica sand),
+RSM (RS and crushed marble), LSM (scoria and air-floated clay). The two RSM mixtures differ: RSM-a (soil 5) is five
+parts of RS and seven parts of crushed marble by weight, RSM-b (soil 12) one part of RS and three parts of marble.
+Both have `family` RSM in `materials.csv`; `bendix_designation` and `soil_no` tell them apart. `source_locator` names
+table, printed page, PDF page and row; `status` is defined under "Cell and row status vocabulary".
 
-`specifications.csv`: the Appendix A soil specifications (Vol. II, PDF 2 to 98) in long form, one
-row per soil and quantity, built by `tools/build_specifications.py` from the canonical page files.
-Columns: `soil_no, quantity, qualifier, value_native, unit_native, value_si, unit_si, printed_text,
-source_locator, status`. Quantities: `bendix_designation`, `relative_density`, `friction_angle`
-(and `friction_angle_band_low/high` for LSM), `elastic_modulus` (qualifier `about`, `as printed` or
-`estimated, not measured`), `modulus_confining_pressure`, `placement` (the printed sentence),
-`roller_count` (qualifier `passes` or `rollings`, as printed), `mix_ratio_by_weight`,
-`d50/d10/cu/d95_average` and `_range` (grain size chart inset), `gamma_min_label_k` and
-`gamma_max_label_k` (density chart end labels, pcf and kg/m^3). Each soil's values come from its
-own sheet. `qa/specifications/table23-vs-appendix-a.md` is generated with it and compares every
-Table 2-3 cell; `--check` rebuilds both and compares.
+`specifications.csv`: the soil specifications of Volume II, Appendix A (PDF 2 to 98), in long form, one row per soil
+and quantity, built by `tools/build_specifications.py` from the page files, each page transcribed by both AI systems
+and reconciled; a row's `status` is the `review_status` of the page it came from (`agreed` or `resolved`). Columns: `soil_no, quantity, qualifier, value_native, unit_native,
+value_si, unit_si, printed_text, source_locator, status`. Quantities: `bendix_designation`, `relative_density`,
+`friction_angle` (and `friction_angle_band_low/high` for LSM), `elastic_modulus` (qualifier `about`, `as printed` or
+`estimated, not measured`), `modulus_confining_pressure`, `placement` (the printed sentence), `roller_count`
+(qualifier `passes` or `rollings`, as printed), `mix_ratio_by_weight`, `d50/d10/cu/d95_average` and `_range` (from
+the inset of the grain size chart), `gamma_min_label_k` and `gamma_max_label_k` (k = 1 to 3 numbers the chart's lines: unit weights printed at
+the ends of the density chart's lines, in pcf and kg/m^3). Each soil's values come from its own specification sheet.
+The chemical analyses printed with the specifications are not in `data/materials/` at version 1.0.0; their text is in
+the page transcriptions of Volume II.
+
+Table 2-3 and the specification sheets disagree in some cells, for example soil 12's friction angle: 48 degrees in
+Table 2-3, about 37 in its specification. The data set keeps both, each with its source, and prefers neither.
+`tools/build_specifications.py` also writes `qa/specifications/table23-vs-appendix-a.md`, which sets every Table 2-3
+cell beside the specification and lists every disagreement.
 
 ## Experiments (`data/experiments/`)
 
-`index.csv`: one row per physical test, test series or derived series. Columns: `experiment_id,
-source_id, kind, test_type, test_label_printed, soil_family, soil_no, soil_no_status,
-state_printed, dr_printed, unit_weight_printed_pcf, gp_printed_g, apparatus, penetrator_printed,
-bin_printed_in, loading, rate_printed, start_depth_printed_in, measured_channels, evidence (figure
-and table ids, semicolon separated, or `text <printed page> (PDF <n>)`), setup_status (complete |
-setup_incomplete | pending), mcc_relevant, priority, relation, relation_target, status, notes`.
-`bin_printed_in` is the bin or bed as printed, normalized for comparison to `A by B` in inches, or to
-`A by B [by C] ft` when the report gives feet (the model-drop bed and the full-scale pit; until 2026-11-19
-the unit was dropped and the site read 18 by 12 ft as inches).
-`relation` is `same-as | derived-from` or empty and `relation_target` the semicolon-separated ids it
-points to (from the Volume II batch on; Section II rows leave them empty). The index is built by
-`tools/build_experiments.py` from one or more batches of two blind inventories, stacked in order
-(Section II, `experiments-s2-b1`; Volume II Appendix C, `experiments-vol2c-b1`; Volume II Appendices A and B,
-`experiments-vol2ab-b1`: grain-size and density charts, friction-angle charts and the sonic moduli; the
-chemical analyses of Appendix A are material composition, not experiments, and belong in `data/materials/`;
-Volume I Sections IV and V, `experiments-s3s5-b1`: the footpad impact runs with plotted histories and the two
-model drops with histories, NASA Tests 1 and 2, D-050; Volume I Section IV, `experiments-drag-b1`: the 13
-subscale drag tables, Figs. 4-6a to 4-16, kind `run-table`, D-050; Volume I Section V, `experiments-t5-3-b1`: Table
-5-T3, the detail correlation drops of the LM model, kind `run-table`, read in the same blind pass as the table's cells,
-2026-11-20); a later batch's row
-with an id already in the index (a test or series printed again) merges into the earlier row: its
-evidence is added, the earlier cells stand, and the printed facts that differ are noted on the row
-and listed in `index.json` (`merged_rows`). Volume II rows keep the `b68` alias with `source_id`
-`bendix-1968-vol2`; envelopes are named by their printed Dr range in hundredths
-(`b68-ds-fc-1a-dr50-57`) and stresses in psi with `p` for the point (`b68-ds-fc-7b-n27p1psi`). The `*_printed` columns hold the
-value exactly as printed beside the test (caption, legend, inset, or the paragraph describing the
-figure) and are never inferred from another test; they are index fields for finding and matching
-experiments, and `setup.json` is where the reconciled SI setup lives. `kind` is `single` (one
-physical test), `averaged-series` (a curve the report says is averaged from several tests),
-`derived-series` (a reduction the authors drew from identified tests, such as a failure envelope),
-`correlation` (a fit drawn without the underlying points), `summary` (a number that exists only in
-the text), `sample` (a bin sample analyzed for grain size and min/max density), `run-table` (a printed table of
-separate runs of one test type, one physical test per row: the subscale drag tables of Figs. 4-6a to 4-16, one row
-per printed table page, from 2026-11-19, D-050; Table 5-T3, the eight detail correlation drops, one row per soil family
-of its beds, `b68-mdrop-t5-3-rs` and `b68-mdrop-t5-3-ss`, from 2026-11-20, because the index and the site group records
-by soil family and the table mixes RS and SS beds; its runs are in `runs.csv`, below). A run-table whose runs include
-a drop that has its own record (NASA Tests No. 1 and 2, `b68-mdrop-10`, `b68-mdrop-11`) carries `relation` `same-as`
-with those ids, so a split keeps them together. The descriptive columns (`apparatus`, `loading`,
-`measured_channels` from the first reading, `state_printed` and `test_label_printed` from the second) take a value
-from `qa/<batch>/resolutions.csv` when one is recorded there, checked on the page (from 2026-11-20, batch
-`experiments-t5-3-b1`). `soil_no_status` is
-`reported | inferred | conflict | unknown`; `conflict` marks a test two figures label with
-different states (LPT 26 and LPT 27 in Volume I).
+The folder holds the index of all records, `index.csv`, with its sidecar `index.json`, and one subfolder
+`<experiment_id>/` for each record whose numbers have been read from the report (195 of the 348 records at version
+1.0.0). A record without a subfolder is an index row alone: for example a value printed only in the text, or a table
+of runs not yet transcribed.
 
-`experiment_id` scheme: `<source alias>-<test_type>-<label>`, lower case, hyphens only. The
-alias `b68` stands for `bendix-1968-vol1`. The label is the report's own test number when one is
-printed (`b68-lpt-027`, `b68-lpt-064A`, `b68-dpt-r53958`, `b68-smp-ssd-4-18`), the normal stress
-for a direct shear test (`b68-ds-f2-21-n3520`), or, for series without a printed number, the figure
-id plus a sequence number in legend order or the legend label (`b68-lpt-f2-36-s01`,
-`b68-dpt-f2-55-rs`). Test types: `gs` grain size, `dens` min/max, compaction and in-place
-density, `ds` direct shear, `tx` triaxial, `lpt` static load-penetration, `spt` static
-penetrometer, `dpt` dynamic penetrometer, `imp` footpad impact, `drag` footpad drag, `mdrop` 1/6-scale
-LM model drop (Section V; id `b68-mdrop-<Bendix drop number>`, D-050; Table 5-T3's drops, a run-table, are
-`b68-mdrop-t5-3-<soil family>`), `sonic` sonic
-modulus, `smp` bin sample (`gs;dens`). Impact runs are `b68-imp-<run>` (subscale, `b68-imp-ii-1` for run
-II-1) and `b68-imp-fs<n>` (full scale).
+### `index.csv`: one row per record
 
-Per experiment folder:
+`tools/build_experiments.py` builds the index from two inventories of the report's tests, one by Claude and one by
+Codex, each made without seeing the other, one pair per batch. The batches are stacked in this order:
 
-- `setup.json`: material and state; preparation (placement method, compaction, waiting time, bed
-  reuse); geometry (bin dimensions and fill depth, penetrator profile and dimensions, specimen
-  dimensions); boundaries (wall and tool materials, applied loads); loading (control, rate history,
-  impact velocity, moving mass, drop height, gravity level); measurement (sensor type and location,
-  filtering, sampling, zero definition); data meaning per series (measurement markers, recorded
-  trace, author fit, computed, derived). Every field is an object `{value, unit, status, source}`
-  with `status` in `reported | derived | inferred | unknown` and `source` a page locator.
-- `observations.csv`: the points, written by `tools/build_observations.py` from the canonical
-  reading that `tools/diff_curves.py` selects (see `docs/CURVE-READING.md`). Columns
-  `experiment_id, series_id, panel, point_kind, sequence, x_si, y_si, x_bound_si, y_bound_si,
-  x_native, y_native, x_read_bound, y_read_bound, x_unit_native, y_unit_native, pixel_u, pixel_v,
-  status, source, note`. `point_kind` in `marker | trace | gridline | feature`; `sequence` is the
-  point's number in the reading named by `source` (its drawing order along the trace in that
-  reading, never sorted by x); `pixel_u, pixel_v` locate the point on the
-  unrotated 300 dpi page image; the bounds are reading bounds, not standard deviations: from
-  2026-10-14 (D-025) the largest change of value over the point's pixel interval on the
-  piecewise map plus the location error of the two lines around it (before: pixel bound times the
-  local scale plus the calibration residual); `status` in `agreed` (the two readings
-  matched within the sum of their bounds; for trace samples the other reading is interpolated at
-  the canonical sample's displacement) `| resolved` (a page re-read settled a disagreement; the
-  decision row says which reading was right) `| one-sided-verified` (only one reading holds the
-  point and the other agent verified it on the page image) `| one-sided` (held by one reading,
-  not verified by anyone) `| pending-review | confirmed | audited` (from 2026-10-30, roadmap 4c: two
-  student reviewers answered `ok` on the point in `qa/audits.csv`, the pair outcome `confirmed` of
-  `tools/ingest_review.py`; `audited` when the two readings had agreed on the point, `confirmed` when it
-  rested on a rule, a re-read or one reading; the status the readings gave it is kept in the note after
-  `audit:`; any other pair outcome is noted and changes nothing; a verdict on a reading a decision has
-  since replaced at that sample is noted as superseded and not applied; `tools/build_observations.py
-  --audits`); `source` names the reading
-  whose value is kept (`<reader>-interp`: a value interpolated on that reader's trace at the
-  displacement of the canonical sample numbered `sequence`, where a decision kept the other trace). Points of both readings can be in one series (a marker or a curve end only
-  the non-canonical reader recorded), so rows keep the order of the canonical file within a panel
-  and series, which is drawing order. The per-point decisions of a batch live in
-  `qa/<batch>/decisions-<figure>-p<n>.csv` (the pilot's were renamed to this pattern on 2026-10-14; columns panel,
-  series_id, point_kind, sequence, source, status, use, note; no `source` means the canonical
-  reading); `use` names the reading whose value replaces the canonical one (`span` instead keeps
-  the value and widens its read bounds to take in the other reading's value and bound, for a point
-  neither reading could be shown right on, or a peak whose time is a locator on a flat top; 2026-10-27,
-  D-030; the widened bound is rounded up, from 2026-11-19), and a row with
-  status `excluded` drops the point (for example an interpolation across a visible gap in the
-  drawn line, which is an estimate and not a reading). The decision note is appended to the
-  point's `note` after ` | decision: `. Decisions from a blind adjudication are written by its apply script from
-  the round's answers and key; for a run answered `some`, the off-line samples come from the round's
-  `off-lists.csv` (columns item, adjudicator, sample_px, verdict off|on|unclear: the comment transcribed
-  sample by sample by two independent readers, diffed), never from the comment text; an `unclear` sample
-  stays undecided (D-039).
-- `series.json`: the figure and panel the points came from, each panel's quantities with native
-  and SI units and the conversion factor used, both readings' calibration residuals and anchor
-  counts and, for piecewise maps, `map` (the lines used with their location errors, the lines not
-  on the ink, the number of recovered lines), point counts by status and kind, the batch, the
-  reading-rules version and the canonical-selection rule. Written per batch by
-  `tools/build_batch_records.py <batch>`.
-- `runs.csv` and `runs.json` (records of kind `run-table`, written by `tools/build_run_table.py <batch>` from the
-  cells two transcriptions agreed on, `qa/<batch>/agreed.csv` of `tools/diff_tables.py`): one row per printed run,
-  `experiment_id, run_number`, every printed column in SI (`D_m, d_m, VH_m_s, gp_bar_m_s2, Dr, unit_weight_N_m3,
-  FD_N, FV_N, alpha_deg`, the derived `FD_over_d_gamma_Aft` and `VH_over_sqrt_dg` as printed, `FD_over_Aft_Pa`,
-  `FV_over_Apt_Pa`, `bulk_density_kg_m3`) and as printed (`D_in, d_in, VH_fps, gp_bar, gamma_pcf, FD_lb, FV_lb,
-  FD_over_Aft, FV_over_Apt`, named by their printed unit, an exception to the `*_native` names of
-  `observations.csv`; a column kept as printed is not repeated), `status` (`agreed`; `pending-review` where a cell has
-  no agreed value or an unreadable digit, kept as `?` in the printed column with its SI cell empty), `check`: the
-  row's results outside the printed rounding and the heuristic area flags of the arithmetic check of the derived
-  columns (`tools/check_drag_table.py`, `qa/<batch>/arithmetic.md`), and `audit` (from 2026-11-21): the run's cells the
-  student reviewers checked, in printed order, as `<printed column> <pair outcome> by <reviewer> (<chunk>)`, empty
-  until a cell of the run is audited; the run's `status` stays as the transcriptions left it, since a sample checks a
-  few of its cells. `runs.json` `audit` counts the record's cells, the cells sampled and the cells two reviewers
-  confirmed. A transcribed number carries the precision of its
-  printing (half a unit of its last digit), not a reading bound; the diameters D and depths d are nominal set points,
-  taken as exact. `d` is measured from the soil surface to the bottom of the pad at zero pitch (Fig. 4-4), held by
-  locking the loading piston; whether the pad's pivot was free or clamped is not stated per run. The units of the two
-  pressure columns are not printed (psi is inferred). `runs.json` names the figure, the method, the columns with their
-  units and factors, the definitions of the derived columns as printed, and the arithmetic check's summary (the
-  common factor between the two pressure columns, the runs flagged). These are the columns of the drag tables
-  (`--family drag`, the default). Table 5-T3 (`--family mdrop --soil-family <RS|SS>`, from 2026-11-20) has its own:
-  `experiment_id, run_number` (the printed NASA Test No.), `bendix_drop_no`, `same_test_as` (the record of the same
-  drop's time histories, a `single` mdrop row labeled with that NASA Test No., or empty), in SI `VV_m_s, Vh_m_s`
-  (touchdown velocities, sign as printed), `tau_s` (time from model release to touchdown), `Dr`, `unit_weight_N_m3`,
-  `phi_deg`, `bulk_density_kg_m3`, then `soil_printed` and the printed `VV_in_s, Vh_in_s, gamma_pcf`, `status`,
-  `check` and `audit`. A column kept as printed (`tau_s`, `Dr`, `phi_deg`) keeps the printed digits, a leading decimal point
-  included (`.298`), and a `?` the readers could not read. A row without an agreed Soil stops the build rather than
-  fall out of both family records.
-- A record from several figures (from 2026-11-19, D-050: the vertical impact runs, whose force and
-  displacement against time are Fig. 4-19 and whose force against displacement is Fig. 4-20) numbers
-  its panels across the figures: `panel` in `observations.csv` is the record's panel, given per figure
-  panel by the `record_panel` column of `qa/<batch>/panel-map.csv`. Its `series.json` adds `figures`
-  (the list; `figure_id` is the first), and each panel entry gives its `figure_id` and `figure_panel`
-  (the panel number on the printed figure, which audit objects and `qa/<batch>/` files use); the
-  calibrations are keyed by figure and panel (`F4-20/cal-p1`). A record's figures are read in one batch. A
-  one-figure record whose panel is renumbered names its figure and figure panel the same way (each dynamic
-  penetrometer record of Fig. 2-54 is its own panel 1, from the figure's panel 1, 2 or 3).
-  A panel entry may carry `relation` (a panel that re-plots another: Fig. 4-20 is derived from Fig. 4-19)
-  and `note` (what a user of the panel's values must know, such as a misprinted axis label), both from
-  the panel map. A note may hold several sentences, one per line (from batch curves-s5-b1); the record page
-  joins the notes of all panels and gives a sentence that several panels share once.
-- `series.json` `breaks` (from 2026-11-19, only on records that have one): a drawn line's explicit breaks,
-  where the scan has no ink and both readers stopped (the dropout on Fig. 4-20), each with the record
-  `panel`, `series_id`, the line samples `after` and `before` it (`source`, `sequence`) and the `reason`.
-  Written from the hand-made `qa/<batch>/breaks.csv` (figure_id, figure panel, series_id, after and before
-  as `source|sequence`, reason; both must be consecutive trace samples of the series in drawing order;
-  optional `gap_u1`, `gap_v1`, `gap_u2`, `gap_v2`, from batch curves-s5-b1: the two ends of the gap, measured
-  on the page in pixels). The plots do not draw the line across a break, and the record page names it (the
-  reason up to its first semicolon; what follows, such as who found the break, stays on the review page). The
-  comparison does not interpolate the other (non-canonical) reading across a break either (from 2026-11-19:
-  `tools/reconcile_curves.py` maps the gap's ends on each reading's own calibration and passes the spans to
-  `tools/diff_curves.py --break-a`, `--break-b`, or, for a break without pixels, the span between the two
-  samples named, `--break`): a sample beside a break is compared directly with the other reading's nearest
-  sample on an intact stretch, within both bounds, as at the end of a trace, never through the break. Rows of `observations.csv`
-  are in drawing order within a series; `sequence` is each reading's own numbering, not an order. Two rows
-  in drawing order may share an x value (two samples read at one time on a steep flank), so x is not strictly
+1. `experiments-s2-b1`: Volume I, Section II.
+2. `experiments-vol2c-b1`: Volume II, Appendix C.
+3. `experiments-vol2ab-b1`: Volume II, Appendices A and B (grain-size and density charts, friction-angle charts,
+   sonic moduli).
+4. `experiments-s3s5-b1`: Volume I, Sections III to V searched; its nine rows come from Sections IV and V: seven
+   footpad impact runs with plotted histories and the two model drops with histories, NASA Tests No. 1 and 2.
+5. `experiments-drag-b1`: Volume I, Section IV: the 13 subscale drag tables, which the report prints as Figs. 4-6a to
+   4-16 although each is a table of runs. One of the 13, Fig. 4-6a, has its runs transcribed at version 1.0.0.
+6. `experiments-t5-3-b1`: Volume I, Section V: Table 5-T3, the "detail correlation drops": the eight drops of the
+   1/6-scale LM model (NASA Drops No. 1 to 8) whose measured histories the report compares in detail with its computed
+   ones (Section VI). Section V says "NASA Test No." and Section VI "NASA Drop No." for the same numbering, and
+   Fig. 6-10 prints the same eight drops as Table 5-T3. The rows were listed in the same blind pass that transcribed
+   the table's cells (2026-11-20).
+
+Batches 4 and 5 come from D-050 (2026-11-19), the decision to read every test family of the report.
+
+The tool compares the two inventories cell by cell, after normalizing spelling (units, `approx` for the printed
+approximately sign, leading zeros, ranges as `a to b`), in every column except the descriptive ones. The descriptive
+columns are taken from one inventory: `state_printed` and `test_label_printed` from Codex's, `apparatus`, `loading`
+and `measured_channels` from Claude's, on every row listed by both. The exceptions are the two rows of batch
+`experiments-t5-3-b1`, whose `apparatus`, `loading` and `measured_channels` were checked on the page
+(`qa/experiments-t5-3-b1/resolutions.csv`), and the rows listed by one inventory only, whose cells all come from that
+inventory. The sidecar `index.json` gives the other inventory's text for every descriptive cell that differs: 991
+entries, covering 965 of the 1,530 descriptive cells of the 306 rows that both inventories listed (a row printed in
+both volumes can have one entry from each batch). The sidecar also records each cell's status, and `qa/<batch>/`
+holds the settlements (`resolutions.csv`, `row-decisions.csv`, `id-aliases.json`).
+
+When a later batch lists a record already in the index (the same test or series printed again), its row merges into
+the earlier row: its evidence is added, the earlier cells stand, and `index.json` lists the cells that differ
+(`merged_rows`). A differing `soil_family`, `soil_no`, `dr_printed`, `unit_weight_printed_pcf` or `gp_printed_g` is
+also noted in `notes_claude`, whichever inventory supplied it: the tool writes that note into `notes_claude`.
+
+The 28 columns, in file order:
+
+| Column | What the column holds |
+|---------------------------|----------------------------------------------------------------------|
+| `experiment_id` | The record id (scheme below). |
+| `source_id` | The report volume: `bendix-1968-vol1` or `bendix-1968-vol2` (`sources/register.csv`). |
+| `kind` | The kind of record (seven kinds, below). |
+| `test_type` | The test type: the code in the record id (below), except for a bin sample (id code `smp`), whose `test_type` lists the analyses made on it, `gs;dens` (grain size and density). |
+| `test_label_printed` | The test's label as printed (`LPT 27`, `NASA Test No. 1`). |
+| `soil_family` | `RS`, `PS`, `RSM-a`, `RSM-b`, `RSM` (mixture not recorded), `RC2`, `SS`, `LSM`, or `all` (every soil). |
+| `soil_no` | The soil number of Table 2-3 (1 to 12: a family in a density state); empty when unknown or none of the twelve. |
+| `soil_no_status` | `reported` (printed), `inferred` (both AI systems assigned it in their inventories from the family and the printed state), `unknown`, or `conflict`: the report gives two different states or soil numbers in two places (LPT 26 and LPT 27 of Volume I are captioned Dense in one figure and Intermediate in another). |
+| `state_printed`, `dr_printed`, `unit_weight_printed_pcf`, `gp_printed_g` | The bed state, relative density, unit weight (pcf) and dynamic-penetrometer reading G_p (a peak deceleration, in multiples of g), as printed. |
+| `apparatus`, `penetrator_printed` | The apparatus in words; the penetrator or footpad and its size, as printed. |
+| `bin_printed_in` | The bin or bed, in its printed order of dimensions, normalized to `A by B` in inches, or to `A by B [by C] ft` when the report gives feet (the model-drop bed, the full-scale pit): despite the `_in` in its name, the column can hold feet, and then says `ft`. Other text is kept as printed. |
+| `loading`, `rate_printed` | How the load was applied, in words; the rate as printed (a push rate as `<v> in/min`). |
+| `start_depth_printed_in` | The depth below the surface where the test started, in inches (0 at the surface). |
+| `measured_channels` | What was recorded, in words (`load vs penetration`). |
+| `evidence` | Figure and table ids, semicolon separated, or `text <printed page> (PDF <n>)`. |
+| `setup_status` | As judged by both AI systems in their inventories: `complete` (setup printed fully enough to reproduce the test; 4 records), `setup_incomplete` (the notes say what is missing), or `pending` (a series whose underlying tests are not identified). |
+| `mcc_relevant`, `priority` | Two judgments made by both AI systems in their inventories, under the rules given under Figures index: whether the record shows a soil response that depends on loading history, as the Modified Cam-Clay (MCC) soil model would need to describe (`yes`, `maybe`, `no`), and how much the record matters for the first comparisons of a simulator with the tests (1 most, 3 context only). |
+| `relation`, `relation_target` | `same-as` or `derived-from` (or empty), and the semicolon-separated ids the relation points to. A `derived-from` row is the result and its targets are its inputs. The link is written on one row only (empty on the Section II rows, filled from the Volume II batch on). |
+| `status` | The index row status: `agreed` (every compared cell agreed), `resolved` (a cell was settled by a rule, a resolution or the joining of the two evidence lists), `one-sided` (listed by one inventory only, kept by a row decision in `qa/<batch>/row-decisions.csv`, which gives the reason), or `pending-review` (a cell not settled; no row has it at version 1.0.0). |
+| `notes_claude`, `notes_codex` | Each inventory's notes; `notes_claude` also holds the tool's note on a merged row (above). A record of kind `summary` has no value column: its printed value is usually in these notes, and always on the report page named in `evidence`. |
+
+The `*_printed` columns hold the value as printed beside the test (caption, legend, inset, or the paragraph
+describing the figure), never inferred from another test; they serve to find and match records. Where the setup is
+in SI is said under "Where to find what".
+
+The values of `kind`:
+
+1. `single`: one physical test.
+2. `averaged-series`: a curve the report says is averaged from several tests.
+3. `derived-series`: a reduction the authors drew from identified tests, such as a failure envelope.
+4. `correlation`: a fit drawn without the underlying points.
+5. `summary`: a value printed as a number, in the text or in a table, with no plotted points.
+6. `sample`: a bin sample analyzed for grain size and minimum and maximum density.
+7. `run-table`: a printed table of separate runs of one test type, one physical test per row, with its runs in
+   `runs.csv`. The drag tables of Figs. 4-6a to 4-16 have one record per printed table page. Table 5-T3 has one
+   record per soil family of its beds, `b68-mdrop-t5-3-rs` and `b68-mdrop-t5-3-ss`, because the index and the website
+   group records by soil family and the table mixes RS and SS beds (six RS drops, two SS drops). NASA Tests No. 1 and 2 are the drops that Bendix
+   numbered 10 and 11, with records `b68-mdrop-10` and `b68-mdrop-11` for their time histories; the Table 5-T3 record
+   that holds them carries `relation` `same-as` with those two ids, so a split keeps them together.
+
+**The record id** is `<source alias>-<test_type>-<label>`, lower case, hyphens only. The alias `b68` stands for the
+1968 Bendix report, both volumes. Test types: `gs` grain size, `dens` density (minimum and maximum, compaction, in
+place), `ds` direct shear, `tx` triaxial, `lpt` static load-penetration, `spt` static penetrometer (no record uses
+it), `dpt` dynamic penetrometer, `imp` footpad impact, `drag` footpad drag, `mdrop` drop of the 1/6-scale LM model
+(Section V), `sonic` sonic modulus, `smp` bin sample. A figure id in a record id is written in lower case without
+the "Fig.": `f2-21` is Fig. 2-21 of Volume I, `fc-7b` Fig. C-7B and `fa-20` Fig. A-20 of Volume II, `t2-3` Table 2-3.
+The label is:
+
+1. the report's test number when one is printed: `b68-lpt-027`, `b68-lpt-064a` (LPT 64A), `b68-dpt-r53958` (the
+   dynamic penetrometer record numbered 53958 in the report), `b68-smp-ssd-4-18` (sample of subscale drag test
+   4-18); `b68-imp-<run>` for subscale impact runs (`b68-imp-ii-1` for run II-1), `b68-imp-fs<n>` for full scale;
+   `b68-mdrop-<Bendix drop number>`;
+2. for a direct shear test, the figure id and the normal stress in psf (`b68-ds-f2-21-n3520`), or in psi with `p`
+   for the decimal point (`b68-ds-fc-7b-n27p1psi`: 27.1 psi); for a Volume II envelope, the printed Dr range in
+   hundredths (`b68-ds-fc-1a-dr50-57`);
+3. for a series without a printed number, the figure id, alone (`b68-ds-fa-20`) or with a sequence number in legend
+   order (`b68-lpt-f2-36-s01`) or the legend label (`b68-dpt-f2-55-rs`);
+4. for a table value, the table id and soil number (`b68-sonic-t2-3-4`); for a value only in the text, `p` and the
+   printed page (`b68-dens-p2-110-soil-10`); for a run-table, the figure or table id (`b68-drag-f4-6a`,
+   `b68-mdrop-t5-3-<soil family>`).
+
+### The record's folder
+
+`<experiment_id>/` holds `observations.csv` and `series.json` when points were read off a figure, and `runs.csv` and
+`runs.json` when a table of runs was transcribed. A planned `setup.json` is to hold the setup in SI, grouped as
+material and state, preparation, geometry, boundaries, loading, measurement, and the meaning of each series, each
+field as `{value, unit, status, source}`, with `status` in `reported | derived | inferred | unknown` and `source` a
+page locator; no record has one at version 1.0.0.
+
+- `observations.csv`: the points read off the report's figures for this record. One row is one point read off a
+  plotted figure on the scanned page. Each figure is read by two AI systems, Claude and Codex, each without seeing
+  the other's result, and for each panel of a figure `tools/diff_curves.py` selects one of the two AI readings as the
+  canonical reading. `tools/build_observations.py` writes the file from the canonical reading's points, together
+  with the points that only the other reading recorded.
+
+  The 20 columns, in file order:
+
+  | Column | What the column holds | Unit or type |
+  |------------------|------------------------------------------------------------|----------------------|
+  | `experiment_id` | The record id; the same in every row of the file. | text |
+  | `series_id` | The plotted series (one curve, or one set of symbols) that the point belongs to. | text |
+  | `panel` | The number of the panel that the point is plotted in, counted within this record. `series.json` gives each panel's figure, quantities, units and conversion factors. | integer |
+  | `point_kind` | The kind of point: `marker` (a plotted symbol), `trace` (a point on the drawn line, at an x value the AI system chose), `gridline` (the place where the drawn line crosses a vertical grid line) or `feature` (the first point, the peak, a knee or the last point of a drawn line). | text (one of the four words) |
+  | `sequence` | The point's number in the AI reading named by `source`. In a `trace` row (and a `gridline` row) the number is the point's place in the drawing order along the trace in that reading, never sorted by x; in a `marker` or `feature` row it only numbers the point within that reading. Where `source` ends in `-interp`, `sequence` is the number of the canonical reading's sample (see the values of `source` below). | integer |
+  | `x_si` | The point's x value (the quantity on the plot's x axis) in SI units, converted from `x_native` by the factor in the Units section. | named for the panel in `series.json` (`x_unit_si`) |
+  | `y_si` | The point's y value (the quantity on the plot's y axis) in SI units, converted from `y_native` by the factor in the Units section. | named for the panel in `series.json` (`y_unit_si`) |
+  | `x_bound_si` | The reading bound of the x value, in SI units. | same unit as `x_si` |
+  | `y_bound_si` | The reading bound of the y value, in SI units. | same unit as `y_si` |
+  | `x_native` | The point's x value in the units of the plot. Kept for traceability only. | named in `x_unit_native` |
+  | `y_native` | The point's y value in the units of the plot. Kept for traceability only. | named in `y_unit_native` |
+  | `x_read_bound` | The reading bound of the x value, in the units of the plot. | named in `x_unit_native` |
+  | `y_read_bound` | The reading bound of the y value, in the units of the plot. | named in `y_unit_native` |
+  | `x_unit_native` | The unit of the plot's x axis, under the name that `tools/to_si.py` gives the unit (for example `inch`, `mil`, `psf`). | text |
+  | `y_unit_native` | The unit of the plot's y axis, under the name that `tools/to_si.py` gives the unit. | text |
+  | `pixel_u` | The point's distance from the left edge of the page image. `pixel_u, pixel_v` locate the point on the unrotated 300 dpi rendering of the PDF page that holds the panel's figure; `pixel_frame` in `series.json` names the figure, and the figures index gives its PDF page. | pixel |
+  | `pixel_v` | The point's distance from the top edge of the same page image. | pixel |
+  | `status` | The point status: how the point was checked; the seven values are listed below. | text (one of the seven words) |
+  | `source` | The AI reading whose value the row keeps; the values are listed below. | text |
+  | `note` | Free text about the point: remarks from the reading and the comparison, then any decision note (after `decision:`), then any audit result (after `audit:`). | text |
+
+  **How a reading bound is computed.** The four bound columns hold reading bounds, not standard deviations. Each AI
+  system records a point's position on the page image together with a pixel bound in each direction, so the point
+  lies within a small box of pixels (the point's pixel box). The AI system also marks the printed lines of constant
+  value of the panel (grid lines and tick marks, each with its printed value), and a tool keeps a line only if it
+  finds the line on the ink of the page (a verified line). A piecewise map, used for every panel of version 1.0.0,
+  turns a pixel position into a plotted
+  value by interpolating between the two verified lines on either side of the point. The reading bound is the
+  largest change of the plotted value over a finite set of evaluations: the point at the center and at each of the
+  four corners of its pixel box, and, at each of these five positions, the two lines around it shifted to the ends
+  of their location-error intervals (a line's location error is how precisely the line was located on the page
+  image) (the method `interval` of `tools/calibrate_axes.py`; D-025). Every record of version 1.0.0 uses this rule.
+
+  **The point statuses** (`observations.csv`, column `status`). The first five come from the comparison of the two AI
+  readings and from the decisions that followed it. The last two, `audited` and `confirmed`, record that two human
+  reviewers also checked the point.
+
+  1. `agreed`: both readings hold the point, and the two readings matched within the sum of the two readings'
+     bounds. For a trace sample, the other reading is first interpolated at the x value (the displacement, on a
+     shear-test plot) of the canonical reading's sample.
+  2. `resolved`: the two readings disagreed on the point, and a re-reading of the scanned page settled the
+     disagreement: in most batches two AI adjudicators, a new session of Claude and a new session of Codex, compared
+     the two readings on the scan without knowing which reading was whose (a blind adjudication). On Fig. C-1B of
+     Volume II, the first figure read, Claude settled the disagreements alone, and on a few points a written reading
+     rule settled them. The batch's decisions file says which reading was right.
+  3. `one-sided-verified`: only one of the two readings holds the point, and the other AI system (the one whose
+     reading lacks the point) checked the point and confirmed it, usually in a new session on the scan. The
+     exception is Fig. C-1B of Volume II, the first figure read, where Claude checked these points itself, some
+     against its own traced curves or against symbols already verified (`qa/curves-pilot-b1/review.md`); the Methods
+     overview web page ("How each point was read and checked") gives the counts.
+  4. `one-sided`: only one of the two readings holds the point, and the other AI system has not corroborated it.
+  5. `pending-review`: the two readings disagree on the point (the values do not match within the sum of the
+     bounds, or the two readings file one plotted symbol under different series), and the disagreement has not been
+     settled.
+  6. `audited`: the two readings had agreed on the point (status `agreed`), and then two human reviewers each
+     answered `ok` on the point.
+  7. `confirmed`: the point had any status other than `agreed`, and then two human reviewers each answered `ok` on
+     the point. At version 1.0.0 the 256 `confirmed` points were earlier 167 `one-sided-verified`, 74 `resolved` and
+     15 `one-sided`; none was `pending-review`, although the rule would also apply to a `pending-review` point.
+
+  A point that a decision excludes (for example an interpolation across a visible gap in the drawn line, an estimate
+  and not a reading) is removed from the file; `excluded` is therefore not a status of `observations.csv`. A
+  decision can also keep a point's value and widen its reading bounds to cover the other reading's value (a peak on a
+  flat crest, whose time is not well defined; D-030).
+
+  The statuses `audited` and `confirmed` exist from 2026-10-30. The human reviewers' answers are rows of
+  `qa/audits.csv`. Two `ok` answers on one point make the pair outcome `confirmed` (see Reviewer audits), which leads
+  to the point status `audited` or `confirmed`, as items 6 and 7 say. The point status that the AI readings gave the
+  point is kept in the `note` column after `audit:` (as `was <status>`). Any other pair outcome is written in the
+  note and leaves the point status unchanged. A human reviewer's answer on a reading that a decision has since replaced at
+  that sample (a row whose `source` ends in `-interp`) is written in the note as superseded and is not applied.
+  `tools/build_observations.py --audits` applies these rules.
+
+  **The values of `source`.** `source` names the AI reading whose value the row keeps: `claude` or `codex`. A third
+  form, `<reader>-interp` (`claude-interp` or `codex-interp`), is used where a decision kept the other reading's trace
+  instead of the canonical reading's trace: the value was interpolated on that reading's trace at the x value (the
+  displacement) of the canonical reading's sample numbered `sequence`.
+
+  **The order of the rows.** Points of both readings can be in one series (a marker or a curve end that only the
+  non-canonical reading recorded), and `sequence` numbers the points of each reading separately. Within a panel and a
+  series, the rows therefore keep the order of the canonical points file that `tools/diff_curves.py` writes, which is
+  drawing order for the trace rows; sorting the trace rows by `sequence` or by x does not give the drawn curve. Two
+  rows in drawing order may share an x value (two samples read at one time on a steep flank), so x is not strictly
   increasing.
 
-Re-derivation and calibration files of a curve batch (D-025), written by
-`tools/reconcile_curves.py <batch>` from the submissions, never edited:
-`qa/<batch>/rederived/<reader>/<figure>/points-p<n>-native.csv` (the reader's pixels on its
-piecewise map, with `cal_model`) and `cal-p<n>/` (`calibration.json` as submitted, `anchors.csv`
-with any recovered line, `knots.json`: per axis the lines used, their tilt, location error and
-distances from the ink, and the lines rejected with the reason); `qa/<batch>/calibration-sensitivity.md`
-(affine against piecewise values per canonical series); `qa/<batch>/canonical-<figure>-p<n>.csv` and
-`qa/<batch>/canonical.csv` (the canonical points: each point's own columns, then `status`, `source`,
-`other_x_native`, `other_y_native`, `decision_note`, `other_pixel_u`, `other_pixel_v`; the last two,
-added 2026-11-18, give the other reading's place on the page, which audit packets draw). Inputs written by hand:
-`qa/<batch>/ink-checks.csv` (written by `tools/check_trace_ink.py`, D-031; columns figure_id, panel,
-reader, series_id, point_kind, sequence, pixel_u, pixel_v, verdict `eligible | excluded | review`,
-line_ink_px, symbol, reason, image_sha, params) is read by `tools/reconcile_curves.py` by default since
-2026-10-30 (D-032): an `excluded` sample of either reading leaves the comparison as a hand exclusion
-would, its note starts with `D-031 ink check`, and the diff report lists every hand decision it
-overrides; `review` samples stay. Inputs written by hand:
-`qa/<batch>/overlays.csv` (optional `cal_a`, `cal_b`: a reading's calibration directory when it is
-not `cal-p<n>` next to its points file) and `qa/<batch>/knots.csv` (figure_id, panel, reader,
-x_value, y_value, u, v, x_source, y_source, note: a line a reader left out, measured on the page), and
-`qa/<batch>/feature-roles.csv` (figure_id, panel, reader, series_id, sequence, submitted_role, role,
-reason; from batch curves-s5-b1, 2026-11-19): a feature whose note names its role by another convention
-than the batch's (there: a compression panel's peaks and minima named by the curve as drawn instead of
-the signed value). `tools/reconcile_curves.py` checks every row against the submissions before writing
-anything (known figure, panel and reader; `role` and `submitted_role` two different words of `knee,
-minimum`, `knee`, `peak`, `first`, `last`; one row per feature; the submitted note opening with exactly
-`submitted_role`) and stops on any failure; it then writes the rederived note as `<role> (role renamed by
-qa/<batch>/feature-roles.csv; submitted note: <the note verbatim>)`, so that the two readings pair by role.
-The submission is not touched.
-`qa/<batch>/panel-map.csv` may carry a `figure_id` column when a batch's figures differ in units.
-A calibration of a log or reciprocal axis (D-027) records `x_transform` or `y_transform` (`log10`,
-`reciprocal`; absent means linear) in `calibration.json` and `knots.json`; its anchors keep the printed
-values, while `ax`, `ay`, the residuals and `x_per_px`, `y_per_px` are in the plotting coordinate
-q = T(value). Points are always written in the printed unit; a read bound on such an axis is the larger
-half of the interval mapped back from q (the tools count the values whose two halves differ by more
-than 10 percent), and the SI conversion applies to the value, never to q.
+- `series.json`: what is needed to interpret the points. `tools/build_batch_records.py <batch>` writes it, with
+  `observations.csv`, for every record of a curve batch (a batch whose figures are read point by point). Its keys:
+
+  1. `experiment_id`, `source` (the report volume), `figure_id`, `batch`, and `reading_rules` (the dated revision of
+     `docs/CURVE-READING.md` the readings followed).
+  2. `method`, which states how the points were read and compared, and the rule that chose the canonical reading of
+     each panel: the reading with more verified lines, then the one whose lines lie closer to the ink, then, when the
+     ink cannot separate the two, the first submission, which is Claude's. Every record of version 1.0.0 uses
+     piecewise maps; an affine map (one straight-line map from pixels to values fitted to the panel's whole grid)
+     served only as a check and chose no canonical reading.
+  3. `panels`: each panel's quantities, units in the plot and in SI, and conversion factor. A panel entry may carry
+     `relation` (a panel that re-plots another: Fig. 4-20 is derived from Fig. 4-19) and `note` (what a user of the
+     panel's values must know, such as a misprinted axis label); a note may hold several sentences, one per line,
+     and the record's web page gives a sentence shared by several panels once.
+  4. `calibrations`: for each AI reading and panel, the residuals of its affine calibration (the root-mean-square and
+     the largest misfit between the marked positions of printed values and one straight-line map), the anchor count `n_anchors` (the number of
+     marked positions of printed values used in the fit), and `map`: the verified lines used, with their location
+     errors, the lines not found on the ink, and the number of recovered lines (lines the AI reading left out, which a
+     tool measured afterwards on the page).
+  5. `points` (counts in total, by point status, by kind, by panel) and `audit` (the points human reviewers sampled,
+     by pair outcome).
+  6. `bounds` and `pixel_frame`: what the bound columns and the pixel columns mean, and which page image the pixels
+     refer to.
+  7. On some records only: `printed_labels` (text printed on a line, such as the unit weights at the ends of a density
+     chart's lines; a label is not a point and has no row in `observations.csv`), `figures` and `breaks` (next two
+     entries).
+
+- A record from several figures (D-050). A vertical impact run, for example, has its force and displacement against
+  time in Fig. 4-19 and its force against displacement in Fig. 4-20. Such a record numbers its panels across the
+  figures: `panel` in `observations.csv` is the record's panel. Its `series.json` adds `figures` (`figure_id` is the
+  first), gives each panel its `figure_id` and `figure_panel` (the panel number on the printed figure, which audit
+  objects and `qa/<batch>/` files use), and keys the calibrations by figure and panel (`F4-20/cal-p1`). A one-figure
+  record whose panel is renumbered is described the same way: each dynamic penetrometer record of Fig. 2-54 is its
+  own panel 1, from the figure's panel 1, 2 or 3.
+- `series.json` `breaks`: the explicit breaks of a drawn line, where the scan has no ink and both AI readings stopped
+  (the dropout on Fig. 4-20). Each break gives the record `panel`, the `series_id`, the line samples `after` and
+  `before` it (`source`, `sequence`) and the `reason`. The plots do not draw the line across a break, the record's
+  web page names the break, and the comparison of the two readings never interpolates across it.
+- A log or reciprocal axis (D-027: the Appendix A grain-size curves on log paper, the density charts with unit weight
+  on a reciprocal scale): points are written in the printed unit; a reading bound on such an axis is the larger half
+  of the interval mapped back from the plotting scale, and the SI conversion applies to the value, never to its
+  logarithm or reciprocal.
+- `runs.csv` and `runs.json` (kind `run-table`): written by `tools/build_run_table.py <batch>` from the cells on which
+  two AI transcriptions of the table, Claude's and Codex's, agreed (`qa/<batch>/agreed.csv`, from
+  `tools/diff_tables.py`). One row of `runs.csv` is one printed run, one physical test. A table not yet transcribed
+  has no folder (at version 1.0.0, the drag tables of Figs. 4-6b to 4-16). The drag-table columns (`--family drag`,
+  the default), in order:
+
+  1. `experiment_id, run_number`.
+  2. In SI: `D_m, d_m, VH_m_s, gp_bar_m_s2, Dr, unit_weight_N_m3, FD_N, FV_N, alpha_deg`, the derived
+     `FD_over_d_gamma_Aft` and `VH_over_sqrt_dg` as printed, `FD_over_Aft_Pa`, `FV_over_Apt_Pa`,
+     `bulk_density_kg_m3`. The symbols are the report's: footpad diameter D and depth d, horizontal velocity V_H, the
+     bed's mean dynamic-penetrometer peak deceleration g_p bar (`gp_bar`; in `index.csv` a single reading is G_p,
+     `gp_printed_g`), relative density D_r, unit weight gamma, drag and vertical loads F_D and F_V, pitch angle alpha,
+     and the pad's horizontal and vertical frontal areas A_ft and A_pt.
+  3. As printed: `D_in, d_in, VH_fps, gp_bar, gamma_pcf, FD_lb, FV_lb, FD_over_Aft, FV_over_Apt`, named by their
+     printed unit (an exception to the `*_native` names of `observations.csv`). A column kept as printed in SI is not
+     repeated.
+  4. `status`, the run status: `agreed`, or `pending-review` where a cell has no agreed value or an unreadable digit
+     (kept as `?` in the printed column, with the SI cell empty).
+  5. `check`: the row's failures in the arithmetic check of the derived columns (`tools/check_drag_table.py`, report
+     `qa/<batch>/arithmetic.md`): values outside the printed rounding, and heuristic flags on the footpad areas the
+     row implies (a place to look, not an error). Empty when there are none.
+  6. `audit`: the run's cells the human reviewers checked, in printed order, as `<printed column> <pair outcome> by
+     <reviewer> (<chunk>)`; empty until a cell is audited (empty on every run at version 1.0.0). The run's `status` stays as the transcriptions left it,
+     since the reviewers check only a few of its cells. `runs.json` `audit` counts the record's cells, the cells
+     sampled and the cells two reviewers confirmed.
+
+  A transcribed number carries the precision of its printing (half a unit of its last digit), not a reading bound;
+  the diameters D and depths d are nominal set points, taken as exact. `d` is measured from the soil surface to the
+  bottom of the pad at zero pitch (Fig. 4-4), held by locking the loading piston; whether the pad's pivot was free or
+  clamped is not stated per run. The units of the two pressure columns are not printed; the batch's review
+  (`qa/tables-s4-b1/review.md`) infers psi from their magnitudes and the other columns.
+
+  Table 5-T3 (`--family mdrop --soil-family <RS|SS>`) has its own columns: `experiment_id, run_number` (the printed
+  NASA Test No.), `bendix_drop_no`, `same_test_as` (the `single` mdrop record of the same drop's time histories,
+  labeled with that NASA Test No., or empty), in SI `VV_m_s, Vh_m_s` (vertical and horizontal touchdown velocities,
+  sign as printed; the `h` is lower case here, unlike `VH_m_s` of the drag tables), `tau_s` (time from model release
+  to touchdown), `Dr`, `unit_weight_N_m3`, `phi_deg` (friction angle), `bulk_density_kg_m3`, then `soil_printed` and
+  the printed `VV_in_s, Vh_in_s, gamma_pcf`, then `status`, `check` and `audit`. Here `check` stays empty: the
+  verdicts of `tools/check_mdrop_table.py` (vertical velocity against g times tau, with Earth's gravity) are in `runs.json`, not on the
+  runs. A column kept as printed (`tau_s`, `Dr`, `phi_deg`) keeps the printed digits, a leading decimal point
+  included (`.298`), and a `?` the transcriptions could not read.
+
+  `runs.json` names the figure, the method, the columns with their units and factors, the definitions of the derived
+  columns or the table's legend as printed, the audit counts, and the arithmetic check's summary (for a drag table,
+  the common factor between the two pressure columns and the runs flagged).
 
 ## Figures index (`corpus/<source>/figures.csv`)
 
-One row per figure or table, built by `tools/build_figures.py` from two blind inventories and a
-resolutions file (`qa/<batch>/resolutions.csv`: id, column, value, status, note). Columns:
-`id, kind, title_as_printed, printed_page, pdf_page, test_type, soils, states, apparatus,
-rate_or_dynamics, data_form, panels, curves, trace_classes, x_quantity, x_unit, x_unit_as_printed,
-x_axis_type, y_quantity, y_unit, y_unit_as_printed, y_axis_type, legend_entries, rotation,
-in_scope, transcribe, priority, mcc_relevant, status, notes_claude, notes_codex`.
+The figures index has one row per figure or table of the report (one row per scanned page for an item printed over
+several pages): `corpus/1968/figures.csv` for Volume I, `corpus/1968-vol2/figures.csv` for Volume II.
+`tools/build_figures.py` builds each file from two inventories (the lists of figures and tables that Claude and Codex
+each made from the page images without seeing the other's list) and a resolutions file (`qa/<batch>/resolutions.csv`:
+id, column, value, status, note) for the cells on which they differ. The sidecar `figures.json` lists the rules, each
+cell's status and note, and the other AI system's text for every descriptive cell that differs.
 
-Ids are `F<section>-<n>` and `T<section>-<n>` in Volume I. In Volume II (`corpus/1968-vol2/`)
-numbered figures keep the printed number with the appendix letter, `FA-12`, `FC-1B`, and `FB-3`
-for the figures numbered 1 to 8 inside the reproduced IITRI report of Appendix B; unnumbered
-tables are identified by page locator `TA-pNNN`, NNN the PDF page where the table starts (the
-chemical analyses and normative mineral tables of the soil specifications). When the two
-submissions used different id schemes, `qa/<batch>/id-aliases.json` maps the first submission's
-ids to the canonical ones before the diff; the sidecar records the map.
+Columns of `corpus/1968/figures.csv`, in order: `id, kind, title_as_printed, printed_page, pdf_page, section,
+test_type, soils, states, apparatus, rate_or_dynamics, data_form, panels, curves, trace_classes, x_quantity, x_unit,
+x_unit_as_printed, x_axis_type, y_quantity, y_unit, y_unit_as_printed, y_axis_type, legend_entries, rotation,
+in_scope, transcribe, priority, mcc_relevant, relation, relation_target, status, notes_claude, notes_codex`.
+Volume II has `appendix` (A, B, C) in place of `section`. In Volume I, `section` (III to VI) and the two relation
+columns are empty on the Section II rows: the first inventory batch, of Section II, had no such columns. Most columns are free text in words: `soils` and `states` (the soils and
+bed states shown), `apparatus`, `rate_or_dynamics` (the loading rate, or whether the test is quasi-static or
+dynamic), `legend_entries` (the legend as printed), and the notes. `panels` counts the sets of axes, `curves` the
+response series (convention below), and `rotation` gives the angle in degrees (0 or 90) by which the item is printed
+sideways. `test_type` here holds words (`load penetration`), not the codes of `index.csv` (`lpt`).
 
-Volume II adds three columns after `pdf_page` and before `status`: `appendix` (A, B, C) and
-`relation`, `relation_target` with vocabulary `same-as | derived-from | reproduces | unresolved |
-none` (a reproduction is the same content printed again, as the four figures repeated under each
-soil of a material; derived-from points at the figure or table the data came from, across volumes:
-F2-14, F2-17, F2-23 and Table 2-3 of Volume I derive from Appendix A and B figures; unresolved is a
-plausible but unconfirmed link). One agent's `none` yields to the other's stated relation
-(absence is not a reading), status `vocabulary-resolved`.
+**Ids.** In Volume I a figure is `F<section>-<n>` and a table `T<section>-<n>`; the printed `TABLE 5-T2` is `T5-2`.
+In Volume II (`corpus/1968-vol2/`) a numbered figure keeps its printed number with the appendix letter (`FA-12`,
+`FC-1B`). Appendix B reproduces a report by the IIT Research Institute (IITRI) of Chicago, to which Bendix
+subcontracted the sonic modulus tests; its figures, numbered 1 to 8 there, are `FB-1` to `FB-8`. An unnumbered table
+is identified by the page locator `TA-pNNN`, NNN being the PDF page where the table starts (the chemical analyses and
+normative mineral tables of the soil specifications). An item continued over several scanned pages has one row per
+page: the first keeps the printed id, the others add `-pNNN` (`T5-2-p309`, the continuation of Table 5-T2;
+`F5-2-p285`, the second frame of a foldout).
 
-Volume I Sections III to V (batch `inventory-s3s5-b1`, 2026-11-19, D-050: Section III, Section IV to Fig.
-4-22, Section V to Fig. 5-39) are appended to `corpus/1968/figures.csv` after the Section II rows. They add
-`section` (III, IV, V) after `pdf_page`, and `relation`, `relation_target` as in Volume II; the Section II rows
-leave all three empty. A printed item continued over several scanned pages has one row per page, the first
-keeping the printed id and the others `-pNNN` (`T5-2-p309`, the continuation of Table 5-T2; `F5-2-p285`,
-the second frame of a foldout); an alias of the form `<id>@<pdf_page>` in `qa/<batch>/id-aliases.json` maps a
-submission that repeated an id on several pages. `TABLE 5-T2` is `T5-2`.
+**Relations.** `relation` and `relation_target` (targets separated by `;`) link a row to rows of either volume, with
+the vocabulary `same-as` (the same test or tests), `reproduces` (the same content printed again, as the four figures
+printed again under another soil or in the other volume), `derived-from` (the row's data came from the target: FC-16 derives from the
+five figures it names), `unresolved` (a plausible but unconfirmed link) and `none`. When one inventory says `none` and
+the other states a relation, the stated relation stands (absence is not a reading), cell status
+`vocabulary-resolved`. Every link between the volumes sits on a Volume II row. The `reproduces` links between the
+volumes are: FA-3, FA-7, FA-19, FA-23, FA-27 and FA-39 `reproduces` F2-17, FC-1B `reproduces` F2-21 and FC-23
+`reproduces` F2-23. The `derived-from` links between the volumes follow.
 
-The rest of Section V and Section VI (batch `inventory-s6-b1`, 2026-11-20, D-050: Figs. 5-40 to 5-47 and 6-1 to
-6-27, PDF 345 to 440) are appended after them, `section` V or VI. Section VI prints its four tables as
-numbered figures (Figs. 6-4, 6-6, 6-8, 6-10: kind `figure`, data_form `table`). Each of the eight detail
-correlation drops (NASA Drop No. 1 to 8) has a four-sheet figure of measured histories with the report's
-computed curves (Figs. 6-11 and 6-13 to 6-19) and a four-sheet figure of computed curves alone at a higher
-strut damping (Figs. 6-12 and 6-20 to 6-26), one row per sheet. A history sheet is `same-as` Fig. 6-10, the
-table of the eight drops (its drop's NASA and Bendix numbers are in the row's notes), and, for NASA Drops 1 and 2,
-the Section V figures of the same channels: `same-as` here means the same test and channel, not the same trace,
-since the two printings have not been compared and can differ. The computed-only sheets are `derived-from` Fig.
-6-10 and `in_scope` no; Figs. 6-4, 6-6 and 6-8 reprint rows of Table 5-T2 and are `reproduces`, `in_scope` no.
-`qa/inventory-s6-b1/corrections.csv` changes cells both readers agreed on, each with its page evidence, as Volume
-II's does. The brief of this batch asked for the controlled unit codes, so `*_unit_as_printed` is empty on its rows
-(`--unit-codes`; the printed form is in the notes); in any batch a code with an underscore (`in_s`) is never taken
-for a printed spelling. A row a correction changed has the status `resolved`.
+Eleven cross-volume `derived-from` links point the wrong way, from an input to its result: the six Appendix A average
+grain-size curves (FA-2, FA-6, FA-18, FA-22, FA-26, FA-38) carry `derived-from` F2-14, and the five IITRI sonic
+figures FB-3 to FB-7 carry `derived-from` T2-3 (`qa/inventory-vol2-b1/review.md`). Read these eleven links backward:
+Volume I's Fig. 2-14 (the average grain-size curves of the six basic soils) is drawn from the Appendix A curves, and
+the moduli of Table 2-3 come from the IITRI figures. The fault is in these rows of `corpus/1968-vol2/figures.csv`, not
+in the definition of `derived-from`; a later version of the data set is to correct them. The `derived-from` links of
+`data/experiments/index.csv` point from the result to its inputs.
 
-Vocabularies: `axis_type` in `linear | log |
-normalized | reciprocal | n/a` (normalized: a dimensionless quantity on a linear scale; reciprocal:
-the 1/gamma scale of the unit weight charts); `unit` in `inch | lb | psf | psi | pcf | g | s | mm |
-percent | deg | ksi | none | n/a`, with `ms | ft_s | in_s | in_s2 | deg_s | ustrain` since Sections III to V
-(milliseconds, feet and inches per second, inches per second squared, degrees per second, microinches per
-inch) and `deg_s2` since Section VI (degrees per second squared, the vehicle pitch acceleration), with the printed spelling kept in `*_as_printed` (an axis
-multiplier such as "x 10^-3", "(x 10^1)" or a leading "1,000" belongs to the quantity and is stripped before the
-unit is normalized); `test_type` in
-`grain size | density | bed preparation | direct shear | triaxial | load penetration | dynamic
-penetrometer | drag | impact | model drop | sonic | soil model | soil properties | apparatus | other`
-(`model drop`: the 1/6-scale LM model landings of Section V);
-`data_form` in `table | curve | schematic | photo | text | mixed`; `trace_classes` from
-`measurement-markers | recorded-trace | author-fit | computed | schematic | setup-evidence`.
+**Volume I, Sections III to VI** (read under D-050). Section VI prints its four tables as numbered figures (Figs. 6-4,
+6-6, 6-8, 6-10: kind `figure`, data_form `table`). Each of the eight detail correlation drops (NASA Drops No. 1 to 8,
+see Experiments) has two four-sheet figures, one row per sheet: measured histories with the report's computed curves
+(Figs. 6-11 and 6-13 to 6-19), and computed curves alone at a higher strut damping (Figs. 6-12 and 6-20 to 6-26). A
+history sheet is `in_scope` yes and `same-as` Fig. 6-10, the table of the eight drops (the drop's NASA and Bendix
+numbers are in the row's notes), and, for NASA Drops 1 and 2, `same-as` the Section V figures of the same channels;
+here `same-as` means the same test and channel, not the same trace, since the two printings have not been compared
+and can differ. The computed-only sheets are `derived-from` Fig. 6-10 and `in_scope` no; Figs. 6-4, 6-6 and 6-8
+reprint rows of Table 5-T2 and are `reproduces`, `in_scope` no. Batch `inventory-s6-b1` (Figs. 5-40 to 5-47 and 6-1
+to 6-27, PDF 345 to 440) asked both AI systems for the controlled unit codes listed below, so `x_unit_as_printed` and
+`y_unit_as_printed` are empty on its rows (`--unit-codes`); the printed form of the unit is in the notes.
 
-Three columns carry judgment and follow fixed rules (decided 2026-10-07):
+**Vocabularies.**
 
-- `in_scope` (`yes | maybe | no`): the item carries numbers to extract into `data/`. `transcribe`
-  is `yes` for every page of a section in the transcription scope, so photographs and conceptual
-  charts reach the corpus without being "in scope" for extraction.
-- `priority`: 1 = needed for the first calibration and prediction protocols (shear family, LPT
-  records with known bed state, DPT signatures and correlation, materials tables); 2 = needed to set
-  up or interpret those tests (bed preparation, boundary and bin effects, rate series,
-  degradation); 3 = context only.
-- `mcc_relevant` (`yes | maybe | no`): yes only when the figure shows the same material after
-  different loading or handling histories with a different response, plus the state maps needed
-  to read those figures; the column answers one question, whether any test demands a
-  history-dependent model.
+- `x_axis_type`, `y_axis_type` (sidecar key `axis_type`): `linear | log | normalized | reciprocal | n/a`
+  (normalized: a dimensionless quantity on a linear scale; reciprocal: the 1/gamma scale of the unit weight charts;
+  `n/a`: no axes, as on a table or photograph).
+- `x_unit`, `y_unit` (sidecar key `unit`):
+  `inch | lb | psf | psi | pcf | g | s | mm | percent | deg | ksi | none | n/a`, with
+  `ms | ft_s | in_s | in_s2 | deg_s | ustrain` added with the batches of Sections III to V (milliseconds, feet and inches per
+  second, inches per second squared, degrees per second, microinches per inch) and `deg_s2` added with Section VI
+  (degrees per second squared, the vehicle pitch acceleration). `lb` is pound-force (a load). `g` is acceleration in multiples of the acceleration
+  of gravity (the dynamic penetrometer decelerations of Figs. 2-54 and 2-55), never gram. `none` marks a dimensionless
+  axis, and two panels in different units give one unit per panel (`psf;inch` on FC-1B). The printed spelling is kept
+  in `*_as_printed` (except on the rows of batch `inventory-s6-b1`, above). An axis multiplier such as "x 10^-3",
+  "(x 10^1)" or a leading "1,000" belongs to the quantity: it is stripped before the unit is normalized, and the
+  printed spelling in `*_as_printed` keeps it. When the build compares the two inventories' printed spellings, a
+  value with an underscore (`in_s`) is a controlled code, never a printed spelling.
+- `test_type`: `grain size | density | bed preparation | direct shear | triaxial | load penetration | dynamic
+  penetrometer | drag | impact | model drop | sonic | soil model | soil properties | apparatus | other` (`model
+  drop`: the 1/6-scale LM model landings of Section V).
+- `data_form`: `table | curve | schematic | photo | text | mixed`.
+- `trace_classes`, one or more separated by `;`: `measurement-markers | recorded-trace | author-fit | computed |
+  schematic | setup-evidence`, or `n/a` (the twelve unnumbered tables of Appendix A).
 
-Conventions fixed in the Volume II batch (2026-10-07) and applied from then on: a photograph has
-0 panels and 0 curves and priority 3; a plot with an inset table of numbers or printed fit
-parameters is `mixed`, a data sheet whose legend lists the test identities is `curve`; a figure or
-table that reproduces another is `in_scope` no and priority 3 (the first printing holds the
-numbers; the page is still transcribed); a chemical analysis is priority 2 (material identity, not
-a simulation input); a normative mineral analysis of a reference rock is not soil data (`in_scope`
-no, priority 3); a per-soil summary curve derived from primary figures is priority 2 when the
-primaries are 1; a computed curve is `in_scope` no.
+Three columns carry judgment. Both AI systems assigned them in their inventories, under rules fixed on 2026-10-07, and the
+build reconciled the two:
 
-Curve-count convention: every drawn line is a trace, including each boundary of a shaded or
-bracketed range; markers and the fitted line through them are one response series (range bars on
-a marker are part of the marker); construction guides are not counted. Row `status`: `agreed`
-(every reconciled cell agreed), `resolved` (some cells settled by a vocabulary rule, a page
-re-read, a convention or a scope rule, each recorded in the sidecar), `provisional` (a count or
-grade to be re-done at extraction or decided by Dan), `pending-review`, and `one-sided-verified`
-for a row that only one submission listed and that entered through `qa/<batch>/row-decisions.csv`
-(id, decision, status, note saying how the row was verified against the page image). The sidecar
-`figures.json` lists the rules, per-cell statuses with their notes, and the other agent's text
-for every descriptive cell that differs.
+- `in_scope` (`yes | maybe | no`): whether the item carries numbers to extract into `data/` (`maybe`: undecided; the
+  scope rule says no more).
+  `transcribe` is `yes` on every row, so photographs and conceptual charts reach the page transcriptions without
+  being "in scope" for extraction.
+- `priority`: 1 = needed for the first comparisons of a simulator with the tests (the direct shear tests,
+  load-penetration tests with a known bed state, the dynamic penetrometer records and their correlation, the soil
+  tables); 2 = needed to set up or interpret those tests (bed preparation, effects of the bin and its walls, series
+  at different rates, the change of a soil with reuse); 3 = context only.
+- `mcc_relevant` (`yes | maybe | no`; MCC: the Modified Cam-Clay soil model, which carries loading history): `yes`
+  only when the figure shows the same material after different loading or handling histories with a different
+  response, plus the figures that give the bed states needed to read those figures; `maybe` for the dilation panel
+  of a direct shear data sheet. The column answers one question:
+  whether any test demands a history-dependent model.
 
-Known source quirks recorded here because the index is where an agent will meet them: "SS" in a
-soil designation is silica sand, but "SS Drag Tests" (Figure 2-60) and the test numbers "SSD" mean
-subscale drag; LPT 27 is captioned RS Dense in Figure 2-29 and RS Intermediate in Figure 2-43;
-the ordinate of Figure 2-34 is printed "Lbs. x 100" although the ticks and the printed slope are in
-pounds; Table 1-1 prints soil 4 at 50.5 pcf where Table 2-3 prints 50.6.
+Conventions fixed in the Volume II batch (2026-10-07) and applied from then on:
 
-Volume II quirks: the Appendix C computer plots are bound out of order (PDF 147 = C-35, 148 = C-34,
-149 = C-33) and Appendix B keeps the IITRI report's own page numbers, both handled by
-`corpus/1968-vol2/page-map-corrections.csv`; Figure A-45, captioned "Photomicrograph RSM Soil"
-under soil 12 (RSM-b), is the same photograph as A-17 (RSM-a); the Volcalite chemical analysis is
-printed seven times with two different typesetting slips (A-72 drops the MgO line and prints 5.58
-against CaO; A-81 prints MgO 1.61 and drops Na2O) and the clay analysis twice with iron oxide 1.1
-(A-72) against 1.2 (A-81); the computer-fitted envelopes print "Angle of Friction", "Tan Theta" and
-"Cohesion" with axes in tens of psf; Figure C-7A to C-7C (RSM-b) are in psi from a different
-apparatus; the SS series at Dr .30, .48 and .77 in C-5A and C-20 are credited to Bendix report
-MM-65-2 (as printed on C-15), not to this study; the sonic moduli of soils 5, 10 and 12 in Table 2-3 are estimates, not
-measurements (A-41, A-79, A-93); the text gives phi for soil 11 as about 38.3 and for soil 12 as
-about 37 degrees (A-84, A-93) where Table 2-3 prints 42 and 48; soil 12 was rolled "10 passes per
-two inch layer" (A-93) where Volume I printed 2-113 says twenty-four rolls.
+1. A photograph has 0 panels, 0 curves and priority 3.
+2. A plot with an inset table of numbers or printed fit parameters is `mixed`; a data sheet whose legend lists the
+   test identities is `curve`.
+3. A figure or table that reproduces another is `in_scope` no and priority 3 (the first printing holds the numbers;
+   the page is still transcribed). Exceptions: the eight Volume II rows that reproduce a Volume I figure (see
+   Relations) are `in_scope` yes, priority 1, since their Volume II printing is the one read into `data/`. TA-p035 and
+   TA-p090, chemical analyses printed again, are `in_scope` yes (priority 3) against this convention: both
+   inventories marked them in scope and no rule changed that; no data file uses them.
+4. A chemical analysis is priority 2 (material identity, not a simulation input).
+5. A normative mineral analysis of a reference rock is not soil data (`in_scope` no, priority 3).
+6. A per-soil summary curve derived from primary figures is priority 2 when the primaries are 1.
+7. A computed curve is `in_scope` no, except Fig. 6-27 (`in_scope` maybe), which plots computed minus measured
+   footpad penetration depth for the eight detail correlation drops.
+
+Curve-count convention: every drawn line is a trace, including each boundary of a shaded or bracketed range; markers
+and the fitted line through them are one response series (range bars on a marker are part of the marker);
+construction guides are not counted.
+
+The figures index row status (`status`): `agreed` (every reconciled cell agreed), `resolved` (some cells settled by a
+vocabulary rule, a page re-read, a convention or a scope rule, each recorded in the sidecar), `provisional` (a count
+or grade to be done again at extraction or decided by the project lead), `pending-review` (a cell left empty for lack
+of a resolution; the tool then fails, so no committed row has it), and `one-sided-verified` (a row that only one
+inventory listed, verified against the page image and entered by a row decision). Cell statuses in the sidecar:
+`agreed`, `vocabulary-resolved`, `resolved`, `convention`, `rule`, `provisional`, `pending-review`,
+`one-sided-verified`.
+
+**Known quirks of the report** (printed slips and naming traps a user of the data meets), with what the data set did
+about each:
+
+1. "SS" in a soil designation is silica sand, but "SS Drag Tests" (Fig. 2-60, printed 2-102, PDF 127) and the test
+   numbers "SSD" mean subscale drag. The record ids use `ssd` for subscale drag tests.
+2. LPT 27 is captioned RS Dense in Fig. 2-29 (printed 2-55, PDF 80) and RS Intermediate in Fig. 2-43 (printed 2-78,
+   PDF 103).
+   Record `b68-lpt-027` has `soil_no_status` `conflict` and no soil number.
+3. The ordinate of Fig. 2-34 (printed 2-65, PDF 90) is printed "Lbs. x 100" although the ticks and the printed slope
+   are in pounds. Records `b68-lpt-087` and `b68-lpt-088` read the ticks as pounds and ignore the "x 100".
+4. Table 1-1 (printed 1-6, PDF 20) prints the unit weight of soil 4 as 50.5 pcf where Table 2-3 prints 50.6. `materials.csv`
+   holds Table 2-3's 50.6; Table 1-1 is not read into `data/`.
+5. Volume II binds the Appendix C computer plots out of order (PDF 147 is printed C-35, PDF 148 is C-34, PDF 149 is
+   C-33), and Appendix B keeps the IITRI report's own page numbers. `corpus/1968-vol2/page-map-corrections.csv` gives
+   the right printed page for each.
+6. Fig. A-45 (printed A-91, PDF 92), captioned "Photomicrograph RSM Soil" under soil 12 (RSM-b), is the same
+   photograph as Fig. A-17 (printed A-35, PDF 36) under soil 5 (RSM-a). The figures index marks FA-45 `reproduces`
+   FA-17; no data come from photographs.
+7. The chemical analysis of Volcalite (the source name the specifications give the red scoria of RS) is printed seven times, with two different typesetting
+   slips: printed A-72 (PDF 73) drops the MgO line and prints 5.58 against CaO, and printed A-81 (PDF 82) prints MgO
+   1.61 and drops Na2O. The analysis of the clay is printed twice, with iron oxide 1.1 (printed A-72) against 1.2
+   (printed A-81). The page transcriptions keep each printing as printed; the chemical analyses are not in `data/`.
+8. The computer-fitted envelopes (Figs. C-8 to C-15, printed C-24 to C-37) print an inset with "Angle of Friction",
+   "Tan Theta" and "Cohesion", and their axis numbers are in tens of psf ("PSF (x 10^1)"). The data set multiplies
+   the axis numbers by 10, so `x_native` and `y_native` hold psf.
+9. The data sheets of Figs. C-7B and C-7C (RSM-b, printed C-22 and C-23) give loads in psi, where the other data
+   sheets of Appendix C use psf, and have no dilation record; the report does not say whether another apparatus was
+   used. The records keep psi as the unit of the plot and convert to Pa.
+10. The SS series at Dr .30, .48 and .77 in Figs. C-5A and C-20 are credited to Bendix report MM-65-2 (as printed on
+    printed C-15, PDF 129), not to this study. Their records (`b68-ds-fc-5a-dr30`, `-dr48`, `-dr77`) name MM-65-2 in
+    `apparatus` and in the notes.
+11. The sonic moduli of soils 5, 10 and 12 in Table 2-3 are estimates, not measurements (printed A-41, A-79 and A-93;
+    PDF 42, 80 and 94). `specifications.csv` marks them with the qualifier `estimated, not measured`;
+    `materials.csv` gives Table 2-3's values without that mark.
+12. The specification text gives the friction angle phi of soil 11 as about 38.3 degrees (printed A-84, PDF 85) and
+    of soil 12 as about 37 degrees (printed A-93, PDF 94), where Table 2-3 prints 42 and 48. The data set keeps both
+    (Materials).
+13. Soil 12 was rolled "10 passes per two inch layer" according to its specification (printed A-93, PDF 94), where
+    Volume I says "twenty-four passes" (printed 2-113, PDF 138). `specifications.csv` holds the 10 passes; the Volume
+    I text is in its page transcription.
 
 ## Reading bounds and agreement
 
-A reading bound is a half-width in native units built from: half the visible marker or trace
-width; the axis-calibration residual; placement repeatability; extra ambiguity from overlap,
-damage or uncertain centering. Bounds are bounds, not standard deviations. Two agents agree on a
-matched point when |xA - xB| <= bxA + bxB and |yA - yB| <= byA + byB (in log coordinates on log
-axes; on steep curves the x bound is propagated into y). Printed numbers (tables) must agree
-exactly after typography normalization. Agreed objects take `status=agreed`; disagreements go to
-review and come back `confirmed` or `interval`; a stratified 5 to 10 percent of agreed objects
-is audited and marked `audited`. Readings are never averaged; the canonical trace is the one named
-by the rule recorded in `series.json`.
+A reading bound is a half-width in the units of the plot: how precisely a point could be read off the printed
+figure, not the uncertainty of the experiment, and not a standard deviation. Each AI system gives each point a pixel
+bound (2 px for a clean marker center, half the line thickness on a trace, half the symbol size where symbols
+overlap, wider where a symbol sits on another mark; `docs/CURVE-READING.md`); the piecewise map turns that pixel box
+and the location errors of the two verified lines around the point into the reading bound ("How a reading bound is
+computed" under `observations.csv` above).
+
+`tools/diff_curves.py` compares the two AI readings point by point on the values in the units of the plot, log axes
+included (their bounds are already mapped back from the log scale). Matched markers and gridline points agree when
+`|xA - xB| <= bxA + bxB` and `|yA - yB| <= byA + byB` (`bxA`: reading A's x bound). A trace sample agrees with the
+other reading's trace, interpolated at the same x, when `|y - y_interp| <= byA + byB + |slope| (bxA + bxB)`, so the x
+bounds count on steep curves. A peak is compared in y only. Before the comparison, a mechanical check removes any
+trace sample that has no ink of its own line within 2 px (the off-ink check, D-031, D-032). Printed numbers (tables)
+must agree exactly after typography normalization (spacing, dash and quote glyphs, a leading zero, thousands
+separators; `tools/diff_tables.py`).
+
+Agreed points take the point status `agreed`. A curve disagreement is resolved (`resolved`: a re-reading of the scan
+settled the point), excluded (the point is removed) or left pending (`pending-review`); the `observations.csv`
+passage defines all seven point statuses. Readings are never averaged; the canonical reading of each panel is the one
+named by the rule recorded in `series.json`. Human reviewers then check a sample of the points, drawn figure by
+figure. A point the two AI readings agreed on becomes `audited` when two human reviewers answer `ok` on it; any
+other point becomes `confirmed` the same way.
 
 ### Reviewer audits (`qa/audits.csv` and `qa/audits/`)
 
-`qa/audits.csv` holds one row per reviewer and point actually checked by a person: `batch`,
-`object` (`<figure_id>/<panel>/<series_id>/<point_kind>/<source>/<sequence>`: `sequence` numbers the points of the reading named in `source`, so an audit stays with its point when a re-reconciliation changes the canonical reading), `column` (`position` for a
-curve sample or compare row, `position+identity` for a symbol, `position` for a symbol whose identity
-answer is listed in `qa/audits/voided.csv` for that chunk, `position+value` for a cell of a transcribed table,
-whose object is `<table>/1/<column>/cell/agreed/<row key>`, since 2026-11-21, D-050), `auditor` (initials), `date`,
-`outcome` (`ok | problem | cannot tell | unreadable`), `note` (starts with the chunk and the
-reviewer's letter, `chunk W1-07 (R1-D)`, then the reviewer's comment). The file is append-only
-and never holds the same object and auditor twice; a point's pair outcome (confirmed, flagged,
-split for ok against problem, cannot-tell, a mix such as `ok + cannot tell` where the definite answers agree,
-single) is computed from all its rows when a report is made, never stored (`tools/ingest_review.py`, `pair_outcome`).
+`qa/audits.csv` holds one row per human reviewer and point actually checked by that reviewer, with the columns:
 
-The audit in brief. Each wave samples points of figures already read: every compare row (up to a cap), every
-resolved or unverified one-sided point, some verified one-sided points, and agreed points in a number that grows with
-the square root of the figure's point count. The sample is cut into chunks of about 60 rows, and each chunk is checked
-against the scan by two reviewers, or by one in a second-review chunk that completes an earlier chunk; the first audit of
-the grain-size curves and of the newest test families has one reviewer per chunk, their second reviews following in a
-later release (D-050). Every chunk also
-carries seeded attention checks whose answers are known; a return that misses one is not recorded unless the
-maintainers accept it, and one they decline is never recorded, its points going to another reviewer. An answer a
-reviewer could not give fairly (for example on a figure the packet showed upside down) is voided in
-`qa/audits/voided.csv` and asked again. A point two reviewers answered ok becomes `audited` or `confirmed`; every other
-outcome is noted on the point. The blind adjudication on the scan (D-023) takes every point with two or more reviews
-that is not confirmed, and every point a single reviewer marked as a problem; a point with one review that is not a
-problem waits for its second review.
-The program's manual (`docs/audit/README.md`), its packet tool and its answer keys stay out of the public release while
-the audit runs. In the maintainers' repository the
-files under `qa/audits/` and their columns are listed in that manual, among them the reviewer's `left` date in
-`reviewers.csv`, the `repeats` column of `assignments.csv` (a second-review chunk, one reviewer,
-D-037) and the controls vocabulary of `returns-log.csv` (`passed | accepted | missed |
-declined`). `qa/<batch>/audit-meta.json` carries, per figure, the
-series labels and symbols, panel names and axis types, rotation, the legend hint and the notes a
-reviewer sees in `about-the-figures.txt`; it is drafted by the packet tool from the batch's maps
-and the figures index and then edited by hand. A table batch (one with `agreed.csv` and no `canonical.csv`) has a
-hand-written `audit-meta.json` (kind `table`: the page image, its rotation, the key column, every printed column with
-its heading, aliases by which the readers' notes name a column, and the arithmetic checks and verdicts that flag a
-column, `check_columns` and `flag_verdicts`) and
-`qa/<batch>/cell-layout.csv`, written by `tools/locate_table_cells.py`: one row per box (`figure_id`, `key`,
-`column`, `role` cell, key or header, `x0 y0 x1 y1` in the upright, straightened frame, `u v` the center on the scan,
-`bu bv` half its size there, `deskew_deg`), so a packet can show a reviewer the cell, its row key and its column
-heading.
+1. `batch`: the batch of the point.
+2. `object`: the point, as `<figure_id>/<panel>/<series_id>/<point_kind>/<source>/<sequence>`. `sequence` numbers
+   the points of the AI reading named in `source`, so an audit stays with its point when a later run of the comparison
+   changes the canonical reading. A cell of a transcribed table is `<table>/1/<column>/cell/agreed/<row key>` (D-050; no
+   such row at version 1.0.0).
+3. `column`: what was asked: `position` for a curve sample or a compare row (below), `position+identity` for a
+   symbol (its place and which test it belongs to), `position+value` for a table cell. A symbol whose identity answer
+   was voided (listed in `qa/audits/voided.csv` for that chunk) keeps only `position`; its identity question was asked
+   again of another reviewer, so the file never holds the same object and reviewer twice.
+4. `auditor`: the reviewer (initials in the repository, a code R1 to R4 in the public copy).
+5. `date`.
+6. `outcome`: the reviewer's answer: `ok`, `problem`, `cannot tell`, or `unreadable` (a returned answer that could
+   not be read as one of the other three; not the same as a value the report prints illegibly).
+7. `note`: the chunk and the reviewer's packet, then the reviewer's comment. In `chunk W1-07 (R1-D)`, `W1-07` is
+   chunk 07 of wave 1, `R1` the reviewer (initials in the repository, the code in the public copy) and `D` the
+   letter of that reviewer's packet.
+
+The file is append-only. At version 1.0.0 it holds 3,360 answers: 2,834 `ok`, 219 `problem`, 298 `cannot tell` and 9
+`unreadable`.
+
+A point's pair outcome combines all its reviewers' answers. It is computed by `pair_outcome` of
+`tools/ingest_review.py` when a report is made and when the data files are built: `tools/build_observations.py` writes
+it into the point's `note` in `observations.csv` (`audit: <pair outcome> by <reviewers>`) and counts it in
+`series.json` (`audit`, `by_pair_outcome`), and `tools/build_run_table.py` writes a cell's pair outcome into the
+`audit` column of `runs.csv` and counts it in `runs.json`. The pair outcomes are: `confirmed` (two or more answers, all ok), `flagged` (two or more
+answers, all problem), `split` (at least one ok and at least one problem), `cannot-tell` (two or more answers, all
+cannot tell; the pair outcome is hyphenated, the single answer is not), a mix
+named by its answers, such as `ok + cannot tell` (the definite answers agree, and another reviewer could not tell or
+gave an unreadable answer), or `single (<answer>)` (one answer so far; one problem answer alone is `single
+(problem)`, not `flagged`, and one cannot tell answer alone is `single (cannot tell)`). The pair outcome `confirmed` is not the point status `confirmed`.
+
+**How points are sampled.** The audit runs in waves, each one round of packets to the human reviewers.
+`tools/make_audit_packet.py plan` samples the figures of the batches named for the wave, taking from each figure, in
+this order:
+
+1. Compare rows: points ranked by the absolute difference in y between the two AI readings divided by the canonical
+   reading's y reading bound; the 6 highest, plus all the remaining points whose ratio is above one. The reviewer
+   says which reading lies on the printed mark.
+2. Every point whose point status is then `resolved`, `one-sided` or `pending-review`.
+3. Up to 10 `one-sided-verified` points, spread over the figure's series.
+4. `agreed` markers and trace samples, spread over the series, until the figure's quota is reached.
+
+Feature points (first, last, peak and knee points) are never sampled, also under item 2. A figure's quota is
+proportional to the square root of its point count, never below the number of points items 1 to 3 select, and the
+quotas add up to the wave's budget: the number of chunks of new points times about 60 points per chunk. Each chunk also carries
+seeded attention checks whose answers are known; a return that misses one is recorded only
+if the project lead accepts it. Each figure has so far been sampled in one wave only; a later wave samples figures not
+sampled before and repeats chunks for second reviews, but draws no new sample from a figure already sampled, so a point that took its status after its figure was sampled is in the sample
+only if it had been drawn before.
+
+Of the 11,688 points of version 1.0.0, 1,079 had the point status `resolved`, `one-sided` or `pending-review` from the
+AI readings, the statuses that item 2 samples in full; the other points were `agreed` or `one-sided-verified`, which
+items 1, 3 and 4 sample in part. The table counts those 1,079 points by that status (a point human reviewers have since
+confirmed counts under its earlier status) and by whether a human reviewer has answered on them:
+
+| Points | `resolved` | `one-sided` | `pending-review` |
+|---|---|---|---|
+| all | 217 | 836 | 26 |
+| with at least one human reviewer's answer | 111 | 45 | 12 |
+| without one: feature points, never sampled | 79 | 24 | 12 |
+| without one: batch not yet in a wave (`curves-appa-b2`, `curves-s2-b4`, `curves-s4-b1`, `curves-s5-b1`) | 19 | 221 | 2 |
+| without one: sampled in wave 6 (answers due 2026-12-01) | 5 | 12 | 0 |
+| without one: status taken after wave 1 or 2 sampled the figure, mostly through the off-ink check of 2026-10-30 (D-032), which removed a sample of one AI reading and so left the matching sample of the other reading `one-sided` | 3 | 534 | 0 |
+
+For 3 of the 111 `resolved` points with a human reviewer's answer, the answers concern an earlier AI reading that a later
+decision replaced; they are noted on the point and not applied, and the Methods overview web page counts these 3
+apart. A point with two or more answers whose pair outcome is not `confirmed`, and a point whose single answer is
+`problem`, are to go to a new blind adjudication by two AI systems on the scan (D-023); some of these points still
+await it, and the data files do not record how many. The working detail of the audit (waves, chunks, voided answers, the files of
+`qa/audits/`) is in `docs/MAINTAINING.md`.
 
 ### Typography rule for text cells
 
-When two readings of a text cell differ only by a hyphen or a space at a printed line break (for
-example "Wedron 4040 narrowly graded" against "Wedron 4040-narrowly graded"), the canonical text
-keeps the printed hyphen and drops the wrap space, the cell is marked `typography-resolved`, and
-it is included in the audit sample so a person confirms the rule did the right thing. Any other
-text difference is a disagreement for review.
+The rule applies to the text cells of `data/materials/materials.csv` (Table 2-3, the twelve test soils), built by
+`tools/build_materials.py`. When the two AI systems' transcriptions of a text cell differ only by a hyphen or a space at a printed line
+break (for example "Wedron 4040 narrowly graded" against "Wedron 4040-narrowly graded"), the kept text has the printed
+hyphen and no wrap space, and the cell is marked `typography-resolved`. Each such cell is listed in the review packet
+`qa/materials-b1/review.md` for a person to confirm the rule's result; the answer column of
+`qa/materials-b1/confirmed.csv` is still empty. Any other text difference is a disagreement for review.
 
 ### Cell and row status vocabulary
 
-Cell statuses, recorded in the sidecar: `agreed` (identical after typography normalization),
-`typography-resolved` (rule above), `uncertain` (identical readings, but both agents flagged the
-glyph; goes to review), `pending-review` (readings differ; the cell is left empty in `data/`),
-`confirmed` (a person settled it against the scan), `interval` (the scan does not support one
-value; bounds given). Row status: `agreed` when every cell is agreed; `resolved-with-notes` when
-some cells are typography-resolved or uncertain; `partial` when any cell is pending review.
+Cell statuses of `data/materials/materials.csv`, recorded in the sidecar `materials.json`: `agreed` (identical after
+typography normalization), `typography-resolved` (rule above), `uncertain` (identical readings, but both AI systems
+flagged the glyph; listed for review), `pending-review` (readings differ; the cell is left empty in `data/`). The
+materials row status (`status`): `agreed` when every cell is agreed; `resolved-with-notes` when some cells are
+typography-resolved or uncertain; `partial` when any cell is pending review. The review packet asks a person to
+confirm a listed cell or, where the scan does not support one value, give an interval (answers `confirmed` or
+`interval` in `qa/materials-b1/confirmed.csv`; this `confirmed` is neither the point status nor the pair outcome). No
+answer has been given yet, and no tool writes such answers into `data/`, so no cell carries either word.
 
 ## Corpus pages (`corpus/<source>/pages/pNNNN.md`)
 
-Transcribed under `docs/PAGE-TRANSCRIPTION.md`: two agents type the page from its 300 dpi image,
-`tools/diff_pages.py` compares the two, differences are settled by a page re-read recorded in
-`qa/<batch>/decisions.csv` (page, diff_id, use, note), and the canonical page is written from the
-first submission with the decisions applied. The header carries `review_status` (`agreed`,
-`resolved`, `pending`), both `transcribers`, the `batch` and the number of `differences`.
+One file per page of the report (NNNN: the PDF page), transcribed under `docs/PAGE-TRANSCRIPTION.md`: Claude and
+Codex each type the page from its 300 dpi image, `tools/diff_pages.py` compares the two, and each difference is
+settled by a re-reading of the page, recorded in `qa/<batch>/decisions.csv` (page, diff_id, use, note; `use` is `a`
+for Claude's transcription, `b` for Codex's, or `text` for a text the decision gives). The page is written from
+Claude's transcription (or Codex's, where a decision says so) with the decisions applied.
 
-YAML header: `source, pdf_page, printed_label, section, figures, tables, rotation,
-review_status (agreed | confirmed | pending), image`. Body: the page text as Markdown with LaTeX
-math; tables as Markdown tables; per figure a block with `caption`, `axes` (label and unit
-verbatim per axis), `legend`, `description`. Curve values are never in page files.
+YAML header, in order: `source, pdf_page, printed_page, sections, figures, tables, equations, rotation, image,
+review_status, transcribers, batch, differences`. `review_status` is `agreed` (the two transcriptions matched),
+`resolved` (every difference settled by a decision) or `pending` (a difference in a number, a reference, a symbol or
+the header not yet settled; no page file has it at version 1.0.0). `transcribers` names both AI systems;
+`differences` counts the differences found. Body: the page text as Markdown with LaTeX math; tables as Markdown
+tables; per figure a block with `caption`, `axes` (label and unit verbatim per axis), `legend`, `description`. Curve
+values are never in page files.
 
 ### Corpus indexes (`corpus/<source>/{contents,equations,symbols,glossary}.csv`)
 
-Built from the page files by `tools/build_indexes.py` (deterministic; `--check` compares a fresh
-build with the committed files). Every row carries `source`, `pdf_page`, `printed_page` and the
-page's `review_status`, so a row is as trustworthy as the page it came from.
+Built from the page files by `tools/build_indexes.py` (deterministic; `--check` compares a fresh build with the
+committed files). Every row carries `source`, `pdf_page`, `printed_page` and the page's `review_status`, so a row is as
+trustworthy as the page it came from.
 
-- `contents.csv`: `section, title, level` per printed heading (section numbers as printed; an
-  unnumbered appendix title carries its letter). Inside an appendix, a section lettered on the
-  page is prefixed with the appendix letter (`B/C` is section C, RESULTS, of the IITRI report
-  reproduced as Appendix B, not Appendix C), and each Appendix A soil sheet is `A/soil n`.
-  A page with no printed number has `printed_page` empty (the cover and title pages of the IITRI
+- `contents.csv`: `section, title, level` per printed heading (section numbers as printed; an unnumbered appendix
+  title carries its letter). Inside an appendix, a section lettered on the page is prefixed with the appendix letter
+  (`B/C` is section C, RESULTS, of the IITRI report reproduced as Appendix B, not Appendix C), and each Appendix A soil
+  sheet is `A/soil n`. A page with no printed number has `printed_page` empty (the cover and title pages of the IITRI
   report); `unknown` is not used, because the absence is known.
-- `equations.csv`: `number, latex, context` per display equation; `number` is the printed number
-  beside it or empty; `context` is the end of the sentence that introduces it. Printed duplicates
-  stay (Vol. I Section II numbers two different equations 3-1, printed 2-40 and 2-60).
-- `symbols.csv`: `symbol, meaning, units, equation` per entry of a printed "where" list
-  (`X = meaning`, or `X is the meaning` as in Appendix B); `equation` is the numbered equation the
-  list follows, when there is one.
-- `glossary.csv`: `term, definition` from the report's own list of abbreviations (Vol. I 2.1.1);
-  a definition printed without its term keeps `term` empty (the "Dense" entry on printed 2-2).
+- `equations.csv`: `number, latex, context` per display equation; `number` is the printed number beside it or empty;
+  `context` is the end of the sentence that introduces it. Printed duplicates stay (Vol. I Section II numbers two
+  different equations 3-1, printed 2-40 and 2-60).
+- `symbols.csv`: `symbol, meaning, units, equation` per entry of a printed "where" list (`X = meaning`, or `X is the
+  meaning` as in Appendix B); `equation` is the numbered equation the list follows, when there is one.
+- `glossary.csv`: `term, definition` from the report's own list of abbreviations (Vol. I 2.1.1); a definition printed
+  without its term keeps `term` empty (the "Dense" entry on printed 2-2).
 
 ## Insights (`insights/`)
 
-One Markdown file per theme (for example `soil-selection.md`, `bed-preparation.md`,
-`dpt-as-density-proxy.md`). Each paragraph ends with its citation in the form above. These capture
-judgment and recommendations, not numbers.
+Five Markdown files of cited notes, each citation beside its finding in the form given under "Page identity". Two
+mainly collect the judgment, caveats and recommendations of the report's authors:
+`1968-section-2-soil-selection-and-control.md`, `1968-vol2-appendices-soil-specifications-and-shear.md`. Three compare
+figures read into `data/` with the numbers the report prints:
+`1968-vol2-appendix-a-grain-size-curves-against-their-tables.md`,
+`1968-vol2-appendix-c-computer-plots-against-printed-fits.md`, `1968-vol2-appendix-c-envelopes-against-data-sheets.md`.
+Each note ends with a section `## About this note` (who wrote it, whether a person has reviewed it, the evidence it
+rests on); `tools/build_site.py` requires that section and shows it first on the note's web page.
 
-## Site (`site/`)
-
-A Quarto website generated from the repository by `tools/build_site.py` (decided 2026-10-07,
-D-012 to D-014 in `docs/decisions.csv`). Rules:
-
-1. Every page is a generated view; no fact is typed into a page. Each page ends with a note naming
-   its inputs and the regeneration command. The generated `.qmd` files are committed so that a
-   change in what the site says appears in `git diff` beside the data change that caused it.
-2. The generator is deterministic (sorted keys, fixed formatting, LF, UTF-8) and writes nothing
-   time- or commit-dependent into a page body. `python tools/build_site.py --check` regenerates
-   into a temporary directory and compares byte for byte with `site/`; any difference, or any
-   `.qmd` under `site/` the script did not write, fails. Hand edits cannot survive a build.
-3. `tools/render_site.py` regenerates, writes the render-time footer (`site/_footer.html`:
-   repository revision, dirty flag, render date) and the recent-changes list (`site/_changes.md`
-   from `git log`), both ignored by git, then runs `quarto render site` (or `--preview`).
-   `site/_site/` and `site/.quarto/` are build outputs and are not tracked. Do not leave
-   `--preview` running while `build_site.py` rewrites the sources: on 2026-11-19 it rendered
-   changed pages beside their sources (193 stray files under `site/`); to look at the site, render
-   and serve `site/_site/` as static files.
-
-   After every change that affects pages, the rendered pages are visited before the work is called
-   done (2026-11-19, Dan): `python tools/check_site_layout.py --shots` loads every page in headless
-   Edge at 1280 px and 390 px and reports any table that crosses the "On this page" column, reaches
-   past the text column, is wider than the column without a scrolling box, or squeezes a cell to
-   six lines or more; it exits 1 on any of these, and its screenshots of one page of each kind
-   (`work/site-check/shots/`) are looked at by eye. Every table goes in a box that scrolls sideways
-   (`site/table-wrap.lua`, a Pandoc filter, so the pages copied from `docs/` are covered too; Quarto's
-   listing tables scroll by `site/site.css`), and the same filter sets each table's column widths from
-   its content, the same in every browser (from 2026-11-20, on Dan's look at the Materials page: left to
-   the browser, a short column could be as wide as a text column and the last column squeezed): a
-   column's share is its preferred width in characters (its longest cell, capped at 28 so long text
-   wraps, never less than its longest unbreakable piece), and the table is as wide as the text column,
-   or wider, scrolling in its box, when the columns do not fit side by side at their least widths (the
-   longest unbreakable piece; on a phone also 20 characters for a column of longer text, so it scrolls
-   rather than wrapping a text column to a word per line). Pandoc's
-   equal widths from the dashes of a pipe table stay off (`tbl-colwidths: false`); the virtual
-   experiment card keeps its own widths. A long code with no spaces gets line-break opportunities
-   after `_`, `;` and `,` (`table()` in `tools/build_site.py`).
-4. Every factual display carries its provenance and a status; missing values are written as
-   `not reported`, `not yet extracted`, `unreadable`, `conflicting evidence` or `not applicable`,
-   never as a blank or a zero; counts that measure different things (indexed records, single
-   tests, complete setups, extracted series, recorded audits) are shown separately.
-5. Record pages are written for a user of the data and carry only what that user needs: a
-   descriptive title, a one-paragraph summary, one note on trust and completeness, the data (plot
-   in SI units with the other tests of the figure in gray, downloads, a reading-bounds line, a link to the scan check on the
-   figures page), the reproduce table (value, as printed, where; fields per test type; persistent
-   ambiguities stated and labeled as our observation), the family, the source pages and the
-   citation. From 2026-11-20 (Dan): the line says "reading bounds" (our reading of the figure, not
-   the test's uncertainty), a dimensionless value is written without a unit (a percent stored as a
-   fraction in percent), and gravity is the report's value for Earth, 32.2 ft/s^2 (9.81456 m/s^2; glossary, printed 2-2, PDF 27; until 2026-11-20 the pages said, wrongly, that the report does not state it). From 2026-11-21 (Dan): every record plot is drawn as the pilot's was
-   (`tools/figures/plot_observations.py --readable`): values with an SI prefix that keeps the tick labels short (mm,
-   kPa, MPa for a modulus, kN/m^3), a long axis title wrapped onto two lines, the title in words, and no caption baked
-   into the image, since the page's caption says what the markers and error bars mean. Everything written for the maintainers (index-row reconciliation, point status counts,
-   calibration residuals, the agents' notes, audit status) is on the record's provenance page
-   `review/<record>.qmd`, linked from the record page (D-019, 2026-10-08).
-6. `docs/decisions.csv` (id, date, question, options, decision, who, note) is the decision log;
-   an empty `decision` means the question is open. Ids are stable (`D-001`, ...). The public release
-   carries a curated log under the same ids, with the columns id, date, question, options and decision
-   (D-052): `docs/decisions-public.csv` (id, publish, question, options, decision) holds one row per
-   decision, `publish` either `as-is` (the other fields empty) or `edited`, and for an edited one every
-   field given: its public text, or `=` to keep the original; `tools/make_public_release.py` builds the
-   log from it and refuses a decision with no row, a doubled id, a row of the wrong width, or an edited
-   row with an empty field. Edited decisions leave out the people and the logistics of
-   the review.
-7. Reader-facing pages (plan v3 Part A, approved 2026-11-05) are written for people at the level
-   of a junior mechanical engineering undergraduate: impersonal and timeless wording, no internal
-   words. Every code (soil, test, symbol) carries its definition: a span of class `term` with the
-   definition as its title, shown on hover and, through `tabindex`, on tap or keyboard focus
-   (`term()` in the generator). The build fails (`undefined_terms()`, A2.3) when a page of
-   `PILOT_PAGES` has a definition span whose text is not a code of `TERMS` or whose title is not
-   that code's definition, or uses a code whose first use, in reading order over the title, the
-   subtitle and the body (link text and image descriptions included; code spans, link targets,
-   attributes and comments left out), is neither a definition span nor written in parentheses
-   after its plain name (`define()`: "red scoria (RS)").
-
-Navigation (plan v3, A5.1): Find a test (`experiments/`), Soils (`materials/`), Simulate a test
-(`simulate/`), Glossary (`glossary/`), Download (`downloads/`), About (`about/`), plus search. The
-footer links About, Contribute (`contribute/`) and Project records (`records/`). Project records
-holds the maintainers' material, public but off the reader's path: decisions, review, open
-questions, methods, insights, figures and sources (and the roadmap on the maintainers' own build; the
-public release leaves it out, D-052), with the coverage matrix, the five counts,
-the open decisions and the recent changes that the first build's overview carried. The landing
-page (`index.qmd`) carries the approved wording, a counts line generated from the data and the
-soils by code and name.
-
-The record pages are being moved to a template built around the virtual experiment card (below).
-During the pilot only `PILOT_RECORD` (`b68-lpt-024`) uses it; the other record pages keep the
-template of rule 5 until the pilot is approved, then all move.
-
-### Virtual experiment card
-
-The card of a test lists what one would need to set up the same test in a simulator (plan v3, A3).
-It is organized in groups that fit a tool test and will also fit a vehicle on terrain, so a later
-kind of test fills the same groups rather than starting a new format:
-
-| Group | Shown as | Holds, for a tool test | For a vehicle test (later) |
-|---|---|---|---|
-| `terrain` | Soil | the soil, its state in the test, reference properties of the soil | the same |
-| `domain` | Bed | container size, the container itself, how the bed was prepared | test course, its preparation |
-| `body` | Tool | tool shape and size, how it is driven | chassis, mass properties, wheels or tracks, tires, suspension |
-| `motion` | Motion | start depth, rate, extent of the record | speed, slip, steering, driver inputs |
-| `environment` | Environment | gravity, laboratory or field | the same (Earth or Moon) |
-| `measured` | Measured | what was recorded, with which instrument | the same |
-| `choices` | Missing: choices left to the user | each input the report does not give, with what it says around it | the same |
-
-Every entry is a triple (kind, text, where printed). `kind` is one of three, shown with a visible
-tag: `test` (reported: given by the report for this test or its apparatus, or for the procedure of
-these tests in general, which the text then says), `ref` (soil reference: a property of the soil
-from another table of the report, for the soil's nominal state; Codex, 2026-11-05: a nominal density
-at one relative density must not read as the measured state of a bed at another), `choice` (left to
-the user: an input the report does not give, with what it says around it). An empty group is shown
-as *not given*, never dropped. `where printed` gives the figure, table or section with the printed
-and the PDF page, as a link to the page image (`page_link()`; the images come from
-`tools/render_pages.py` into the thumbnail cache, and `copy_thumbs()` reports any that is missing).
-A figure is cited for a value only when it prints that value for this test: `printed_in()` looks
-first in the legend entry that names the test, then anywhere on the page, and leaves the citation
-empty when no page prints it. The card is built by `card_lpt()` in `tools/build_site.py` from the
-index row, the soil table, the figures index, the record's points, the page transcriptions and the
-report's density chart of the soil (`DENSITY_CHART`); `setup.json` (Experiments, above) will carry
-the same groups and kinds, as typed values with units, when it is written.
-
-## Regeneration
-
-`tools/render_pages.py <pdf> <out_dir> --dpi 300` renders pages (Ghostscript). `tools/page_map.py`
-builds the page map, overlaying `page-map-corrections.csv` (pdf_page, printed_label, note: labels
-read from the page image where OCR and inference both fail) when that file sits next to the
-output. `tools/build_figures.py` rebuilds `figures.csv` from the two inventory submissions and
-the resolutions file; Volume II adds `--aliases`, `--row-decisions`, `--batch inventory-vol2-b1`
-and `--source`. Volume I is built in three steps, so no build reads its own output: Section II into
-`qa/inventory-s2-b1/figures.csv` (the four positional arguments), then Sections III to V into
-`qa/inventory-s3s5-b1/figures.csv` with `--base qa/inventory-s2-b1/figures.csv --aliases --row-decisions --batch
-inventory-s3s5-b1 --codex-model "gpt-6.2-sol high" --source`, then the rest of Section V and Section VI into
-`corpus/1968/figures.csv` with `--base qa/inventory-s3s5-b1/figures.csv --batch inventory-s6-b1 --codex-model
-"gpt-6.2-sol high" --corrections qa/inventory-s6-b1/corrections.csv --unit-codes --source` (the exact arguments of each step are in its sidecar's `submissions`,
-`resolutions` and `source`, the earlier steps nested under `base`). `tools/promote_leads.py` rebuilds the screened rows of `sources/register.csv`.
-Each tool is deterministic: rebuilding from the same inputs reproduces the committed file byte
-for byte, which is checked before a commit. `tools/build_indexes.py` rebuilds `contents.csv`,
-`symbols.csv`, `equations.csv` and `glossary.csv` from the page files. Everything under `data/derived/` is rebuilt by the script
-named in its sidecar.
-
-::: {.generated-note}
-Generated view. Inputs: `docs/DATA-ORGANIZATION.md`. Regenerate with `python tools/build_site.py`; do not edit this file, fix the inputs.
-:::
+<!-- Generated view. Inputs: `docs/DATA-ORGANIZATION.md`. Regenerate with `python tools/build_site.py`; do not edit this file, fix the inputs. -->
 

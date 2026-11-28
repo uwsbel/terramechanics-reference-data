@@ -1,7 +1,7 @@
 ---
 title: "Glossary"
 ---
-The codes, symbols and status words used on the pages for readers of this site. Where the 1968 report defines a term itself, its own definition is quoted with the page it is printed on.
+The codes, symbols and status words used on the web pages of this site. Where the 1968 report that the data come from (Bendix, AM-68-1) defines a term itself, the report's own definition is quoted with the printed page it appears on.
 
 ## Soils {#soils}
 
@@ -9,13 +9,13 @@ The codes, symbols and status words used on the pages for readers of this site. 
 | --------- | ------------------------- | -------------------------------------------- | ---------------------- |
 | [RS]{.term title="red crushed volcanic scoria, narrowly graded" tabindex="0"} | red crushed volcanic scoria, narrowly graded | Red narrowly-graded crushed volcanic scoria; one of the basic soil types used in the LM SMS. | AM-68-1 Vol. I, printed 2-3, PDF 28 |
 | [PS]{.term title="white crushed pumice, narrowly graded" tabindex="0"} | white crushed pumice, narrowly graded | White narrowly graded crushed pumice; a basic test soil type used in the LM SMS. | AM-68-1 Vol. I, printed 2-3, PDF 28 |
-| [RSM-a]{.term title="RS mixed with crushed marble, 5 to 7 by weight, narrowly graded" tabindex="0"} | RS mixed with crushed marble, 5 to 7 by weight, narrowly graded | A narrowly-graded mixture of five parts of RS material and seven parts of crushed marble by weight; one of the basic soil types used in the LM SMS. | AM-68-1 Vol. I, printed 2-3, PDF 28 |
-| [RSM-b]{.term title="RS mixed with crushed marble, 1 to 3 by weight, narrowly graded" tabindex="0"} | RS mixed with crushed marble, 1 to 3 by weight, narrowly graded | A narrowly-graded mixture of one part of RS material and three parts of crushed marble by weight; one of the basic soil types used in the LM SMS. | AM-68-1 Vol. I, printed 2-3, PDF 28 |
+| [RSM-a]{.term title="RS mixed with crushed marble, five parts of RS to seven parts of marble by weight, narrowly graded" tabindex="0"} | RS mixed with crushed marble, five parts of RS to seven parts of marble by weight, narrowly graded | A narrowly-graded mixture of five parts of RS material and seven parts of crushed marble by weight; one of the basic soil types used in the LM SMS. | AM-68-1 Vol. I, printed 2-3, PDF 28 |
 | [RC2]{.term title="red crushed volcanic scoria, broadly graded" tabindex="0"} | red crushed volcanic scoria, broadly graded | Red broadly-graded "crusher run" andesitic volcanic scoria; one of the basic soil types used in the LM SMS. It was obtained from the same source as the RS material. | AM-68-1 Vol. I, printed 2-3, PDF 28 |
 | [SS]{.term title="white silica sand (Wedron 4040), narrowly graded" tabindex="0"} | white silica sand (Wedron 4040), narrowly graded | White Silica Sand (Wedron 4040-narrowly graded) | AM-68-1 Vol. I, Table 2-3, printed 2-16, PDF 41 |
-| [LSM]{.term title="broadly graded scoria (RC2) mixed with air-floated clay" tabindex="0"} | broadly graded scoria (RC2) mixed with air-floated clay | A basic test soil type used in the LM SMS; a mixture of crushed volcanic scoria (RC2) and air-floated clay designed to simulate certain features of the lunar soil as indicated by the Surveyor I photographs. | AM-68-1 Vol. I, printed 2-2, PDF 27 |
+| [LSM]{.term title="broadly graded scoria (RC2) mixed one to one by weight with air-floated kaolin clay, a fine, dry clay powder" tabindex="0"} | broadly graded scoria (RC2) mixed one to one by weight with air-floated kaolin clay, a fine, dry clay powder | A basic test soil type used in the LM SMS; a mixture of crushed volcanic scoria (RC2) and air-floated clay designed to simulate certain features of the lunar soil as indicated by the Surveyor I photographs. | AM-68-1 Vol. I, printed 2-2, PDF 27 |
+| [RSM-b]{.term title="RS mixed with crushed marble, one part of RS to three parts of marble by weight, narrowly graded" tabindex="0"} | RS mixed with crushed marble, one part of RS to three parts of marble by weight, narrowly graded | A narrowly-graded mixture of one part of RS material and three parts of crushed marble by weight; one of the basic soil types used in the LM SMS. | AM-68-1 Vol. I, printed 2-3, PDF 28 |
 
-A *narrowly graded* soil has grains of nearly one size; a *broadly graded* one mixes a wide range of sizes. [RSM]{.term title="RS mixed with crushed marble (RSM-a or RSM-b)" tabindex="0"} stands for either mixture of [RS]{.term title="red crushed volcanic scoria, narrowly graded" tabindex="0"} and crushed marble. The report's soil table gives each soil at one or more states, numbered 1 to 12 (the [Soils](../materials/index.qmd) page). In the report's definitions, LM SMS is the study itself: the Lunar Excursion Module Soil Mechanics Study (AM-68-1 Vol. I, printed 2-2, PDF 27).
+A *narrowly graded* soil has grains of nearly one size; a *broadly graded* one mixes a wide range of sizes. [RSM]{.term title="RS mixed with crushed marble (RSM-a or RSM-b)" tabindex="0"} stands for either mixture of [RS]{.term title="red crushed volcanic scoria, narrowly graded" tabindex="0"} and crushed marble. The LSM clay is "air-floated kaolin clay" (AM-68-1 Vol. I, printed 2-15, PDF 40), mixed with the RC2 cinders "1:1 (by weight)" (AM-68-1 Vol. II, printed A-73, PDF 74). The report's soil table gives each soil at one or more states, as 12 soil conditions numbered 1 to 12 (the [Soils](../materials/index.qmd) page). In the report's definitions, LM SMS is the study itself: the Lunar Excursion Module Soil Mechanics Study (AM-68-1 Vol. I, printed 2-2, PDF 27).
 
 ## Soil states {#states}
 
@@ -31,12 +31,14 @@ A state is a range of relative density ([Dr]{.term title="relative density: 0 at
 
 | code on this site | test | what is measured |
 | -------------- | ------------------------------ | -------------------------------------------------------- |
-| `lpt` | load-penetration test, [LPT]{.term title="load-penetration test: a tool is pushed into a soil bed and the load is recorded against depth" tabindex="0"} | the load on a tool (a cylinder or a footpad) pushed into a soil bed, against how deep it has gone |
+| `lpt` | load-penetration test, [LPT]{.term title="load-penetration test: a tool is pushed into a soil bed and the load is recorded against depth" tabindex="0"} | the load on a tool (a cylinder or a footpad) pushed into a soil bed, against how deep the tool has gone |
 | `ds` | direct shear test | the shear stress that makes a soil sample slide along a plane, at a set normal stress, and how much the sample swells or shrinks |
-| `dpt` | dynamic penetrometer test, [DPT]{.term title="dynamic penetrometer test: a probe of fixed mass falls from a fixed height into the bed and its peak deceleration is recorded" tabindex="0"} | the peak deceleration of a probe dropped into the bed, [Gp]{.term title="peak deceleration of the dynamic penetrometer, in g: the report's index of the density and uniformity of a bed" tabindex="0"} |
+| `dpt` | dynamic penetrometer test, [DPT]{.term title="dynamic penetrometer test: a probe of fixed mass falls from a fixed height into the bed and its peak deceleration is recorded" tabindex="0"} | the deceleration of a probe dropped into the bed, and its peak, [Gp]{.term title="peak deceleration of the dynamic penetrometer, in g: the report's index of the density and uniformity of a bed" tabindex="0"} |
+| `imp` | footpad impact test | the force on a footpad that strikes a soil bed, and how far the footpad moves |
+| `mdrop` | drop of a 1/6-scale Lunar Module model | the loads in the legs of the model and the motion of the model as it lands on a soil bed |
 | `dens` | density test | the density a soil reaches with a given compaction, or its loosest and densest states |
 | `gs` | grain size analysis | the fraction of the soil, by weight, finer than each sieve size |
-| `sonic` | sonic modulus test | the stiffness of a soil sample from the speed of a sound wave through it |
+| `sonic` | sonic modulus test | the stiffness of a soil sample from the speed of a sound wave through the sample |
 | `tx` | triaxial test | the strength of a soil cylinder under a confining pressure |
 
 ## Symbols {#symbols}
@@ -47,11 +49,11 @@ A state is a range of relative density ([Dr]{.term title="relative density: 0 at
 | unit weight, γ | weight of soil per unit volume; the report prints it in pcf (pounds per cubic foot). This site gives the bulk density, mass per unit volume, in kg/m³ | AM-68-1 Vol. I, printed 2-60, PDF 85 |
 | friction angle, φ | the angle of internal friction of the soil, from the direct shear tests | AM-68-1 Vol. I, printed 2-11, PDF 36 |
 | E | elastic (Young's) modulus | AM-68-1 Vol. I, printed 2-11, PDF 36 |
-|  | the soil table's modulus is measured by sonic means at 27.6 kPa (4 psi) confinement | AM-68-1 Vol. I, Table 2-3, printed 2-16, PDF 41 |
+|  | the soil table's modulus is measured by sonic means at 27.6 kPa (4 psi) confinement, except for soils 5, 10 and 12, for which the report determined no modulus and whose moduli the soil specifications call estimates | AM-68-1 Vol. I, Table 2-3, printed 2-16, PDF 41; Vol. II, printed A-41, PDF 42; printed A-79, PDF 80; printed A-93, PDF 94 |
 | C | cohesive strength, as used in the bearing capacity equation | AM-68-1 Vol. I, printed 2-60, PDF 85 |
 |  | the report found the apparent cohesion from its shear tests too large to match its bearing tests | AM-68-1 Vol. I, printed 2-47, PDF 72 |
 | [Gp]{.term title="peak deceleration of the dynamic penetrometer, in g: the report's index of the density and uniformity of a bed" tabindex="0"} | peak deceleration of the dynamic penetrometer, in g (one g is 9.81 m/s²) | AM-68-1 Vol. I, Fig. 2-52, printed 2-89, PDF 114 |
-| [D50]{.term title="grain size that half of the soil, by weight, is finer than" tabindex="0"} | mean grain size: the grain size that half of the soil, by weight, is finer than | AM-68-1 Vol. I, printed 2-26, PDF 51 |
+| [D50]{.term title="grain size that half of the soil, by weight, is finer than" tabindex="0"} | median grain size, which the report calls the mean grain size: the grain size that half of the soil, by weight, is finer than | AM-68-1 Vol. I, printed 2-26, PDF 51 |
 | [D10]{.term title="effective size: the grain size that 10 percent of the soil, by weight, is finer than" tabindex="0"} | effective size: the grain size that 10 percent of the soil, by weight, is finer than | AM-68-1 Vol. I, printed 2-26, PDF 51 |
 | [D60]{.term title="the grain size that 60 percent of the soil, by weight, is finer than" tabindex="0"} | the grain size that 60 percent of the soil, by weight, is finer than | AM-68-1 Vol. I, printed 2-26, PDF 51 |
 | [Cu]{.term title="uniformity coefficient: D60 divided by D10; near 1 for a narrowly graded soil" tabindex="0"} | uniformity coefficient, D60 divided by D10; near 1 for a narrowly graded soil | AM-68-1 Vol. I, printed 2-26, PDF 51 |
@@ -59,9 +61,9 @@ A state is a range of relative density ([Dr]{.term title="relative density: 0 at
 
 ## Units {#units}
 
-Values are in SI. The reports use customary units; the value as printed is kept beside each converted one. The conversions use exact factors, shown here rounded to seven significant digits.
+Values are in SI. The report uses customary units, and the data keep the value in the report's units beside each converted value: the number as printed, for a value from a table or the text, and the value in the units of the plot, for a point read off a curve. The conversions use exact factors, shown here rounded to seven significant digits.
 
-| printed unit | SI |
+| unit in the report | SI |
 | --- | --- |
 | inch (in) | 25.4 mm |
 | pound-force (lb, lbf) | 4.448222 N |
@@ -72,21 +74,19 @@ Values are in SI. The reports use customary units; the value as printed is kept 
 
 ## Status words {#status-words}
 
-Each point of data carries one status, which says how it was checked.
+Each point read off a figure carries one status word, which says what happened to the point and who checked it. An *AI reading* is the set of points that one AI system (Claude, made by Anthropic, or Codex, made by OpenAI) read off a figure without seeing the other system's result; every figure has two. A **reading bound** is a half-width (plus or minus) that says how precisely a point could be read off the printed figure; it is not a standard deviation, and not the uncertainty of the experiment. [Methods](../methods/index.qmd#the-two-agent-method-in-one-paragraph) describes the procedure, its exceptions and how many points each concerns.
 
-| status | meaning |
-| --- | --- |
-| agreed | the two readings, made separately, matched within their reading bounds |
-| resolved | the readings differed, and a further reading of the page settled which was right |
-| one-sided-verified | only one reading has the point, and the other reader confirmed it on the page |
-| one-sided | only one reading has the point, and the other reader has not confirmed it; a person may or may not have checked it (audited and confirmed say so) |
-| pending-review | unsettled; not yet decided |
-| audited | the readings agreed, and two student reviewers also confirmed the point on the scan |
-| confirmed | the point rested on a rule, a further reading or one reading, and two student reviewers confirmed it on the scan |
+| status | what happened to the point | who did it |
+| --- | --- | --- |
+| `agreed` | both AI readings hold the point, and their values match within the sum of the two readings' reading bounds | a script that compares the two AI readings |
+| `resolved` | the two AI readings disagreed on the point, and a further look at the scan settled which reading the point keeps | as a rule, two AI reviewers, a new session of Claude and a new session of Codex, who could not tell which reading was whose and both chose the same reading; a few points were settled by a written reading rule, and those of Fig. C-1B of Volume II by Claude alone ([Methods](../methods/index.qmd#the-two-agent-method-in-one-paragraph)) |
+| `one-sided-verified` | only one AI reading holds the point, and a check found the point right | usually, a new session of the AI system whose reading had omitted the point, which checked it on the scan; on Fig. C-1B of Volume II, Claude alone, for some points against its own traced curves or against plot symbols already checked ([Methods](../methods/index.qmd#the-two-agent-method-in-one-paragraph)) |
+| `one-sided` | only one AI reading holds the point, and no check has found the point right | nobody yet: the point has not been reviewed, or the review did not settle it |
+| `pending-review` | the two AI readings disagree on the point, and the disagreement has not been settled | nobody yet: the point has not been reviewed, or the AI reviewers still differed after a second round |
+| `audited` | the two AI readings had agreed on the point (`agreed`), and then two human reviewers each found the point correct on the scan | two human reviewers, after the script |
+| `confirmed` | the point had one of the other statuses (`resolved`, `one-sided-verified`, `one-sided` or `pending-review`), and then two human reviewers each found the point correct on the scan | two human reviewers, after the AI readings and reviews |
 
-The lists of tests and soils also carry a status for each row of the index, built the same way: agreed, normalized (matched once units or spelling were made the same), resolved or resolved-with-notes (settled by a further reading, with a note), rule or convention (settled by a documented rule), provisional (a count to be redone), conflict (the report gives two different values) and one-sided.
-
-A **reading bound** is how precisely a point could be read from the printed figure: a half-width, not a standard deviation, and not the uncertainty of the experiment.
+The lists of tests and soils also carry a status for each row, built the same way: `agreed`, `normalized` (matched once units or spelling were made the same), `resolved` or `resolved-with-notes` (settled by a further look at the report's page, with a note), `rule` or `convention` (settled by a documented rule), `provisional` (a count to be redone), `conflict` (the report gives two different values) and `one-sided`.
 
 ## Missing values {#missing}
 
@@ -101,6 +101,8 @@ A value the data do not have is never shown as a blank or a zero, but as one of 
 | not applicable | the quantity has no meaning for this test |
 
 ## Kinds of record {#kinds}
+
+A record is one entry of the data set, with its own web page and record id, such as `b68-lpt-024` (`b68` for the 1968 Bendix report, `lpt-024` for load-penetration test No. 24). Each record is of one of these kinds:
 
 | kind | meaning | an independent test? |
 | --- | --- | --- |

@@ -1,7 +1,7 @@
 ---
 title: "b68-ds-f2-23-ss: provenance"
 ---
-Provenance and review record of [b68-ds-f2-23-ss](../experiments/b68-ds-f2-23-ss.qmd). Written for the maintainers and the student auditors; the record page itself carries only what a user of the data needs.
+Provenance and review record of [b68-ds-f2-23-ss](../experiments/b68-ds-f2-23-ss.qmd). Written for the maintainers and the human reviewers; the record page itself carries only what a user of the data needs. A batch is a group of figures, tables or pages read together, named by its folder under `qa/` and `extractions/` in the repository; the column names are those of the experiment index, `data/experiments/index.csv`, described on the [Data organization](../methods/data-organization.qmd) page.
 
 ## Status
 
@@ -11,15 +11,17 @@ Provenance and review record of [b68-ds-f2-23-ss](../experiments/b68-ds-f2-23-ss
 | observations | 26 points recovered, agreed 24, one-sided-verified 2 |
 | index row reconciliation | [resolved]{.status .status-resolved}: agreed 12, convention 1, merged 1, one-sided-cell 1, rule 1 |
 | human audit | No human audit recorded |
-| benchmark eligibility | not yet assigned (no benchmark protocol declared) |
+| benchmark eligibility | not assigned: the data set does not label records for calibration or validation (decision D-028 on the [Decisions](../decisions.qmd) page); a study that uses the records makes that choice |
+
+## Review of the data points
+
+Counted in rows of `observations.csv` (26 rows); the [Glossary](../glossary/index.qmd#status-words) defines each status. The two AI readings agree within their reading bounds on 24 of the 26 rows (a reading bound is a plus-or-minus half-width: how precisely a point could be read off the printed figure, not the scatter of the test). In each of the other 2 rows, only one AI reading holds the point, and a check found the point right (usually, a new session of the AI system whose reading had omitted the point checked it on the scan). No person has yet checked any of the 26 rows against the scanned page.
 
 ## Recovered observations
 
-26 points (from FC-23) read by two readings made separately and reconciled (batch `curves-appc-b11`, rules `docs/CURVE-READING.md (2026-10-08)`). Values are SI; the printed-unit values and the pixel coordinates on the page image are kept beside them so every point can be checked against the scan. x_read_bound and y_read_bound are reading bounds in printed units: the largest change of value over the point's pixel interval on the piecewise map, plus the location error of the two lines around it (D-025; the global calibration residual is not added, see qa/<batch>/calibration-sensitivity.md for the affine difference); x_bound_si and y_bound_si are the same in SI. They are not standard deviations.
+26 points (from FC-23) read by two independent AI readings and reconciled (batch `curves-appc-b11`, rules `docs/CURVE-READING.md (2026-10-08)`). Values are SI; the values in the units of the plot and the pixel coordinates on the page image are kept beside them, so every point can be checked against the scan. Reading bounds are plus-or-minus half-widths: `x_read_bound` and `y_read_bound` in the units of the plot, `x_bound_si` and `y_bound_si` in SI. Each is the largest change of the value on the piecewise map between the verified grid lines, evaluated at the center and the four corners of the point's pixel box with both bracketing grid lines shifted to the ends of their location-error intervals (decision D-025, as amended by D-026 on the [Decisions](../decisions.qmd) page; the global calibration residual is not added). They are not standard deviations.
 
-Both readings drawn on the page image (filled circles: Claude's reading; hollow squares: Codex's; bars: pixel bounds; the canonical reading of each panel is named in the batch review). Click to enlarge.
-
-![Overlay FC-23-p1](../img/overlays/FC-23-p1.png){.lightbox}
+Both AI readings drawn on the page image: [Fig. C-23](../figures/index.qmd#check-fc-23), on the Figures page (the canonical reading of each panel is named in the batch review).
 
 | panel | quantity (x) | quantity (y) | points |
 | --- | --- | --- | --- |
@@ -45,11 +47,13 @@ Files: [observations.csv](../files/data/experiments/b68-ds-f2-23-ss/observations
 | unit weight, pcf | *not reported* |
 | Gp, g | *not reported* |
 | tool | *not reported* |
-| bin, inches | *not reported* |
+| bin, inches unless the value says ft | *not reported* |
 | rate | approx 0.07 in/min |
 | start depth, inches | *not reported* |
 
 ## Reconciliation record of the index row
+
+Cell statuses: `agreed`, the two AI readings gave the same value; `rule`, settled by a written pattern rule of the tool that builds the index (`tools/build_experiments.py`); `merged`, the two readings' lists of the places in the report that show the record, joined; `convention`, settled by a recorded convention, whose note is in the column resolution note of the table below; `one-sided-cell`, a value that only one AI reading gave, kept by a recorded resolution and listed for the human audit.
 
 | column | status | resolution note |
 | --- | --- | --- |
@@ -70,24 +74,22 @@ Files: [observations.csv](../files/data/experiments/b68-ds-f2-23-ss/observations
 | test_type | [agreed]{.status .status-agreed} |  |
 | unit_weight_printed_pcf | [agreed]{.status .status-agreed} |  |
 
-Descriptive fields where the two readings differ in wording (the first is used on the record page):
+Descriptive fields where the two readings differ in wording; the last column says which wording the index row (`data/experiments/index.csv`) keeps; where the record page shows one of these columns, it shows that wording:
 
-| column | Claude | Codex |
-| --- | --- | --- |
-| apparatus | direct shear | 2-1/2-inch diameter shear box |
-| loading |  | constant normal stress; lateral shear |
-| measured_channels | friction angle vs relative density | angle of internal friction vs relative density |
-| state_printed | all states |  |
-| test_label_printed | F2-23 SS | SS |
-| apparatus | direct shear (University of Notre Dame) |  |
-| measured_channels | friction angle vs relative density (average curve) | average friction angle vs relative density |
+| column | Claude | Codex | kept in the index |
+| --- | --- | --- | --- |
+| apparatus | direct shear | 2-1/2-inch diameter shear box | Claude's |
+| loading |  | constant normal stress; lateral shear | Claude's |
+| measured_channels | friction angle vs relative density | angle of internal friction vs relative density | Claude's |
+| state_printed | all states |  | Codex's |
+| test_label_printed | F2-23 SS | SS | Codex's |
+| apparatus | direct shear (University of Notre Dame) |  | neither: an edited wording |
+| measured_channels | friction angle vs relative density (average curve) | average friction angle vs relative density | neither: an edited wording |
 
 ## Notes from the two readings
 
 - Claude: LSM (soil 10) excluded from the figure per text 2-45
 - Codex: Average relationship; individual tests missing. Dr precedes normal loading; no measurement markers.
 
-::: {.generated-note}
-Generated view. Inputs: `data/experiments/index.csv`, `data/experiments/index.json`, `qa/audits.csv`, `data/experiments/<id>/observations.csv`, `data/experiments/<id>/series.json`. Regenerate with `python tools/build_site.py`; do not edit this file, fix the inputs.
-:::
+<!-- Generated view. Inputs: `data/experiments/index.csv`, `data/experiments/index.json`, `qa/audits.csv`, `data/experiments/<id>/observations.csv`, `data/experiments/<id>/series.json`. Regenerate with `python tools/build_site.py`; do not edit this file, fix the inputs. -->
 

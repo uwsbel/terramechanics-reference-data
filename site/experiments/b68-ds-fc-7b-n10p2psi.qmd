@@ -1,5 +1,5 @@
 ---
-title: "Direct shear of RSM-b soil, sigma 10.2 PSI, gamma 89 PCF"
+title: "Direct shear of scoria and marble mix (RSM-b), sigma 10.2 PSI, gamma 89 PCF"
 record: "b68-ds-fc-7b-n10p2psi"
 kind: "single"
 test-type: "Direct shear"
@@ -12,45 +12,48 @@ record-status: "resolved"
 priority: "1"
 mcc: "no"
 ---
-Direct shear test on RSM-b soil at relative density 1.0; apparatus: direct shear (University of Notre Dame); loading: normal load 10.2 psi. Recorded: horizontal load vs horizontal motion (markers only).
+This record is one direct shear test on one bed of scoria and marble mix ([RSM-b]{.term title="RS mixed with crushed marble, one part of RS to three parts of marble by weight, narrowly graded" tabindex="0"}) at relative density ([Dr]{.term title="relative density: 0 at the soil's maximum void ratio (loosest) and 1 at its minimum (densest), from the reference void-ratio limits; a bed packed past the reference densest state reads above 1" tabindex="0"}) 1.0. The record comes from Vol. II of report AM-68-1 (Bendix, 1968); the [Sources page](../sources/index.qmd) gives the full reference, and "the report" below means this report.
+
+[Download the data points (CSV)](../files/data/experiments/b68-ds-fc-7b-n10p2psi/observations.csv){.btn .btn-primary .me-2 .mb-2} [Go to the setup table](#reproduce-this-test){.btn .btn-outline-primary .me-2 .mb-2}
 
 ::: {.callout-note appearance="simple"}
-The numbers below were digitized from the published figure by two readings made separately; they agree within the stated reading bounds at 14 of the 16 points, and the rest were settled against the scan. Student reviewers have looked at 11 of the 16 points on the scan; two reviewers confirmed 3 of them (see the provenance page). The test setup is incomplete: specimen height, normal stress, held constant, displacement rate are not reported.
+The 16 CSV rows of this record were read off Fig. C-7B of the report, one data point per row, by two AI systems, Claude and Codex, each reading the figure without seeing the other's result (two AI readings). The two AI readings matched on 14 of 16 CSV rows. Human reviewers checked 11 of the 16 rows, and two human reviewers confirmed 3 of those 11 (the [Glossary](../glossary/index.qmd#status-words) defines the status of a row; the record's [provenance page](../review/b68-ds-fc-7b-n10p2psi.qmd) counts the rows by status). The report does not give 5 of the 14 quantities in the setup table below: height of the soil specimen; normal stress (held constant during the test); rate of shear displacement; zero of the dilation gauge; apparent cohesion.
 :::
 
 ## Data
 
-![horizontal load (shear stress) against horizontal motion (shear displacement), SI units, this test in red and the other tests printed in Fig. C-7B in gray. Error bars are reading bounds (half-widths from the digitization), not standard deviations. Filled markers were agreed by both readings, hollow ones were not.](../img/plots/b68-ds-fc-7b-n10p2psi.png){.lightbox}
+![Horizontal load (shear stress) against horizontal motion (shear displacement), in SI units. Red: this record; gray: the other records read off Fig. C-7B. Error bars on the red points: reading bounds (plus or minus, how precisely each point could be read off the printed figure, not the scatter of the test). Dots are plotted symbols of the report's figure, filled where the two AI readings agreed or two human reviewers confirmed the point on the scan (status `agreed`, `audited` or `confirmed`), hollow otherwise.](../img/plots/b68-ds-fc-7b-n10p2psi.png){.lightbox fig-alt="Plot of horizontal load (shear stress) against horizontal motion (shear displacement) for record b68-ds-fc-7b-n10p2psi"}
 
-Peak horizontal load (shear stress) 105.7 kPa at 1.51 mm horizontal motion (shear displacement); 57.5 kPa at 6.35 mm, the end of the record.
+The highest point of the plotted symbols has a horizontal load of 105.7 kPa, at a horizontal motion of 1.51 mm. The plotted symbol with the largest horizontal motion has a horizontal load of 57.5 kPa, at a horizontal motion of 6.35 mm.
 
-Download: [observations.csv](../files/data/experiments/b68-ds-fc-7b-n10p2psi/observations.csv) (16 points: 16 plotted symbols, 0 samples of the drawn curve; columns `x_si`, `y_si` with bounds `x_bound_si`, `y_bound_si`; panel 1: horizontal load (shear stress) in Pa against horizontal motion (shear displacement) in m; the printed-unit values, the pixel position on the scan and the review status of each point are kept in further columns) and [series.json](../files/data/experiments/b68-ds-fc-7b-n10p2psi/series.json) (units, conversion factors, how the points were read).
+[observations.csv](../files/data/experiments/b68-ds-fc-7b-n10p2psi/observations.csv) holds 16 rows, each a data point read off the report's figure. Column `point_kind` says what a row is: `marker` (16 rows), a plotted symbol of the figure. For each row, columns `x_si` and `y_si` give the horizontal motion (shear displacement) in m and the horizontal load (shear stress) in Pa, and `x_bound_si` and `y_bound_si` their reading bounds. The [Download](../downloads/index.qmd#files-of-each-record) page describes the other columns; [series.json](../files/data/experiments/b68-ds-fc-7b-n10p2psi/series.json) gives the units, the conversion factors and how the points were read.
 
-Reading bounds on this figure (how far our reading of the printed figure may be off, not the uncertainty of the test): typical bound 12 micrometers in horizontal motion (shear displacement), 400 Pa in horizontal load (0.4 percent of the peak). Both independent readings agree within these bounds at 14 of the 16 points; the other 2 were settled against the scan (read by one reader and verified by the other, or decided between two readings). [Check the digitized points against the scan](../figures/index.qmd#check-fc-7b).
+Median reading bounds of the 16 points: 12 micrometers in horizontal motion and 400 Pa in horizontal load (0.4 percent of 105.7 kPa, the highest point named above). The [Figures page](../figures/index.qmd#check-fc-7b) shows both AI readings drawn over the scanned figure.
 
 ## Reproduce this test
 
-Every value a simulator needs, with the printed value it was converted from and where it is printed. Fields the report does not give are marked; a few rows state our own observation and say so.
+The setup table below gives what a simulation of this test needs: each value in SI units, the value as printed where the SI value is a conversion ([units and factors](../glossary/index.qmd#units)), and where the report prints it ("printed 2-16, PDF 41": printed page 2-16, PDF page 41). *Not reported*: not in the report; *not yet extracted*: in the report, not yet in this data set.
 
-| group | quantity | value | as printed | where |
+| group | quantity | value | as printed | where in the report |
 | --- | --- | --- | --- | --- |
-| material | soil family | RSM-b | RSM-b | FC-7A, FC-7B |
-| material | gradation | *not yet extracted* |  | F2-14 average curve for the family; individual analyses in Vol. II Appendix A |
-| state | relative density Dr | 1.0 | 1.0 | FC-7A, FC-7B |
-| state | unit weight | 13981 N/m^3 (bulk density 1425.6 kg/m^3) | 89 pcf | FC-7A, FC-7B |
-| state | minimum and maximum density of the batch | *not yet extracted* |  | Fig. 2-17; Vol. II Appendix A; degraded values for used soil in Figs. 2-56 to 2-58 |
-| state | moisture | air dried, 0.2 to 0.3 percent by weight (occasionally 0.6) | 0.2 to 0.3% | text 2-103, PDF 128 (applies to all soils) |
-| apparatus | shear box | direct shear (University of Notre Dame) | direct shear (University of Notre Dame) | text 2-40, PDF 65; Fig. 2-20 |
-| apparatus | specimen height | *not reported* |  |  |
-| loading | normal stress, held constant | *not reported* |  | FC-7B legend |
-| loading | displacement rate | *not reported* |  | text 2-40, PDF 65 |
-| loading | gravity | 9.81456 m/s^2, the report's value for Earth, 32.2 ft/s^2, converted exactly; the tests ran in a laboratory on Earth | earth = 32.2 fps² | AM-68-1 Vol. I, glossary, printed 2-2, PDF 27 |
-| measured | channels | horizontal load vs horizontal motion (markers only) |  | FC-7A, FC-7B |
-| measured | dilation zero | *not reported* |  | FC-7B, lower panel |
-| soil strength | friction angle | *not yet extracted* |  | Fig. 2-23 for the family against Dr |
-| soil strength | apparent cohesion | *not reported*: the report declines to use direct-shear apparent cohesion as a descriptor; about 0.1 psi explains the LPT size effects |  | text 2-47, PDF 72 |
+| material | soil | RS mixed with crushed marble, one part of RS to three parts of marble by weight, narrowly graded ([RSM-b]{.term title="RS mixed with crushed marble, one part of RS to three parts of marble by weight, narrowly graded" tabindex="0"}) | RSM-b | Vol. II Fig. C-7B |
+| material | grain size curve of the soil family | in record [b68-gs-fa-46](b68-gs-fa-46.qmd) |  | Vol. II Appendix A; Vol. I Fig. 2-14 (family averages) |
+| state | relative density ([Dr]{.term title="relative density: 0 at the soil's maximum void ratio (loosest) and 1 at its minimum (densest), from the reference void-ratio limits; a bed packed past the reference densest state reads above 1" tabindex="0"}) | 1.0 |  | Vol. II Fig. C-7A, Fig. C-7B |
+| state | unit weight | 13,981 N/m³ (bulk density 1,425.6 kg/m³, the unit weight divided by standard gravity, 9.80665 m/s²) | 89 pcf | Vol. II Fig. C-7A, Fig. C-7B |
+| state | minimum and maximum unit weight of the soil family (relative density 0 and 1) | *not yet extracted* |  | Vol. I Fig. 2-17; Vol. II Appendix A; for soil degraded by use, Vol. I Figs. 2-56 to 2-58 |
+| state | water content | air dried: 0.2 to 0.3 percent water by weight, occasionally 0.6 | 0.2 to 0.3% | Vol. I text, printed 2-103, PDF 128 (all test soils) |
+| apparatus | direct shear apparatus | direct shear (University of Notre Dame) |  | Vol. I text, printed 2-40, PDF 65; Vol. I Fig. 2-20 |
+| apparatus | height of the soil specimen | *not reported* |  |  |
+| loading | normal stress (held constant during the test) | *not reported* |  | not given in legend of Vol. II Fig. C-7B |
+| loading | rate of shear displacement | *not reported* |  | not given in Vol. I text, printed 2-40, PDF 65 |
+| loading | acceleration of gravity | 9.81456 m/s²: the report's 32.2 ft/s² for Earth, where the tests were run, converted exactly. Unit weights in this data set are converted to bulk density with standard gravity, 9.80665 m/s²; a simulation of this test uses the report's g, and at a fixed soil mass the report's g gives a soil weight 0.081 percent higher. | earth = 32.2 fps² | Vol. I glossary, printed 2-2, PDF 27 |
+| measured | zero of the dilation gauge | *not reported* |  |  |
+| soil strength | friction angle against relative density | in record [b68-ds-f2-23-rsm-b](b68-ds-f2-23-rsm-b.qmd) |  | Vol. I Fig. 2-23 |
+| soil strength | apparent cohesion | *not reported* as a soil property. The report found that a cohesion of about 0.7 kPa (0.1 psi) is needed to explain some of the "size effects" (how bearing strength changes with the diameter of the cylinder) seen in its load-penetration tests on the scoria and pumice soils, while the apparent cohesion of its direct shear tests, about 50 times larger, put into Terzaghi's bearing capacity equation, predicts more bearing strength than those tests showed |  | Vol. I text, printed 2-47, PDF 72 |
 
 ## The other tests of this family
+
+This test is one of 6 direct shear tests on this soil at this density. The report drew the failure envelope of the soil from these 6 tests; the envelope is a derived result, not an extra measurement (the [Figures](../figures/index.qmd) page lists the envelope figures).
 
 | normal stress | record |
 | --- | --- |
@@ -61,14 +64,9 @@ Every value a simulator needs, with the printed value it was converted from and 
 | sigma 5.1 PSI, gamma 89 PCF | [b68-ds-fc-7b-n5p1psi](b68-ds-fc-7b-n5p1psi.qmd) |
 | sigma 6.6 PSI, gamma 89 PCF | [b68-ds-fc-7b-n6p6psi](b68-ds-fc-7b-n6p6psi.qmd) |
 
-The failure envelope drawn from the peaks of these tests is a derived result, not an extra measurement; see the envelope figures in the [figures index](../figures/index.qmd).
-
 ## Source pages
 
-FC-7B, *Direct Shear Test Data - Shear Stress vs. Shear Displacement*, AM-68-1 Vol. II (NASA CR-92215), printed C-22, PDF 136.
-Text: FC-7A.
-Text: FC-7B.
-Text: text C-1 (PDF 115).
+The data points of this record were read off Fig. C-7B, *Direct Shear Test Data - Shear Stress vs. Shear Displacement* (AM-68-1 Vol. II, NASA CR-92215, printed page C-22, PDF page 136). Other figures and tables of the report that this record draws on: Fig. C-7A, *Failure Envelopes - Maximum Shear Stress vs. Normal Shear Stress* (AM-68-1 Vol. II, NASA CR-92215, printed page C-21, PDF page 135). Passage of the report's text that this record draws on: AM-68-1 Vol. II, printed page C-1, PDF page 115. Click the page image to enlarge it.
 
 ::: {layout-ncol=2}
 ![Vol. II PDF page 136](../img/1968-vol2/p0136.png){.lightbox}
@@ -77,11 +75,7 @@ Text: text C-1 (PDF 115).
 
 ## How to cite
 
-Record `b68-ds-fc-7b-n10p2psi` in `data/experiments/index.csv` of this repository, and the source: FC-7B, *Direct Shear Test Data - Shear Stress vs. Shear Displacement*, AM-68-1 Vol. II (NASA CR-92215), printed C-22, PDF 136.
+To cite this record, give the version of the data set ([How to cite](../about/index.qmd#how-to-cite), on the About page), the record id `b68-ds-fc-7b-n10p2psi` and the source in the report: AM-68-1 Vol. II, Fig. C-7B, printed C-22, PDF 136.
 
-<small>Maintainers: the [provenance and review record](../review/b68-ds-fc-7b-n10p2psi.qmd) of this record holds the reconciliation of the two readings, the point statuses, the calibration residuals and the audit status.</small>
-
-::: {.generated-note}
-Generated view. Inputs: `data/experiments/index.csv`, `data/experiments/index.json`, `corpus/1968/figures.csv`, `corpus/1968-vol2/figures.csv`, `data/materials/materials.csv`, `data/experiments/<id>/observations.csv`. Regenerate with `python tools/build_site.py`; do not edit this file, fix the inputs.
-:::
+<!-- Generated view. Inputs: `data/experiments/index.csv`, `data/experiments/index.json`, `corpus/1968/figures.csv`, `corpus/1968-vol2/figures.csv`, `data/materials/materials.csv`, `data/experiments/<id>/observations.csv`. Regenerate with `python tools/build_site.py`; do not edit this file, fix the inputs. -->
 

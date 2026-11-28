@@ -1,5 +1,5 @@
 ---
-title: "Direct shear of RSM-a soil, RSM-a"
+title: "Direct shear of scoria and marble mix (RSM-a), RSM-a"
 record: "b68-ds-f2-23-rsm-a"
 kind: "derived-series"
 test-type: "Direct shear"
@@ -12,50 +12,45 @@ record-status: "resolved"
 priority: "1"
 mcc: "no"
 ---
-Direct shear test on RSM-a soil; apparatus: direct shear. Recorded: friction angle vs relative density.
+This record is a result that the report derived from several direct shear tests on scoria and marble mix ([RSM-a]{.term title="RS mixed with crushed marble, five parts of RS to seven parts of marble by weight, narrowly graded" tabindex="0"}); it is not one physical test. The record comes from Vol. I of report AM-68-1 (Bendix, 1968); the [Sources page](../sources/index.qmd) gives the full reference, and "the report" below means this report.
+
+[Download the data points (CSV)](../files/data/experiments/b68-ds-f2-23-rsm-a/observations.csv){.btn .btn-primary .me-2 .mb-2} [Go to the setup table](#reproduce-this-test){.btn .btn-outline-primary .me-2 .mb-2}
 
 ::: {.callout-note appearance="simple"}
-The numbers below were digitized from the published figure by two readings made separately; they agree within the stated reading bounds at 24 of the 26 points, and the rest were settled against the scan. They have not yet been checked by a person. The test setup is incomplete: relative density Dr, unit weight, specimen height, normal stress, held constant are not reported.
+The 26 CSV rows of this record were read off Fig. C-23 of the report, one data point per row, by two AI systems, Claude and Codex, each reading the figure without seeing the other's result (two AI readings). The two AI readings matched on 24 of 26 CSV rows. No human reviewer has checked any of the 26 rows yet (the [Glossary](../glossary/index.qmd#status-words) defines the status of a row; the record's [provenance page](../review/b68-ds-f2-23-rsm-a.qmd) counts the rows by status). The report does not give 3 of the 11 quantities in the setup table below: unit weight; height of the soil specimens; apparent cohesion.
 :::
 
 ## Data
 
-![angle of internal friction (direct shear) against relative density, SI units. Error bars are reading bounds (half-widths from the digitization), not standard deviations. Filled markers were agreed by both readings, hollow ones were not.](../img/plots/b68-ds-f2-23-rsm-a.png){.lightbox}
+![Angle of internal friction (direct shear) against relative density, in SI units. Red: this record; gray: the other records read off Fig. C-23. Error bars on the red points: reading bounds (plus or minus, how precisely each point could be read off the printed figure, not the scatter of the test). The line joins the samples read along each drawn curve; dots are marked first points, peaks, troughs or last points, filled where the two AI readings agreed or two human reviewers confirmed the point on the scan (status `agreed`, `audited` or `confirmed`), hollow otherwise.](../img/plots/b68-ds-f2-23-rsm-a.png){.lightbox fig-alt="Plot of angle of internal friction (direct shear) against relative density for record b68-ds-f2-23-rsm-a"}
 
-Peak angle of internal friction (direct shear) 46.94 deg at 1.099 relative density, the end of the record.
+The highest point of the drawn curve has a angle of internal friction of 46.94 deg, at a relative density of 1.099; it is also the last point of the curve.
 
-Download: [observations.csv](../files/data/experiments/b68-ds-f2-23-rsm-a/observations.csv) (26 points: 0 plotted symbols, 24 samples of the drawn curve; columns `x_si`, `y_si` with bounds `x_bound_si`, `y_bound_si`; panel 1: angle of internal friction (direct shear) in deg against relative density (dimensionless); the printed-unit values, the pixel position on the scan and the review status of each point are kept in further columns) and [series.json](../files/data/experiments/b68-ds-f2-23-rsm-a/series.json) (units, conversion factors, how the points were read).
+[observations.csv](../files/data/experiments/b68-ds-f2-23-rsm-a/observations.csv) holds 26 rows, each a data point read off the report's figure. Column `point_kind` says what a row is: `trace` (24 rows), a sample along a drawn curve; `feature` (2 rows), a marked first point, peak, trough or last point of a curve. For each row, columns `x_si` and `y_si` give the relative density (dimensionless) and the angle of internal friction (direct shear) in deg, and `x_bound_si` and `y_bound_si` their reading bounds. The [Download](../downloads/index.qmd#files-of-each-record) page describes the other columns; [series.json](../files/data/experiments/b68-ds-f2-23-rsm-a/series.json) gives the units, the conversion factors and how the points were read.
 
-Reading bounds on this figure (how far our reading of the printed figure may be off, not the uncertainty of the test): typical bound 0.003194 in relative density, 0.08707 deg in angle of internal friction (0.2 percent of the peak). Both independent readings agree within these bounds at 24 of the 26 points; the other 2 were settled against the scan (read by one reader and verified by the other, or decided between two readings). [Check the digitized points against the scan](../figures/index.qmd#check-fc-23).
+Median reading bounds of the 26 points: 0.0032 in relative density and 0.08707 deg in angle of internal friction (0.2 percent of 46.94 deg, the highest point named above). The [Figures page](../figures/index.qmd#check-fc-23) shows both AI readings drawn over the scanned figure.
 
 ## Reproduce this test
 
-Every value a simulator needs, with the printed value it was converted from and where it is printed. Fields the report does not give are marked; a few rows state our own observation and say so.
+The setup table below gives what a simulation of the tests behind this record needs: each value in SI units, the value as printed where the SI value is a conversion ([units and factors](../glossary/index.qmd#units)), and where the report prints it ("printed 2-16, PDF 41": printed page 2-16, PDF page 41). *Not reported*: not in the report; *not yet extracted*: in the report, not yet in this data set.
 
-| group | quantity | value | as printed | where |
+| group | quantity | value | as printed | where in the report |
 | --- | --- | --- | --- | --- |
-| material | soil family | RSM-a | RSM-a | F2-23, FC-23 |
-| material | gradation | *not yet extracted* |  | F2-14 average curve for the family; individual analyses in Vol. II Appendix A |
-| state | relative density Dr | *not reported* |  | F2-23, FC-23 |
-| state | unit weight | *not reported* |  | F2-23, FC-23 |
-| state | minimum and maximum density of the batch | *not yet extracted* |  | Fig. 2-17; Vol. II Appendix A; degraded values for used soil in Figs. 2-56 to 2-58 |
-| state | moisture | air dried, 0.2 to 0.3 percent by weight (occasionally 0.6) | 0.2 to 0.3% | text 2-103, PDF 128 (applies to all soils) |
-| apparatus | shear box | direct shear | direct shear | text 2-40, PDF 65; Fig. 2-20 |
-| apparatus | specimen height | *not reported* |  |  |
-| loading | normal stress, held constant | *not reported* |  | FC-23 legend |
-| loading | displacement rate | approx 0.030 mm/s | approx 0.07 in/min | text 2-40, PDF 65 |
-| loading | gravity | 9.81456 m/s^2, the report's value for Earth, 32.2 ft/s^2, converted exactly; the tests ran in a laboratory on Earth | earth = 32.2 fps² | AM-68-1 Vol. I, glossary, printed 2-2, PDF 27 |
-| measured | channels | friction angle vs relative density |  | F2-23, FC-23 |
-| measured | dilation zero | *not reported* |  | FC-23, lower panel |
-| soil strength | friction angle | *not yet extracted* |  | Fig. 2-23 for the family against Dr |
-| soil strength | apparent cohesion | *not reported*: the report declines to use direct-shear apparent cohesion as a descriptor; about 0.1 psi explains the LPT size effects |  | text 2-47, PDF 72 |
+| material | soil | RS mixed with crushed marble, five parts of RS to seven parts of marble by weight, narrowly graded ([RSM-a]{.term title="RS mixed with crushed marble, five parts of RS to seven parts of marble by weight, narrowly graded" tabindex="0"}) | RSM-a | Vol. II Fig. C-23 |
+| material | grain size curve of the soil family | in record [b68-gs-fa-18](b68-gs-fa-18.qmd) |  | Vol. II Appendix A; Vol. I Fig. 2-14 (family averages) |
+| state | relative density ([Dr]{.term title="relative density: 0 at the soil's maximum void ratio (loosest) and 1 at its minimum (densest), from the reference void-ratio limits; a bed packed past the reference densest state reads above 1" tabindex="0"}) | on the horizontal axis of the report's figure: each data point has its own relative density |  | Vol. II Fig. C-23 |
+| state | unit weight | *not reported* |  | not given in Vol. I Fig. 2-23; Vol. II Fig. C-23 |
+| state | minimum and maximum unit weight of the soil family (relative density 0 and 1) | 9,095 to 11,043 N/m³ (bulk density 927.5 to 1,126.1 kg/m³, the unit weight divided by standard gravity, 9.80665 m/s²); record [b68-dens-f2-17-s03](b68-dens-f2-17-s03.qmd) | 57.9 to 70.3 pcf | Vol. I Fig. 2-17 |
+| state | water content | air dried: 0.2 to 0.3 percent water by weight, occasionally 0.6 | 0.2 to 0.3% | Vol. I text, printed 2-103, PDF 128 (all test soils) |
+| apparatus | direct shear apparatus | direct shear |  | Vol. I text, printed 2-40, PDF 65; Vol. I Fig. 2-20 |
+| apparatus | height of the soil specimens | *not reported* |  |  |
+| loading | rate of shear displacement | approx 0.030 mm/s | approx 0.07 in/min | Vol. I text, printed 2-40, PDF 65 |
+| loading | acceleration of gravity | 9.81456 m/s²: the report's 32.2 ft/s² for Earth, where the tests were run, converted exactly. Unit weights in this data set are converted to bulk density with standard gravity, 9.80665 m/s²; a simulation of the tests behind this record uses the report's g, and at a fixed soil mass the report's g gives a soil weight 0.081 percent higher. | earth = 32.2 fps² | Vol. I glossary, printed 2-2, PDF 27 |
+| soil strength | apparent cohesion | *not reported* as a soil property. The report found that a cohesion of about 0.7 kPa (0.1 psi) is needed to explain some of the "size effects" (how bearing strength changes with the diameter of the cylinder) seen in its load-penetration tests on the scoria and pumice soils, while the apparent cohesion of its direct shear tests, about 50 times larger, put into Terzaghi's bearing capacity equation, predicts more bearing strength than those tests showed |  | Vol. I text, printed 2-47, PDF 72 |
 
 ## Source pages
 
-F2-23, *Angle of Internal Friction (as Determined by the Direct Shear Test) Versus Relative Density*, AM-68-1 Vol. I, printed 2-46, PDF 71; FC-23, *Angle of Internal Friction Versus Relative Density (From Direct Shear Test Results)*, AM-68-1 Vol. II (NASA CR-92215), printed C-45/C-46, PDF 159. The Volume II printing is the one digitized; the Volume I printing shows the same tests.
-Text: text 2-45 (PDF 70).
-Text: FC-23.
-Text: text C-1 (PDF 115).
+The data points of this record were read off Fig. C-23, *Angle of Internal Friction Versus Relative Density (From Direct Shear Test Results)* (AM-68-1 Vol. II, NASA CR-92215, printed page C-45/C-46, PDF page 159). Other figures and tables of the report that this record draws on: Fig. 2-23, *Angle of Internal Friction (as Determined by the Direct Shear Test) Versus Relative Density* (AM-68-1 Vol. I, printed page 2-46, PDF page 71). The Volume I figure shows the same tests as the Volume II figure that the data points were read off. Passages of the report's text that this record draws on: AM-68-1 Vol. I, printed page 2-45, PDF page 70; AM-68-1 Vol. II, printed page C-1, PDF page 115. Click a page image to enlarge it.
 
 ::: {layout-ncol=2}
 ![PDF page 71](../img/1968/p0071.png){.lightbox}
@@ -66,11 +61,7 @@ Text: text C-1 (PDF 115).
 
 ## How to cite
 
-Record `b68-ds-f2-23-rsm-a` in `data/experiments/index.csv` of this repository, and the source: F2-23, *Angle of Internal Friction (as Determined by the Direct Shear Test) Versus Relative Density*, AM-68-1 Vol. I, printed 2-46, PDF 71; FC-23, *Angle of Internal Friction Versus Relative Density (From Direct Shear Test Results)*, AM-68-1 Vol. II (NASA CR-92215), printed C-45/C-46, PDF 159.
+To cite this record, give the version of the data set ([How to cite](../about/index.qmd#how-to-cite), on the About page), the record id `b68-ds-f2-23-rsm-a` and the source in the report: AM-68-1 Vol. II, Fig. C-23, printed C-45/C-46, PDF 159; AM-68-1 Vol. I, Fig. 2-23, printed 2-46, PDF 71.
 
-<small>Maintainers: the [provenance and review record](../review/b68-ds-f2-23-rsm-a.qmd) of this record holds the reconciliation of the two readings, the point statuses, the calibration residuals and the audit status.</small>
-
-::: {.generated-note}
-Generated view. Inputs: `data/experiments/index.csv`, `data/experiments/index.json`, `corpus/1968/figures.csv`, `corpus/1968-vol2/figures.csv`, `data/materials/materials.csv`, `data/experiments/<id>/observations.csv`. Regenerate with `python tools/build_site.py`; do not edit this file, fix the inputs.
-:::
+<!-- Generated view. Inputs: `data/experiments/index.csv`, `data/experiments/index.json`, `corpus/1968/figures.csv`, `corpus/1968-vol2/figures.csv`, `data/materials/materials.csv`, `data/experiments/<id>/observations.csv`. Regenerate with `python tools/build_site.py`; do not edit this file, fix the inputs. -->
 

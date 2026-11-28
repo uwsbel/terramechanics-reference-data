@@ -1,6 +1,8 @@
 project:
   type: website
   output-dir: _site
+  # widens the page-number window of listings so that every page number shows (see the script's docstring)
+  post-render: _post_render.py
   render:
     - "*.qmd"
     - "!_footer.html"

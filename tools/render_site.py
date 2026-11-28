@@ -10,6 +10,7 @@ committed pages stay deterministic (see tools/build_site.py).
 """
 
 import shutil
+import os
 import subprocess
 import sys
 import time
@@ -49,13 +50,17 @@ def main(argv):
     dirty = bool(git("status", "--porcelain", "--untracked-files=no"))
     now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     (SITE / "_footer.html").write_text(
-        '<div class="build-footer container">Repository revision <code>' + commit + ("</code> (with uncommitted changes)" if dirty else "</code>")
-        + ", rendered " + now + ". Private working copy; not released. Every value traces to a source page, and "
-        "each test page says how much of it a person has checked.</div>\n", encoding="utf-8")
+        # the same wording as the public website's footer (tools/make_public_release.py), where the variables allow
+        '<div class="build-footer container">Terramechanics Reference Data, private working copy; not released. Website '
+        "text rendered " + now + ". Every value on this website traces to a page of its source report, and the web page of "
+        "each test says how many of the test's points a person has checked. (repository revision <code>" + commit
+        + ("</code>, with uncommitted changes)" if dirty else "</code>)") + "</div>\n", encoding="utf-8")
     log = git("log", "--date=short", "--pretty=format:%ad %h %s", "-n", "12").splitlines()
     (SITE / "_changes.md").write_text("\n".join(f"- {l}" for l in log) + "\n", encoding="utf-8")
     cmd = ["quarto", "preview" if "--preview" in argv else "render", str(SITE)]
-    r = subprocess.run(cmd, cwd=ROOT, shell=True)
+    # QUARTO_PYTHON: the site's post-render step (site/_post_render.py) runs with this interpreter (see
+    # make_public_release.py)
+    r = subprocess.run(cmd, cwd=ROOT, shell=True, env={**os.environ, "QUARTO_PYTHON": sys.executable})
     n = copy_data_files(ROOT, SITE)
     print(f"render finished in {time.time() - t0:.1f} s (exit {r.returncode}); {n} data files copied into _site/files")
     return r.returncode

@@ -1,5 +1,5 @@
 ---
-title: "Direct shear of RSM-a soil at 84.3 kPa normal stress"
+title: "Direct shear of scoria and marble mix (RSM-a) at 84.3 kPa normal stress"
 record: "b68-ds-fc-3c-n1761"
 kind: "single"
 test-type: "Direct shear"
@@ -12,45 +12,48 @@ record-status: "agreed"
 priority: "1"
 mcc: "maybe"
 ---
-Direct shear test on RSM-a soil at relative density 1.0 to 1.3; apparatus: direct shear (University of Notre Dame); loading: normal stress 1761 psf. Recorded: shear stress and dilation vs shear displacement. One of 5 tests of this soil and density at normal stresses from 35.1 to 224.8 kPa, the family the report used to draw the failure envelope.
+This record is one direct shear test on one bed of scoria and marble mix ([RSM-a]{.term title="RS mixed with crushed marble, five parts of RS to seven parts of marble by weight, narrowly graded" tabindex="0"}) at relative density ([Dr]{.term title="relative density: 0 at the soil's maximum void ratio (loosest) and 1 at its minimum (densest), from the reference void-ratio limits; a bed packed past the reference densest state reads above 1" tabindex="0"}) 1.0 to 1.3. The record comes from Vol. II of report AM-68-1 (Bendix, 1968); the [Sources page](../sources/index.qmd) gives the full reference, and "the report" below means this report.
+
+[Download the data points (CSV)](../files/data/experiments/b68-ds-fc-3c-n1761/observations.csv){.btn .btn-primary .me-2 .mb-2} [Go to the setup table](#reproduce-this-test){.btn .btn-outline-primary .me-2 .mb-2}
 
 ::: {.callout-note appearance="simple"}
-The numbers below were digitized from the published figure by two readings made separately; they agree within the stated reading bounds at 99 of the 122 points, and the rest were settled against the scan. Student reviewers have looked at 7 of the 122 points on the scan; two reviewers confirmed 1 of them (see the provenance page). The test setup is incomplete: specimen height, displacement rate are not reported.
+The 122 CSV rows of this record were read off Fig. C-3C of the report, one data point per row, by two AI systems, Claude and Codex, each reading the figure without seeing the other's result (two AI readings). The two AI readings matched on 99 of 122 CSV rows. Human reviewers checked 7 of the 122 rows, and two human reviewers confirmed 1 of those 7 (the [Glossary](../glossary/index.qmd#status-words) defines the status of a row; the record's [provenance page](../review/b68-ds-fc-3c-n1761.qmd) counts the rows by status). The report does not give 4 of the 14 quantities in the setup table below: height of the soil specimen; rate of shear displacement; zero of the dilation gauge; apparent cohesion.
 :::
 
 ## Data
 
-![shear stress and dilation (normal displacement; positive up) against shear displacement, SI units, this test in red and the other tests printed in Fig. C-3C in gray. Error bars are reading bounds (half-widths from the digitization), not standard deviations. Filled markers were agreed by both readings, hollow ones were not.](../img/plots/b68-ds-fc-3c-n1761.png){.lightbox}
+![Shear stress and dilation (normal displacement; positive up) against shear displacement, in SI units. Red: this record; gray: the other records read off Fig. C-3C. Error bars on the red points: reading bounds (plus or minus, how precisely each point could be read off the printed figure, not the scatter of the test). The line joins the samples read along each drawn curve; dots are plotted symbols of the report's figure and marked first points, peaks, troughs or last points, filled where the two AI readings agreed or two human reviewers confirmed the point on the scan (status `agreed`, `audited` or `confirmed`), hollow otherwise.](../img/plots/b68-ds-fc-3c-n1761.png){.lightbox fig-alt="Plot of shear stress and dilation (normal displacement; positive up) against shear displacement for record b68-ds-fc-3c-n1761"}
 
-Peak shear stress 117.3 kPa at 1.62 mm shear displacement; 94.7 kPa at 6.34 mm, the end of the record. Dilation 1.88 mm at the end.
+The highest point of the drawn curve has a shear stress of 117.3 kPa, at a shear displacement of 1.62 mm. The last point of the curve has a shear stress of 94.7 kPa, at a shear displacement of 6.34 mm. The plot of dilation ends at 1.88 mm.
 
-Download: [observations.csv](../files/data/experiments/b68-ds-fc-3c-n1761/observations.csv) (122 points: 24 plotted symbols, 95 samples of the drawn curve; columns `x_si`, `y_si` with bounds `x_bound_si`, `y_bound_si`; panel 1: shear stress in Pa against shear displacement in m; panel 2: dilation (normal displacement; positive up) in m against shear displacement in m; the printed-unit values, the pixel position on the scan and the review status of each point are kept in further columns) and [series.json](../files/data/experiments/b68-ds-fc-3c-n1761/series.json) (units, conversion factors, how the points were read).
+[observations.csv](../files/data/experiments/b68-ds-fc-3c-n1761/observations.csv) holds 122 rows, each a data point read off the report's figure. Column `point_kind` says what a row is: `marker` (24 rows), a plotted symbol of the figure; `trace` (95 rows), a sample along a drawn curve; `feature` (3 rows), a marked first point, peak, trough or last point of a curve. For each row, column `panel` names the plot of the figure that a row belongs to, and columns `x_si` and `y_si` give, in panel 1, the shear displacement in m and the shear stress in Pa; in panel 2, the shear displacement in m and the dilation (normal displacement; positive up) in m, and `x_bound_si` and `y_bound_si` their reading bounds. The [Download](../downloads/index.qmd#files-of-each-record) page describes the other columns; [series.json](../files/data/experiments/b68-ds-fc-3c-n1761/series.json) gives the units, the conversion factors and how the points were read.
 
-Reading bounds on this figure (how far our reading of the printed figure may be off, not the uncertainty of the test): typical bound 12 micrometers in shear displacement, 1.2 kPa in shear stress (1.0 percent of the peak), 22 micrometers in dilation. Both independent readings agree within these bounds at 99 of the 122 points; the other 23 were settled against the scan (read by one reader and verified by the other, or decided between two readings). [Check the digitized points against the scan](../figures/index.qmd#check-fc-3c).
+Median reading bounds of the 122 points: 12 micrometers in shear displacement, 1.2 kPa in shear stress (1.0 percent of 117.3 kPa, the highest point named above) and 22 micrometers in dilation. The [Figures page](../figures/index.qmd#check-fc-3c) shows both AI readings drawn over the scanned figure.
 
 ## Reproduce this test
 
-Every value a simulator needs, with the printed value it was converted from and where it is printed. Fields the report does not give are marked; a few rows state our own observation and say so.
+The setup table below gives what a simulation of this test needs: each value in SI units, the value as printed where the SI value is a conversion ([units and factors](../glossary/index.qmd#units)), and where the report prints it ("printed 2-16, PDF 41": printed page 2-16, PDF page 41). *Not reported*: not in the report; *not yet extracted*: in the report, not yet in this data set.
 
-| group | quantity | value | as printed | where |
+| group | quantity | value | as printed | where in the report |
 | --- | --- | --- | --- | --- |
-| material | soil family | RSM-a | RSM-a | FC-3A, FC-3C |
-| material | gradation | *not yet extracted* |  | F2-14 average curve for the family; individual analyses in Vol. II Appendix A |
-| state | relative density Dr | 1.0 to 1.3 | 1.0 to 1.3 | FC-3A, FC-3C |
-| state | unit weight | 11782 N/m^3 (bulk density 1201.4 kg/m^3) | 75.0 pcf | FC-3A, FC-3C |
-| state | minimum and maximum density of the batch | *not yet extracted* |  | Fig. 2-17; Vol. II Appendix A; degraded values for used soil in Figs. 2-56 to 2-58 |
-| state | moisture | air dried, 0.2 to 0.3 percent by weight (occasionally 0.6) | 0.2 to 0.3% | text 2-103, PDF 128 (applies to all soils) |
-| apparatus | shear box | direct shear (University of Notre Dame) | direct shear (University of Notre Dame) | text 2-40, PDF 65; Fig. 2-20 |
-| apparatus | specimen height | *not reported* |  |  |
-| loading | normal stress, held constant | 84.32 kPa | 1761 psf | FC-3C legend |
-| loading | displacement rate | *not reported* |  | text 2-40, PDF 65 |
-| loading | gravity | 9.81456 m/s^2, the report's value for Earth, 32.2 ft/s^2, converted exactly; the tests ran in a laboratory on Earth | earth = 32.2 fps² | AM-68-1 Vol. I, glossary, printed 2-2, PDF 27 |
-| measured | channels | shear stress and dilation vs shear displacement |  | FC-3A, FC-3C |
-| measured | dilation zero | *not stated.* Our observation from the digitized points: the first dilation reading of this test is -207 micrometers (below zero by more than its reading bound), so the gauge zero may have been set before the normal load was applied |  | FC-3C, lower panel |
-| soil strength | friction angle | *not yet extracted* |  | Fig. 2-23 for the family against Dr |
-| soil strength | apparent cohesion | *not reported*: the report declines to use direct-shear apparent cohesion as a descriptor; about 0.1 psi explains the LPT size effects |  | text 2-47, PDF 72 |
+| material | soil | RS mixed with crushed marble, five parts of RS to seven parts of marble by weight, narrowly graded ([RSM-a]{.term title="RS mixed with crushed marble, five parts of RS to seven parts of marble by weight, narrowly graded" tabindex="0"}) | RSM-a | Vol. II Fig. C-3C |
+| material | grain size curve of the soil family | in record [b68-gs-fa-18](b68-gs-fa-18.qmd) |  | Vol. II Appendix A; Vol. I Fig. 2-14 (family averages) |
+| state | relative density ([Dr]{.term title="relative density: 0 at the soil's maximum void ratio (loosest) and 1 at its minimum (densest), from the reference void-ratio limits; a bed packed past the reference densest state reads above 1" tabindex="0"}) | 1.0 to 1.3 |  | Vol. II Fig. C-3A, Fig. C-3C |
+| state | unit weight | 11,782 N/m³ (bulk density 1,201.4 kg/m³, the unit weight divided by standard gravity, 9.80665 m/s²) | 75.0 pcf | Vol. II Fig. C-3A, Fig. C-3C |
+| state | minimum and maximum unit weight of the soil family (relative density 0 and 1) | 9,095 to 11,043 N/m³ (bulk density 927.5 to 1,126.1 kg/m³); record [b68-dens-f2-17-s03](b68-dens-f2-17-s03.qmd) | 57.9 to 70.3 pcf | Vol. I Fig. 2-17 |
+| state | water content | air dried: 0.2 to 0.3 percent water by weight, occasionally 0.6 | 0.2 to 0.3% | Vol. I text, printed 2-103, PDF 128 (all test soils) |
+| apparatus | direct shear apparatus | direct shear (University of Notre Dame) |  | Vol. I text, printed 2-40, PDF 65; Vol. I Fig. 2-20 |
+| apparatus | height of the soil specimen | *not reported* |  |  |
+| loading | normal stress (held constant during the test) | 84.32 kPa | 1761 psf | legend of Vol. II Fig. C-3C |
+| loading | rate of shear displacement | *not reported* |  | not given in Vol. I text, printed 2-40, PDF 65 |
+| loading | acceleration of gravity | 9.81456 m/s²: the report's 32.2 ft/s² for Earth, where the tests were run, converted exactly. Unit weights in this data set are converted to bulk density with standard gravity, 9.80665 m/s²; a simulation of this test uses the report's g, and at a fixed soil mass the report's g gives a soil weight 0.081 percent higher. | earth = 32.2 fps² | Vol. I glossary, printed 2-2, PDF 27 |
+| measured | zero of the dilation gauge | *not reported*. An observation by the authors of this data set, not by the report: the first dilation value among the data points of this test is -207 micrometers, below zero by more than the reading bound of that point, so the gauge zero may have been set before the normal load was applied |  | lower panel of Vol. II Fig. C-3C |
+| soil strength | friction angle against relative density | in record [b68-ds-f2-23-rsm-a](b68-ds-f2-23-rsm-a.qmd) |  | Vol. I Fig. 2-23 |
+| soil strength | apparent cohesion | *not reported* as a soil property. The report found that a cohesion of about 0.7 kPa (0.1 psi) is needed to explain some of the "size effects" (how bearing strength changes with the diameter of the cylinder) seen in its load-penetration tests on the scoria and pumice soils, while the apparent cohesion of its direct shear tests, about 50 times larger, put into Terzaghi's bearing capacity equation, predicts more bearing strength than those tests showed |  | Vol. I text, printed 2-47, PDF 72 |
 
 ## The other tests of this family
+
+This test is one of 5 direct shear tests on this soil at this density, run at normal stresses from 35.1 to 224.8 kPa. The report drew the failure envelope of the soil from these 5 tests; the envelope is a derived result, not an extra measurement (the [Figures](../figures/index.qmd) page lists the envelope figures).
 
 | normal stress | record |
 | --- | --- |
@@ -60,14 +63,9 @@ Every value a simulator needs, with the printed value it was converted from and 
 | 182.7 kPa (3815 psf) | [b68-ds-fc-3c-n3815](b68-ds-fc-3c-n3815.qmd) |
 | 224.8 kPa (4695 psf) | [b68-ds-fc-3c-n4695](b68-ds-fc-3c-n4695.qmd) |
 
-The failure envelope drawn from the peaks of these tests is a derived result, not an extra measurement; see the envelope figures in the [figures index](../figures/index.qmd).
-
 ## Source pages
 
-FC-3C, *Direct Shear Test Data - Shear Stress vs. Shear Displacement; Dilation Displacement vs. Shear Displacement*, AM-68-1 Vol. II (NASA CR-92215), printed C-11, PDF 125.
-Text: FC-3A.
-Text: FC-3C.
-Text: text C-1 (PDF 115).
+The data points of this record were read off Fig. C-3C, *Direct Shear Test Data - Shear Stress vs. Shear Displacement; Dilation Displacement vs. Shear Displacement* (AM-68-1 Vol. II, NASA CR-92215, printed page C-11, PDF page 125). Other figures and tables of the report that this record draws on: Fig. C-3A, *Failure Envelopes - Maximum Shear Stress vs. Normal Stress* (AM-68-1 Vol. II, NASA CR-92215, printed page C-9, PDF page 123). Passage of the report's text that this record draws on: AM-68-1 Vol. II, printed page C-1, PDF page 115. Click the page image to enlarge it.
 
 ::: {layout-ncol=2}
 ![Vol. II PDF page 125](../img/1968-vol2/p0125.png){.lightbox}
@@ -76,11 +74,7 @@ Text: text C-1 (PDF 115).
 
 ## How to cite
 
-Record `b68-ds-fc-3c-n1761` in `data/experiments/index.csv` of this repository, and the source: FC-3C, *Direct Shear Test Data - Shear Stress vs. Shear Displacement; Dilation Displacement vs. Shear Displacement*, AM-68-1 Vol. II (NASA CR-92215), printed C-11, PDF 125.
+To cite this record, give the version of the data set ([How to cite](../about/index.qmd#how-to-cite), on the About page), the record id `b68-ds-fc-3c-n1761` and the source in the report: AM-68-1 Vol. II, Fig. C-3C, printed C-11, PDF 125.
 
-<small>Maintainers: the [provenance and review record](../review/b68-ds-fc-3c-n1761.qmd) of this record holds the reconciliation of the two readings, the point statuses, the calibration residuals and the audit status.</small>
-
-::: {.generated-note}
-Generated view. Inputs: `data/experiments/index.csv`, `data/experiments/index.json`, `corpus/1968/figures.csv`, `corpus/1968-vol2/figures.csv`, `data/materials/materials.csv`, `data/experiments/<id>/observations.csv`. Regenerate with `python tools/build_site.py`; do not edit this file, fix the inputs.
-:::
+<!-- Generated view. Inputs: `data/experiments/index.csv`, `data/experiments/index.json`, `corpus/1968/figures.csv`, `corpus/1968-vol2/figures.csv`, `data/materials/materials.csv`, `data/experiments/<id>/observations.csv`. Regenerate with `python tools/build_site.py`; do not edit this file, fix the inputs. -->
 

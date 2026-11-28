@@ -1,5 +1,5 @@
 ---
-title: "Direct shear of RC2 soil, RC2 Loose"
+title: "Direct shear of broadly graded red scoria (RC2), RC2 Loose"
 record: "b68-ds-fc-12"
 kind: "derived-series"
 test-type: "Direct shear"
@@ -12,54 +12,50 @@ record-status: "resolved"
 priority: "2"
 mcc: "no"
 ---
-Direct shear test on RC2 soil (Red Crushed Volcanic Scoria (Broadly graded)), loose; apparatus: direct shear (University of Notre Dame). Recorded: peak shear strength vs normal stress with least-squares line (Univac 1107, CAL-COMP plot).
+This record is a failure envelope that the report drew from several direct shear tests on broadly graded red scoria ([RC2]{.term title="red crushed volcanic scoria, broadly graded" tabindex="0"}), in the loose state; it is not one physical test. The record holds the figure's 8 plotted symbols, each one test at its own normal stress, and 12 points along the drawn envelope. The record comes from Vol. II of report AM-68-1 (Bendix, 1968); the [Sources page](../sources/index.qmd) gives the full reference, and "the report" below means this report.
+
+[Download the data points (CSV)](../files/data/experiments/b68-ds-fc-12/observations.csv){.btn .btn-primary .me-2 .mb-2} [Go to the setup table](#reproduce-this-test){.btn .btn-outline-primary .me-2 .mb-2}
 
 ::: {.callout-note appearance="simple"}
-The numbers below were digitized from the published figure by two readings made separately; they agree within the stated reading bounds at 18 of the 20 points, and the rest were settled against the scan. Student reviewers have looked at 12 of the 20 points on the scan; two reviewers confirmed all of them (see the provenance page). The test setup is incomplete: relative density Dr, specimen height, normal stress, held constant, displacement rate are not reported.
+The 20 CSV rows of this record were read off Fig. C-12 of the report, one data point per row, by two AI systems, Claude and Codex, each reading the figure without seeing the other's result (two AI readings). The two AI readings matched on 18 of 20 CSV rows. Human reviewers checked 12 of the 20 rows, and two human reviewers confirmed all 12 (the [Glossary](../glossary/index.qmd#status-words) defines the status of a row; the record's [provenance page](../review/b68-ds-fc-12.qmd) counts the rows by status). The report does not give 4 of the 18 quantities in the setup table below: relative density ([Dr]{.term title="relative density: 0 at the soil's maximum void ratio (loosest) and 1 at its minimum (densest), from the reference void-ratio limits; a bed packed past the reference densest state reads above 1" tabindex="0"}); height of the soil specimens; rate of shear displacement; apparent cohesion.
 :::
 
 ## Data
 
-![shear strength (peak shear stress) against normal stress, SI units. Error bars are reading bounds (half-widths from the digitization), not standard deviations. Filled markers were agreed by both readings, hollow ones were not.](../img/plots/b68-ds-fc-12.png){.lightbox}
+![Shear strength (peak shear stress) against normal stress, in SI units. Red: this record. Error bars on the red points: reading bounds (plus or minus, how precisely each point could be read off the printed figure, not the scatter of the test). The line joins the samples read along each drawn curve; dots are plotted symbols of the report's figure and marked first points, peaks, troughs or last points, filled where the two AI readings agreed or two human reviewers confirmed the point on the scan (status `agreed`, `audited` or `confirmed`), hollow otherwise.](../img/plots/b68-ds-fc-12.png){.lightbox fig-alt="Plot of shear strength (peak shear stress) against normal stress for record b68-ds-fc-12"}
 
-Peak shear strength (peak shear stress) 207.3 kPa at 215.5 kPa normal stress; 215.9 kPa at 224.2 kPa, the end of the record.
+[observations.csv](../files/data/experiments/b68-ds-fc-12/observations.csv) holds 20 rows, each a data point read off the report's figure. Column `point_kind` says what a row is: `marker` (8 rows), a plotted symbol of the figure; `trace` (9 rows), a sample along a drawn curve; `feature` (3 rows), a marked first point, peak, trough or last point of a curve. For each row, columns `x_si` and `y_si` give the normal stress in Pa and the shear strength (peak shear stress) in Pa, and `x_bound_si` and `y_bound_si` their reading bounds. The [Download](../downloads/index.qmd#files-of-each-record) page describes the other columns; [series.json](../files/data/experiments/b68-ds-fc-12/series.json) gives the units, the conversion factors and how the points were read.
 
-Download: [observations.csv](../files/data/experiments/b68-ds-fc-12/observations.csv) (20 points: 8 plotted symbols, 9 samples of the drawn curve; columns `x_si`, `y_si` with bounds `x_bound_si`, `y_bound_si`; panel 1: shear strength (peak shear stress) in Pa against normal stress in Pa; the printed-unit values, the pixel position on the scan and the review status of each point are kept in further columns) and [series.json](../files/data/experiments/b68-ds-fc-12/series.json) (units, conversion factors, how the points were read).
-
-Reading bounds on this figure (how far our reading of the printed figure may be off, not the uncertainty of the test): typical bound 858 Pa in normal stress, 1.0 kPa in shear strength (0.5 percent of the peak). Both independent readings agree within these bounds at 18 of the 20 points; the other 2 were settled against the scan (read by one reader and verified by the other, or decided between two readings). [Check the digitized points against the scan](../figures/index.qmd#check-fc-12).
+Median reading bounds of the 20 points: 858 Pa in normal stress and 1.0 kPa in shear strength. The [Figures page](../figures/index.qmd#check-fc-12) shows both AI readings drawn over the scanned figure.
 
 ## Reproduce this test
 
-Every value a simulator needs, with the printed value it was converted from and where it is printed. Fields the report does not give are marked; a few rows state our own observation and say so.
+The setup table below gives what a simulation of the tests behind this record needs: each value in SI units, the value as printed where the SI value is a conversion ([units and factors](../glossary/index.qmd#units)), and where the report prints it ("printed 2-16, PDF 41": printed page 2-16, PDF page 41). *Not reported*: not in the report; *not yet extracted*: in the report, not yet in this data set.
 
-| group | quantity | value | as printed | where |
+| group | quantity | value | as printed | where in the report |
 | --- | --- | --- | --- | --- |
-| material | soil | RC2 Loose, Red Crushed Volcanic Scoria (Broadly graded) (soil No. 6 of Table 2-3) | RC2 | Vol. I Table 2-3, printed 2-16, PDF 41 |
-| material | mean grain size D50 | 1.1 mm | 1.1 mm | Table 2-3 |
-| material | uniformity coefficient Cu | 17.0 | 17.0 | Table 2-3 |
-| material | D95 | 4.7 mm | 4.7 mm | Table 2-3 |
-| material | fines (passing No. 200 sieve) | 11 percent | 11% | Table 2-3 |
-| material | grain size curve | *not yet extracted* |  | Vol. II Appendix A (one curve per soil); Vol. I Fig. 2-14 (family averages) |
-| state | relative density Dr | *not reported* |  | FC-12 |
-| state | unit weight | 9111 N/m^3 (bulk density 929.1 kg/m^3) | 58.00 pcf | FC-12 |
-| state | minimum and maximum density of the batch | *not yet extracted* |  | Fig. 2-17; Vol. II Appendix A; degraded values for used soil in Figs. 2-56 to 2-58 |
-| state | moisture | air dried, 0.2 to 0.3 percent by weight (occasionally 0.6) | 0.2 to 0.3% | text 2-103, PDF 128 (applies to all soils) |
-| apparatus | shear box | direct shear (University of Notre Dame) | direct shear (University of Notre Dame) | text 2-40, PDF 65; Fig. 2-20 |
-| apparatus | specimen height | *not reported* |  |  |
-| loading | normal stress, held constant | *not reported* |  | FC-12 legend |
-| loading | displacement rate | *not reported* |  | text 2-40, PDF 65 |
-| loading | gravity | 9.81456 m/s^2, the report's value for Earth, 32.2 ft/s^2, converted exactly; the tests ran in a laboratory on Earth | earth = 32.2 fps² | AM-68-1 Vol. I, glossary, printed 2-2, PDF 27 |
-| measured | channels | peak shear strength vs normal stress with least-squares line (Univac 1107, CAL-COMP plot) |  | FC-12 |
-| measured | dilation zero | *not reported* |  | FC-12, lower panel |
-| soil strength | friction angle at this density (report's direct shear average) | 43 degrees | 43 deg | Table 2-3; Fig. 2-23 gives phi against Dr |
-| soil strength | sonic modulus E at 4 psi confinement | 55.2 MPa |  | Table 2-3 (measurements in Vol. II Appendix B) |
-| soil strength | apparent cohesion | *not reported*: the report declines to use direct-shear apparent cohesion as a descriptor; about 0.1 psi explains the LPT size effects |  | text 2-47, PDF 72 |
+| material | soil | soil No. 6 of the report's soil table (Table 2-3): RC2 Loose, Red Crushed Volcanic Scoria (Broadly graded) (this data set's match by soil and state; the report prints no soil number with this record) | RC2 | Vol. I Table 2-3, printed 2-16, PDF 41 |
+| material | median grain size ([D50]{.term title="grain size that half of the soil, by weight, is finer than" tabindex="0"}) of soil No. 6 | 1.1 mm |  | Table 2-3 |
+| material | uniformity coefficient ([Cu]{.term title="uniformity coefficient: D60 divided by D10; near 1 for a narrowly graded soil" tabindex="0"}) of soil No. 6 | 17.0 |  | Table 2-3 |
+| material | 95 percent size ([D95]{.term title="grain size that 95 percent of the soil, by weight, is finer than" tabindex="0"}) of soil No. 6 | 4.7 mm |  | Table 2-3 |
+| material | fines of soil No. 6 (finer than 0.075 mm, the No. 200 sieve) | 11 percent | 11% | Table 2-3 |
+| material | grain size curve of the soil family | in record [b68-gs-fa-22](b68-gs-fa-22.qmd) |  | Vol. II Appendix A; Vol. I Fig. 2-14 (family averages) |
+| state | relative density ([Dr]{.term title="relative density: 0 at the soil's maximum void ratio (loosest) and 1 at its minimum (densest), from the reference void-ratio limits; a bed packed past the reference densest state reads above 1" tabindex="0"}) | *not reported* |  | not given in Vol. II Fig. C-12 |
+| state | unit weight | 9,111 N/m³ (bulk density 929.1 kg/m³, the unit weight divided by standard gravity, 9.80665 m/s²) | 58.00 pcf | Vol. II Fig. C-12 |
+| state | minimum and maximum unit weight of the soil family (relative density 0 and 1) | 9,645 to 13,054 N/m³ (bulk density 983.5 to 1,331.1 kg/m³); record [b68-dens-f2-17-s04](b68-dens-f2-17-s04.qmd) | 61.4 to 83.1 pcf | Vol. I Fig. 2-17 |
+| state | water content | air dried: 0.2 to 0.3 percent water by weight, occasionally 0.6 | 0.2 to 0.3% | Vol. I text, printed 2-103, PDF 128 (all test soils) |
+| apparatus | direct shear apparatus | direct shear (University of Notre Dame) |  | Vol. I text, printed 2-40, PDF 65; Vol. I Fig. 2-20 |
+| apparatus | height of the soil specimens | *not reported* |  |  |
+| loading | normal stress of each test | on the horizontal axis of the report's figure, one plotted symbol for each test; this data set holds no record of the individual tests |  | Vol. II Fig. C-12 |
+| loading | rate of shear displacement | *not reported* |  | not given in Vol. I text, printed 2-40, PDF 65 |
+| loading | acceleration of gravity | 9.81456 m/s²: the report's 32.2 ft/s² for Earth, where the tests were run, converted exactly. Unit weights in this data set are converted to bulk density with standard gravity, 9.80665 m/s²; a simulation of the tests behind this record uses the report's g, and at a fixed soil mass the report's g gives a soil weight 0.081 percent higher. | earth = 32.2 fps² | Vol. I glossary, printed 2-2, PDF 27 |
+| soil strength | friction angle of soil No. 6 at its nominal relative density, 0 (the report's direct shear average) | 43 degrees | 43 deg | Table 2-3; Vol. I Fig. 2-23 plots the friction angle against relative density (record [b68-ds-f2-23-rc2](b68-ds-f2-23-rc2.qmd)) |
+| soil strength | elastic modulus of soil No. 6 at its nominal relative density, 0, measured with sound waves at 27.6 kPa (4 psi) confining pressure | 55.2 MPa | 8000 psi | Table 2-3 (the measurements are in Vol. II Appendix B) |
+| soil strength | apparent cohesion | *not reported* as a soil property. The report found that a cohesion of about 0.7 kPa (0.1 psi) is needed to explain some of the "size effects" (how bearing strength changes with the diameter of the cylinder) seen in its load-penetration tests on the scoria and pumice soils, while the apparent cohesion of its direct shear tests, about 50 times larger, put into Terzaghi's bearing capacity equation, predicts more bearing strength than those tests showed |  | Vol. I text, printed 2-47, PDF 72 |
 
 ## Source pages
 
-FC-12, *RC2 Loose*, AM-68-1 Vol. II (NASA CR-92215), printed C-34, PDF 148.
-Text: FC-12.
-Text: text C-1 (PDF 115).
+The data points of this record were read off Fig. C-12, *RC2 Loose* (AM-68-1 Vol. II, NASA CR-92215, printed page C-34, PDF page 148). Passage of the report's text that this record draws on: AM-68-1 Vol. II, printed page C-1, PDF page 115. Click the page image to enlarge it.
 
 ::: {layout-ncol=2}
 ![Vol. II PDF page 148](../img/1968-vol2/p0148.png){.lightbox}
@@ -68,11 +64,7 @@ Text: text C-1 (PDF 115).
 
 ## How to cite
 
-Record `b68-ds-fc-12` in `data/experiments/index.csv` of this repository, and the source: FC-12, *RC2 Loose*, AM-68-1 Vol. II (NASA CR-92215), printed C-34, PDF 148.
+To cite this record, give the version of the data set ([How to cite](../about/index.qmd#how-to-cite), on the About page), the record id `b68-ds-fc-12` and the source in the report: AM-68-1 Vol. II, Fig. C-12, printed C-34, PDF 148.
 
-<small>Maintainers: the [provenance and review record](../review/b68-ds-fc-12.qmd) of this record holds the reconciliation of the two readings, the point statuses, the calibration residuals and the audit status.</small>
-
-::: {.generated-note}
-Generated view. Inputs: `data/experiments/index.csv`, `data/experiments/index.json`, `corpus/1968/figures.csv`, `corpus/1968-vol2/figures.csv`, `data/materials/materials.csv`, `data/experiments/<id>/observations.csv`. Regenerate with `python tools/build_site.py`; do not edit this file, fix the inputs.
-:::
+<!-- Generated view. Inputs: `data/experiments/index.csv`, `data/experiments/index.json`, `corpus/1968/figures.csv`, `corpus/1968-vol2/figures.csv`, `data/materials/materials.csv`, `data/experiments/<id>/observations.csv`. Regenerate with `python tools/build_site.py`; do not edit this file, fix the inputs. -->
 

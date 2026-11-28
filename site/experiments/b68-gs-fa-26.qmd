@@ -1,5 +1,5 @@
 ---
-title: "Grain size analysis: SS soil, Average and Range of Five Samples of SS Soil"
+title: "Grain size analysis: silica sand (SS), Average and Range of Five Samples of SS Soil"
 record: "b68-gs-fa-26"
 kind: "averaged-series"
 test-type: "Grain size analysis"
@@ -12,52 +12,37 @@ record-status: "resolved"
 priority: "1"
 mcc: "no"
 ---
-Grain size analysis test on SS soil; apparatus: sieve analysis (U.S. Std. Sieve No. axis of the chart). Recorded: percent finer vs grain size (average and range).
+This record is a curve that the report averaged from several grain size analyses on silica sand ([SS]{.term title="white silica sand (Wedron 4040), narrowly graded" tabindex="0"}); it is not one physical test. The record comes from Vol. II of report AM-68-1 (Bendix, 1968); the [Sources page](../sources/index.qmd) gives the full reference, and "the report" below means this report.
+
+[Download the data points (CSV)](../files/data/experiments/b68-gs-fa-26/observations.csv){.btn .btn-primary .me-2 .mb-2} [Go to the setup table](#reproduce-this-test){.btn .btn-outline-primary .me-2 .mb-2}
 
 ::: {.callout-note appearance="simple"}
-The numbers below were digitized from the published figure by two readings made separately; they agree within the stated reading bounds at 65 of the 130 points, and 21 are still under review. They have not yet been checked by a person. The test setup is incomplete: relative density Dr, unit weight, tool, bin or mold, fill depth, control, rate are not reported.
+The 130 CSV rows of this record were read off Fig. A-26 of the report, one data point per row, by two AI systems, Claude and Codex, each reading the figure without seeing the other's result (two AI readings). The two AI readings matched on 65 of 130 CSV rows. No human reviewer has checked any of the 130 rows yet (the [Glossary](../glossary/index.qmd#status-words) defines the status of a row; the record's [provenance page](../review/b68-gs-fa-26.qmd) counts the rows by status). The report gives all 3 quantities in the setup table below.
 :::
 
 ## Data
 
-![percent finer than by weight against grain size, SI units. Error bars are reading bounds (half-widths from the digitization), not standard deviations. Filled markers were agreed by both readings, hollow ones were not.](../img/plots/b68-gs-fa-26.png){.lightbox}
+![Percent finer than by weight against grain size, in SI units. Red: this record. Error bars on the red points: reading bounds (plus or minus, how precisely each point could be read off the printed figure, not the scatter of the test). The line joins the samples read along each drawn curve; dots are plotted symbols of the report's figure and marked first points, peaks, troughs or last points, filled where the two AI readings agreed or two human reviewers confirmed the point on the scan (status `agreed`, `audited` or `confirmed`), hollow otherwise.](../img/plots/b68-gs-fa-26.png){.lightbox fig-alt="Plot of percent finer than by weight against grain size for record b68-gs-fa-26"}
 
-Peak percent finer than by weight 102 percent at 815 micrometers grain size, the end of the record.
+The highest point of the 3 drawn curves (on the curve `upper`) has a percent finer than by weight of 102 percent, at a grain size of 815 micrometers; it is also the last point of that curve.
 
-Download: [observations.csv](../files/data/experiments/b68-gs-fa-26/observations.csv) (130 points: 9 plotted symbols, 109 samples of the drawn curve; columns `x_si`, `y_si` with bounds `x_bound_si`, `y_bound_si`; panel 1: percent finer than by weight (a fraction of 1) against grain size in m; the printed-unit values, the pixel position on the scan and the review status of each point are kept in further columns) and [series.json](../files/data/experiments/b68-gs-fa-26/series.json) (units, conversion factors, how the points were read).
+[observations.csv](../files/data/experiments/b68-gs-fa-26/observations.csv) holds 130 rows, each a data point read off the report's figure. Column `point_kind` says what a row is: `marker` (9 rows), a plotted symbol of the figure; `trace` (109 rows), a sample along a drawn curve; `feature` (12 rows), a marked first point, peak, trough or last point of a curve. Column `series_id` names which of the 3 curves or sets of symbols a row belongs to. For each row, columns `x_si` and `y_si` give the grain size in m and the percent finer than by weight (a fraction of 1), and `x_bound_si` and `y_bound_si` their reading bounds. The [Download](../downloads/index.qmd#files-of-each-record) page describes the other columns; [series.json](../files/data/experiments/b68-gs-fa-26/series.json) gives the units, the conversion factors and how the points were read.
 
-Reading bounds on this figure (how far our reading of the printed figure may be off, not the uncertainty of the test): typical bound 7 micrometers in grain size, 0.443 percentage points in percent finer than by weight (0.4 percent of the peak). Both independent readings agree within these bounds at 65 of the 130 points; 21 are still under review (hollow in the plot) and 44 were settled against the scan. [Check the digitized points against the scan](../figures/index.qmd#check-fa-26).
+Median reading bounds of the 130 points: 7 micrometers in grain size and 0.443 percentage points in percent finer than by weight (0.4 percent of 102 percent, the highest point named above). The [Figures page](../figures/index.qmd#check-fa-26) shows both AI readings drawn over the scanned figure.
 
 ## Reproduce this test
 
-Every value a simulator needs, with the printed value it was converted from and where it is printed. Fields the report does not give are marked; a few rows state our own observation and say so.
+The setup table below gives what a simulation of the tests behind this record needs: each value in SI units, the value as printed where the SI value is a conversion ([units and factors](../glossary/index.qmd#units)), and where the report prints it ("printed 2-16, PDF 41": printed page 2-16, PDF page 41). *Not reported*: not in the report; *not yet extracted*: in the report, not yet in this data set.
 
-| group | quantity | value | as printed | where |
+| group | quantity | value | as printed | where in the report |
 | --- | --- | --- | --- | --- |
-| material | soil family | SS | SS | FA-26, FA-30, FA-34 |
-| material | gradation | *not yet extracted* |  | F2-14 average curve for the family; individual analyses in Vol. II Appendix A |
-| state | relative density Dr | *not reported* |  | FA-26, FA-30, FA-34 |
-| state | unit weight | *not reported* |  | FA-26, FA-30, FA-34 |
-| state | minimum and maximum density of the batch | *not yet extracted* |  | Fig. 2-17; Vol. II Appendix A; degraded values for used soil in Figs. 2-56 to 2-58 |
-| state | moisture | air dried, 0.2 to 0.3 percent by weight (occasionally 0.6) | 0.2 to 0.3% | text 2-103, PDF 128 (applies to all soils) |
-| geometry | tool | *not reported* |  | FA-26, FA-30, FA-34 |
-| geometry | bin or mold | *not reported* |  | FA-26, FA-30, FA-34 |
-| geometry | fill depth | *not reported* |  |  |
-| loading | control | *not reported* |  | FA-26, FA-30, FA-34 |
-| loading | start depth below surface | *not reported* |  | FA-26, FA-30, FA-34 |
-| loading | rate | *not reported* |  | FA-26, FA-30, FA-34 |
-| loading | gravity | 9.81456 m/s^2, the report's value for Earth, 32.2 ft/s^2, converted exactly; the tests ran in a laboratory on Earth | earth = 32.2 fps² | AM-68-1 Vol. I, glossary, printed 2-2, PDF 27 |
-| measured | channels | percent finer vs grain size (average and range) |  | FA-26, FA-30, FA-34 |
-| soil strength | friction angle | *not yet extracted* |  | Fig. 2-23 for the family against Dr |
-| soil strength | apparent cohesion | *not reported*: the report declines to use direct-shear apparent cohesion as a descriptor; about 0.1 psi explains the LPT size effects |  | text 2-47, PDF 72 |
+| material | soil | white silica sand (Wedron 4040), narrowly graded ([SS]{.term title="white silica sand (Wedron 4040), narrowly graded" tabindex="0"}) | SS | Vol. II Fig. A-26 |
+| state | water content | air dried: 0.2 to 0.3 percent water by weight, occasionally 0.6 | 0.2 to 0.3% | Vol. I text, printed 2-103, PDF 128 (all test soils) |
+| apparatus | apparatus or method | sieve analysis (U.S. Std. Sieve No. axis of the chart) |  | Vol. II Fig. A-26, Fig. A-30, Fig. A-34 |
 
 ## Source pages
 
-FA-26, *Average and Range of Five Samples of SS Soil*, AM-68-1 Vol. II (NASA CR-92215), printed A-53, PDF 54.
-Text: FA-26.
-Text: FA-30.
-Text: FA-34.
-Text: text A-52 (PDF 53).
+The data points of this record were read off Fig. A-26, *Average and Range of Five Samples of SS Soil* (AM-68-1 Vol. II, NASA CR-92215, printed page A-53, PDF page 54). Other figures and tables of the report that this record draws on: Fig. A-30 (AM-68-1 Vol. II, NASA CR-92215, printed page A-60, PDF page 61; this figure reproduces Fig. A-26); Fig. A-34 (AM-68-1 Vol. II, NASA CR-92215, printed page A-67, PDF page 68; this figure reproduces Fig. A-26). Passage of the report's text that this record draws on: AM-68-1 Vol. II, printed page A-52, PDF page 53. Click the page image to enlarge it.
 
 ::: {layout-ncol=2}
 ![Vol. II PDF page 54](../img/1968-vol2/p0054.png){.lightbox}
@@ -66,11 +51,7 @@ Text: text A-52 (PDF 53).
 
 ## How to cite
 
-Record `b68-gs-fa-26` in `data/experiments/index.csv` of this repository, and the source: FA-26, *Average and Range of Five Samples of SS Soil*, AM-68-1 Vol. II (NASA CR-92215), printed A-53, PDF 54.
+To cite this record, give the version of the data set ([How to cite](../about/index.qmd#how-to-cite), on the About page), the record id `b68-gs-fa-26` and the source in the report: AM-68-1 Vol. II, Fig. A-26, printed A-53, PDF 54.
 
-<small>Maintainers: the [provenance and review record](../review/b68-gs-fa-26.qmd) of this record holds the reconciliation of the two readings, the point statuses, the calibration residuals and the audit status.</small>
-
-::: {.generated-note}
-Generated view. Inputs: `data/experiments/index.csv`, `data/experiments/index.json`, `corpus/1968/figures.csv`, `corpus/1968-vol2/figures.csv`, `data/materials/materials.csv`, `data/experiments/<id>/observations.csv`. Regenerate with `python tools/build_site.py`; do not edit this file, fix the inputs.
-:::
+<!-- Generated view. Inputs: `data/experiments/index.csv`, `data/experiments/index.json`, `corpus/1968/figures.csv`, `corpus/1968-vol2/figures.csv`, `data/materials/materials.csv`, `data/experiments/<id>/observations.csv`. Regenerate with `python tools/build_site.py`; do not edit this file, fix the inputs. -->
 

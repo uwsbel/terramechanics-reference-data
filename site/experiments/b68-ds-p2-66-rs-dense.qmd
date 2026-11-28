@@ -1,5 +1,5 @@
 ---
-title: "Direct shear of RS soil, RS dense"
+title: "Direct shear of red scoria (RS), RS dense"
 record: "b68-ds-p2-66-rs-dense"
 kind: "summary"
 test-type: "Direct shear"
@@ -12,45 +12,43 @@ record-status: "one-sided"
 priority: "1"
 mcc: "maybe"
 ---
-Direct shear test on RS soil at relative density approx 1.0; apparatus: direct shear box. Recorded: angle of internal friction.
+This record is a direct shear result on red scoria ([RS]{.term title="red crushed volcanic scoria, narrowly graded" tabindex="0"}) at relative density ([Dr]{.term title="relative density: 0 at the soil's maximum void ratio (loosest) and 1 at its minimum (densest), from the reference void-ratio limits; a bed packed past the reference densest state reads above 1" tabindex="0"}) approx 1.0 that the report gives as a value in its text or in a table, not as a plot. The record comes from Vol. I of report AM-68-1 (Bendix, 1968); the [Sources page](../sources/index.qmd) gives the full reference, and "the report" below means this report.
+
+[Go to the setup table](#reproduce-this-test){.btn .btn-outline-primary .me-2 .mb-2}
 
 ::: {.callout-note appearance="simple"}
-The measurements of this test have not been digitized yet; the setup and the source pages are indexed. The setup below rests on two agent readings of the report that were reconciled; no person has checked it yet. The test setup is incomplete: unit weight, specimen height, normal stress, held constant, displacement rate are not reported.
+The report gives this record as a value in its text or in a table, so the record has no data file. The setup below rests on two AI readings of the report, reconciled; no person has checked it yet. The report does not give 4 of the 13 quantities in the setup table below: unit weight; height of the soil specimens; rate of shear displacement; apparent cohesion.
 :::
 
 ## Reproduce this test
 
-Every value a simulator needs, with the printed value it was converted from and where it is printed. Fields the report does not give are marked; a few rows state our own observation and say so.
+The setup table below gives what a simulation of the tests behind this record needs: each value in SI units, the value as printed where the SI value is a conversion ([units and factors](../glossary/index.qmd#units)), and where the report prints it ("printed 2-16, PDF 41": printed page 2-16, PDF page 41). *Not reported*: not in the report; *not yet extracted*: in the report, not yet in this data set.
 
-| group | quantity | value | as printed | where |
+| group | quantity | value | as printed | where in the report |
 | --- | --- | --- | --- | --- |
-| material | soil family | RS | RS | text |
-| material | gradation | *not yet extracted* |  | F2-14 average curve for the family; individual analyses in Vol. II Appendix A |
-| state | relative density Dr | approx 1.0 | approx 1.0 | text |
-| state | unit weight | *not reported* |  | text |
-| state | minimum and maximum density of the batch | *not yet extracted* |  | Fig. 2-17; Vol. II Appendix A; degraded values for used soil in Figs. 2-56 to 2-58 |
-| state | moisture | air dried, 0.2 to 0.3 percent by weight (occasionally 0.6) | 0.2 to 0.3% | text 2-103, PDF 128 (applies to all soils) |
-| apparatus | shear box | direct shear box | direct shear box | text 2-40, PDF 65; Fig. 2-20 |
-| apparatus | specimen height | *not reported* |  |  |
-| loading | normal stress, held constant | *not reported* |  | text legend |
-| loading | displacement rate | *not reported* |  | text 2-40, PDF 65 |
-| loading | gravity | 9.81456 m/s^2, the report's value for Earth, 32.2 ft/s^2, converted exactly; the tests ran in a laboratory on Earth | earth = 32.2 fps² | AM-68-1 Vol. I, glossary, printed 2-2, PDF 27 |
-| measured | channels | angle of internal friction |  | text |
-| measured | dilation zero | *not reported* |  | text, lower panel |
-| soil strength | friction angle | *not yet extracted* |  | Fig. 2-23 for the family against Dr |
-| soil strength | apparent cohesion | *not reported*: the report declines to use direct-shear apparent cohesion as a descriptor; about 0.1 psi explains the LPT size effects |  | text 2-47, PDF 72 |
+| material | soil | red crushed volcanic scoria, narrowly graded ([RS]{.term title="red crushed volcanic scoria, narrowly graded" tabindex="0"}) | RS | the report's text |
+| material | grain size curve of the soil family | in record [b68-gs-fa-2](b68-gs-fa-2.qmd) |  | Vol. II Appendix A; Vol. I Fig. 2-14 (family averages) |
+| state | relative density ([Dr]{.term title="relative density: 0 at the soil's maximum void ratio (loosest) and 1 at its minimum (densest), from the reference void-ratio limits; a bed packed past the reference densest state reads above 1" tabindex="0"}) | approx 1.0 |  | the report's text |
+| state | unit weight | *not reported* |  | not given in the report's text |
+| state | minimum and maximum unit weight of the soil family (relative density 0 and 1) | 6,488 to 8,310 N/m³ (bulk density 661.6 to 847.4 kg/m³, the unit weight divided by standard gravity, 9.80665 m/s²); record [b68-dens-f2-17-s02](b68-dens-f2-17-s02.qmd) | 41.3 to 52.9 pcf | Vol. I Fig. 2-17 |
+| state | water content | air dried: 0.2 to 0.3 percent water by weight, occasionally 0.6 | 0.2 to 0.3% | Vol. I text, printed 2-103, PDF 128 (all test soils) |
+| apparatus | direct shear apparatus | direct shear box |  | Vol. I text, printed 2-40, PDF 65; Vol. I Fig. 2-20 |
+| apparatus | height of the soil specimens | *not reported* |  |  |
+| loading | rate of shear displacement | *not reported* |  | not given in Vol. I text, printed 2-40, PDF 65 |
+| loading | acceleration of gravity | 9.81456 m/s²: the report's 32.2 ft/s² for Earth, where the tests were run, converted exactly. Unit weights in this data set are converted to bulk density with standard gravity, 9.80665 m/s²; a simulation of the tests behind this record uses the report's g, and at a fixed soil mass the report's g gives a soil weight 0.081 percent higher. | earth = 32.2 fps² | Vol. I glossary, printed 2-2, PDF 27 |
+| measured | quantities that the report gives | angle of internal friction |  | the report's text |
+| soil strength | friction angle against relative density | in record [b68-ds-f2-23-rs](b68-ds-f2-23-rs.qmd) |  | Vol. I Fig. 2-23 |
+| soil strength | apparent cohesion | *not reported* as a soil property. The report found that a cohesion of about 0.7 kPa (0.1 psi) is needed to explain some of the "size effects" (how bearing strength changes with the diameter of the cylinder) seen in its load-penetration tests on the scoria and pumice soils, while the apparent cohesion of its direct shear tests, about 50 times larger, put into Terzaghi's bearing capacity equation, predicts more bearing strength than those tests showed |  | Vol. I text, printed 2-47, PDF 72 |
 
 ## Source pages
 
-Text: text 2-66 (PDF 91).
+Passage of the report's text that this record draws on: AM-68-1 Vol. I, printed page 2-66, PDF page 91.
 
 ## How to cite
 
-Record `b68-ds-p2-66-rs-dense` in `data/experiments/index.csv` of this repository, and the source: AM-68-1 Vol. I, text.
+To cite this record, give the version of the data set ([How to cite](../about/index.qmd#how-to-cite), on the About page), the record id `b68-ds-p2-66-rs-dense` and the source in the report: AM-68-1 Vol. I, printed page 2-66, PDF page 91.
 
-<small>Maintainers: the [provenance and review record](../review/b68-ds-p2-66-rs-dense.qmd) of this record holds the reconciliation of the two readings, the point statuses, the calibration residuals and the audit status.</small>
+<small>For the maintainers: the [provenance page](../review/b68-ds-p2-66-rs-dense.qmd) of this record gives the values the report prints for it and how the two AI readings of them were reconciled.</small>
 
-::: {.generated-note}
-Generated view. Inputs: `data/experiments/index.csv`, `data/experiments/index.json`, `corpus/1968/figures.csv`, `corpus/1968-vol2/figures.csv`, `data/materials/materials.csv`, `data/experiments/<id>/observations.csv`. Regenerate with `python tools/build_site.py`; do not edit this file, fix the inputs.
-:::
+<!-- Generated view. Inputs: `data/experiments/index.csv`, `data/experiments/index.json`, `corpus/1968/figures.csv`, `corpus/1968-vol2/figures.csv`, `data/materials/materials.csv`, `data/experiments/<id>/observations.csv`. Regenerate with `python tools/build_site.py`; do not edit this file, fix the inputs. -->
 

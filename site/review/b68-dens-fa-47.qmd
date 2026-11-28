@@ -1,7 +1,7 @@
 ---
 title: "b68-dens-fa-47: provenance"
 ---
-Provenance and review record of [b68-dens-fa-47](../experiments/b68-dens-fa-47.qmd). Written for the maintainers and the student auditors; the record page itself carries only what a user of the data needs.
+Provenance and review record of [b68-dens-fa-47](../experiments/b68-dens-fa-47.qmd). Written for the maintainers and the human reviewers; the record page itself carries only what a user of the data needs. A batch is a group of figures, tables or pages read together, named by its folder under `qa/` and `extractions/` in the repository; the column names are those of the experiment index, `data/experiments/index.csv`, described on the [Data organization](../methods/data-organization.qmd) page.
 
 ## Status
 
@@ -10,16 +10,18 @@ Provenance and review record of [b68-dens-fa-47](../experiments/b68-dens-fa-47.q
 | setup completeness | pending: a series whose underlying tests are not identified |
 | observations | 40 points recovered, agreed 32, one-sided 4, one-sided-verified 4 |
 | index row reconciliation | [resolved]{.status .status-resolved}: agreed 15, normalized 1, rule 2 |
-| human audit | 13 points sampled by the student reviewers, 0 confirmed by two of them (status audited or confirmed); see the audits table on the Review page |
-| benchmark eligibility | not yet assigned (no benchmark protocol declared) |
+| human audit | 13 points sampled by the human reviewers, 0 confirmed by two of them (status audited or confirmed); each answer is a row of `qa/audits.csv` whose column `object` begins with `FA-47/1/lower/` or `FA-47/1/mean/` or `FA-47/1/upper/` (figure, panel and series of this record's points; the [Review](index.qmd) page explains the file) |
+| benchmark eligibility | not assigned: the data set does not label records for calibration or validation (decision D-028 on the [Decisions](../decisions.qmd) page); a study that uses the records makes that choice |
+
+## Review of the data points
+
+Counted in rows of `observations.csv` (40 rows); the [Glossary](../glossary/index.qmd#status-words) defines each status. The two AI readings agree within their reading bounds on 32 of the 40 rows (a reading bound is a plus-or-minus half-width: how precisely a point could be read off the printed figure, not the scatter of the test). Of the other 8 rows: in 4 rows, only one AI reading holds the point, and a check found the point right (usually, a new session of the AI system whose reading had omitted the point checked it on the scan); in 4 rows, only one AI reading holds the point, and no check has found the point right. Human reviewers have checked 13 of the 40 rows against the scanned page. None is yet confirmed by two reviewers: each has one reviewer's answer so far (12 found correct, 1 answered in a form that could not be read as ok, problem or cannot tell).
 
 ## Recovered observations
 
-40 points (from FA-47) read by two readings made separately and reconciled (batch `curves-appa-b3`, rules `docs/CURVE-READING.md (2026-10-08)`). Values are SI; the printed-unit values and the pixel coordinates on the page image are kept beside them so every point can be checked against the scan. x_read_bound and y_read_bound are reading bounds in printed units: the largest change of value over the point's pixel interval on the piecewise map, plus the location error of the two lines around it (D-025; the global calibration residual is not added, see qa/<batch>/calibration-sensitivity.md for the affine difference); x_bound_si and y_bound_si are the same in SI. They are not standard deviations.
+40 points (from FA-47) read by two independent AI readings and reconciled (batch `curves-appa-b3`, rules `docs/CURVE-READING.md (2026-10-08)`). Values are SI; the values in the units of the plot and the pixel coordinates on the page image are kept beside them, so every point can be checked against the scan. Reading bounds are plus-or-minus half-widths: `x_read_bound` and `y_read_bound` in the units of the plot, `x_bound_si` and `y_bound_si` in SI. Each is the largest change of the value on the piecewise map between the verified grid lines, evaluated at the center and the four corners of the point's pixel box with both bracketing grid lines shifted to the ends of their location-error intervals (decision D-025, as amended by D-026 on the [Decisions](../decisions.qmd) page; the global calibration residual is not added). They are not standard deviations.
 
-Both readings drawn on the page image (filled circles: Claude's reading; hollow squares: Codex's; bars: pixel bounds; the canonical reading of each panel is named in the batch review). Click to enlarge.
-
-![Overlay FA-47-p1](../img/overlays/FA-47-p1.png){.lightbox}
+Both AI readings drawn on the page image: [Fig. A-47](../figures/index.qmd#check-fa-47), on the Figures page (the canonical reading of each panel is named in the batch review).
 
 | panel | quantity (x) | quantity (y) | points |
 | --- | --- | --- | --- |
@@ -45,11 +47,13 @@ Files: [observations.csv](../files/data/experiments/b68-dens-fa-47/observations.
 | unit weight, pcf | 74.4 to 89.4 |
 | Gp, g | *not reported* |
 | tool | *not reported* |
-| bin, inches | *not reported* |
+| bin, inches unless the value says ft | *not reported* |
 | rate | *not reported* |
 | start depth, inches | *not reported* |
 
 ## Reconciliation record of the index row
+
+Cell statuses: `agreed`, the two AI readings gave the same value; `normalized`, the same value once the spelling of units and tools is made uniform (the uniform form is kept); `rule`, settled by a written pattern rule of the tool that builds the index (`tools/build_experiments.py`).
 
 | column | status | resolution note |
 | --- | --- | --- |
@@ -72,19 +76,17 @@ Files: [observations.csv](../files/data/experiments/b68-dens-fa-47/observations.
 | test_type | [agreed]{.status .status-agreed} |  |
 | unit_weight_printed_pcf | [normalized]{.status .status-normalized} | The minimum and maximum unit weights of the solid line at Dr 0 and 1.0, in the index's normalized form for a range (as Claude wrote it). |
 
-Descriptive fields where the two readings differ in wording (the first is used on the record page):
+Descriptive fields where the two readings differ in wording; the last column says which wording the index row (`data/experiments/index.csv`) keeps; where the record page shows one of these columns, it shows that wording:
 
-| column | Claude | Codex |
-| --- | --- | --- |
-| apparatus | method of test suggested by D. M. Burmister (ASTM Procedures for Testing Soils 1964 pp. 175-177) | Burmister method of test |
-| measured_channels | unit weight vs relative density (average and 95% confidence limits) | unit weight vs relative density |
+| column | Claude | Codex | kept in the index |
+| --- | --- | --- | --- |
+| apparatus | method of test suggested by D. M. Burmister (ASTM Procedures for Testing Soils 1964 pp. 175-177) | Burmister method of test | Claude's |
+| measured_channels | unit weight vs relative density (average and 95% confidence limits) | unit weight vs relative density | Claude's |
 
 ## Notes from the two readings
 
 - Claude: A-93 names the Burmister method but omits the sentence saying the solid line is an average with 95 percent limits; kind set by analogy with the other density charts. Limits 73.5 and 75.3 at Dr 0; all three lines meet at 89.4 at Dr 1.0 (a 75 tick label sits among the end labels). RSM-b is not among the F2-17 lines.
 - Codex: Unit weights are mean minimum;maximum. No measurement points or explicit statement of averaging; limits start at 73.5 and 75.3 and meet at 89.4. AM-68-1 Vol. II, Fig. A-47, printed A-95, PDF 96
 
-::: {.generated-note}
-Generated view. Inputs: `data/experiments/index.csv`, `data/experiments/index.json`, `qa/audits.csv`, `data/experiments/<id>/observations.csv`, `data/experiments/<id>/series.json`. Regenerate with `python tools/build_site.py`; do not edit this file, fix the inputs.
-:::
+<!-- Generated view. Inputs: `data/experiments/index.csv`, `data/experiments/index.json`, `qa/audits.csv`, `data/experiments/<id>/observations.csv`, `data/experiments/<id>/series.json`. Regenerate with `python tools/build_site.py`; do not edit this file, fix the inputs. -->
 
