@@ -10,12 +10,12 @@ Provenance and review record of [b68-ds-f2-23-rsm-a](../experiments/b68-ds-f2-23
 | setup completeness | pending: a series whose underlying tests are not identified |
 | observations | 26 points recovered, agreed 24, one-sided-verified 2 |
 | index row reconciliation | [resolved]{.status .status-resolved}: agreed 12, convention 1, merged 1, one-sided-cell 1, rule 1 |
-| human audit | No human audit recorded |
+| human audit | 4 points sampled by the human reviewers, 0 confirmed by two of them (status audited or confirmed); each answer is a row of `qa/audits.csv` whose column `object` begins with `FC-23/1/rsm-a/` (figure, panel and series of this record's points; the [Review](index.qmd) page explains the file) |
 | benchmark eligibility | not assigned: the data set does not label records for calibration or validation (decision D-028 on the [Decisions](../decisions.qmd) page); a study that uses the records makes that choice |
 
 ## Review of the data points
 
-Counted in rows of `observations.csv` (26 rows); the [Glossary](../glossary/index.qmd#status-words) defines each status. The two AI readings agree within their reading bounds on 24 of the 26 rows (a reading bound is a plus-or-minus half-width: how precisely a point could be read off the printed figure, not the scatter of the test). In each of the other 2 rows, only one AI reading holds the point, and a check found the point right (usually, a new session of the AI system whose reading had omitted the point checked it on the scan). No person has yet checked any of the 26 rows against the scanned page.
+Counted in rows of `observations.csv` (26 rows); the [Glossary](../glossary/index.qmd#status-words) defines each status. The two AI readings agree within their reading bounds on 24 of the 26 rows (a reading bound is a plus-or-minus half-width: how precisely a point could be read off the printed figure, not the scatter of the test). In each of the other 2 rows, only one AI reading holds the point, and a check found the point right (usually, a new session of the AI system whose reading had omitted the point checked it on the scan). Human reviewers have checked 4 of the 26 rows against the scanned page. None is yet confirmed by two reviewers: each has one reviewer's answer so far (4 found correct).
 
 ## Recovered observations
 

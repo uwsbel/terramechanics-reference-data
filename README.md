@@ -8,10 +8,15 @@ comes with what one would need to set up the same test in a simulator (the soil,
 prepared, the tool and how it moved), and states what the original report leaves out. Every number
 carries the page of the report it was read from.
 
-The tests in this release come from a 1968 NASA study for the Apollo Lunar Module, the Bendix "Lunar
-Module (LM) Soil Mechanics Study" (report AM-68-1), in which twelve soil conditions were tested on Earth
-to predict how the lander's footpads would behave on the Moon. The collection will grow with further
-tests, and contributions are welcome.
+The collection grows one source at a time. Two studies have contributed tests so far:
+
+1. the 1968 Bendix "Lunar Module (LM) Soil Mechanics Study" (NASA report AM-68-1), in which twelve soil
+   conditions were tested on Earth to predict how the Apollo lander's footpads would behave on the Moon;
+2. the 1971 study of the U.S. Army Engineer Waterways Experiment Station (WES), Technical Report M-71-10,
+   Reports 1 and 2, in which wheels of the Lunar Roving Vehicle were tested one at a time on a lunar soil
+   simulant and on sand. No human reviewer has checked the WES values yet; every WES record says so.
+
+The website's Sources page gives the full reference of each source. Contributions are welcome.
 
 The website, https://uwsbel.github.io/terramechanics-reference-data/, presents each test with its setup,
 its plot, its source pages, and a walkthrough of how to set up a virtual experiment of it in a simulator.
@@ -21,12 +26,17 @@ It is built from the `site/` folder of this repository.
 
 1. `data/experiments/index.csv`: one row per record, with its setup as printed in the report. Most
    records are single tests; the others are series the report averaged or derived from tests,
-   correlations, numbers given only in the text, and soil samples (the `kind` column says which).
-   Not every record has its points read yet.
+   correlations, numbers given only in the text, soil samples, and printed tables of runs (the `kind`
+   column says which). Not every record has its points read yet.
 2. `data/experiments/<record id>/observations.csv`: the measured points of a test, in SI units. Each
    point has a reading bound, a status that says how it was checked, and its position on the scanned
    page. `series.json` beside it gives the units, the conversion factors and how the points were read.
-3. `data/materials/`: the test soils, from the report's soil table.
+3. `data/experiments/<record id>/runs.csv`: a printed table of runs, one row per line of the table (for
+   the WES wheel tests, a line is one pass of the wheel over the soil, or an average that the report
+   prints), in SI units with the printed value kept beside each one. `runs.json` beside it gives the units
+   and says how the table was transcribed and checked.
+4. `data/materials/`: the test soils: the 1968 report's soil table (`materials.csv`) and the soil
+   conditions of the WES wheel tests (`wes-soil-conditions.csv`).
 
 The measured points are in SI units, with the value as printed in the report kept beside each one; the
 index keeps the setup fields as printed. The website's Glossary defines the codes, symbols and status
@@ -48,6 +58,10 @@ knew which reading was whose. Human reviewers then compare a sample of the point
 every answer they give is recorded in `qa/audits.csv`. Each point's status says which of these checks
 it passed.
 
+Numbers printed in tables, such as the 1968 report's soil table and the tables of runs (all WES values
+among them), were typed out twice, separately, by the two AI systems, and a script compared the two
+transcriptions cell by cell.
+
 ## What the data can and cannot say
 
 1. A reading bound is how precisely a point could be read from the printed figure. It is not the
@@ -59,10 +73,10 @@ it passed.
 
 ## How to cite
 
-To cite the data set in a paper or a report, use this reference (version 1.0.1):
+To cite the data set in a paper or a report, use this reference (version 1.1.0):
 
-> Negrut, D., & Serban, R. (2026). *Terramechanics Reference Data* (Version 1.0.1) [Data set]. Zenodo.
-> https://doi.org/10.5281/zenodo.24633300
+> Negrut, D., & Serban, R. (2026). *Terramechanics Reference Data* (Version 1.1.0) [Data set]. Zenodo.
+> https://doi.org/10.5281/zenodo.24634640
 
 The same reference in BibTeX:
 
@@ -70,15 +84,16 @@ The same reference in BibTeX:
 @misc{uw-sbel-terramechanics-database-2026,
   author       = {Negrut, Dan and Serban, Radu},
   title        = {{Terramechanics Reference Data}},
-  howpublished = {Data set, version 1.0.1, Zenodo},
+  howpublished = {Data set, version 1.1.0, Zenodo},
   year         = {2026},
-  doi          = {10.5281/zenodo.24633300},
-  url          = {https://doi.org/10.5281/zenodo.24633300}
+  doi          = {10.5281/zenodo.24634640},
+  url          = {https://doi.org/10.5281/zenodo.24634640}
 }
 ```
 
-Each version has its own DOI: 10.5281/zenodo.24633300 identifies version 1.0.1, and 10.5281/zenodo.24477009
-version 1.0.0, which holds the same numbers; cite the DOI of the version whose numbers were used. The DOI 10.5281/zenodo.24477008 stands for all versions of the data set and always leads to the
+Each version has its own DOI: 10.5281/zenodo.24634640 identifies version 1.1.0, 10.5281/zenodo.24633300
+version 1.0.1, and 10.5281/zenodo.24477009 version 1.0.0 (versions 1.0.0 and 1.0.1 hold the same numbers); cite
+the DOI of the version whose numbers were used. The DOI 10.5281/zenodo.24477008 stands for all versions of the data set and always leads to the
 newest version; it suits a general mention of the data set. GitHub's "Cite this repository" link, in the right
 sidebar of the repository's page, generates APA and BibTeX citations from the file `CITATION.cff`.
 

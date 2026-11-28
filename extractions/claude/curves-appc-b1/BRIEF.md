@@ -11,7 +11,7 @@ read carefully, state your bounds honestly, and never guess a point you cannot s
    `packet/` (the page images, the figure's index row, the series list, the protocol
    `CURVE-READING.md`), `tools/` (two Python scripts), `out/` (write everything here).
 2. Do NOT open, read, grep or list anything under
-   `<repository>` (the project repository) or under
+   `<local path>` (the project repository) or under
    `<local path>`. Do not look for any earlier reading of
    this or any similar figure. If you catch yourself about to, stop.
 3. Do not modify `tools/`. Helper scripts you write go under `out/`.

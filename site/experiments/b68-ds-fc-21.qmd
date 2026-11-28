@@ -17,7 +17,7 @@ This record is a result that the report derived from several direct shear tests 
 [Download the data points (CSV)](../files/data/experiments/b68-ds-fc-21/observations.csv){.btn .btn-primary .me-2 .mb-2} [Go to the setup table](#reproduce-this-test){.btn .btn-outline-primary .me-2 .mb-2}
 
 ::: {.callout-note appearance="simple"}
-The 62 CSV rows of this record were read off Fig. C-21 of the report, one data point per row, by two AI systems, Claude and Codex, each reading the figure without seeing the other's result (two AI readings). The two AI readings matched on 55 of 62 CSV rows. Human reviewers checked 13 of the 62 rows; none of those 13 has yet been confirmed by two human reviewers (the [Glossary](../glossary/index.qmd#status-words) defines the status of a row; the record's [provenance page](../review/b68-ds-fc-21.qmd) counts the rows by status). The report does not give 3 of the 10 quantities in the setup table below: unit weight; height of the soil specimens; rate of shear displacement.
+The 62 CSV rows of this record were read off Fig. C-21 of the report, one data point per row, by two AI systems, Claude and Codex, each reading the figure without seeing the other's result (two AI readings). The two AI readings matched on 55 of 62 CSV rows. Human reviewers checked 20 of the 62 rows; none of those 20 has yet been confirmed by two human reviewers (the [Glossary](../glossary/index.qmd#status-words) defines the status of a row; the record's [provenance page](../review/b68-ds-fc-21.qmd) counts the rows by status). The report does not give 3 of the 10 quantities in the setup table below: unit weight; height of the soil specimens; rate of shear displacement.
 :::
 
 ## Data

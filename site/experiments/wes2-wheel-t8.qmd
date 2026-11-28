@@ -1,0 +1,132 @@
+---
+title: "Single-wheel tests: GM XV wheel on LSS5 (WES Report 2, Table 8)"
+subtitle: "Table 8 of WES Report 2; record wes2-wheel-t8"
+record: "wes2-wheel-t8"
+kind: "run-table"
+test-type: "Single wheel (LRV wheel)"
+family: "LSS"
+state: "LSS5"
+printed-label: "Summary of Performance Parameters for Tests With the GM XV Wheel on LSS\u2085"
+evidence: "W2-T1;W2-T2;W2-T4;W2-T8;text 10 (PDF 23);text 13 (PDF 26);text 14 (PDF 27);text 15 (PDF 28);text 2 (PDF 15);text 27 (PDF 40);text 3 (PDF 16);text 39 (PDF 52);text 45 (PDF 58);text 47 (PDF 60);text 5 (PDF 18);text 50 (PDF 63);text 6 (PDF 19);text 8 (PDF 21);text ix (PDF 9);text xiii (PDF 13)"
+setup: "incomplete"
+record-status: "resolved"
+priority: "1"
+mcc: "yes"
+---
+::: {.callout-warning}
+## Check status
+
+Two independent AI transcriptions, compared. Human check pending. People have checked 0 of 852 values (0 confirmed by two people); 0 values unresolved. These values are the printed numbers of the source report, read twice from the scan and compared; the human check of a sample follows.
+:::
+
+The record comes from report WES M-71-10 Report 2 (Melzer, 1971); the [Sources page](../sources/index.qmd) gives the full reference, and "the report" below means this report.
+
+The report's Table 8, *Summary of Performance Parameters for Tests With the GM XV Wheel on LSS5*: 16 tests of the GM XV wheel on soil condition LSS5 of a crushed-basalt lunar soil simulant, 32 passes and 18 printed average lines. A pass gives the towed point, the self-propelled point, and the pull coefficient P/W, the torque coefficient M/(W r_e), the power number PN and the sinkage at 20 and 50 percent slip, where the report prints them: some passes print dashes for some or all of these.
+
+|  | as printed in the report |
+| --- | --- |
+| soil condition | LSS5; relative density 59.0 percent from the gradient G (58.0 to 61.0) and 52.0 percent gravimetric (46.0 to 62.0) (Table 1) ([the condition's measured properties](../materials/index.qmd#wes-lss5)) |
+| apparatus | U. S. Army Engineer Waterways Experiment Station single-wheel dynamometer system (Fig. 3: carriage with wheel drive system, carriage drive system, vertical force (load), horizontal force (pull), torque and sinkage sensors); LSS test bin entered from a Yuma sand approach bin |
+| wheel | GM XV wheel; CPS* marks the tests with a fender (15 tests), A71-068-6 without |
+| test section | about 7 m (22 ft) long, printed in a Phase I sentence (text 5); no Phase II length printed; width and soil depth not printed |
+| loads | Load N: 178 (2 tests), 271 (1 test), 289 (11 tests), 377 (2 tests); the same load is printed for both passes of a test |
+| speeds and test technique | 0.73 to 2.98 m/sec (v_w or v_a, constant); acceleration -0.05 to -1.91 m/sec2; Type of Test CPS (classical programmed slip), CPS* with fender |
+| setup | incomplete |
+
+## Data
+
+Download: [runs.csv](../files/data/experiments/wes2-wheel-t8/runs.csv) (50 printed lines: every printed value as printed and in SI, each line's kind, its test and how the test was identified, and its status) and [runs.json](../files/data/experiments/wes2-wheel-t8/runs.json) (units, factors, the identity and average rules, the check status). A blank in the table below is blank on the page; a dash is printed where the report gives no value. A line's `status` in runs.csv is its transcription status (agreed: the two transcriptions agree on every cell; resolved: its disputed cells were settled by fresh readers; pending-review: a cell is unresolved or unreadable), not a human check; `human_check` says whether a person has checked it.
+
+| line | test | pass | load (N) | speed (m/s) | P/W at 20% slip | M/(W r_e) at 20% slip | sinkage at 20% slip (mm) | fender |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [1-01]{.nw} | [A71-068-6]{.nw} | 1 | 289 | 0.75 | 0.40 | 0.52 | 11 | no |
+| [1-02]{.nw} | [A71-068-6]{.nw} | 2 | 289 | 0.75 | - | - | - | no |
+| [1-03]{.nw} | [average]{.nw} | Avg | 289 | 0.75 | 0.40 | 0.52 | 11 |  |
+| [1-04]{.nw} | [A71-072-6]{.nw} | 1 | 178 | 1.41 | 0.47 | 0.49 | 7 | yes |
+| [1-05]{.nw} | [A71-072-6]{.nw} | 2 | 178 | 1.40 | - | - | - | yes |
+| [1-06]{.nw} | [average]{.nw} | Avg | 178 | 1.41 | 0.47 | 0.49 | 7 |  |
+| [1-07]{.nw} | [A71-100-6]{.nw} | 1 | 178 | 2.25 | 0.44 | 0.50 | 7 | yes |
+| [1-08]{.nw} | [A71-100-6]{.nw} | 2 | 178 | 2.26 | 0.42 | 0.44 | 6 | yes |
+| [1-09]{.nw} | [average]{.nw} | Avg | 178 | 2.26 | 0.43 | 0.47 | 7 |  |
+| [1-10]{.nw} | [A71-060-6]{.nw} | 1 | 271 | 0.77 | 0.44 | 0.47 | 9 | yes |
+| [1-11]{.nw} | [A71-060-6]{.nw} | 2 | 271 | 0.79 | 0.45 | 0.50 | 12 | yes |
+| [1-12]{.nw} | [average]{.nw} | Avg | 271 | 0.78 | 0.45 | 0.49 | 11 |  |
+| [1-13]{.nw} | [A71-064-6]{.nw} | 1 | 289 | 0.82 | 0.44 | 0.47 | 11 | yes |
+| [1-14]{.nw} | [A71-096-6]{.nw} | 1 | 289 | 0.73 | 0.49 | 0.52 | 5 | yes |
+| [1-15]{.nw} | [average]{.nw} | Avg | 289 | 0.78 | 0.47 | 0.50 | 8 |  |
+| [1-16]{.nw} | [A71-064-6]{.nw} | 2 | 289 | 0.85 | 0.40 | 0.45 | 14 | yes |
+| [1-17]{.nw} | [A71-096-6]{.nw} | 2 | 289 | 0.73 | 0.52 | 0.54 | 7 | yes |
+| [1-18]{.nw} | [average]{.nw} | Avg | 289 | 0.79 | 0.44 | 0.50 | 11 |  |
+| [1-19]{.nw} | [average]{.nw} | Avg | 289 | 0.78 | 0.46 | 0.50 | 9 |  |
+| [2-01]{.nw} | [A71-061-6]{.nw} | 1 | 289 | 1.42 | 0.42 | 0.49 | 8 | yes |
+| [2-02]{.nw} | [A71-065-6]{.nw} | 1 | 289 | 1.45 | 0.43 | 0.50 | 11 | yes |
+| [2-03]{.nw} | [A71-069-6]{.nw} | 1 | 289 | 1.41 | 0.39 | 0.49 | 14 | yes |
+| [2-04]{.nw} | [A71-098-6]{.nw} | 1 | 289 | 1.38 | 0.46 | 0.50 | 11 | yes |
+| [2-05]{.nw} | [average]{.nw} | Avg | 289 | 1.42 | 0.43 | 0.50 | 11 |  |
+| [2-06]{.nw} | [A71-061-6]{.nw} | 2 | 289 | 1.47 | 0.37 | 0.42 | 11 | yes |
+| [2-07]{.nw} | [A71-065-6]{.nw} | 2 | 289 | 1.45 | - | - | - | yes |
+| [2-08]{.nw} | [A71-069-6]{.nw} | 2 | 289 | 1.44 | - | - | - | yes |
+| [2-09]{.nw} | [A71-098-6]{.nw} | 2 | 289 | 1.37 | 0.48 | 0.53 | 13 | yes |
+| [2-10]{.nw} | [average]{.nw} | Avg | 289 | 1.43 | 0.43 | 0.48 | 12 |  |
+| [2-11]{.nw} | [average]{.nw} | Avg | 289 | 1.42 | 0.43 | 0.49 | 11 |  |
+| [2-12]{.nw} | [A71-097-6]{.nw} | 1 | 289 | 2.30 | 0.45 | 0.49 | 14 | yes |
+| [2-13]{.nw} | [A71-099-6]{.nw} | 1 | 289 | 2.19 | 0.39 | 0.40 | 8 | yes |
+| [2-14]{.nw} | [average]{.nw} | Avg | 289 | 2.24 | 0.42 | 0.45 | 11 |  |
+| [2-15]{.nw} | [A71-097-6]{.nw} | 2 | 289 | 2.32 | 0.46 | 0.47 | 15 | yes |
+| [2-16]{.nw} | [A71-099-6]{.nw} | 2 | 289 | 2.19 | 0.43 | 0.47 | 10 | yes |
+| [2-17]{.nw} | [average]{.nw} | Avg | 289 | 2.26 | 0.45 | 0.47 | 13 |  |
+| [2-18]{.nw} | [average]{.nw} | Avg | 289 | 2.25 | 0.43 | 0.46 | 12 |  |
+| [2-19]{.nw} | [A71-063-6]{.nw} | 1 | 289 | 2.98 | 0.39 | 0.44 | 14 | yes |
+| [2-20]{.nw} | [A71-094-6]{.nw} | 1 | 289 | 2.90 | 0.45 | 0.51 | 10 | yes |
+| [2-21]{.nw} | [average]{.nw} | Avg | 289 | 2.94 | 0.42 | 0.48 | 12 |  |
+| [2-22]{.nw} | [A71-063-6]{.nw} | 2 | 289 | 2.97 | 0.35 | 0.47 | 15 | yes |
+| [2-23]{.nw} | [A71-094-6]{.nw} | 2 | 289 | 2.81 | 0.46 | 0.47 | 23 | yes |
+| [2-24]{.nw} | [average]{.nw} | Avg | 289 | 2.89 | 0.41 | 0.47 | 19 |  |
+| [2-25]{.nw} | [average]{.nw} | Avg | 289 | 2.92 | 0.41 | 0.48 | 16 |  |
+| [3-01]{.nw} | [A71-075-6]{.nw} | 1 | 377 | 1.45 | 0.40 | 0.44 | 16 | yes |
+| [3-02]{.nw} | [A71-075-6]{.nw} | 2 | 377 | - | - | - | - | yes |
+| [3-03]{.nw} | [average]{.nw} | Avg | 377 | 1.45 | 0.40 | 0.44 | 16 |  |
+| [3-04]{.nw} | [A71-095-6]{.nw} | 1 | 377 | 2.08 | 0.39 | 0.45 | 14 | yes |
+| [3-05]{.nw} | [A71-095-6]{.nw} | 2 | 377 | 2.09 | 0.50 | 0.52 | 13 | yes |
+| [3-06]{.nw} | [average]{.nw} | Avg | 377 | 2.09 | 0.45 | 0.49 | 14 |  |
+
+## Setting up a virtual experiment
+
+1. Test technique, classical programmed slip (CPS): "The carriage was slowed at a programmed, uniform rate (wheel speed was approximately constant during the test)", from negative slip through the towed point (torque zero), zero slip and the self-propelled point (pull zero) up to 90 or 100 percent slip (WES M-71-10 Rpt. 2, printed 10, PDF 23). The speed column is printed as v_w or v_a (Constant).
+2. The wheel: its width, diameter, loaded section height, deflection and effective and rolling radii at each load are in [wes2-wstat-t4](wes2-wstat-t4.qmd) (Table 4); r_e is computed by the table's footnote formula, r_r is listed separately.
+3. The soil: the condition's before-traffic statistics are on the [soils page](../materials/index.qmd#wes-lss5); the soil data per test and pass (Table 2) are not yet transcribed.
+4. The bed: "The soil was processed in place before each test by plowing it with a seed fork to a depth of 30 cm (12 in.) and applying compaction with a surface vibrator until the desired density was reached" (printed 5, PDF 18). The only test-section length printed is about 7 m (22 ft), in a Phase I sentence (printed 5, PDF 18); no Phase II length, width or soil depth is printed.
+5. The fender: in the tests marked CPS*, "during the first passes ... the right-front fender was attached to the wheel, and during the second passes, the right-rear fender"; in the four-pass tests with the chevrons reversed (CPS**), rear, front, rear, front on passes 1 to 4 (printed 13 and 14, PDF 26 and 27).
+6. Not printed: a formula for slip and the radius that turns wheel rotation into wheel speed, the wheel and fender geometry beyond Table 4, the axle constraints, and the slip history of each pass (the continuous records were sent to NASA's Marshall Space Flight Center, printed 14, PDF 27).
+
+Every setup fact the two reports print, each cited and tagged by how many readers stated it, and the list of what a simulator user must still choose: [WES setup facts](../sources/wes-setup.qmd).
+
+## Notes on the printed table
+
+Places where the report's printed numbers disagree with each other or with its text, or could not be read. The values above stay as printed; nothing is corrected.
+
+1. Line 1-18: printed average 0.44; the two pass lines above it give 0.46 (both readers).
+2. Line 2-18: printed average 1.17; its lines give 1.20, as does twice M/Wr_e (both readers).
+3. Line 2-19, 2-22: carriage accelerations -1.85 and -1.91 m/s^2 (A71-063-6), and -0.05 elsewhere, lie outside the text's Phase II range, -0.06 to -1.60 m/s^2 (paragraph 24, printed 13, PDF 26) (both readers).
+
+## Source pages
+
+WES M-71-10 Rpt. 2, Table 8, 3 sheets, PDF 93 to 95, *Summary of Performance Parameters for Tests With the GM XV Wheel on LSS5*, from K.-J. Melzer, "Performance of the Boeing LRV wheels in a lunar soil simulant. Report 2: Effects of speed, wheel load, and soil", U.S. Army Engineer Waterways Experiment Station, M-71-10 Report 2 (NASA-CR-129612), 1971, [NTRS 19730004536](https://ntrs.nasa.gov/citations/19730004536). Each sheet is shown upright; click to enlarge.
+
+::: {layout-ncol=2}
+![WES M-71-10 Rpt. 2, PDF page 93](../img/wes-rpt2/p0093.png){.lightbox}
+
+![WES M-71-10 Rpt. 2, PDF page 94](../img/wes-rpt2/p0094.png){.lightbox}
+
+![WES M-71-10 Rpt. 2, PDF page 95](../img/wes-rpt2/p0095.png){.lightbox}
+
+:::
+
+## How to cite
+
+Cite the release of this collection used, the record id `wes2-wheel-t8`, and the source: WES M-71-10 Rpt. 2, Table 8, 3 sheets, PDF 93 to 95.
+
+<small>How the table was read, compared and identified is on the [provenance page](../review/wes2-wheel-t8.qmd).</small>
+
+<!-- Generated view. Inputs: `data/experiments/wes2-wheel-t8/runs.csv`, `data/experiments/wes2-wheel-t8/runs.json`, `data/experiments/index.csv`, `corpus/wes-m71-10-rpt2/tables.csv`. Regenerate with `python tools/build_site.py`; do not edit this file, fix the inputs. -->
+

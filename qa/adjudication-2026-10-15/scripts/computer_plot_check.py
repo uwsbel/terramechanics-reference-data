@@ -3,7 +3,7 @@ reader (least squares through its trace samples) and (b) a least-squares line th
 import csv, re, sys
 import numpy as np
 from pathlib import Path
-REPO = Path(r"<repository>")
+REPO = Path(r"<local path>")
 rows = {r["id"]: r for r in csv.DictReader(open(REPO / "corpus/1968-vol2/figures.csv", encoding="utf-8-sig"))}
 def box(fid):
     t = (REPO / f"corpus/1968-vol2/pages/p{int(rows[fid]['pdf_page']):04d}.md").read_text(encoding="utf-8")

@@ -1,0 +1,140 @@
+---
+title: "Single-wheel tests: GM IX to GM XIV on LSS1 to LSS4 (WES Report 1, Table 5)"
+subtitle: "Table 5 of WES Report 1; record wes1-wheel-t5"
+record: "wes1-wheel-t5"
+kind: "run-table"
+test-type: "Single wheel (LRV wheel)"
+family: "LSS"
+state: ""
+printed-label: "Wheel Performance Data"
+evidence: "W1-T1;W1-T2;W1-T3;W1-T4;W1-T5;text 10 (PDF 18);text 11 (PDF 19);text 13 (PDF 21);text 14 (PDF 22);text 15 (PDF 23);text 16 (PDF 24);text 2 (PDF 10);text 3 (PDF 11);text 4 (PDF 12);text 5 (PDF 13);text 6 (PDF 14);text 7 (PDF 15);text 8 (PDF 16);text 9 (PDF 17);text A1 (PDF 72);text ix (PDF 5);text x (PDF 6);text xiii (PDF 8)"
+setup: "incomplete"
+record-status: "resolved"
+priority: "1"
+mcc: "yes"
+---
+::: {.callout-warning}
+## Check status
+
+Two independent AI transcriptions, compared. Human check pending. People have checked 0 of 638 values (0 confirmed by two people); 5 values unresolved. These values are the printed numbers of the source report, read twice from the scan and compared; the human check of a sample follows.
+:::
+
+The record comes from report WES M-71-10 Report 1 (Green and Melzer, 1971); the [Sources page](../sources/index.qmd) gives the full reference, and "the report" below means this report.
+
+The report's Table 5, *Wheel Performance Data*: 24 tests of 6 versions of the wire-mesh wheel (GM IX, GM X, GM XI, GM XII, GM XIII, GM XIV) on soil conditions LSS1, LSS2, LSS3, LSS4 of a crushed-basalt lunar soil simulant, 47 passes and 10 printed average lines. Each pass gives the towed point, the self-propelled point and the 15-degree point (PN_15: "Value of PN when P/W = 0.27 (corresponds to 15-deg slope)", Rpt. 1, printed ix, PDF 5), each with its slip, and the pull coefficient P/W, the torque coefficient M/(W r_e) and the power number PN at 20 and 50 percent slip; the table prints no sinkage, speed or load (the text gives the load).
+
+|  | as printed in the report |
+| --- | --- |
+| soil condition | LSS₁; LSS₂; LSS₃; LSS₄ |
+| apparatus | U. S. Army Engineer Waterways Experiment Station single-wheel dynamometer system (text xiii; Appendix A: housed in the mobility test facility, Fig. A1, temperature and humidity controlled); dynamometer carriage with vertical load, horizontal force (drawbar pull), torque, sinkage, carriage speed and wheel speed instrumentation (text 8, Figs. 6 and 7); vertical load held constant by a counterweighted frame (Fig. A4); soil test bins (text 3) |
+| wheel | GM IX, GM X, GM XI, GM XII, GM XIII, GM XIV (the table's wheel headings) |
+| loads | 57 lb: Table 4 prints Load 57 lb for all six wheels; text 2: GM X at the design load of 57 lb; Figs. 10, 12, 14 and 16 insets WHEEL LOAD 57 lb, Fig. 19 W = WHEEL LOAD = 57 LB; Table 5 prints no load |
+| speeds and test technique | no speed or test-type column printed; programmed slip (text 9), constant slip for 011-6 and 013-6 (table and text 13); about 2.5 fps at zero slip (text 8), 19.2 rpm (insets of Figs. 10, 12, 14, 16) |
+| setup | incomplete |
+
+## Data
+
+Download: [runs.csv](../files/data/experiments/wes1-wheel-t5/runs.csv) (66 printed lines: every printed value as printed and in SI, each line's kind, its test and how the test was identified, and its status) and [runs.json](../files/data/experiments/wes1-wheel-t5/runs.json) (units, factors, the identity and average rules, the check status). A blank in the table below is blank on the page; a dash is printed where the report gives no value. A line's `status` in runs.csv is its transcription status (agreed: the two transcriptions agree on every cell; resolved: its disputed cells were settled by fresh readers; pending-review: a cell is unresolved or unreadable), not a human check; `human_check` says whether a person has checked it.
+
+| line | wheel | test | pass | soil | P/W at 20% slip | M/(W r_e) at 20% slip | PN at 20% slip | P/W at 50% slip |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [1-02]{.nw} | GM IX | [018-6]{.nw} | 1 | LSS1 | 0.15 | 0.33 | 0.46 | 0.19 |
+| [1-03]{.nw} | GM IX | [019-6]{.nw} | 1 | LSS1 | 0.20 | 0.36 | 0.41 | 0.22 |
+| [1-04]{.nw} | GM IX | [018-6]{.nw} | 2 | LSS1 | 0.24 | 0.43 | 0.61 | 0.23 |
+| [1-05]{.nw} | GM IX | [019-6]{.nw} | 2 | LSS1 | 0.23 | 0.42 | 0.58 | 0.39 |
+| [1-06]{.nw} | GM IX | [average]{.nw} |  |  | 0.21 | 0.39 | 0.52 | 0.26 |
+| [1-08]{.nw} | GM X | [003-6]{.nw} | 1 | LSS1 | 0.26 | 0.30 | 0.38 | 0.45 |
+| [1-09]{.nw} | GM X | [006-6]{.nw} | 1 | LSS1 | 0.29 | 0.35 | 0.44 | 0.47 |
+| [1-10]{.nw} | GM X | [008-6]{.nw} | 1 | LSS1 | 0.29 | 0.35 | 0.45 | 0.47 |
+| [1-11]{.nw} | GM X | [003-6]{.nw} | 2 | LSS1 | 0.32 | 0.31 | 0.38 | 0.37 |
+| [1-12]{.nw} | GM X | [006-6]{.nw} | 2 | LSS1 | 0.37 | 0.38 | 0.47 | 0.36 |
+| [1-13]{.nw} | GM X | [008-6]{.nw} | 2 | LSS1 | 0.37 | 0.47 | 0.59 | 0.43 |
+| [1-14]{.nw} | GM X | [average]{.nw} |  |  | 0.33 | 0.36 | 0.45 | 0.43 |
+| [1-15]{.nw} | GM X | [005-6]{.nw} | 1 | LSS2 | 0.25 | 0.30 | 0.38 | 0.34 |
+| [1-16]{.nw} | GM X | [010-6]{.nw} | 1 | LSS2 | 0.26 | 0.34 | 0.43 | 0.48 |
+| [1-17]{.nw} | GM X | [012-6]{.nw} | 1 | LSS2 | 0.23 | 0.39 | 0.49 | 0.47 |
+| [2-02]{.nw} | GM X | [005-6]{.nw} | 2 | LSS2 | 0.27 | 0.37 | 0.46 | 0.44 |
+| [2-03]{.nw} | GM X | [010-6]{.nw} | 2 | LSS2 | 0.42 | 0.46 | 0.57 | 0.47 |
+| [2-04]{.nw} | GM X | [012-6]{.nw} | 2 | LSS2 | 0.32 | 0.51 | 0.63 | 0.41 |
+| [2-05]{.nw} | GM X | [average]{.nw} |  |  | 0.29 | 0.40 | 0.49 | 0.44 |
+| [2-06]{.nw} | GM X | [004-6]{.nw} | 1 | LSS3 | 0.31 | 0.34 | 0.43 | 0.43 |
+| [2-07]{.nw} | GM X | [007-6]{.nw} | 1 | LSS3 | 0.27 | 0.32 | 0.40 | 0.38 |
+| [2-08]{.nw} | GM X | [009-6]{.nw} | 1 | LSS3 | 0.30 | 0.37 | 0.47 | 0.40 |
+| [2-09]{.nw} | GM X | [004-6]{.nw} | 2 | LSS3 | 0.38 | 0.38 | 0.48 | 0.41 |
+| [2-10]{.nw} | GM X | [007-6]{.nw} | 2 | LSS3 | 0.38 | 0.40 | 0.50 | 0.45 |
+| [2-11]{.nw} | GM X | [009-6]{.nw} | 2 | LSS3 | 0.41 | 0.43 | 0.55 | 0.41 |
+| [2-12]{.nw} | GM X | [average]{.nw} |  |  | 0.34 | 0.38 | 0.47 | 0.41 |
+| [2-13]{.nw} | GM X | [011-6]{.nw} | 1 | LSS2 |  |  |  |  |
+| [2-14]{.nw} | GM X | [011-6]{.nw} | 2 | LSS2 |  |  |  |  |
+| [2-15]{.nw} | GM X | [013-6]{.nw} | 1 | LSS1 |  |  |  |  |
+| [2-17]{.nw} | GM XI | [014-6]{.nw} | 1 | LSS1 | 0.03 | 0.20 | 0.25 | 0.06 |
+| [2-18]{.nw} | GM XI | [014-6]{.nw} | 2 | LSS1 | 0.00 | 0 ?? | 0.21 | 0.02 |
+| [2-19]{.nw} | GM XI | [average]{.nw} |  |  | 0.02 | 0.18 | 0.23 | 0.04 |
+| [3-02]{.nw} | GM XI | [015-6]{.nw} | 1 | LSS3 | -0.03 | 0.13 | 0.16 | -0.02 |
+| [3-03]{.nw} | GM XI | [015-6]{.nw} | 2 | LSS3 | 0.11 | 0.16 | 0.20 | 0.07 |
+| [3-04]{.nw} | GM XI | [average]{.nw} |  |  | 0.04 | 0.14 | 0.18 | 0.03 |
+| [3-06]{.nw} | GM XII | [016-6]{.nw} | 1 | LSS1 | 0.09 | 0.38 | 0.48 | 0.15 |
+| [3-07]{.nw} | GM XII | [017-6]{.nw} | 1 | LSS1 | 0.13 | 0.36 | 0.45 | 0.24 |
+| [3-08]{.nw} | GM XII | [016-6]{.nw} | 2 | LSS1 | 0.08 | 0.30 | 0.38 | 0.09 |
+| [3-09]{.nw} | GM XII | [017-6]{.nw} | 2 | LSS1 | 0.12 | 0.30 | 0.37 | 0.15 |
+| [3-10]{.nw} | GM XII | [average]{.nw} |  |  | 0.11 | 0.34 | 0.42 | 0.16 |
+| [3-12]{.nw} | GM XIII | [020-6]{.nw} | 1 | LSS1 | 0.22 | 0.46 | 0.58 | 0.35 |
+| [3-13]{.nw} | GM XIII | [021-6]{.nw} | 1 | LSS1 | 0.15 | 0.40 | 0.50 | 0.38 |
+| [3-14]{.nw} | GM XIII | [020-6]{.nw} | 2 | LSS1 | 0.35 | 0.37 | 0.47 | 0.41 |
+| [3-15]{.nw} | GM XIII | [021-6]{.nw} | 2 | LSS1 | 0.33 | 0.43 | 0.54 | 0.35 |
+| [3-16]{.nw} | GM XIII | [average]{.nw} |  |  | 0.26 | 0.42 | 0.52 | 0.37 |
+| [3-17]{.nw} | GM XIII | [026-6]{.nw} | 1 | LSS4 | 0.34 | 0.51 | 0.64 | 0.34 |
+| [3-18]{.nw} | GM XIII | [027-6]{.nw} | 1 | LSS4 | 0.33 | 0.40 | 0.51 | 0.38 |
+| [3-19]{.nw} | GM XIII | [028-6]{.nw} | 1 | LSS4 | 0.37 | 0.47 | 0.59 | 0.40 |
+| [4-02]{.nw} | GM XIII | [026-6]{.nw} | 2 | LSS4 | 0.43 | 0.51 | 0.64 | 0.46 |
+| [4-03]{.nw} | GM XIII | [027-6]{.nw} | 2 | LSS4 | 0.35 | 0.46 | 0.58 | 0.40 |
+| [4-04]{.nw} | GM XIII | [028-6]{.nw} | 2 | LSS4 | 0.34 | 0.43 | 0.53 | 0.43 |
+| [4-05]{.nw} | GM XIII | [average]{.nw} |  |  | 0.38 | 0.48 | 0.58 | 0.40 |
+| [4-07]{.nw} | GM XIV | [024-6]{.nw} | 1 | LSS1 | 0.10 | 0.38 | 0.48 | 0.35 |
+| [4-08]{.nw} | GM XIV | [025-6]{.nw} | 1 | LSS1 | 0.17 | 0.38 | 0.47 | 0.37 |
+| [4-09]{.nw} | GM XIV | [024-6]{.nw} | 2 | LSS1 | 0.34 | 0.39 | 0.49 | 0.51 |
+| [4-10]{.nw} | GM XIV | [025-6]{.nw} | 2 | LSS1 | 0.27 | 0.47 | 0.59 | 0.50 |
+| [4-11]{.nw} | GM XIV | [average]{.nw} |  |  | 0.22 | 0.40 | 0.51 | 0.43 |
+
+## Setting up a virtual experiment
+
+1. Report 1's test techniques, wheels, load and bed preparation are in section B of the setup facts below; the table prints no load, speed or sinkage.
+2. Not printed: a formula for slip and the radius that turns wheel rotation into wheel speed, the bin's dimensions, the wheel geometry beyond Table 4, and the slip history of each pass.
+
+Every setup fact the two reports print, each cited and tagged by how many readers stated it, and the list of what a simulator user must still choose: [WES setup facts](../sources/wes-setup.qmd).
+
+## Notes on the printed table
+
+Places where the report's printed numbers disagree with each other or with its text, or could not be read. The values above stay as printed; nothing is corrected.
+
+1. Line 1-16: PN_50% printed 0.11, while the same line's M_50/Wr_e is 0.55 and its block average (1.09) fits 1.11; kept as printed (both readers).
+2. Line 1-16: printed 0 55, with no decimal point: unresolved, its SI value empty (both readers).
+3. Line 2-13, 2-14, 2-15: constant-slip tests 011-6 (passes 1 and 2) and 013-6 print their values as a sentence across the value columns ('Constant Slip Average = 25.0 P/W = 0.30; M/Wr = 0.41; PN = 0.56'); they are kept in the cs_ columns (two readings, batch tables-wes-b3cs); the PN of 2-14 has a broken digit (paragraph 36's tabulation prints 0.50) (both readers).
+4. paragraph 37 (printed 14, PDF 22) names LSS1 and LSS2 for GM XI; Tables 5 and 2 put its tests on LSS1 (014-6) and LSS3 (015-6) (both readers).
+5. Line 3-16: printed average of the slip at PN_sp, 7.1, is about the sum, not the mean, of the pass values it summarizes; five other averages differ from their lines by more than rounding (one reader (Claude)).
+6. Line 2-12, 2-18, 4-02: a digit lost in the scan: 0.3?, 0 ??, 1.??; unresolved (both readers).
+7. Line 1-17, 2-04: test 012-6 is LSS2 here and on Table 2's penetration sheets, but LSS1 on Table 2's plate sheets (sheets 6 to 8); kept as printed, LSS2 (both inventory readers; Codex's review of 2026-11-27).
+
+## Source pages
+
+WES M-71-10 Rpt. 1, Table 5, 4 sheets, PDF 68 to 71, *Wheel Performance Data*, from A. J. Green and K.-J. Melzer, "Performance of Boeing LRV wheels in a lunar soil simulant. Report 1: Effect of wheel design and soil", U.S. Army Engineer Waterways Experiment Station, M-71-10 Report 1 (NASA-CR-127695), 1971, [NTRS 19720021195](https://ntrs.nasa.gov/citations/19720021195). Each sheet is shown upright; click to enlarge.
+
+::: {layout-ncol=2}
+![WES M-71-10 Rpt. 1, PDF page 68](../img/wes-rpt1/p0068.png){.lightbox}
+
+![WES M-71-10 Rpt. 1, PDF page 69](../img/wes-rpt1/p0069.png){.lightbox}
+
+![WES M-71-10 Rpt. 1, PDF page 70](../img/wes-rpt1/p0070.png){.lightbox}
+
+![WES M-71-10 Rpt. 1, PDF page 71](../img/wes-rpt1/p0071.png){.lightbox}
+
+:::
+
+## How to cite
+
+Cite the release of this collection used, the record id `wes1-wheel-t5`, and the source: WES M-71-10 Rpt. 1, Table 5, 4 sheets, PDF 68 to 71.
+
+<small>How the table was read, compared and identified is on the [provenance page](../review/wes1-wheel-t5.qmd).</small>
+
+<!-- Generated view. Inputs: `data/experiments/wes1-wheel-t5/runs.csv`, `data/experiments/wes1-wheel-t5/runs.json`, `data/experiments/index.csv`, `corpus/wes-m71-10-rpt1/tables.csv`. Regenerate with `python tools/build_site.py`; do not edit this file, fix the inputs. -->
+

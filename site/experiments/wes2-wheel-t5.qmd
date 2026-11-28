@@ -1,0 +1,165 @@
+---
+title: "Single-wheel tests: GM XIII wheel on LSS4 (WES Report 2, Table 5)"
+subtitle: "Table 5 of WES Report 2; record wes2-wheel-t5"
+record: "wes2-wheel-t5"
+kind: "run-table"
+test-type: "Single wheel (LRV wheel)"
+family: "LSS"
+state: "LSS4"
+printed-label: "Summary of Performance Parameters for GM XIII Wheel on LSS\u2084; Wheel Load = 253N"
+evidence: "W2-T1;W2-T2;W2-T3;W2-T4;W2-T5;W2-T6;text 10 (PDF 23);text 12 (PDF 25);text 13 (PDF 26);text 14 (PDF 27);text 15 (PDF 28);text 18 (PDF 31);text 19 (PDF 32);text 2 (PDF 15);text 23 (PDF 36);text 3 (PDF 16);text 35 (PDF 48);text 5 (PDF 18);text 50 (PDF 63);text 6 (PDF 19);text 8 (PDF 21);text ix (PDF 9);text none (PDF 14);text x (PDF 10);text xiii (PDF 13)"
+setup: "incomplete"
+record-status: "resolved"
+priority: "1"
+mcc: "yes"
+---
+::: {.callout-warning}
+## Check status
+
+Two independent AI transcriptions, compared. Human check pending. People have checked 0 of 1026 values (0 confirmed by two people); 2 values unresolved. These values are the printed numbers of the source report, read twice from the scan and compared; the human check of a sample follows.
+:::
+
+The record comes from report WES M-71-10 Report 2 (Melzer, 1971); the [Sources page](../sources/index.qmd) gives the full reference, and "the report" below means this report.
+
+The report's Table 5, *Summary of Performance Parameters for GM XIII Wheel on LSS4; Wheel Load = 253N*: 20 Phase I tests of the GM XIII wheel at 253 N (the load is in the caption), 37 passes, 10 further portions of those passes (the second groups of five tests, row kind `portion`), 2 passes that average three Report 1 tests, and 25 printed average lines. Each pass gives the towed and self-propelled points and two blocks at the slips printed in each line (x-percent slip).
+
+|  | as printed in the report |
+| --- | --- |
+| soil condition | LSS4; relative density 31.0 percent from the gradient G (25.0 to 36.0) and 38.0 percent gravimetric (32.0 to 45.0) (Table 1) ([the condition's measured properties](../materials/index.qmd#wes-lss4)) |
+| apparatus | U. S. Army Engineer Waterways Experiment Station single-wheel dynamometer system (text xiii; text 8: loads from approximately 67 N (15 lb) to 900 N (200 lb), wheels about 45 cm (18 in.) to 114 cm (45 in.) in diameter, continuous measurement of wheel load, pull, torque, sinkage (hub movement), carriage speed and wheel speed; Fig. 3: wheel support structure, wheel drive system, drive chains, support frame (carriage drive system), vertical force (load), horizontal force (pull) and sinkage sensors, torque sensor mount, horizontal acceleration sensor, rotary position marker); LSS₄ test bin entered from an approach bin of air-dry dense Yuma sand, with a third Yuma sand bin at the other end in certain phase I tests (text 5; Fig. 4: sand, transition, LSS, transition, sand) |
+| wheel | GM XIII wheel (caption) |
+| test section | LSS test section about 7 m (22 ft) long (text 5); width and soil depth not printed |
+| loads | Load N: 253 for all tests (caption; text 12: constant (253 N; 57 lb) in all tests during phase I); no load column |
+| speeds and test technique | 0.74 to 3.45 m/sec (v_w or v_a, constant); Type of Test CPS, RS, MPS |
+| setup | incomplete |
+
+## Data
+
+Download: [runs.csv](../files/data/experiments/wes2-wheel-t5/runs.csv) (74 printed lines: every printed value as printed and in SI, each line's kind, its test and how the test was identified, and its status) and [runs.json](../files/data/experiments/wes2-wheel-t5/runs.json) (units, factors, the identity and average rules, the check status). A blank in the table below is blank on the page; a dash is printed where the report gives no value. A line's `status` in runs.csv is its transcription status (agreed: the two transcriptions agree on every cell; resolved: its disputed cells were settled by fresh readers; pending-review: a cell is unresolved or unreadable), not a human check; `human_check` says whether a person has checked it.
+
+| line | test | pass | line kind | speed (m/s) | slip (%), first block | P/W | M/(W r_e) | sinkage (mm) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [1-01]{.nw} | [pooled]{.nw} | 1 | pooled | 0.74 | 20.0 | 0.35 | 0.46 | 19 |
+| [1-02]{.nw} | [pooled]{.nw} | 2 | pooled | 0.75 | 20.0 | 0.37 | 0.47 | 20 |
+| [1-03]{.nw} | [average]{.nw} | Avg | average | 0.75 | 20.0 | 0.36 | 0.47 | 20 |
+| [1-04]{.nw} | [A71-001-6]{.nw} | 1 |  | 1.51 | 20.0 | 0.35 | 0.37 | 17 |
+| [1-05]{.nw} | [A71-012-6]{.nw} | 1 |  | 1.48 | 20.0 | 0.36 | 0.37 | 16 |
+| [1-06]{.nw} | [average]{.nw} | Avg | average | 1.50 | 20.0 | 0.36 | 0.37 | 17 |
+| [1-07]{.nw} | [A71-001-6]{.nw} | 2 |  | 1.52 | 20.0 | 0.46 | 0.41 | 18 |
+| [1-08]{.nw} | [A71-012-6]{.nw} | 2 |  | 1.50 | 20.0 | 0.41 | 0.41 | 15 |
+| [1-09]{.nw} | [average]{.nw} | Avg | average | 1.51 | 20.0 | 0.46 | 0.41 | 17 |
+| [1-10]{.nw} | [average]{.nw} | Avg | average | 1.51 | 20.0 | 0.41 | 0.39 | 17 |
+| [1-11]{.nw} | [A71-002-6]{.nw} | 1 |  | 2.07 | 20.0 | 0.32 | 0.37 | 18 |
+| [1-12]{.nw} | [A71-004-6]{.nw} | 1 |  | 2.10 | 20.0 | 0.22 | 0.37 | 16 |
+| [1-13]{.nw} | [average]{.nw} | Avg | average | 2.09 | 20.0 | 0.27 | 0.37 | 17 |
+| [1-14]{.nw} | [A71-002-6]{.nw} | 2 |  | 2.08 | 20.0 | 0.40 | 0.43 | 20 |
+| [1-15]{.nw} | [A71-004-6]{.nw} | 2 |  | 2.11 | 20.0 | 0.40 | 0.43 | 19 |
+| [1-16]{.nw} | [average]{.nw} | Avg | average | 2.10 | 20.0 | 0.40 | 0.43 | 20 |
+| [1-17]{.nw} | [average]{.nw} | Avg | average | 2.09 | 20.0 | 0.34 | 0.40 | 19 |
+| [1-18]{.nw} | [A71-003-6]{.nw} | 1 |  | 2.96 | 20.0 | 0.33 | 0.37 | 19 |
+| [2-01]{.nw} | [A71-005-6]{.nw} | 1 |  | 1.50 | 5.9† | 0.06 | 0.14 | 20 |
+| [2-02]{.nw} | [A71-005-6]{.nw} | 2 |  | 1.50 | 6.2† | 0.03 | 0.22 | 21 |
+| [2-03]{.nw} | [average]{.nw} | Avg | average | 1.50 | 6.1 | 0.05 | 0.18 | 21 |
+| [2-04]{.nw} | [A71-006-6]{.nw} | 1 |  | 1.51 | 7.0† | 0.02 | 0.16 | 19 |
+| [2-05]{.nw} | [A71-007-6]{.nw} | 1 |  | 2.23 | -5.8† | -0.15 | -0.01 | 16 |
+| [2-06]{.nw} | [A71-008-6]{.nw} | 1 |  | 2.19 | -5.5† | -0.16 |  | 12 |
+| [2-07]{.nw} | [A71-008-6]{.nw} | 2 |  | 2.16 | -4.3† | -0.07 | -0.02 | 19 |
+| [2-08]{.nw} | [average]{.nw} | Avg | average | 2.18 | -4.9 | -0.12 | -0.03 | 16 |
+| [2-09]{.nw} | [A71-009-6]{.nw} | 1 |  | 3.37 | -16.9 | -0.28 | -0.09 | 23 |
+| [2-10]{.nw} | [A71-009-6]{.nw} | 2 |  | 3.30 | -15.4 | -0.17 | -0.06 | 8 |
+| [2-11]{.nw} | [average]{.nw} | Avg | average | 3.34 | -16.2 | -0.23 | -0.08 | 16 |
+| [2-12]{.nw} | [A71-010-6]{.nw} | 1 |  | 3.37 | -14.0 | -0.30 | -0.12 | 23 |
+| [2-13]{.nw} | [A71-010-6]{.nw} | 2 |  | 3.45 | -14.0 | -0.33 | -0.17 | 20 |
+| [2-14]{.nw} | [average]{.nw} | Avg | average | 3.41 | -14.0 | -0.32 | -0.14 | 22 |
+| [2-15]{.nw} | [A71-011-6]{.nw} | 1 |  | 1.51 | 2.8† | 0.05 | 0.07 | 15 |
+| [2-16]{.nw} | [A71-011-6]{.nw} | 2 |  | 1.50 | 2.8† | 0.11 | 0.15 | 15 |
+| [2-17]{.nw} | [average]{.nw} | Avg | average | 1.51 | 2.8 | 0.08 | 0.11 | 15 |
+| [2-18]{.nw} | [A71-013-6]{.nw} | 1 |  | 0.89 | 20.0 | 0.33 | 0.42 | 14 |
+| [2-19]{.nw} | [A71-013-6]{.nw} | 2 |  | 0.90 | 20.0 | 0.41 | 0.42 | 17 |
+| [2-20]{.nw} | [average]{.nw} | Avg | average | 0.90 | 20.0 | 0.37 | 0.42 | 16 |
+| [2-21]{.nw} | [A71-013-6]{.nw} | 1 | portion |  | -19.0† | -0.34 | -0.19 | 8 |
+| [2-22]{.nw} | [A71-013-6]{.nw} | 2 | portion |  | -12.0† | -0.27 | -0.19 | 10 |
+| [2-23]{.nw} | [average]{.nw} | Avg | average |  | -16.0 | -0.31 | -0.19 | 9 |
+| [3-01]{.nw} | [A71-014-6]{.nw} | 1 |  | 1.52 | 20.0 | 0.21 | 0.31 | 24 |
+| [3-02]{.nw} | [A71-014-6]{.nw} | 2 |  | 1.52 | 20.0 | 0.34 | 0.39 | 24 |
+| [3-03]{.nw} | [average]{.nw} | Avg | average | 1.52 | 20.0 | 0.28 | 0.35 | 24 |
+| [3-04]{.nw} | [A71-014-6]{.nw} | 1 | portion |  | -18.0† | -0.30 | -0.18 | 15 |
+| [3-05]{.nw} | [A71-014-6]{.nw} | 2 | portion |  | -10.0† | -0.29 | -0.21 | 13 |
+| [3-06]{.nw} | [average]{.nw} | Avg | average |  | -14.0 | -0.30 | -0.19 | 14 |
+| [3-07]{.nw} | [A71-015-6]{.nw} | 1 |  | 2.15 | -24.0 | -0.33 | -0.14 | 9 |
+| [3-08]{.nw} | [A71-015-6]{.nw} | 2 |  | 2.13 | -10.0 | -0.16 | -0.06 | 12 |
+| [3-09]{.nw} | [average]{.nw} | Avg | average | 2.14 | -16.0 | -0.25 | -0.10 | 11 |
+| [3-10]{.nw} | [A71-016-6]{.nw} | 1 |  | 2.88 | -20.0 | -0.27 | -0.12 | 1.? |
+| [3-11]{.nw} | [A71-016-6]{.nw} | 2 |  | 3.14 | -20.0 | -0.27 | -0.11 | 12 |
+| [3-12]{.nw} | [average]{.nw} | Avg | average | 3.01 | -20.0 | -0.27 | -0.12 | 12 |
+| [3-13]{.nw} | [A71-017-6]{.nw} | 1 |  | 1.51 | 20.0 | 0.26 | 0.33 | 19 |
+| [3-14]{.nw} | [A71-017-6]{.nw} | 2 |  | 1.51 | 20.0 | 0.32 | 0.41 | 26 |
+| [3-15]{.nw} | [average]{.nw} | Avg | average | 1.51 | 20.0 | 0.30 | 0.37 | 23 |
+| [3-16]{.nw} | [A71-017-6]{.nw} | 1 | portion |  | -16.0 | -0.23 | -0.10 | 10 |
+| [3-17]{.nw} | [A71-017-6]{.nw} | 2 | portion |  | -12.0 | -0.26 | -0.13 | 17 |
+| [3-18]{.nw} | [average]{.nw} | Avg | average |  | -14.0 | -0.25 | -0.11 | 14 |
+| [3-19]{.nw} | [A71-018-6]{.nw} | 1 |  | 1.53 | 20.0 | 0.34 | 0.37 | 15 |
+| [3-20]{.nw} | [A71-018-6]{.nw} | 2 |  | 1.53 | 20.0 | 0.42 | 0.43 | 19 |
+| [3-21]{.nw} | [average]{.nw} | Avg | average | 1.53 | 20.0 | 0.38 | 0.40 | 17 |
+| [4-01]{.nw} | [A71-019-6]{.nw} | 1 |  | 0.92 | 20.0 | 0.32 | 0.35 | 16 |
+| [4-02]{.nw} | [A71-019-6]{.nw} | 2 |  | 0.91 | 20.0 | 0.40 | 0.42 | 17 |
+| [4-03]{.nw} | [average]{.nw} | Avg | average | 0.92 | 20.0 | 0.36 | 0.38 | 17 |
+| [4-04]{.nw} | [A71-019-6]{.nw} | 1 | portion |  | -15.0† | -0.25 | -0.18 | 8 |
+| [4-05]{.nw} | [A71-019-6]{.nw} | 2 | portion |  | -11.0† | -0.27 | -0.17 | 11 |
+| [4-06]{.nw} | [average]{.nw} | Avg | average |  | -13.0 | -0.26 | -0.18 | 10 |
+| [4-07]{.nw} | [A71-020-6]{.nw} | 1 |  | 1.51 | 20.0 | 0.40 | 0.40 | 18 |
+| [4-08]{.nw} | [A71-020-6]{.nw} | 2 |  | 1.52 | 20.0 | 0.42 | 0.44 | 19 |
+| [4-09]{.nw} | [average]{.nw} | Avg | average | 1.52 | 20.0 | 0.41 | 0.42 | 19 |
+| [4-10]{.nw} | [A71-020-6]{.nw} | 1 | portion |  | -10.0 | -0.25 | -0.14 | 8 |
+| [4-11]{.nw} | [A71-020-6]{.nw} | 2 | portion |  | -10.0 | -0.24 | -0.14 | 10 |
+| [4-12]{.nw} | [average]{.nw} | Avg | average |  | -10.0 | -0.25 | -0.14 | 9 |
+
+## Setting up a virtual experiment
+
+1. Test techniques (the Type of Test column): CPS, classical programmed slip, as in Phase II; RS and MPS held the carriage speed constant within a test and raised the wheel speed once the wheel had traveled 1 m (3.3 ft) or more on the LSS (RS at 0.19 to 0.36 m/s², slip up about 7 to 9 percent; MPS at 0.25 to 0.78 m/s²) (WES M-71-10 Rpt. 2, printed 12 and 13, PDF 25 and 26).
+2. The lanes: a bin of air-dry, dense Yuma sand led into the LSS bin, and in certain Phase I tests a third Yuma sand bin followed it (printed 5, PDF 18); "because of the restricted length of the LSS lane", constant-slip data on LSS exist for only some tests (printed 13, PDF 26).
+3. The wheel GM XIII: Report 2 Table 4 ([wes2-wstat-t4](wes2-wstat-t4.qmd)) and Report 1 Table 4 ([wes1-wstat-t4](wes1-wstat-t4.qmd)).
+4. Not printed: a formula for slip and the radius that turns wheel rotation into wheel speed, the bins' widths and depths, and the slip history of each pass.
+
+Every setup fact the two reports print, each cited and tagged by how many readers stated it, and the list of what a simulator user must still choose: [WES setup facts](../sources/wes-setup.qmd).
+
+## Notes on the printed table
+
+Places where the report's printed numbers disagree with each other or with its text, or could not be read. The values above stay as printed; nothing is corrected.
+
+1. Line 1-01, 1-02, 1-03: the first block reprints three Report 1 tests (A70-026-6 to -028-6, Report 1's 026-6 to 028-6); per its footnote the pass values average the three tests: kept as pooled passes, not counted as tests (both readers).
+2. Line 1-07, 1-08: pass 2 of A71-001-6 and A71-012-6 is marked 'Pass 2 probably erroneous' (footnote); kept as printed (both readers).
+3. Line 2-06: a broken last digit: the readings split, -0.06 (Claude, fresh Codex) and -0.04 (Codex, fresh Claude); unresolved (both readers and two fresh readers).
+4. Line 1-09: printed average 0.46; its pass values are 0.46 and 0.41 (one reader (Claude)).
+5. Line 3-09: printed average -16.0; its pass values -24.0 and -10.0 give -17.0 (one reader (Claude)).
+6. Line 3-12: printed average 1.3; its pass values 2.5 and 1.0 give 1.75 (one reader (Claude)).
+7. Line 3-18: printed average 0.67; its pass values 0.60 and 0.72 give 0.66 (a fresh reader (Claude)).
+8. Line 4-03: printed average 0.49; its pass values 0.57 and 0.58 give 0.575 (one reader (Claude)).
+9. Line 2-02, 4-02: accelerations +0.18 and +0.79 m/s^2 lie outside the text's ranges (RS 0.19 to 0.36, paragraph 21; at most 0.78, paragraphs 3 and 23) (one reader (Claude)).
+10. paragraph 3 calls all 20 Phase I tests two-pass; the table prints only pass 1 for several of them (one reader (Claude)).
+11. Line 3-10: a digit lost in the scan: 1.?; unresolved (both readers).
+12. Line 4-09: printed +0.77 with its decimal point and the lower strokes of the digits missing on the scan; both readers read +0.77; to be checked by a person (both readers; doubted by Codex's review of 2026-11-27).
+
+## Source pages
+
+WES M-71-10 Rpt. 2, Table 5, 4 sheets, PDF 83 to 86, *Summary of Performance Parameters for GM XIII Wheel on LSS4; Wheel Load = 253N*, from K.-J. Melzer, "Performance of the Boeing LRV wheels in a lunar soil simulant. Report 2: Effects of speed, wheel load, and soil", U.S. Army Engineer Waterways Experiment Station, M-71-10 Report 2 (NASA-CR-129612), 1971, [NTRS 19730004536](https://ntrs.nasa.gov/citations/19730004536). Each sheet is shown upright; click to enlarge.
+
+::: {layout-ncol=2}
+![WES M-71-10 Rpt. 2, PDF page 83](../img/wes-rpt2/p0083.png){.lightbox}
+
+![WES M-71-10 Rpt. 2, PDF page 84](../img/wes-rpt2/p0084.png){.lightbox}
+
+![WES M-71-10 Rpt. 2, PDF page 85](../img/wes-rpt2/p0085.png){.lightbox}
+
+![WES M-71-10 Rpt. 2, PDF page 86](../img/wes-rpt2/p0086.png){.lightbox}
+
+:::
+
+## How to cite
+
+Cite the release of this collection used, the record id `wes2-wheel-t5`, and the source: WES M-71-10 Rpt. 2, Table 5, 4 sheets, PDF 83 to 86.
+
+<small>How the table was read, compared and identified is on the [provenance page](../review/wes2-wheel-t5.qmd).</small>
+
+<!-- Generated view. Inputs: `data/experiments/wes2-wheel-t5/runs.csv`, `data/experiments/wes2-wheel-t5/runs.json`, `data/experiments/index.csv`, `corpus/wes-m71-10-rpt2/tables.csv`. Regenerate with `python tools/build_site.py`; do not edit this file, fix the inputs. -->
+

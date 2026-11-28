@@ -12,12 +12,12 @@ run in the window gets no point at that x (gap noted).
 import csv, json, sys
 import numpy as np
 from pathlib import Path
-sys.path.insert(0, r"<repository>\tools")
+sys.path.insert(0, r"<local path>")
 from plot_grid import load_gray, runs
 
 HERE = Path(__file__).parent
 cal = json.loads((HERE / "cal-fc1b-p1" / "calibration.json").read_text())
-img = load_gray(r"<repository>\corpus\1968-vol2\images\p0117.png")
+img = load_gray(r"<local path>")
 ORDER = ["n3520", "n2935", "n2345", "n1760", "n1172", "n587", "n294"]
 SYMBOL = {"n3520": "x", "n2935": "asterisk", "n2345": "square", "n1760": "plus", "n1172": "triangle-down",
           "n587": "triangle-up", "n294": "circle"}

@@ -3,7 +3,7 @@ import csv
 import json
 from pathlib import Path
 
-REPO = Path(r"<repository>")
+REPO = Path(r"<local path>")
 B = "curves-s2-b2"
 PAGES = {"F2-45": 106, "F2-46": 107, "F2-47": 108, "F2-48": 109}
 with (REPO / "qa" / B / "overlays.csv").open("w", encoding="utf-8", newline="") as f:

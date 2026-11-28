@@ -1,6 +1,6 @@
 The inventory covers PDF 142 to 212 and 281 to 340, plus PDF 341 to 344 to reach the requested Fig. 5-39. It has 102 rows, including one row per foldout frame or table continuation. Where the report repeats the same printed ID, use `id` and `pdf_page` together to distinguish the rows. PDF 284 has a foldout-frame label but no printed page number.
 
-Source: :codex-file-citation{path="<repository>/nasa-reports/1968-nasa-LunarModule-SoilMechanicsStudy.pdf" purpose="source"}
+Source: :codex-file-citation{path="<local path>" purpose="source"}
 
 ```csv
 id,kind,title_as_printed,printed_page,pdf_page,section,test_type,soils,states,apparatus,rate_or_dynamics,data_form,panels,curves,trace_classes,x_quantity,x_unit,x_axis_type,y_quantity,y_unit,y_axis_type,legend_entries,rotation,in_scope,transcribe,priority,mcc_relevant,relation,relation_target,notes

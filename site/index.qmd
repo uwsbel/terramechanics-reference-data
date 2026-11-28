@@ -1,19 +1,22 @@
 ---
 title: "Terramechanics Reference Data"
-subtitle: "Measured soil tests for judging terramechanics simulations."
 toc: false
 ---
-This website contains terramechanics physical test results: for example, the force needed to push a cylinder into sand as the cylinder goes deeper, or the stress at which a soil sample fails in shear. Each test comes with what a simulator needs to set up the same test: the soil, how the soil bed was prepared, the tool, and how the tool moved. Where the source report leaves part of that setup out, the site says which part is missing. Every number links to the page of the source report from which the number was read.
+This website contains terramechanics physical test results: for example, the force needed to push a cylinder into sand as the cylinder goes deeper, or the stress at which a soil sample fails in shear. Each test comes with what a simulator needs to set up the same test: the soil, how the soil bed was prepared, the tool, and how the tool moved. Where the source report leaves part of that setup out, the site says which part is missing. For each value taken from the source report, the web page of the test says where in the report the value appears, either on the test's own page or on a page of this site that it links to.
 
-The purpose of the site is to collect, curate and share well-documented test data that can be used to judge the simulation tools used in terramechanics. The site also shows how the data are meant to be used with a simulator to gauge the simulator's accuracy.
+The purpose of the site is to collect, curate and share well-documented test data that can be used to judge the simulation tools used in terramechanics. Currently, this collection of data draws on approximately 270 physical tests that involve 9 soils and 9 kinds of test, from load-penetration tests to single-wheel tests of Lunar Roving Vehicle wheels; the data include about 11,700 points read off the plotted curves of the source reports and 375 rows transcribed from printed tables of test runs.
 
 [Find a test](experiments/index.qmd){.btn .btn-primary .me-2 .mb-2} [Simulate a test](simulate/index.qmd){.btn .btn-outline-primary .me-2 .mb-2} [Contribute](contribute/index.qmd){.btn .btn-outline-primary .me-2 .mb-2} [How the numbers were read and checked](about/index.qmd#how-the-numbers-were-read-and-checked){.btn .btn-outline-primary .me-2 .mb-2}
 
 ## What the data set holds
 
-The data set holds a record of its own for each physical test (a test carried out on real soil) that the source reports on its own; tests that a source prints together in a table of runs share one record. For some tests the record also holds points read off the figures of the source report. The table counts the tests that have a record of their own, by kind and source report.
+Every test in this data set is a physical test: an experiment done on real soil in a laboratory. The data set describes each test in a record, which is a web page and, for most tests, a set of data files.
 
-| Kind of test | Source report | Physical tests with a record | Tests whose record also holds points read off figures |
+Most tests are reported one at a time in their source, and each of those tests gets a record of its own. The other tests are reported together in a printed table that lists several tests, with one or more rows per test. The data set keeps such tables as records called tables of runs.
+
+The table below counts the tests that have a record of their own, by kind of test and by the source report they come from. The last column says how many of these tests come with a data file of measured values. For those tests, the report shows the result in a figure, for example a curve of the force on a cylinder against its depth in the soil; points were read off that figure and saved in the record's data file. For the other tests, the record describes the test and its setup but has no such data file.
+
+| Kind of test | Source report | Tests with a record of their own | Of these, tests with measured values read off a figure |
 | --- | --- | --- | --- |
 | Direct shear | [AM-68-1 (Bendix, 1968)](sources/index.qmd) | 85 | 85 |
 | Load-penetration | [AM-68-1 (Bendix, 1968)](sources/index.qmd) | 30 | 22 |
@@ -24,9 +27,21 @@ The data set holds a record of its own for each physical test (a test carried ou
 | Density | [AM-68-1 (Bendix, 1968)](sources/index.qmd) | 3 | 0 |
 | **All kinds** |  | **142** | **126** |
 
-Besides the 142 test records, the data set holds 206 records that are not single tests, such as failure envelopes, density charts and tables of runs. The [Glossary page](glossary/index.qmd#tests) lists those other records and says what each kind of test measures. The [Sources page](sources/index.qmd) describes each source report.
+The next table counts the other tests, the ones without a record of their own. Their source reports list them together in printed tables, which this site keeps as records called tables of runs. The table also gives the number of rows in those printed tables, because a row is not always a test. In the tables from AM-68-1 (Bendix, 1968), each row is one test. In the tables of the wheel tests, one test is one wheel driven one or more times over a prepared soil bed, so a test usually takes up several rows. In 13 tests of WES M-71-10 Report 2 (Melzer, 1971), the wheel crossed a bin of lunar soil simulant and a bin of Yuma sand in the same pass, and the report prints the two parts of such a pass in two tables. A row in these tables is one pass of the wheel over the soil, a part of a pass, an average that the report prints, or a heading that names the wheel used in the rows below it.
 
-The tests used 7 soils, in 12 soil conditions (one soil at one state of packing: loose, intermediate or dense). The [Soils page](materials/index.qmd) lists them with their properties.
+| Kind of test | Source report | Printed tables | Rows in those tables | Tests in those tables, not counted in the first table |
+| --- | --- | --- | --- | --- |
+| Footpad drag | [AM-68-1 (Bendix, 1968)](sources/index.qmd) | 1 | 32 | 32 |
+| Drop of a 1/6-scale Lunar Module model | [AM-68-1 (Bendix, 1968)](sources/index.qmd) | 1 | 8 | 6 |
+| Single-wheel test of a Lunar Roving Vehicle wheel | [WES M-71-10 Report 1 (Green and Melzer, 1971)](sources/index.qmd) | 1 | 66 | 24 |
+| Single-wheel test of a Lunar Roving Vehicle wheel | [WES M-71-10 Report 2 (Melzer, 1971)](sources/index.qmd) | 4 | 269 | 64 |
+| **All kinds** |  | **7** | **375** | **126** |
+
+Table 5-T3 of AM-68-1 (Bendix, 1968), a printed table of drops of the 1/6-scale Lunar Module model, is kept as two tables of runs, one for each soil. Two tests in a table of runs also have records of their own and are counted in the first table only. 12 more tables of runs from AM-68-1 (Bendix, 1968) are listed as records, but their rows are not typed out yet.
+
+Besides the 142 test records, the data set holds 213 records that are not single tests, such as failure envelopes, density charts and tables of runs. The Glossary page lists those [other kinds of record](glossary/index.qmd#kinds) and says [what each kind of test measures](glossary/index.qmd#tests). The [Sources page](sources/index.qmd) describes each source report.
+
+The tests of the 1968 report used 7 soils, in 12 soil conditions (one soil at one state of packing: loose, intermediate or dense). The WES wheel tests ran on a crushed-basalt lunar soil simulant, prepared to conditions that the WES reports label LSS1 to LSS5, and on Yuma sand; the measured properties of 3 of these conditions (LSS4, LSS5, Yuma sand) are in the data. The [Soils page](materials/index.qmd) lists the soils with their properties.
 
 Each record has a record id; for example, `b68-lpt-024` is the record id of load-penetration test 24. A citation of the data names the version of the data set and the record id. The full form of a citation is under [How to cite](about/index.qmd#how-to-cite).
 
@@ -43,27 +58,6 @@ The [Simulate a test](simulate/index.qmd) page sets up LPT 24 as a virtual exper
 ## Contributing
 
 The collection will grow with further tests. Two kinds of contributions are welcome: data from new physical tests, and scripts that run virtual experiments mirroring the physical tests on this site. See the [Contribute](contribute/index.qmd) page.
-
-## How to cite
-
-A paper that uses the data cites the version of the data set that it used. The reference for version 1.0.1:
-
-> Negrut, D., & Serban, R. (2026). Terramechanics Reference Data (Version 1.0.1) [Data set]. Zenodo. <https://doi.org/10.5281/zenodo.24633300>
-
-The same reference as a BibTeX entry:
-
-```bibtex
-@misc{uw-sbel-terramechanics-database-2026,
-  author       = {Negrut, Dan and Serban, Radu},
-  title        = {{Terramechanics Reference Data}},
-  howpublished = {Data set, version 1.0.1, Zenodo},
-  year         = {2026},
-  doi          = {10.5281/zenodo.24633300},
-  url          = {https://doi.org/10.5281/zenodo.24633300}
-}
-```
-
-[How to cite](about/index.qmd#how-to-cite) on the About page explains the two DOIs of the data set and how to point to one test.
 
 ## Authors and contributors
 

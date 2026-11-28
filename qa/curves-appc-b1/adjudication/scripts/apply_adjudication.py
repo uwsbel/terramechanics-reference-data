@@ -16,7 +16,7 @@ Usage: apply_adjudication.py <answers_dir> <key.csv> <out_dir>
 import csv, re, sys
 from collections import defaultdict, Counter
 from pathlib import Path
-REPO = Path(r"<repository>")
+REPO = Path(r"<local path>")
 ADJ, KEYF, OUT = Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3])
 OUT.mkdir(parents=True, exist_ok=True)
 BATCH_OF = {"FC-1C": "curves-appc-b1", "FC-1D": "curves-appc-b1", "FC-2B": "curves-appc-b1", "FC-2C": "curves-appc-b1",

@@ -1,12 +1,14 @@
 {
-  "commit": "3402a64f8279649cf948aaff9a65029fcac0059f",
-  "built": "2026-11-28",
+  "commit": "b9f58ecd55f946fa0f9eb223f769889337c8b76d",
+  "built": "2026-11-30",
   "tool": "tools/make_public_release.py",
-  "version": "1.0.1",
+  "version": "1.1.0",
+  "date_released": "2026-11-30",
+  "doi": "10.5281/zenodo.24634640",
   "rendered": true,
   "site_images": {
-    "files": 749,
-    "sha256": "e1e8be9d4c2a49a46cabaeb957659e50bff29cef93a0380b2442c6c3a12097cd"
+    "files": 768,
+    "sha256": "697533ee22ace5fa3d9934199c383d5387192f7671751f4a613d7055c1fb1551"
   },
   "excluded": {
     "AGENTS.md": 1,
@@ -24,9 +26,9 @@
     "qa/audits/assignments.csv": 1,
     "qa/audits/digests/": 1,
     "qa/audits/keys/": 88,
-    "qa/audits/reports/": 17,
+    "qa/audits/reports/": 18,
     "qa/audits/returns-log.csv": 1,
-    "qa/audits/returns/": 62,
+    "qa/audits/returns/": 66,
     "qa/audits/reviewers.csv": 1,
     "qa/audits/sample.csv": 1,
     "qa/audits/status.md": 1,
@@ -45,14 +47,14 @@
   ],
   "reviewers_named_as_authors": 0,
   "renamed_files": 0,
-  "files_with_replacements": 181,
+  "files_with_replacements": 204,
   "dirty_working_copy": false,
   "local_paths_scrubbed": {
-    "extractions": 3620,
-    "qa": 1579,
+    "extractions": 4429,
+    "qa": 1583,
     "tools": 1
   },
-  "decisions_published": 59,
+  "decisions_published": 60,
   "files_naming_a_left_out_file": {
     "AGENTS.md": [
       "docs/CURVE-READING.md",
@@ -83,17 +85,10 @@
       "extractions/claude/experiments-drag-b1/prompt.md",
       "extractions/claude/experiments-s3s5-b1/prompt.md",
       "extractions/claude/inventory-s3s5-b1/prompt.md",
-      "extractions/codex/experiments-drag-b1/codex-answer.md",
       "extractions/codex/experiments-drag-b1/prompt.md",
-      "extractions/codex/experiments-s2-b1/codex-answer.md",
-      "extractions/codex/experiments-s2-b1/codex-notes.md",
       "extractions/codex/experiments-s2-b1/prompt.md",
-      "extractions/codex/experiments-s3s5-b1/codex-answer.md",
       "extractions/codex/experiments-s3s5-b1/prompt.md",
-      "extractions/codex/inventory-s2-b1/codex-answer.md",
-      "extractions/codex/inventory-s2-b1/codex-notes.md",
       "extractions/codex/inventory-s2-b1/prompt.md",
-      "extractions/codex/inventory-s3s5-b1/codex-answer.md",
       "extractions/codex/inventory-s3s5-b1/prompt.md",
       "extractions/codex/materials-b1/prompt.md",
       "qa/materials-b1/review.md",
@@ -120,20 +115,26 @@
       "site/_site/search.json",
       "site/methods/data-organization.qmd"
     ],
+    "nasa-reports/wes-m71-10-rpt1/": [
+      "extractions/claude/inventory-wes-b1/unresolved.md",
+      "extractions/codex/inventory-wes-b1/prompt.md",
+      "qa/inventory-wes-b1/TASK.md",
+      "site/_site/files/sources/register.csv",
+      "sources/register.csv"
+    ],
+    "nasa-reports/wes-m71-10-rpt2/": [
+      "extractions/claude/inventory-wes-b1/unresolved.md",
+      "extractions/codex/inventory-wes-b1/prompt.md",
+      "qa/inventory-wes-b1/TASK.md",
+      "site/_site/files/sources/register.csv",
+      "sources/register.csv"
+    ],
     "nasa-reports/volume2/": [
       "extractions/codex/inventory-vol2-b1/prompt.md",
       "site/_site/files/sources/register.csv",
       "sources/register.csv"
     ],
     "nasa-reports/1970-nasa-load-analysis-report.pdf": [
-      "site/_site/files/sources/register.csv",
-      "sources/register.csv"
-    ],
-    "nasa-reports/wes-m71-10-rpt1/": [
-      "site/_site/files/sources/register.csv",
-      "sources/register.csv"
-    ],
-    "nasa-reports/wes-m71-10-rpt2/": [
       "site/_site/files/sources/register.csv",
       "sources/register.csv"
     ],

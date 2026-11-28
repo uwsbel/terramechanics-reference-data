@@ -27,9 +27,11 @@ the report with page citations.
 2. **Points read off a figure**, in SI: `data/experiments/<record id>/observations.csv`, with `series.json` beside it
    for the units and conversion factors of each panel (one set of axes of a figure). 192 records have such points at version 1.0.0.
 3. **Runs of a printed table of runs**, in SI: `data/experiments/<record id>/runs.csv`, with `runs.json`. Three
-   records have such runs at version 1.0.0.
+   records have such runs at version 1.0.0; version 1.1.0 adds the seven WES wheel tables (records `wes1-*` and
+   `wes2-*`).
 4. **The test soils**, in SI: `data/materials/materials.csv` (Table 2-3 of Volume I) and
-   `data/materials/specifications.csv` (the soil specifications of Volume II, Appendix A).
+   `data/materials/specifications.csv` (the soil specifications of Volume II, Appendix A); for the WES wheel tests,
+   `data/materials/wes-soil-conditions.csv` (Table 1 of WES Report 2).
 5. **The setup of a test in SI** (bed, penetrator, rate, gravity): no single data file holds it at version 1.0.0.
    For the three records with runs, `runs.csv` gives some setup fields of each run in SI, such as the bed's relative
    density, unit weight and bulk density. The web page of each record assembles the setup in SI where the report
@@ -153,7 +155,7 @@ The public copy is the tree published for each version on Zenodo and GitHub; the
 | `docs/` | This document, `docs/MAINTAINING.md`, the reading and transcription rules (`CURVE-READING.md`, `PAGE-TRANSCRIPTION.md`), open questions, the project decisions (`decisions.csv`), the guide the human reviewers read (`audit/AUDIT-GUIDE.md`), the roadmap, and the maintainers' manual of the audit (`audit/README.md`) | yes, without the roadmap, the audit manual and the e-mails to reviewers; `decisions.csv` without its `who` and `note` columns |
 | `sources/` | `register.csv` (sources acquired or screened, rights evidence, checksums); `leads.csv` (every candidate source found, graded for rights, data form and how much of the setup can be recovered, with both AI systems' grades and `found_by`); `searches-log.csv` (every search run, including those that found nothing) | yes |
 | `nasa-reports/` | The source reports and data sets, each with its rights evidence in `sources/register.csv`, and the project lead's planning note | only the Planetary Data System (PDS) bundles, public-domain data sets of the Apollo 15 and 16 soil mechanics measurements; the reports from NASA's Technical Reports Server (NTRS) are linked, not copied (D-054) |
-| `corpus/<source>/` | Per report volume (`1968` for Volume I, `1968-vol2` for Volume II): `page-map.csv`, page transcriptions `pages/pNNNN.md`, and the indexes `contents.csv`, `symbols.csv`, `figures.csv`, `equations.csv`, `glossary.csv` (Volume I only); `images/` rendered pages | yes, without `images/` (rendered again by `tools/render_pages.py`) |
+| `corpus/<source>/` | Per report volume (`1968` for Volume I, `1968-vol2` for Volume II): `page-map.csv`, page transcriptions `pages/pNNNN.md`, and the indexes `contents.csv`, `symbols.csv`, `figures.csv`, `equations.csv`, `glossary.csv` (Volume I only); `images/` rendered pages. The WES reports (`wes-m71-10-rpt1`, `wes-m71-10-rpt2`) have `page-map.csv`, `page-map-corrections.csv`, `tables.csv` and `table-notes.csv`, no page transcriptions (see Source identifiers) | yes, without `images/` (rendered again by `tools/render_pages.py`) |
 | `insights/` | Short cited notes on the judgment, caveats and recommendations the report's authors wrote, and on the project's checks of figures against tables | yes |
 | `extractions/<agent>/<batch>/` | The submissions of each AI system (`claude`, `codex`), exactly as delivered | yes |
 | `data/materials/` | The test soils (see Materials) | yes |
@@ -175,6 +177,28 @@ copy downloaded from NTRS can be checked against the file the project read.
 `source_id` in `sources/register.csv` is a short name such as `bendix-1968-vol1`, `bendix-1968-vol2` or
 `mdac-1970-cr66914` (a 1970 McDonnell Douglas report, NASA CR-66914). A source's corpus folder is named by year, and by volume where needed: `corpus/1968/`
 (Volume I), `corpus/1968-vol2/` (Volume II).
+
+A source added from 2026-11-25 on (D-057) has its corpus folder named by its `source_id`. The first two are
+`corpus/wes-m71-10-rpt1/` and `corpus/wes-m71-10-rpt2/`: Reports 1 and 2 of Technical Report M-71-10 of the U.S. Army
+Engineer Waterways Experiment Station (WES), the single-wheel tests of Lunar Roving Vehicle wheels. The record ids of
+the two reports begin with `wes1` and `wes2`. Each of the two folders holds:
+
+1. `page-map.csv` and `page-map-corrections.csv` (see "Page identity"); the corrections are the page labels that both
+   AI readers of batch `inventory-wes-b1` read from the page images, where the OCR script found none.
+2. `tables.csv`, the index of the report's numbered tables, one row per table: `id` (`W<report>-T<table>`, as `W2-T8`
+   for Table 8 of Report 2), `kind`, `title_as_printed`, `printed_page` (`none`: the table sheets carry no printed page
+   number), `pdf_page` (the first sheet), `pdf_pages` (all sheets, `a to b`), `sheets`, `status` and `notes`. The file
+   is written by `tools/build_wes_tables_index.py` from the two AI readers' lists of the tables (batch
+   `inventory-wes-b1`); `status` is `agreed` when the two titles are the same after typography (a subscript written
+   `LSS_4` or `LSS₄` is `LSS4`) and `checked` when they differ and the title was read again on the page.
+3. `table-notes.csv`, the inconsistencies of the printed tables themselves that the batch reviews found (for example a
+   printed average that differs from the lines above it), one row each: `table, line, column, note, found_by, where`.
+
+`corpus/wes-m71-10-setup-facts.md` lists the facts of both WES reports needed to set up a virtual experiment of a
+wheel test. Each fact is one sentence with its citation and a tag: `[both]` when both AI readers' notes state it,
+`[one: claude]` or `[one: codex]` when one reader's notes do, `[checked]` when the readers differed and the fact was
+settled on the page, `[page]` when the agent that reconciled the notes read it on the page. The file then lists what
+the reports do not print and the conflicts settled. The website renders it at `sources/wes-setup`.
 
 Register statuses (`sources/register.csv`, column `status`) record how far the acquisition of a source has come, in
 order: `lead` (identified, not located), `located` (found, not in hand), `acquired` (file in `nasa-reports/`,
@@ -222,8 +246,8 @@ the PDF file) and the printed page (the label printed on the page, for example `
    recognition, is the machine reading of the scanned image's text), or `unknown`.
 3. `label_source`: where the tool found the label, such as `section-bottom` (a section-style label like 2-35 at the
    bottom of the page), `roman-bottom`, `plain-top`, `no-match` (no label found), `blank-ocr` (no OCR text), or
-   `corrected` (a label read from the page image, listed in `corpus/1968-vol2/page-map-corrections.csv`, which only
-   Volume II has).
+   `corrected` (a label read from the page image, listed in the source's `page-map-corrections.csv`; Volume II and the
+   two WES reports have one, Volume I has none).
 4. `inferred_label`: the printed page to cite. Within a section the printed number advances one per PDF page, so the
    section's most common offset between the printed page number and the PDF page number outvotes OCR misreads (PDF 41 of Volume I: `printed_label` `ii`,
    `inferred_label` `2-16`).
@@ -319,6 +343,19 @@ Table 2-3, about 37 in its specification. The data set keeps both, each with its
 `tools/build_specifications.py` also writes `qa/specifications/table23-vs-appendix-a.md`, which sets every Table 2-3
 cell beside the specification and lists every disagreement.
 
+`wes-soil-conditions.csv` (from 2026-11-26, D-057): the soil conditions of the WES wheel tests, as Table 1 of WES
+M-71-10 Report 2 prints them, measured before the wheel passed. `tools/build_wes_soils.py` writes the file from the two
+AI transcriptions of batch `tables-wes-b2`. One row is one condition (`LSS4`, `LSS5`, `YUMA`) and one printed property
+line. Columns: `source_id, soil_no, soil_no_printed, quantity, method_or_location_printed, n, min_si, max_si, avg_si,
+unit_si, n_printed, min_printed, max_printed, avg_printed, unit_printed, qualifier_printed` (a printed `≈`),
+`normal_stress_Pa` and `footnote_printed` (the footnotes of the friction angles), `source_locator, status, unresolved,
+human_check, audit, record_check_status`. The rows are statistics of many soil measurements (the number of measurements
+and their minimum, maximum and average), not one test, so they stay out of the experiment index; a wheel record names
+its condition in `soil_no`. A friction angle stays in degrees; a percent becomes a fraction. `human_check` says whether
+a person has checked the row, and `record_check_status` repeats the sentence of the sidecar `wes-soil-conditions.json`
+(key `check_status`) that counts the values people have checked. Report 2 Table 2 (the soil data per test and pass) and
+the soil conditions of Report 1 are not yet transcribed.
+
 ## Experiments (`data/experiments/`)
 
 The folder holds the index of all records, `index.csv`, with its sidecar `index.json`, and one subfolder
@@ -344,8 +381,15 @@ Codex, each made without seeing the other, one pair per batch. The batches are s
    ones (Section VI). Section V says "NASA Test No." and Section VI "NASA Drop No." for the same numbering, and
    Fig. 6-10 prints the same eight drops as Table 5-T3. The rows were listed in the same blind pass that transcribed
    the table's cells (2026-11-20).
+7. `experiments-wes-b1`: WES M-71-10 Report 2, Tables 4 and 8, the first WES records, `wes2-wstat-t4` and
+   `wes2-wheel-t8` (D-057, 2026-11-26).
+8. `experiments-wes-b2`: Report 2 Table 7 and Report 1 Tables 5 and 4: `wes2-wheel-t7`, `wes1-wheel-t5`,
+   `wes1-wstat-t4` (2026-11-27).
+9. `experiments-wes-b3`: Report 2 Tables 5 and 6: `wes2-wheel-t5`, `wes2-wheel-t6` (2026-11-27).
 
-Batches 4 and 5 come from D-050 (2026-11-19), the decision to read every test family of the report.
+Batches 4 and 5 come from D-050 (2026-11-19), the decision to read every test family of the report. Batches 7 to 9
+come from D-057 (2026-11-25), the decision that the WES wheel tables enter the data set before any human check,
+labeled as such.
 
 The tool compares the two inventories cell by cell, after normalizing spelling (units, `approx` for the printed
 approximately sign, leading zeros, ranges as `a to b`), in every column except the descriptive ones. The descriptive
@@ -353,8 +397,8 @@ columns are taken from one inventory: `state_printed` and `test_label_printed` f
 and `measured_channels` from Claude's, on every row listed by both. The exceptions are the two rows of batch
 `experiments-t5-3-b1`, whose `apparatus`, `loading` and `measured_channels` were checked on the page
 (`qa/experiments-t5-3-b1/resolutions.csv`), and the rows listed by one inventory only, whose cells all come from that
-inventory. The sidecar `index.json` gives the other inventory's text for every descriptive cell that differs: 991
-entries, covering 965 of the 1,530 descriptive cells of the 306 rows that both inventories listed (a row printed in
+inventory. The sidecar `index.json` gives the other inventory's text for every descriptive cell that differs: 1,014
+entries, covering 988 of the 1,565 descriptive cells of the 313 rows that both inventories listed (a row printed in
 both volumes can have one entry from each batch). The sidecar also records each cell's status, and `qa/<batch>/`
 holds the settlements (`resolutions.csv`, `row-decisions.csv`, `id-aliases.json`).
 
@@ -368,16 +412,16 @@ The 28 columns, in file order:
 | Column | What the column holds |
 |---------------------------|----------------------------------------------------------------------|
 | `experiment_id` | The record id (scheme below). |
-| `source_id` | The report volume: `bendix-1968-vol1` or `bendix-1968-vol2` (`sources/register.csv`). |
+| `source_id` | The source document: the report volume `bendix-1968-vol1` or `bendix-1968-vol2`, or the WES report `wes-m71-10-rpt1` or `wes-m71-10-rpt2` (`sources/register.csv`). |
 | `kind` | The kind of record (seven kinds, below). |
 | `test_type` | The test type: the code in the record id (below), except for a bin sample (id code `smp`), whose `test_type` lists the analyses made on it, `gs;dens` (grain size and density). |
 | `test_label_printed` | The test's label as printed (`LPT 27`, `NASA Test No. 1`). |
-| `soil_family` | `RS`, `PS`, `RSM-a`, `RSM-b`, `RSM` (mixture not recorded), `RC2`, `SS`, `LSM`, or `all` (every soil). |
-| `soil_no` | The soil number of Table 2-3 (1 to 12: a family in a density state); empty when unknown or none of the twelve. |
+| `soil_family` | `RS`, `PS`, `RSM-a`, `RSM-b`, `RSM` (mixture not recorded), `RC2`, `SS`, `LSM`, or `all` (every soil); for the WES records, `LSS` (the crushed-basalt lunar soil simulant) or `YUMA` (Yuma sand), empty for a static wheel table. |
+| `soil_no` | The soil number of Table 2-3 (1 to 12: a family in a density state); empty when unknown or none of the twelve. For a WES record, the printed soil condition (`LSS4`, `LSS5`, `YUMA`, the rows of `data/materials/wes-soil-conditions.csv`), with `soil_no_status` `reported`; empty when the table covers several conditions (Report 1 Table 5, whose lines give the condition in `runs.csv`). |
 | `soil_no_status` | `reported` (printed), `inferred` (both AI systems assigned it in their inventories from the family and the printed state), `unknown`, or `conflict`: the report gives two different states or soil numbers in two places (LPT 26 and LPT 27 of Volume I are captioned Dense in one figure and Intermediate in another). |
-| `state_printed`, `dr_printed`, `unit_weight_printed_pcf`, `gp_printed_g` | The bed state, relative density, unit weight (pcf) and dynamic-penetrometer reading G_p (a peak deceleration, in multiples of g), as printed. |
+| `state_printed`, `dr_printed`, `unit_weight_printed_pcf`, `gp_printed_g` | The bed state, relative density, unit weight (pcf) and dynamic-penetrometer reading G_p (a peak deceleration, in multiples of g), as printed. `unit_weight_printed_pcf` is empty unless the source prints pcf: the WES reports print a density in other units, and the notes give it with its unit. |
 | `apparatus`, `penetrator_printed` | The apparatus in words; the penetrator or footpad and its size, as printed. |
-| `bin_printed_in` | The bin or bed, in its printed order of dimensions, normalized to `A by B` in inches, or to `A by B [by C] ft` when the report gives feet (the model-drop bed, the full-scale pit): despite the `_in` in its name, the column can hold feet, and then says `ft`. Other text is kept as printed. |
+| `bin_printed_in` | The bin or bed, in its printed order of dimensions, normalized to `A by B` in inches, or to `A by B [by C] ft` when the report gives feet (the model-drop bed, the full-scale pit): despite the `_in` in its name, the column can hold feet, and then says `ft`. Other text is kept as printed. The WES records keep the printed unit here and in `loading` and `rate_printed`. |
 | `loading`, `rate_printed` | How the load was applied, in words; the rate as printed (a push rate as `<v> in/min`). |
 | `start_depth_printed_in` | The depth below the surface where the test started, in inches (0 at the surface). |
 | `measured_channels` | What was recorded, in words (`load vs penetration`). |
@@ -405,13 +449,19 @@ The values of `kind`:
    record per soil family of its beds, `b68-mdrop-t5-3-rs` and `b68-mdrop-t5-3-ss`, because the index and the website
    group records by soil family and the table mixes RS and SS beds (six RS drops, two SS drops). NASA Tests No. 1 and 2 are the drops that Bendix
    numbered 10 and 11, with records `b68-mdrop-10` and `b68-mdrop-11` for their time histories; the Table 5-T3 record
-   that holds them carries `relation` `same-as` with those two ids, so a split keeps them together.
+   that holds them carries `relation` `same-as` with those two ids, so a split keeps them together. A WES wheel table
+   is one record per printed table, and a row of its `runs.csv` is one printed line, not always one physical test:
+   the column `row_kind` says what the line is (a pass of a test, an average line, and so on; see the record's folder
+   below).
 
 **The record id** is `<source alias>-<test_type>-<label>`, lower case, hyphens only. The alias `b68` stands for the
 1968 Bendix report, both volumes. Test types: `gs` grain size, `dens` density (minimum and maximum, compaction, in
 place), `ds` direct shear, `tx` triaxial, `lpt` static load-penetration, `spt` static penetrometer (no record uses
 it), `dpt` dynamic penetrometer, `imp` footpad impact, `drag` footpad drag, `mdrop` drop of the 1/6-scale LM model
-(Section V), `sonic` sonic modulus, `smp` bin sample. A figure id in a record id is written in lower case without
+(Section V), `sonic` sonic modulus, `smp` bin sample. The WES wheel reports (D-057) add the aliases `wes1` and
+`wes2` (Reports 1 and 2) and the test types `wheel` (single-wheel performance tests) and `wstat` (static wheel data);
+their soil conditions are the reports' own labels, `LSS1` to `LSS5` for conditions of a crushed-basalt lunar soil
+simulant, and Yuma sand. A figure id in a record id is written in lower case without
 the "Fig.": `f2-21` is Fig. 2-21 of Volume I, `fc-7b` Fig. C-7B and `fa-20` Fig. A-20 of Volume II, `t2-3` Table 2-3.
 The label is:
 
@@ -426,7 +476,8 @@ The label is:
    order (`b68-lpt-f2-36-s01`) or the legend label (`b68-dpt-f2-55-rs`);
 4. for a table value, the table id and soil number (`b68-sonic-t2-3-4`); for a value only in the text, `p` and the
    printed page (`b68-dens-p2-110-soil-10`); for a run-table, the figure or table id (`b68-drag-f4-6a`,
-   `b68-mdrop-t5-3-<soil family>`).
+   `b68-mdrop-t5-3-<soil family>`), and for a WES table `t` and the table number (`wes2-wheel-t8` is Table 8 of
+   Report 2).
 
 ### The record's folder
 
@@ -618,6 +669,69 @@ page locator; no record has one at version 1.0.0.
   `runs.json` names the figure, the method, the columns with their units and factors, the definitions of the derived
   columns or the table's legend as printed, the audit counts, and the arithmetic check's summary (for a drag table,
   the common factor between the two pressure columns and the runs flagged).
+
+- `runs.csv` and `runs.json` of a WES wheel table (kind `run-table`, from 2026-11-25, D-057): written by
+  `tools/build_wheel_table.py`, a builder apart from `tools/build_run_table.py` because the WES tables print blanks,
+  dashes and average lines. The table id `W<report>-T<table>` (`W2-T8`) names the table in audit objects and in
+  `qa/<batch>/` files without colliding with a table id of the 1968 report. Codex reviewed the design. How a table is
+  read:
+
+  1. Two AI transcriptions of the table, Claude's and Codex's, are compared token by token
+     (`tools/diff_tables.py --mark-disputed --literal`): `.45` and `0.45` count as different readings, and a repeated
+     key or a column that one transcription lacks stops the comparison. The number of lines on each sheet must equal
+     the agreed inventory of the sheets (`qa/inventory-wes-b1/agreed-sheets.csv`).
+  2. A disputed cell is read again by two fresh readers who see neither original transcription
+     (`tools/settle_cells.py packet`); `qa/<batch>/settled-<table>.csv` keeps all four readings. A value counts when at
+     least two of the four readings agree on it, at least one of them fresh, and no other value has as many; otherwise
+     the cell stays unresolved and its SI value empty.
+
+  The columns of `runs.csv`, in order:
+
+  1. `experiment_id`, `line` (`<sheet>-<line on the sheet>`), `sheet_pdf_page`.
+  2. `row_kind`: `pass` (one pass of the wheel in one test), `portion` (a further portion of a pass that has its own
+     line elsewhere: the second groups of Report 2 Table 5, and the sand portions in Report 2 Table 6 of runs whose
+     LSS portions are in Table 5), `pooled-pass` (a pass whose values average several tests, listed in
+     `pooled_tests`), `average` (a printed average line, kept as printed; which lines it summarizes is not inferred),
+     `load-case` (one load of a wheel in a static table), `heading` (a line that names a wheel, in Report 1 Table 5) or
+     `unknown` (the transcriptions did not agree on what the line is).
+  3. `test` (a wheel table) or `wheel` (a static table), then `identity_basis`: `printed` (the full test number is
+     printed on the line); `abbreviation` (an abbreviated number such as `-064-6`, completed with the prefix of the
+     full number printed at the head of its group, the nearest full number above on the same sheet); `continued` (a
+     blank line directly below a pass of the same test with the pass number one higher, or a static table's line within
+     its printed group); `second-group` (a blank-numbered pass right after the average line that closes a single test's
+     group, which repeats that test's passes, with row kind `portion`); empty when the line's test is not identified.
+     `identity_anchor` is the line where the full number is printed. Report 1 Table 5 adds `wheel`, `soil` (the soil
+     condition) and `soil_basis`.
+  4. `marks_printed` (the asterisks printed on the line) and `value_marks` (marks printed on single values, by
+     column); where the table's footnotes give the marks a meaning, `marks_meaning`. Report 2 Tables 7 and 8 add
+     `fender`: `yes` when a line of the identified test carries the mark that the footnote gives for a fender, `no` when
+     the test's number is printed and no line of it is marked, `unknown` otherwise. Report 2 Table 5 adds
+     `pooled_tests`, and Table 6 adds `same_run_as` (the record and line of the same run in Table 5).
+  5. The values in SI, each a finite number or empty. Report 2 Tables 7 and 8: `speed_m_s, accel_m_s2, load_N`, the
+     towed point `tow_PT_W, tow_slip, tow_sinkage_m`, the self-propelled point `sp_PN, sp_slip, sp_sinkage_m`, and at
+     20 and 50 percent slip `s20_slip, s20_P_W, s20_M_Wre, s20_PN, s20_sinkage_m` and the same with `s50`. Report 2
+     Table 5 has no load column (its caption gives 253 N) and two blocks of x-percent slip, `x1_` and `x2_`, in place of
+     `s20_` and `s50_`; Table 6 has the speed and two constant-slip portions, `c1_` and `c2_`. Report 1 Table 5 prints no
+     speed, load or sinkage, and adds `pn15_PN, pn15_slip` (the power number at the 15-degree point) and the
+     constant-slip test block `cs_slip, cs_P_W, cs_M_Wre, cs_PN`. A static table of Report 2: `load_N, b_m, d_m, re_m,
+     rr_m, h_m, h_loaded_m, deflection_m, delta, contact_pressure_Pa`; Report 1's static table adds the tire print
+     `print_length_m, print_width_m, contact_area_m2` and has no width b. Slip is a fraction (the printed percent is in
+     `*_slip_pct_printed`); P/W is the pull coefficient, M/(W r_e) the torque coefficient and PN the power number, as
+     the reports define them; `runs.json` names each column's quantity.
+  6. `si_empty`: why a value is empty, by column: `dash` (printed where no value is given), `unreadable`,
+     `unresolved`, `text` (words printed in a value column, such as "-- No Go --") or `not-a-number` (a malformed
+     number, such as "0 55" printed without its decimal point); a blank cell is not listed.
+  7. Every transcribed cell as printed, in `<column>_printed`.
+  8. `status` (`agreed`; `resolved` when every disputed cell was settled; `pending-review`), `unresolved`,
+     `human_check` (whether a person has checked the line), `audit`, and `record_check_status`, the record's check
+     sentence.
+
+  `runs.json` adds the identity and average rules, the marks with their footnote meaning, and `check_status`: counts
+  over the numeric value cells (blanks, dashes and identifiers excluded, unresolved cells included), the cells people
+  checked (any recorded answer) and the cells two people confirmed, and the sentence that every web page of the source
+  shows: "Two independent AI transcriptions, compared. Human check pending. People have checked k of N values (c
+  confirmed by two people); K values unresolved." The data record no calibration or held-out roles for these tests
+  (D-028).
 
 ## Figures index (`corpus/<source>/figures.csv`)
 

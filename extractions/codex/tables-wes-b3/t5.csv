@@ -1,0 +1,67 @@
+line,heading,test_no,pass_no,soil,tow_PT_W,tow_slip_pct,sp_PN,sp_slip_pct,pn15_PN,pn15_slip_pct,s20_P_W,s20_M_Wre,s20_PN,s50_P_W,s50_M_Wre,s50_PN,note
+1-01,GM IX,,,,,,,,,,,,,,,,
+1-02,,018-6,1,LSS1,0.17,6.0,0.16,3.0,0.63,30.3,0.15,0.33,0.46,0.19,0.39,0.90,
+1-03,,019-6,1,,0.20,6.3,0.26,7.2,1.60,63.0,0.20,0.36,0.41,0.22,0.48,1.08,The 2 of sp_slip_pct retains its diagonal and base. The final 0 of pn15_slip_pct retains its oval despite a gap at the top.
+1-04,,018-6,2,,0.17,2.0,0.16,5.2,0.60,26.5,0.24,0.43,0.61,0.23,0.43,0.97,
+1-05,,019-6,2,,0.06,1.5,0.17,3.2,0.76,43.7,0.23,0.42,0.58,0.39,0.40,0.89,
+1-06,,Avg,,,0.15,3.4,0.19,4.6,0.90,40.9,0.21,0.39,0.52,0.26,0.42,0.95,
+1-07,GM X,,,,,,,,,,,,,,,,
+1-08,,003-6,1,LSS1,0.18,6.4,0.06,0.5,0.44,23.0,0.26,0.30,0.38,0.45,0.45,0.90,
+1-09,,006-6,1,,0.13,4.5,0.15,4.5,0.43,19.0,0.29,0.35,0.44,0.47,0.57,1.17,The 7 of s50_M_Wre retains its top bar and diagonal with a broken foot.
+1-10,,008-6,1,,0.13,0.8,0.10,2.9,0.40,18.0,0.29,0.35,0.45,0.47,0.57,1.12,The 5 of s50_M_Wre has broken strokes but retains its top bar and lower curve.
+1-11,,003-6,2,,0.05,1.5,0.04,0.5,0.35,19.0,0.32,0.31,0.38,0.37,0.37,0.75,
+1-12,,006-6,2,,0.07,0.5,0.06,4.0,0.44,16.5,0.37,0.38,0.47,0.36,0.45,0.90,The final 0 of s50_PN has a broken base but retains its oval sides.
+1-13,,008-6,2,,0.18,3.2,0.09,2.4,0.36,9.8,0.37,0.47,0.59,0.43,0.55,1.10,The final 0 of s50_PN has thin and broken upper strokes but retains its oval.
+1-14,,Avg,,,0.12,2.8,0.08,2.5,0.42,17.6,0.33,0.36,0.45,0.43,0.49,0.99,
+1-15,,005-6,1,LSS2,0.11,0.3,0.06,3.1,0.39,20.5,0.25,0.30,0.38,0.34,0.49,0.98,The final 6 of test_no has an open loop but retains the lower hook.
+1-16,,010-6,1,,0.06,1.0,0.08,4.0,0.55,27.0,0.26,0.34,0.43,0.48,0 55,0.11,No decimal point is visible in s50_M_Wre. The neighboring s50_PN clearly reads 0.11.
+1-17,,012-6,1,,0.15,3.0,0.08,3.4,0.51,21.5,0.23,0.39,0.49,0.47,0.57,1.16,
+2-01,GM X (Cont'd),,,,,,,,,,,,,,,,
+2-02,,005-6,2,LSS2,0.16,0.5,0.12,4.0,0.27,20.0,0.27,0.37,0.46,0.44,0.49,1.01,
+2-03,,010-6,2,,0.05,1.0,0.10,4.0,0.33,9.2,0.42,0.46,0.57,0.47,0.55,1.12,
+2-04,,012-6,2,,0.12,0.0,0.10,4.2,0.34,10.7,0.32,0.51,0.63,0.41,0.56,1.12,
+2-05,,Avg,,,0.11,1.0,0.09,3.8,0.40,18.1,0.29,0.40,0.49,0.44,0.54,1.09,The leading 0 of s20_P_W has a gap in its outline but remains oval.
+2-06,,004-6,1,LSS3,0.03,1.0,0.07,4.7,0.36,18.0,0.31,0.34,0.43,0.43,0.49,1.00,The second 0 of test_no has a broken outline that remains oval.
+2-07,,007-6,1,,0.07,0.4,0.08,4.5,0.40,20.0,0.27,0.32,0.40,0.38,0.45,0.92,The 4 of s50_M_Wre has a broken stroke above its crossbar and leg.
+2-08,,009-6,1,,0.10,0.5,0.08,6.0,0.39,18.0,0.30,0.37,0.47,0.40,0.47,0.95,The second 0 of test_no is open at the base but retains its oval outline.
+2-09,,004-6,2,,0.02,1.0,0.06,1.5,0.36,12.0,0.38,0.38,0.48,0.41,0.49,0.99,The final 1 of s50_P_W retains its stem and base.
+2-10,,007-6,2,,0.03,3.6,0.07,1.4,0.28,6.2,0.38,0.40,0.50,0.45,0.48,0.96,The lower stroke of pass_no is broken but the top curve and base identify 2.
+2-11,,009-6,2,,0.05,0.5,0.05,0.4,0.43,13.2,0.41,0.43,0.55,0.41,0.48,0.97,
+2-12,,Avg,,,0.05,1.3,0.07,3.1,0.3?,14.6,0.34,0.38,0.47,0.41,0.48,0.96,The hundredths digit of pn15_PN is illegible.
+2-13,,011-6,1,LSS2,,,,,,,,,,,,,Constant Slip Average = 25.0 P_(25%)/W = 0.30; M_(25)/Wr = 0.41; PN_(25°) = 0.56 [The final 0 of 25.0 and the leading 0 of PN have gaps in their oval outlines.]
+2-14,,,2,,,,,,,,,,,,,,Constant Slip Average = 24.0 P_(24%)/W = 0.35; M_(24)/Wr = 0.45; PN_(24) = 0.50 [The top and base fragments align with the 5 above. The final 0 retains its oval. Printed page 13 (PDF 21) also gives 0.50.]
+2-15,,013-6,1,LSS1,,,,,,,,,,,,,Constant Slip Average = 50; P/W = 0.35; M_(50)/Wr = 0.68; PN_(50) = 1.38
+2-16,GM XI,,,,,,,,,,,,,,,,
+2-17,,014-6,1,LSS1,0.15,14.0,0.22,14.0,-- No Go --,,0.03,0.20,0.25,0.06,0.22,0.45,The leading 0 of s50_PN has a gap in its outline but both sides of the oval remain.
+2-18,,014-6,2,,0.13,0.8,0.15,11.5,-- No Go --,,0.00,0.??,0.21,0.02,0.19,0.38,Only the leading 0 and an isolated stroke remain in s20_M_Wre. The point and both decimal digits are unreadable.
+2-19,,Avg,,,0.14,7.4,0.18,12.8,-- No Go --,,0.02,0.18,0.23,0.04,0.20,0.42,
+3-01,GM XI (Cont'd),,,,,,,,,,,,,,,,
+3-02,,015-6,1,LSS3,0.04,3.3,0.20,27.0,-- No Go --,,-0.03,"0,13",0.16,-0.02,0.10,0.20,A vertical trail of specks crosses the soil cell. The s20_M_Wre separator has a downward tail and reads as a comma.
+3-03,,,2,,0.03,3.2,0.12,13.0,-- No Go --,,0.11,0.16,0.20,0.07,0.14,0.28,
+3-04,,Avg,,,0.04,3.2,0.16,20.0,-- No Go --,,0.04,0.14,0.18,0.03,0.12,0.24,
+3-05,GM XII,,,,,,,,,,,,,,,,
+3-06,,016-6,1,LSS1,0.24,10.6,0.27,10.4,-- No Go --,,0.09,0.38,0.48,0.15,0.45,0.90,
+3-07,,017-6,1,,0.19,12.5,0.19,11.2,-- No Go --,,0.13,0.36,0.45,0.24,0.57,1.16,
+3-08,,016-6,2,,0.15,5.4,0.14,2.7,-- No Go --,,0.08,0.30,0.38,0.09,0.37,0.75,
+3-09,,017-6,2,,0.19,7.3,0.11,0.8,-- No Go --,,0.12,0.30,0.37,0.15,0.38,0.76,
+3-10,,Avg,,,0.19,9.0,0.18,6.3,-- No Go --,,0.11,0.34,0.42,0.16,0.44,0.89,The leading 0 of tow_PT_W has a split upper-left stroke but retains its oval.
+3-11,GM XIII,,,,,,,,,,,,,,,,
+3-12,,020-6,1,LSS1,0.24,7.0,0.14,1.8,0.60,22.0,0.22,0.46,0.58,0.35,0.62,1.25,The leading 0 of pn15_PN is broken but retains the curved sides and bottom.
+3-13,,021-6,1,,0.21,5.5,0.16,5.5,0.67,26.4,0.15,0.40,0.50,0.38,0.57,1.14,A short stray stroke appears below the leading 0 of pn15_PN.
+3-14,,020-6,2,,0.10,5.0,0.10,5.0,0.45,14.5,0.35,0.37,0.47,0.41,0.54,1.10,The leading 0 of s20_P_W and final 0 of s50_PN have gaps in their oval outlines.
+3-15,,021-6,2,,0.05,1.8,0.15,1.9,0.42,12.6,0.33,0.43,0.54,0.35,0.52,1.05,
+3-16,,Avg,,,0.15,4.8,0.14,7.1,0.44,18.9,0.26,0.42,0.52,0.37,0.54,1.13,
+3-17,,026-6,1,LSS4,0.13,3.1,0.17,1.7,0.36,9.6,0.34,0.51,0.64,0.34,0.67,1.34,
+3-18,,027-6,1,,0.06,0.7,0.10,3.3,0.47,16.0,0.33,0.40,0.51,0.38,0.59,1.17,The 5 of s20_PN is broken at the upper left but retains its top bar and lower curve.
+3-19,,028-6,1,,0.06,1.5,0.10,1.2,0.44,9.4,0.37,0.47,0.59,0.40,0.57,1.12,
+4-01,GM XIII (Cont'd),,,,,,,,,,,,,,,,
+4-02,,026-6,2,LSS4,0.07,0.7,0.13,0.4,0.37,6.7,0.43,0.51,0.64,0.46,0.70,1.??,The decimal digits of s50_PN are nearly erased. Only two small flecks survive toward the right.
+4-03,,027-6,2,,0.06,1.8,0.15,2.8,0.44,12.0,0.35,0.46,0.58,0.40,0.50,1.00,
+4-04,,028-6,2,,0.03,0.7,0.06,1.9,0.40,15.0,0.34,0.43,0.53,0.43,0.57,1.16,The decimal point of s50_PN is faint but visible.
+4-05,,Avg,,,0.07,1.4,0.12,1.9,0.41,11.4,0.38,0.48,0.58,0.40,0.60,1.20,An irregular dark mark overlaps the g of Avg. The decimal point of s20_M_Wre is faint but visible.
+4-06,GM XIV,,,,,,,,,,,,,,,,
+4-07,,024-6,1,LSS1,0.08,8.4,0.17,2.8,0.68,28.6,0.10,0.38,0.48,0.35,0.74,1.50,
+4-08,,025-6,1,,0.22,7.1,0.17,4.5,0.82,33.8,0.17,0.38,0.47,0.37,0.69,1.39,The final 6 of test_no retains its upper hook and lower loop despite broken strokes.
+4-09,,024-6,2,,0.02,1.1,0.08,0.0,0.43,14.0,0.34,0.39,0.49,0.51,0.71,1.43,
+4-10,,025-6,2,,0.09,3.2,0.08,0.9,0.59,20.0,0.27,0.47,0.59,0.50,0.73,1.45,
+4-11,,Avg,,,0.13,5.0,0.12,4.0,0.63,24.1,0.22,0.40,0.51,0.43,0.72,1.44,

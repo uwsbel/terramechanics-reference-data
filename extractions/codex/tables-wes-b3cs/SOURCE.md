@@ -1,0 +1,1 @@
+Values taken verbatim from this reader's note on lines 2-13 to 2-15 of `extractions/codex/tables-wes-b3/t5.csv` (Report 1 Table 5, PDF 69: the constant-slip tests print their values as a sentence across the value columns). A mechanical change of form by tools-free regex, 2026-11-27 (Codex's review, must item); no new reading.

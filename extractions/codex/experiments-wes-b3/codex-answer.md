@@ -1,0 +1,3 @@
+Wrote `wes2-wheel-t5` and `wes2-wheel-t6` to [experiments.csv](out/experiments.csv) and documented the setup in [notes.md](out/notes.md). Both rows are marked `setup_incomplete`.
+
+The report leaves out the full wheel construction, load fixture details, bed width and fill depth, compaction settings, complete per-pass slip histories, and numerical gravity. Both requested files were completed from the page images.

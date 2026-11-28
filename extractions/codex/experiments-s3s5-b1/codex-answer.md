@@ -21,4 +21,4 @@ b68-mdrop-11,bendix-1968-vol1,single,mdrop,NASA Test No. 2,RS,1,inferred,RS Loos
 
 I mapped the printed RS states to soil numbers using the report's soil designations. The impact program specifies an undisturbed surface for each test. The model-drop DPT readings were taken after each landing, away from the footpad disturbance. I found no run-specific DPT record number linking any of these nine runs to an existing `b68-dpt-*` row. (AM-68-1 Vol. I, text printed 1-5, PDF 19, Table 1-1, printed 1-6, PDF 20, §2.7.1, printed 2-88 and 2-90, PDF 113 and 115, Fig. 4-18, printed 4-21, PDF 206, and §5.5.3, printed 5-44, PDF 324.)
 
-:codex-file-citation{path="<repository>/nasa-reports/1968-nasa-LunarModule-SoilMechanicsStudy.pdf" purpose="source"}
+:codex-file-citation{path="<local path>" purpose="source"}

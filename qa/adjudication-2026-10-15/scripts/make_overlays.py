@@ -2,7 +2,7 @@
 the two readers' calibration boxes, a little outside, so the overlay shows everything both read."""
 import csv, json, sys
 from pathlib import Path
-REPO = Path(r"<repository>")
+REPO = Path(r"<local path>")
 batch = sys.argv[1]
 cfg = json.loads((REPO / "qa" / batch / "batch.json").read_text(encoding="utf-8"))
 rows = {r["id"]: r for r in csv.DictReader(open(REPO / "corpus" / cfg["source"] / "figures.csv", encoding="utf-8-sig"))}

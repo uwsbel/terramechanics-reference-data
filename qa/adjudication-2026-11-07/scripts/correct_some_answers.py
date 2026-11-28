@@ -24,7 +24,7 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
-REPO = Path(r"<repository>")
+REPO = Path(r"<local path>")
 F = ["panel", "series_id", "point_kind", "sequence", "source", "status", "use", "note"]
 TAG = re.compile(r"blind adjudication item (\d+) \(Claude's adjudicator: ([^;]+); Codex's: ([^)]+)\)")
 PX = re.compile(r"\((\d+),(\d+)\)")

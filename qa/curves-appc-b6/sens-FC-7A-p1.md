@@ -1,6 +1,6 @@
 # Curve diff: claude vs codex
 
-Files: `<repository>\qa\curves-appc-b6\rederived\claude\FC-7A\points-p1-native.csv` (claude), `<repository>\qa\curves-appc-b6\rederived\codex\FC-7A\points-p1-native.csv` (codex).
+Files: `<local path>` (claude), `<local path>` (codex).
 
 Sensitivity run: every reading bound multiplied by 0.5 before comparing.
 

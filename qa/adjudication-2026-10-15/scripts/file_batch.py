@@ -8,7 +8,7 @@ from pathlib import Path
 
 SP = Path(r"<local path>")
 CX = Path(r"<local path>")
-REPO = Path(r"<repository>")
+REPO = Path(r"<local path>")
 SKIP_EXT = {".png", ".jpg", ".zip", ".pyc"}
 SKIP_DIRS = {"__pycache__", "crops", "crops2"}
 batch, run_name, readers = sys.argv[1], sys.argv[2], json.loads(Path(sys.argv[3]).read_text(encoding="utf-8"))

@@ -1,0 +1,12 @@
+line,property,method,lss4_n,lss4_max,lss4_min,lss4_avg,lss5_n,lss5_max,lss5_min,lss5_avg,yuma_n,yuma_max,yuma_min,yuma_avg,note
+1,"Penetration Resistance Gradient, MN/m^3",,200,1.34,0.72,1.01,75,7.27,5.91,6.39,64,1.72,0.99,1.30,"Stub printed on two text lines (""Penetration Resistance"" over ""Gradient, MN/m^3""); the values are printed once, vertically between those two lines; method column blank. Small stray dot just left of LSS5 maximum 7.27."
+2,"Dry Density, g/cm^3",Gradient G,200,1.545,1.481,1.516,75,1.720,1.696,1.706,64,1.564,1.516,1.542,"Property label printed once, vertically centered across lines 2 and 3; written here only."
+3,,Gravimetric,10,1.608,1.521,1.561,7,1.730,1.608,1.654,-,-,-,-,"Property (Dry Density, g/cm^3) printed once, centered across lines 2 and 3; left blank here."
+4,"Moisture Content, %",Soil Bin,10,2.1,1.7,1.9,7,2.3,1.8,2.0,-,-,-,-,"Property label printed once, vertically centered across lines 4 and 5; written here only."
+5,,Surface,140,2.1,1.6,1.8,45,2.2,1.6,1.9,-,-,-,-,"Property (Moisture Content, %) printed once, centered across lines 4 and 5; left blank here."
+6,"Relative Density, %",Gradient G,200,36.0,25.0,31.0,75,61.0,58.0,59.0,64,68.0,51.0,60.0,"Property label printed once, vertically centered across lines 6 and 7; written here only. Yuma minimum 51.0: the 5 and 1 touch; reads clearly."
+7,,Gravimetric,10,45.0,32.0,38.0,7,62.0,46.0,52.0,-,-,-,-,"Property (Relative Density, %) printed once, centered across lines 6 and 7; left blank here."
+8,Shear Strength,,,,,,,,,,,,,,Group heading only; no values on this line.
+9,"Friction Angle, deg",φ_s*,-,-,-,38.5,-,-,-,41.5,-,-,-,39.2,"Indented under Shear Strength. Method symbol is phi with subscript s and an asterisk (footnote *: sigma_n = 5.8 kN/m^2)."
+10,"Friction Angle, deg",φ_pℓ**,-,-,-,34.0,-,-,-,36.0,-,-,-,32.0,"Indented under Shear Strength. Method symbol is phi with subscript p-script-l and two asterisks (footnote **: sigma_n = 7.32 kN/m^2)."
+11,"Cohesion, kN/m^2",c_tr,-,-,-,0.76,-,-,-,2.90,-,-,-,≈0.0,"Indented under Shear Strength. Method symbol is c with subscript tr. Yuma average printed with an approximately-equal sign (two stacked tildes) before 0.0."

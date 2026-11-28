@@ -1,19 +1,21 @@
 ---
 title: "About"
 ---
-Terramechanics Reference Data is a data set of measured soil tests, published so that a simulation of a test can be compared with the measurement. The tests come from the sources listed under Sources below, and include load-penetration tests, direct shear tests, dynamic penetrometer tests, footpad impact tests, drops of a 1/6-scale Lunar Module model, density tests, grain size analyses, sonic modulus tests and triaxial tests. For each test, the data set gives the setup of the test, with the page of the source for each value, and, where a figure of the source that plots the test has been read, the points read off it, in SI units, each with a reading bound (how precisely the point could be read off the printed figure) and a status word that says how the point was checked. Each entry of the data set is a record, with its own web page and record id. Of the 348 records, 142 are individual physical tests; the others are curves, tables or numbers that a source gives for a group of tests (the [Glossary](../glossary/index.qmd#kinds) lists the kinds of record). The Simulation-Based Engineering Laboratory (SBEL) of the University of Wisconsin-Madison maintains the data set.
+Terramechanics Reference Data is a data set of measured soil tests, published so that a simulation of a test can be compared with the measurement. The tests come from the sources listed under Sources below, and include load-penetration tests, direct shear tests, dynamic penetrometer tests, footpad impact tests, drops of a 1/6-scale Lunar Module model, footpad drag tests, single-wheel tests of Lunar Roving Vehicle wheels, density tests, grain size analyses, sonic modulus tests and triaxial tests. For each test, the data set gives the setup of the test, with the page of the source for each value, and, where a figure of the source that plots the test has been read, the points read off it, in SI units, each with a reading bound (how precisely the point could be read off the printed figure) and a status word that says how the point was checked. Each entry of the data set is a record, with its own web page and record id. Of the 355 records, 142 are individual physical tests; the others are curves, tables or numbers that a source gives for a group of tests (the [Glossary](../glossary/index.qmd#kinds) lists the kinds of record). The Simulation-Based Engineering Laboratory (SBEL) of the University of Wisconsin-Madison maintains the data set.
 
 ## Sources
 
 The records of the data set come from the sources below. The [Sources](../sources/index.qmd) page gives the full reference and BibTeX entries of each.
 
 1. **AM-68-1 (Bendix, 1968)**, 348 records. The records draw on Volume I, Section II (soil selection and the basic soil tests), Sections III and IV (footpad drag and impact tests) and Section V (drops of a 1/6-scale model of the Lunar Module), and on Volume II, Appendices A to C (soil specifications, stiffness measured with sound waves, and direct shear tests). Online copy: [Vol. I](https://ntrs.nasa.gov/citations/19680021852), [Vol. II](https://ntrs.nasa.gov/citations/19680021853). This website shows images of the pages that the records cite, made from the archived copy, but not the full document.
+2. **WES M-71-10 Report 1 (Green and Melzer, 1971)**, 2 records. The study tested wheels of the Lunar Roving Vehicle, one at a time, on a lunar soil simulant. The records draw on Table 4 (the wheel data) and Table 5 (the wheel performance data). Online copy: [the document](https://ntrs.nasa.gov/citations/19720021195). This website shows images of the pages that the records cite, made from the archived copy, but not the full document.
+3. **WES M-71-10 Report 2 (Melzer, 1971)**, 5 records. The study tested wheels of the Lunar Roving Vehicle, one at a time, on a lunar soil simulant and on sand, at several speeds and wheel loads. The records draw on Table 4 (the wheel data) and Tables 5 to 8 (the summaries of the performance parameters of the tests). Online copy: [the document](https://ntrs.nasa.gov/citations/19730004536). This website shows images of the pages that the records cite, made from the archived copy, but not the full document.
 
 ## How the numbers were read and checked
 
 Most numbers in report AM-68-1 (Bendix, 1968) exist only as curves and plotted symbols in printed figures. Two AI systems, Claude (made by Anthropic) and Codex (made by OpenAI), each read the points off every scanned figure without seeing the other's result (each such pass is an AI reading); a script compared the two AI readings, two new AI sessions reviewed the points where they differed without knowing which reading was whose, and human reviewers then checked a sample of the points on the scan. Each point's status word records what happened to it: the [Glossary](../glossary/index.qmd#status-words) defines the seven status words in one table, and [Methods](../methods/index.qmd#the-two-agent-method-in-one-paragraph) gives the procedure, its exceptions and the counts.
 
-Numbers that the report prints in tables were typed out twice, once by Claude and once by Codex, and a script compared the two transcriptions cell by cell. In the report's table of its twelve test soils and in the tables of test runs that the data set holds, the two transcriptions agreed on every number.
+Numbers that a source prints in tables were typed out twice, once by Claude and once by Codex, and a script compared the two transcriptions cell by cell. Where the two transcriptions differed, or a cell could not be read, a written rule or a further reading of the page settled the cell, or the cell is marked as unresolved. In the 1968 report's table of its twelve soil conditions, the two transcriptions agreed on 186 of the 192 cells; of the other cells, 5 were settled as a question of typography and 1 was marked uncertain. In the printed tables of test runs, 365 of the 375 rows agreed in every cell, 2 were settled by a fresh reading of the page, and 8 contain an unresolved cell; each record's web page gives its own counts. In the tables of wheel data, which describe the wheels and hold no test, 12 of the 12 rows agreed in every cell. No human reviewer has checked a number taken from a table yet.
 
 The values of the data points are in SI units. Each point also keeps its coordinates in the units of the plot (for example inches and pounds-force) and its position on the scan in pixels, and each number from a table keeps its printed form. The list of all records, `data/experiments/index.csv`, keeps the setup values as the report prints them; the web page of each record gives them in SI units. The [Figures](../figures/index.qmd) page draws the two AI readings of each figure over the scan.
 
@@ -25,9 +27,9 @@ The values of the data points are in SI units. Each point also keeps its coordin
 
 ## How to cite {#how-to-cite}
 
-A paper that uses the data cites the version of the data set that it used and, for the numbers themselves, the source of each record used (the [Sources](../sources/index.qmd) page gives each source's reference). The reference for version 1.0.1 of the data set:
+A paper that uses the data cites the version of the data set that it used and, for the numbers themselves, the source of each record used (the [Sources](../sources/index.qmd) page gives each source's reference). The reference for version 1.1.0 of the data set:
 
-> Negrut, D., & Serban, R. (2026). Terramechanics Reference Data (Version 1.0.1) [Data set]. Zenodo. <https://doi.org/10.5281/zenodo.24633300>
+> Negrut, D., & Serban, R. (2026). Terramechanics Reference Data (Version 1.1.0) [Data set]. Zenodo. <https://doi.org/10.5281/zenodo.24634640>
 
 The same reference as a BibTeX entry:
 
@@ -35,16 +37,16 @@ The same reference as a BibTeX entry:
 @misc{uw-sbel-terramechanics-database-2026,
   author       = {Negrut, Dan and Serban, Radu},
   title        = {{Terramechanics Reference Data}},
-  howpublished = {Data set, version 1.0.1, Zenodo},
+  howpublished = {Data set, version 1.1.0, Zenodo},
   year         = {2026},
-  doi          = {10.5281/zenodo.24633300},
-  url          = {https://doi.org/10.5281/zenodo.24633300}
+  doi          = {10.5281/zenodo.24634640},
+  url          = {https://doi.org/10.5281/zenodo.24634640}
 }
 ```
 
 The data set has one DOI for each version and one DOI for all versions:
 
-1. The version DOI, 10.5281/zenodo.24633300, identifies version 1.0.1 only. A paper that uses numbers from the data set cites this DOI, so that a reader of the paper can retrieve the same numbers.
+1. The version DOI, 10.5281/zenodo.24634640, identifies version 1.1.0 only. A paper that uses numbers from the data set cites this DOI, so that a reader of the paper can retrieve the same numbers.
 2. The all-versions DOI, [10.5281/zenodo.24477008](https://doi.org/10.5281/zenodo.24477008), always leads to the newest version. It suits a general mention of the data set.
 
 To point to a single record, a citation adds the record id and the place in the report that prints the record's numbers, for example: record `b68-lpt-024`, AM-68-1 Vol. I, Fig. 2-42, curve C, printed page 2-77, PDF page 102. In this record id, `b68` stands for the 1968 Bendix report and `lpt-024` for the report's load-penetration test No. 24. The web page of each record gives these items under the heading "How to cite".

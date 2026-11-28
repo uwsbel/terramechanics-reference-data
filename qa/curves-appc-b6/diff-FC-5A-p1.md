@@ -1,6 +1,6 @@
 # Curve diff: claude vs codex
 
-Files: `<repository>\qa\curves-appc-b6\rederived\claude\FC-5A\points-p1-native.csv` (claude), `<repository>\qa\curves-appc-b6\rederived\codex\FC-5A\points-p1-native.csv` (codex).
+Files: `<local path>` (claude), `<local path>` (codex).
 
 ## Calibration
 

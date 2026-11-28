@@ -57,11 +57,11 @@ The state column uses the words that [Find a test](../experiments/index.qmd) def
 
 | count | value | what it counts |
 | --- | ---: | --- |
-| Records | 348 | records of the data set, of every kind (single tests, run tables, averaged and derived series, correlations, text summaries, and soil samples taken from a test bin): the rows of the experiment index, `data/experiments/index.csv`, the list of all records |
+| Records | 355 | records of the data set, of every kind (single tests, run tables, averaged and derived series, correlations, text summaries, and soil samples taken from a test bin): the rows of the experiment index, `data/experiments/index.csv`, the list of all records |
 | Single physical tests | 142 | records of kind `single`, each one physical test on one soil bed; the physical tests in the rows of a run table are not counted here |
 | Records with a complete printed setup | 4 | records for which the report prints the bed state, the tool's geometry, the bin (the container of the soil bed, with its size) and the loading rate: [b68-lpt-024](../experiments/b68-lpt-024.qmd), [b68-lpt-f2-40-s02](../experiments/b68-lpt-f2-40-s02.qmd), [b68-lpt-f2-40-s03](../experiments/b68-lpt-f2-40-s03.qmd), [b68-lpt-f2-40-s04](../experiments/b68-lpt-f2-40-s04.qmd) |
 | Records with points read off a figure | 192 | records with an `observations.csv` file under `data/experiments/`, holding points read off a figure of the report |
-| Human audit answers recorded | 3360 | rows of `qa/audits.csv`, each one human reviewer's answer on one point; agreement between the two AI readings is not an audit |
+| Human audit answers recorded | 3600 | rows of `qa/audits.csv`, each one human reviewer's answer on one point; agreement between the two AI readings is not an audit |
 
 ## Open decisions
 

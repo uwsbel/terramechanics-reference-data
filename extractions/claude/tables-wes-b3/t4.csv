@@ -1,0 +1,7 @@
+line,tire_code,print_length_in,print_width_in,contact_area_in2,rr_in,re_in,h_in,h_loaded_in,d_in,load_lb,contact_pressure_psi,deflection_in,deflection_pct,note
+1,GM IX,-,-,-,13.65,14.95,7.150,5.310,31.74,57,-,1.840,11.59,
+2,GM X,11.00,6.85,62.00,13.68,15.13,7.330,5.400,32.10,57,0.92,1.93,12.02,re_in 15.13 differs from the footnote formula d/2 - (h - h')/2 = 16.05 - 0.965 = 15.085 computed from this line; deflection_in printed to two decimals (1.93) while the other lines have three
+3,GM XI,-,-,-,13.46,14.56,6.497,4.988,30.43,57,-,1.509,9.92,re_in 14.56 differs from the footnote formula d/2 - (h - h')/2 = 15.215 - 0.7545 = 14.46 computed from this line
+4,GM XII,-,-,-,13.46,15.13,6.939,5.884,31.32,57,-,1.055,6.74,
+5,GM XIII,-,-,-,13.36,15.13,7.453,5.350,32.35,57,-,2.103,13.00,
+6,GM XIV,-,-,-,13.31,15.00,7.232,5.335,31.90,57,-,1.897,11.89,

@@ -1,0 +1,15 @@
+{
+  "file": "data/materials/wes-soil-conditions.csv",
+  "source": "wes-m71-10-rpt2",
+  "figure_id": "W2-T1",
+  "batch": "tables-wes-b2",
+  "method": "two independent transcriptions of the printed table from the scan, compared token by token (tools/diff_tables.py --literal); written by tools/build_wes_soils.py",
+  "status_meaning": "`status` is the transcription status (agreed, resolved, pending-review); `human_check` says whether a person has checked the row",
+  "check_status": {
+    "cells": 77,
+    "cells_checked_by_people": 0,
+    "cells_confirmed": 0,
+    "cells_unresolved": 0,
+    "statement": "Two independent AI transcriptions, compared. Human check pending. People have checked 0 of 77 values (0 confirmed by two people); 0 values unresolved."
+  }
+}

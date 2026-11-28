@@ -5,7 +5,7 @@ import csv
 import json
 from pathlib import Path
 
-ROOT = Path(r"<repository>")
+ROOT = Path(r"<local path>")
 rows = {r["id"]: r for r in csv.DictReader(open(ROOT / "corpus/1968-vol2/figures.csv", encoding="utf-8-sig"))}
 
 LESSONS = [

@@ -173,7 +173,7 @@ When some records are used to tune a model and other records are used to check t
 
 Tests that share only a figure, a soil or a bin size may go into different groups.
 
-The [web page of LPT 24](../experiments/b68-lpt-024.qmd#related-tests) lists the records related to LPT 24 under "Related tests". The web pages of other records have no such section. The index file `data/experiments/index.csv`, described on the [Download page](../downloads/index.qmd), has a column `relation`, but that column is filled mainly for records from Volume II of the report. An empty entry in the column `relation` therefore does not show that a record is independent of other records. No column of the index file records a shared bed.
+The [web page of LPT 24](../experiments/b68-lpt-024.qmd#related-tests) lists the records related to LPT 24 under "Related tests". Only a few other record pages have such a section (the pages of the model drops of the Lunar Module model, for example), so most record pages do not list their related records. The index file `data/experiments/index.csv`, described on the [Download page](../downloads/index.qmd), has a column `relation`, but that column is filled mainly for records from Volume II of the report. An empty entry in the column `relation` therefore does not show that a record is independent of other records. No column of the index file records a shared bed.
 
 ## Share a virtual experiment script {#share-it}
 

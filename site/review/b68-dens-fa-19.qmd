@@ -10,12 +10,12 @@ Provenance and review record of [b68-dens-fa-19](../experiments/b68-dens-fa-19.q
 | setup completeness | pending: a series whose underlying tests are not identified |
 | observations | 35 points recovered, agreed 32, one-sided 1, one-sided-verified 2 |
 | index row reconciliation | [agreed]{.status .status-agreed}: agreed 17, normalized 1 |
-| human audit | No human audit recorded |
+| human audit | 13 points sampled by the human reviewers, 0 confirmed by two of them (status audited or confirmed); each answer is a row of `qa/audits.csv` whose column `object` begins with `FA-19/1/lower/` or `FA-19/1/mean/` or `FA-19/1/upper/` (figure, panel and series of this record's points; the [Review](index.qmd) page explains the file) |
 | benchmark eligibility | not assigned: the data set does not label records for calibration or validation (decision D-028 on the [Decisions](../decisions.qmd) page); a study that uses the records makes that choice |
 
 ## Review of the data points
 
-Counted in rows of `observations.csv` (35 rows); the [Glossary](../glossary/index.qmd#status-words) defines each status. The two AI readings agree within their reading bounds on 32 of the 35 rows (a reading bound is a plus-or-minus half-width: how precisely a point could be read off the printed figure, not the scatter of the test). Of the other 3 rows: in 2 rows, only one AI reading holds the point, and a check found the point right (usually, a new session of the AI system whose reading had omitted the point checked it on the scan); in 1 row, only one AI reading holds the point, and no check has found the point right. No person has yet checked any of the 35 rows against the scanned page.
+Counted in rows of `observations.csv` (35 rows); the [Glossary](../glossary/index.qmd#status-words) defines each status. The two AI readings agree within their reading bounds on 32 of the 35 rows (a reading bound is a plus-or-minus half-width: how precisely a point could be read off the printed figure, not the scatter of the test). Of the other 3 rows: in 2 rows, only one AI reading holds the point, and a check found the point right (usually, a new session of the AI system whose reading had omitted the point checked it on the scan); in 1 row, only one AI reading holds the point, and no check has found the point right. Human reviewers have checked 13 of the 35 rows against the scanned page. None is yet confirmed by two reviewers: each has one reviewer's answer so far (13 found correct).
 
 ## Recovered observations
 

@@ -1,0 +1,67 @@
+line,heading,test_no,pass_no,soil,tow_PT_W,tow_slip_pct,sp_PN,sp_slip_pct,pn15_PN,pn15_slip_pct,s20_P_W,s20_M_Wre,s20_PN,s50_P_W,s50_M_Wre,s50_PN,note
+1-01,GM IX,,,,,,,,,,,,,,,,
+1-02,,018-6,1,LSS1,0.17,6.0,0.16,3.0,0.63,30.3,0.15,0.33,0.46,0.19,0.39,0.90,
+1-03,,019-6,1,,0.20,6.3,0.26,7.2,1.60,63.0,0.20,0.36,0.41,0.22,0.48,1.08,sp_slip_pct 7.2: the 2 is oddly formed (lower stroke faint) but reads as 2
+1-04,,018-6,2,,0.17,2.0,0.16,5.2,0.60,26.5,0.24,0.43,0.61,0.23,0.43,0.97,
+1-05,,019-6,2,,0.06,1.5,0.17,3.2,0.76,43.7,0.23,0.42,0.58,0.39,0.40,0.89,
+1-06,,Avg,,,0.15,3.4,0.19,4.6,0.90,40.9,0.21,0.39,0.52,0.26,0.42,0.95,check against lines 1-02 to 1-05: tow_slip_pct mean is 3.95 (printed 3.4); s50_PN mean is 0.96 (printed 0.95); other columns agree after rounding
+1-07,GM X,,,,,,,,,,,,,,,,
+1-08,,003-6,1,LSS1,0.18,6.4,0.06,0.5,0.44,23.0,0.26,0.30,0.38,0.45,0.45,0.90,"test_no: the 3 is typed slightly low (typewriter misalignment), reads 003-6"
+1-09,,006-6,1,,0.13,4.5,0.15,4.5,0.43,19.0,0.29,0.35,0.44,0.47,0.57,1.17,
+1-10,,008-6,1,,0.13,0.8,0.10,2.9,0.40,18.0,0.29,0.35,0.45,0.47,0.57,1.12,s50_M_Wre 0.57: top of the 5 broken but reads as 5; test_no: the 8 typed slightly low
+1-11,,003-6,2,,0.05,1.5,0.04,0.5,0.35,19.0,0.32,0.31,0.38,0.37,0.37,0.75,
+1-12,,006-6,2,,0.07,0.5,0.06,4.0,0.44,16.5,0.37,0.38,0.47,0.36,0.45,0.90,
+1-13,,008-6,2,,0.18,3.2,0.09,2.4,0.36,9.8,0.37,0.47,0.59,0.43,0.55,1.10,
+1-14,,Avg,,,0.12,2.8,0.08,2.5,0.42,17.6,0.33,0.36,0.45,0.43,0.49,0.99,check against lines 1-08 to 1-13: pn15_PN mean is 0.403 (printed 0.42); s20_P_W mean is 0.317 (printed 0.33); other columns agree after rounding
+1-15,,005-6,1,LSS2,0.11,0.3,0.06,3.1,0.39,20.5,0.25,0.30,0.38,0.34,0.49,0.98,"test_no: the final 6 is broken (open, looks like C) but reads as 6"
+1-16,,010-6,1,,0.06,1.0,0.08,4.0,0.55,27.0,0.26,0.34,0.43,0.48,0 55,0.11,"s50_M_Wre printed '0 55' with no decimal point visible (gap where the point belongs), transcribed with the gap; s50_PN printed clearly as 0.11, out of line with every other PN_50% value (0.75 to 1.50) and with M_50/Wr_e = 0.55 on this line; the GM X LSS2 average (line 2-05, 1.09) fits 1.11 better than 0.11"
+1-17,,012-6,1,,0.15,3.0,0.08,3.4,0.51,21.5,0.23,0.39,0.49,0.47,0.57,1.16,
+2-01,GM X (Cont'd),,,,,,,,,,,,,,,,
+2-02,,005-6,2,LSS2,0.16,0.5,0.12,4.0,0.27,20.0,0.27,0.37,0.46,0.44,0.49,1.01,
+2-03,,010-6,2,,0.05,1.0,0.10,4.0,0.33,9.2,0.42,0.46,0.57,0.47,0.55,1.12,
+2-04,,012-6,2,,0.12,0.0,0.10,4.2,0.34,10.7,0.32,0.51,0.63,0.41,0.56,1.12,
+2-05,,Avg,,,0.11,1.0,0.09,3.8,0.40,18.1,0.29,0.40,0.49,0.44,0.54,1.09,"averages the six GM X LSS2 lines 1-15, 1-16, 1-17, 2-02, 2-03, 2-04; all columns agree after rounding except s50_PN: mean is 0.92 with 1-16 as printed (0.11), 1.08 if 1-16 were 1.11 (printed 1.09)"
+2-06,,004-6,1,LSS3,0.03,1.0,0.07,4.7,0.36,18.0,0.31,0.34,0.43,0.43,0.49,1.00,test_no: the second 0 is broken (looks like C) but reads as 0
+2-07,,007-6,1,,0.07,0.4,0.08,4.5,0.40,20.0,0.27,0.32,0.40,0.38,0.45,0.92,
+2-08,,009-6,1,,0.10,0.5,0.08,6.0,0.39,18.0,0.30,0.37,0.47,0.40,0.47,0.95,test_no: the first 0 is faint and broken but reads as 0
+2-09,,004-6,2,,0.02,1.0,0.06,1.5,0.36,12.0,0.38,0.38,0.48,0.41,0.49,0.99,s50_P_W 0.41: the 1 is broken (looks like i) but reads as 1
+2-10,,007-6,2,,0.03,3.6,0.07,1.4,0.28,6.2,0.38,0.40,0.50,0.45,0.48,0.96,pass_no 2: lower stroke of the 2 missing (looks like ?.) but reads as 2
+2-11,,009-6,2,,0.05,0.5,0.05,0.4,0.43,13.2,0.41,0.43,0.55,0.41,0.48,0.97,
+2-12,,Avg,,,0.05,1.3,0.07,3.1,0.3?,14.6,0.34,0.38,0.47,0.41,0.48,0.96,"pn15_PN printed '0.3' followed by only a small speck at the baseline: the second decimal is not printed or lost, written '?'; (not a reading: the six lines 2-06 to 2-11 average 0.37); check against lines 2-06 to 2-11: tow_slip_pct mean is 1.17 (printed 1.3); s20_M_Wre mean is 0.373 (printed 0.38); other columns agree after rounding"
+2-13,,011-6,1,LSS2,,,,,,,,,,,,,"text printed across the data columns (starting under P_T/W), not in the column grid; verbatim: Constant Slip Average = 25.0 P_25%/W = 0.30; M_25/Wr = 0.41; PN_25° = 0.56; no semicolon after 25.0; the subscript of PN is printed 25 with a degree sign, not %; same numbers as the paragraph 36 tabulation (PDF 21) LSS2 pass 1 CS row"
+2-14,,,2,,,,,,,,,,,,,,"text printed across the data columns (starting under P_T/W), not in the column grid; verbatim: Constant Slip Average = 24.0 P_24%/W = 0.35; M_24/Wr = 0.45; PN_24 = 0.?0; test_no printed blank (011-6 carries over by layout); PN_24 middle digit broken: only a short bar at the top and one at the bottom of the digit cell survive, written '?'; (not a reading: the paragraph 36 tabulation, PDF 21, prints PN 0.50 for LSS2 pass 2 CS)"
+2-15,,013-6,1,LSS1,,,,,,,,,,,,,"text printed across the data columns (starting under P_T/W), not in the column grid; verbatim: Constant Slip Average = 50; P/W = 0.35; M_50/Wr = 0.68; PN_50 = 1.38; same numbers as the paragraph 36 tabulation (PDF 21) LSS1 pass 1 CS row"
+2-16,GM XI,,,,,,,,,,,,,,,,
+2-17,,014-6,1,LSS1,0.15,14.0,0.22,14.0,-- No Go --,,0.03,0.20,0.25,0.06,0.22,0.45,"'-- No Go --' printed once, centered across the PN_15 deg and Slip columns; s50_PN 0.45: leading 0 broken (looks like an open paren) but reads as 0"
+2-18,,014-6,2,,0.13,0.8,0.15,11.5,-- No Go --,,0.00,0 ??,0.21,0.02,0.19,0.38,"'-- No Go --' printed once, centered across the PN_15 deg and Slip columns; s20_M_Wre: only a leading 0 and a small slanted speck near the top of the third character position are printed; decimal point and both decimals not legible, written '0 ??'; (not a reading: the average line 2-19, 0.18, with line 2-17, 0.20, implies about 0.16)"
+2-19,,Avg,,,0.14,7.4,0.18,12.8,-- No Go --,,0.02,0.18,0.23,0.04,0.20,0.42,"'-- No Go --' printed once, centered across the PN_15 deg and Slip columns; check against lines 2-17 and 2-18: all legible columns agree after rounding"
+3-01,GM XI (Cont'd),,,,,,,,,,,,,,,,
+3-02,,015-6,1,LSS3,0.04,3.3,0.20,27.0,-- No Go --,,-0.03,0.13,0.16,-0.02,0.10,0.20,"'-- No Go --' printed once, centered across the PN_15 deg and Slip columns; s20_P_W -0.03 and s20_M_Wre 0.13: the decimal point of each is printed with a tail below the baseline, comma-like ('-0,03', '0,13'), read as a decimal point; minus signs printed as short hyphens; a vertical row of stray dots runs through the Soil Condition column above and through LSS3"
+3-03,,,2,,0.03,3.2,0.12,13.0,-- No Go --,,0.11,0.16,0.20,0.07,0.14,0.28,"'-- No Go --' printed once, centered across the PN_15 deg and Slip columns; test_no printed blank (015-6 carries over by layout)"
+3-04,,Avg,,,0.04,3.2,0.16,20.0,-- No Go --,,0.04,0.14,0.18,0.03,0.12,0.24,"'-- No Go --' printed once, centered across the PN_15 deg and Slip columns; check against lines 3-02 and 3-03: all columns agree after rounding"
+3-05,GM XII,,,,,,,,,,,,,,,,
+3-06,,016-6,1,LSS1,0.24,10.6,0.27,10.4,-- No Go --,,0.09,0.38,0.48,0.15,0.45,0.90,"'-- No Go --' printed once, centered across the PN_15 deg and Slip columns"
+3-07,,017-6,1,,0.19,12.5,0.19,11.2,-- No Go --,,0.13,0.36,0.45,0.24,0.57,1.16,"'-- No Go --' printed once, centered across the PN_15 deg and Slip columns"
+3-08,,016-6,2,,0.15,5.4,0.14,2.7,-- No Go --,,0.08,0.30,0.38,0.09,0.37,0.75,"'-- No Go --' printed once, centered across the PN_15 deg and Slip columns"
+3-09,,017-6,2,,0.19,7.3,0.11,0.8,-- No Go --,,0.12,0.30,0.37,0.15,0.38,0.76,"'-- No Go --' printed once, centered across the PN_15 deg and Slip columns"
+3-10,,Avg,,,0.19,9.0,0.18,6.3,-- No Go --,,0.11,0.34,0.42,0.16,0.44,0.89,"'-- No Go --' printed once, centered across the PN_15 deg and Slip columns; check against lines 3-06 to 3-09: all columns agree after rounding"
+3-11,GM XIII,,,,,,,,,,,,,,,,
+3-12,,020-6,1,LSS1,0.24,7.0,0.14,1.8,0.60,22.0,0.22,0.46,0.58,0.35,0.62,1.25,pn15_PN 0.60: the first 0 is broken (open at top) but reads as 0
+3-13,,021-6,1,,0.21,5.5,0.16,5.5,0.67,26.4,0.15,0.40,0.50,0.38,0.57,1.14,pn15_PN 0.67: a stray dot under the first 0
+3-14,,020-6,2,,0.10,5.0,0.10,5.0,0.45,14.5,0.35,0.37,0.47,0.41,0.54,1.10,s50_PN 1.10: the final 0 is open on the right (looks like C) but reads as 0
+3-15,,021-6,2,,0.05,1.8,0.15,1.9,0.42,12.6,0.33,0.43,0.54,0.35,0.52,1.05,
+3-16,,Avg,,,0.15,4.8,0.14,7.1,0.44,18.9,0.26,0.42,0.52,0.37,0.54,1.13,"check against lines 3-12 to 3-15: sp_slip_pct mean is 3.55 (printed 7.1, which is the sum divided by 2); pn15_PN mean is 0.535 (printed 0.44); s50_M_Wre mean is 0.5625 (printed 0.54); other columns agree after rounding"
+3-17,,026-6,1,LSS4,0.13,3.1,0.17,1.7,0.36,9.6,0.34,0.51,0.64,0.34,0.67,1.34,
+3-18,,027-6,1,,0.06,0.7,0.10,3.3,0.47,16.0,0.33,0.40,0.51,0.38,0.59,1.17,s20_PN 0.51: top bar of the 5 missing but reads as 5
+3-19,,028-6,1,,0.06,1.5,0.10,1.2,0.44,9.4,0.37,0.47,0.59,0.40,0.57,1.12,
+4-01,GM XIII (Cont'd),,,,,,,,,,,,,,,,
+4-02,,026-6,2,LSS4,0.07,0.7,0.13,0.4,0.37,6.7,0.43,0.51,0.64,0.46,0.70,1.??,"s50_PN: '1.' is printed, then the first decimal position is blank and the second shows only a short tick near the top and a speck at the baseline; both decimals written '?'; (not a reading: the average line 4-05, 1.20, with lines 3-17 to 3-19 and 4-03 to 4-04, implies about 1.41)"
+4-03,,027-6,2,,0.06,1.8,0.15,2.8,0.44,12.0,0.35,0.46,0.58,0.40,0.50,1.00,
+4-04,,028-6,2,,0.03,0.7,0.06,1.9,0.40,15.0,0.34,0.43,0.53,0.43,0.57,1.16,s50_PN 1.16: the decimal point is small and faint but present
+4-05,,Avg,,,0.07,1.4,0.12,1.9,0.41,11.4,0.38,0.48,0.58,0.40,0.60,1.20,a dark smudge is printed over the g of Avg; s20_M_Wre 0.48: decimal point broken into two specks but present; averages the six GM XIII LSS4 lines 3-17 to 3-19 and 4-02 to 4-04; check: s20_P_W mean is 0.36 (printed 0.38); s20_M_Wre mean is 0.463 (printed 0.48); other legible columns agree after rounding
+4-06,GM XIV,,,,,,,,,,,,,,,,
+4-07,,024-6,1,LSS1,0.08,8.4,0.17,2.8,0.68,28.6,0.10,0.38,0.48,0.35,0.74,1.50,soil: the second S of LSS is partly broken but reads as S
+4-08,,025-6,1,,0.22,7.1,0.17,4.5,0.82,33.8,0.17,0.38,0.47,0.37,0.69,1.39,
+4-09,,024-6,2,,0.02,1.1,0.08,0.0,0.43,14.0,0.34,0.39,0.49,0.51,0.71,1.43,
+4-10,,025-6,2,,0.09,3.2,0.08,0.9,0.59,20.0,0.27,0.47,0.59,0.50,0.73,1.45,
+4-11,,Avg,,,0.13,5.0,0.12,4.0,0.63,24.1,0.22,0.40,0.51,0.43,0.72,1.44,"check against lines 4-07 to 4-10: tow_PT_W mean is 0.1025 (printed 0.13); sp_slip_pct mean is 2.05 (printed 4.0, close to the sum divided by 2, 4.1); other columns agree after rounding"

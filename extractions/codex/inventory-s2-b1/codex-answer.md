@@ -73,7 +73,7 @@ F2-65,figure,Soil Densifying Roller,2-112,137,bed preparation,none,n/a,densifyin
 
 ## Observations
 
-All 69 indexed items were visually inspected, including every sideways figure after rotation. Source: [AM-68-1, Volume I, May 1, 1968](<repository>/nasa-reports/1968-nasa-LunarModule-SoilMechanicsStudy.pdf). The CSV’s identifiers and printed/PDF page columns locate each observation. Prose-only pages were not comprehensively reviewed; PDF 126 was specifically inspected to resolve Figure 2-60’s soil identity.
+All 69 indexed items were visually inspected, including every sideways figure after rotation. Source: [AM-68-1, Volume I, May 1, 1968](<local path>). The CSV’s identifiers and printed/PDF page columns locate each observation. Prose-only pages were not comprehensively reviewed; PDF 126 was specifically inspected to resolve Figure 2-60’s soil identity.
 
 - **Best calibration material:** the paired shear-stress and normal-displacement measurements constrain strength and contraction/dilation together. The friction-versus-density curves extend coverage across families. These are my first choices for assessing the baseline rheology. [AM-68-1 Vol. I, Fig. 2-21, printed 2-43, PDF 68; Fig. 2-23, printed 2-46, PDF 71.]
 

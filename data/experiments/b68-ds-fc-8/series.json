@@ -4,7 +4,7 @@
   "figure_id": "FC-8",
   "batch": "curves-appc-b7",
   "reading_rules": "docs/CURVE-READING.md (2026-10-08)",
-  "method": "two independent readings (Claude, Codex gpt-6.1-sol high) with their own axis calibrations, compared by tools/diff_curves.py; values from each reading's pixels on a piecewise map between its verified lines (D-025); canonical reading chosen by the lines checked against the ink of the page (more verified lines, then closer to the ink, then the first submission), never averaged; status agreed where the two readings matched within the sum of their bounds, resolved where a page re-read settled a disagreement (qa/<batch>/decisions*.csv), one-sided-verified where only one reading holds the point and the other agent verified it on the page, one-sided where nobody has; `source` names the reading each point comes from and whose numbering `sequence` is",
+  "method": "two independent readings (Claude, Codex gpt-6.1-sol high) with their own axis calibrations, compared by tools/diff_curves.py; values from each reading's pixels on a piecewise map between its verified lines (D-025); canonical reading chosen by the lines checked against the ink of the page (more verified lines, then closer to the ink, then the first submission), never averaged; status agreed where the two readings matched within the sum of their bounds, resolved where a page re-read settled a disagreement (qa/<batch>/decisions*.csv), one-sided-verified where one AI reading supplied the point and the other AI system corroborated the point using the scan or its own reading, one-sided where the other AI system has not corroborated it; `source` names the reading each point comes from and whose numbering `sequence` is",
   "panels": {
     "1": {
       "x_quantity": "normal stress",
@@ -226,10 +226,12 @@
   },
   "audit": {
     "source": "qa/audits.csv (tools/ingest_review.py)",
-    "points_sampled": 0,
-    "by_pair_outcome": {},
+    "points_sampled": 11,
+    "by_pair_outcome": {
+      "single (ok)": 11
+    },
     "rule": "a point both reviewers answered ok has status audited (it was agreed) or confirmed (it rested on a rule, a re-read or one reading); the earlier status is in the note; any other outcome is noted and leaves the status as the readings left it; a verdict on a reading a decision has since replaced is kept as history (superseded) and not applied"
   },
-  "bounds": "x_read_bound and y_read_bound are reading bounds in printed units: the largest change of value over the point's pixel interval on the piecewise map, plus the location error of the two lines around it (D-025; the global calibration residual is not added, see qa/<batch>/calibration-sensitivity.md for the affine difference); x_bound_si and y_bound_si are the same in SI. They are not standard deviations.",
+  "bounds": "x_read_bound and y_read_bound are reading bounds in the units of the plot: the largest change of the value over the center and the four corners of the point's pixel box, each evaluated on the piecewise map with both bracketing lines shifted to the ends of their location-error intervals (D-025; the global calibration residual is not added, see qa/<batch>/calibration-sensitivity.md for the affine difference); x_bound_si and y_bound_si are the same in SI. They are not standard deviations.",
   "pixel_frame": "pixel_u, pixel_v refer to the unrotated 300 dpi rendering of PDF page of FC-8 (tools/render_pages.py), origin top-left, u right, v down."
 }

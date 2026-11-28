@@ -52,6 +52,13 @@ FACTORS = {
     ("s", "s"): 1.0,
     ("in_s2", "m_s2"): 0.0254,
     ("deg_s", "deg_s"): 1.0,
+    # the WES wheel tests (M-71-10 Reports 1 and 2), printed in metric units (D-057)
+    ("cm", "m"): 1.0e-2,
+    ("m_s", "m_s"): 1.0,
+    ("m_s2", "m_s2"): 1.0,
+    ("N", "N"): 1.0,
+    ("kN_m2", "Pa"): 1.0e3,
+    ("in2", "m2"): 0.0254 ** 2,   # Report 1 Table 4, the contact area in square inches
 }
 
 NUM = re.compile(r"^[-+]?(\d+\.?\d*|\.\d+)([eE][-+]?\d+)?$")   # scientific notation too (small grain sizes)

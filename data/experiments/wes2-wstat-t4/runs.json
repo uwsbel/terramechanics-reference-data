@@ -1,0 +1,113 @@
+{
+  "experiment_id": "wes2-wstat-t4",
+  "source": "wes-m71-10-rpt2",
+  "figure_id": "W2-T4",
+  "batch": "tables-wes-b1",
+  "kind": "run-table",
+  "family": "wstat",
+  "sheets_pdf_pages": [
+    "82"
+  ],
+  "method": "two independent transcriptions of the printed table from the scan (Claude; Codex gpt-6.2-sol high), compared token by token (tools/diff_tables.py --literal); no cell was disputed",
+  "status_meaning": "`status` is the transcription status of a line: agreed (the two transcriptions agree on every cell), resolved (its disputed cells were settled by fresh readers), pending-review (a cell is unresolved or unreadable). It is not a human check; `human_check` says whether a person has checked the line",
+  "lines": 6,
+  "by_row_kind": {
+    "load-case": 6
+  },
+  "by_status": {
+    "agreed": 6
+  },
+  "columns": [
+    {
+      "printed": "load_N",
+      "quantity": "wheel load",
+      "unit_printed": "N",
+      "unit_si": "N",
+      "column_si": "load_N",
+      "factor": 1.0
+    },
+    {
+      "printed": "b_cm",
+      "quantity": "unloaded width b",
+      "unit_printed": "cm",
+      "unit_si": "m",
+      "column_si": "b_m",
+      "factor": 0.01
+    },
+    {
+      "printed": "d_cm",
+      "quantity": "unloaded diameter d",
+      "unit_printed": "cm",
+      "unit_si": "m",
+      "column_si": "d_m",
+      "factor": 0.01
+    },
+    {
+      "printed": "re_cm",
+      "quantity": "effective radius r_e",
+      "unit_printed": "cm",
+      "unit_si": "m",
+      "column_si": "re_m",
+      "factor": 0.01
+    },
+    {
+      "printed": "rr_cm",
+      "quantity": "rolling radius r_r",
+      "unit_printed": "cm",
+      "unit_si": "m",
+      "column_si": "rr_m",
+      "factor": 0.01
+    },
+    {
+      "printed": "h_cm",
+      "quantity": "unloaded section height h",
+      "unit_printed": "cm",
+      "unit_si": "m",
+      "column_si": "h_m",
+      "factor": 0.01
+    },
+    {
+      "printed": "h_loaded_cm",
+      "quantity": "loaded section height h'",
+      "unit_printed": "cm",
+      "unit_si": "m",
+      "column_si": "h_loaded_m",
+      "factor": 0.01
+    },
+    {
+      "printed": "h_minus_h_loaded_cm",
+      "quantity": "deflection h - h'",
+      "unit_printed": "cm",
+      "unit_si": "m",
+      "column_si": "deflection_m",
+      "factor": 0.01
+    },
+    {
+      "printed": "delta_pct",
+      "quantity": "deflection delta",
+      "unit_printed": "percent",
+      "unit_si": "none",
+      "column_si": "delta",
+      "factor": 0.01
+    },
+    {
+      "printed": "contact_pressure_kN_m2",
+      "quantity": "contact pressure",
+      "unit_printed": "kN_m2",
+      "unit_si": "Pa",
+      "column_si": "contact_pressure_Pa",
+      "factor": 1000.0
+    }
+  ],
+  "identity": "`identity_basis` printed (the full number is on the line), abbreviation (an abbreviated number such as `-064-6`, completed with the prefix of the full number printed at the head of its group, the nearest full number above on the same sheet), continued (a blank line directly below a pass of the same test, the pass number one higher; a static table: within the printed group); empty test otherwise. `identity_anchor` is the line of the full number that identifies the test or gives the abbreviation its prefix",
+  "averages": "lines of kind `average` are the report's printed averages, as printed; which lines each summarizes is not inferred",
+  "precision": "each value carries the precision of its printing (half a unit of its last printed digit)",
+  "check_status": {
+    "scope": "numeric value cells (blanks, dashes and identifiers excluded; unresolved cells included)",
+    "cells": 55,
+    "cells_checked_by_people": 0,
+    "cells_confirmed": 0,
+    "cells_unresolved": 0,
+    "statement": "Two independent AI transcriptions, compared. Human check pending. People have checked 0 of 55 values (0 confirmed by two people); 0 values unresolved."
+  }
+}

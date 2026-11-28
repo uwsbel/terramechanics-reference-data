@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 
 BL = Path(r"<local path>")
-REPO = Path(r"<repository>")
+REPO = Path(r"<local path>")
 SKIP_EXT = {".png", ".jpg", ".zip", ".pyc", ".npy"}
 SKIP_DIRS = {"__pycache__", "crops", "crops2", "crops3", "views", "checks", "tmp", "ov"}
 DRY = "--dry-run" in sys.argv

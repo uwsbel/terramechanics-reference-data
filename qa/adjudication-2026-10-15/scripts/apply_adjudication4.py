@@ -17,7 +17,7 @@ Usage: apply_adjudication2.py <answers_dir> <key.csv> <out_dir> <batch> [<batch>
 import csv, re, sys
 from collections import defaultdict, Counter
 from pathlib import Path
-REPO = Path(r"<repository>")
+REPO = Path(r"<local path>")
 ADJ, KEYF, OUT = Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3])
 OUT.mkdir(parents=True, exist_ok=True)
 BATCH_OF = {}   # figure -> batch, from the batches named on the command line (argv[4:])

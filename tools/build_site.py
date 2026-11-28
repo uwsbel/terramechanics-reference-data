@@ -25,7 +25,7 @@ import shutil
 import statistics
 import sys
 import tempfile
-from collections import Counter, OrderedDict
+from collections import Counter, OrderedDict, defaultdict
 from fractions import Fraction
 from pathlib import Path
 
@@ -39,6 +39,14 @@ IMG_REL = "img/1968"
 # Volume II (NASA CR-92215) thumbnails live in their own cache and image folder.
 CACHE2 = ROOT / "work" / "site-cache" / "bendix-1968-vol2" / "thumb110"
 IMG_REL2 = "img/1968-vol2"
+# The WES Lunar Roving Vehicle wheel reports (D-057): their tables, printed sideways, are rendered upright
+# (tools/render_pages.py --rotate 90) into a cache of their own; their records get a page of their own (page_wes_record).
+WES = {
+    "wes-m71-10-rpt1": {"n": "1", "short": "WES M-71-10 Rpt. 1", "img": "img/wes-rpt1",
+                        "cache": ROOT / "work" / "site-cache" / "wes-m71-10-rpt1" / "thumb110"},
+    "wes-m71-10-rpt2": {"n": "2", "short": "WES M-71-10 Rpt. 2", "img": "img/wes-rpt2",
+                        "cache": ROOT / "work" / "site-cache" / "wes-m71-10-rpt2" / "thumb110"},
+}
 # Files the public release leaves out (tools/make_public_release.py passes its EXCLUDE to generate): the pages that render
 # or link them are left out of the public site, so no page points at a file a reader cannot open. Empty for this
 # repository's own site, which shows everything. A file that is not there counts as left out too, so this script also
@@ -262,6 +270,19 @@ def load():
         meta_p = p.with_name("runs.json")
         d["runs"][p.parent.name] = {"rows": read_csv(p.relative_to(ROOT).as_posix()),
                                     "meta": read_json(meta_p.relative_to(ROOT).as_posix()) if meta_p.exists() else {}}
+    # the WES wheel reports (D-057): their table indexes and page thumbnails, by source
+    d["wes_tables"], d["wes_thumbs"], d["wes_notes"] = {}, {}, []
+    for src, w in WES.items():
+        p = ROOT / "corpus" / src / "tables.csv"
+        if p.exists():
+            d["wes_tables"].update({t["id"]: dict(t, source_id=src) for t in read_csv(p.relative_to(ROOT).as_posix())})
+        p = ROOT / "corpus" / src / "table-notes.csv"   # the source's own inconsistencies, from the batch reviews
+        if p.exists():
+            d["wes_notes"] += read_csv(p.relative_to(ROOT).as_posix())
+        d["wes_thumbs"][src] = {q.stem: q for q in w["cache"].glob("p*.png")} if w["cache"].exists() else {}
+    p = ROOT / "data" / "materials" / "wes-soil-conditions.csv"
+    d["wes_soils"] = read_csv(p.relative_to(ROOT).as_posix()) if p.exists() else []
+    d["wes_soils_meta"] = read_json(p.with_suffix(".json").relative_to(ROOT).as_posix()) if p.with_suffix(".json").exists() else {}
     return d
 
 
@@ -363,6 +384,17 @@ def copy_thumbs(d, out_dir):
             shutil.copy2(src, out_dir / img_rel / src.name); copied += 1
         elif not src:
             missing.append(f"{img_rel}/p{pdf:04d}")
+    for r in d["experiments"]:   # the sheets of the WES tables, rendered upright in their own cache (D-057)
+        if r["source_id"] in WES:
+            src = r["source_id"]
+            dst = out_dir / WES[src]["img"]
+            dst.mkdir(parents=True, exist_ok=True)
+            for p in wes_sheet_pages(d, d["runs"].get(r["experiment_id"], {}).get("meta", {}).get("figure_id", "")):
+                q = d["wes_thumbs"].get(src, {}).get(f"p{p:04d}")
+                if q and not (dst / q.name).exists():
+                    shutil.copy2(q, dst / q.name); copied += 1
+                elif not q:
+                    missing.append(f"{WES[src]['img']}/p{p:04d}")
     for exp in d["observations"]:
         if exp not in d["plots"]:
             missing.append(f"{IMG_PLOTS}/{exp}")
@@ -552,11 +584,14 @@ def btn(text, href, primary=False):
 
 
 def fig_label(fid):
-    """'F2-42' -> 'Fig. 2-42', 'FC-7B' -> 'Fig. C-7B', 'T2-3' -> 'Table 2-3'. Section V numbers its tables 'Table 5-T1' to
+    """'F2-42' -> 'Fig. 2-42', 'FC-7B' -> 'Fig. C-7B', 'T2-3' -> 'Table 2-3', 'W2-T8' -> 'Table 8' (a WES table:
+    W<report>-T<table>, D-057). Section V numbers its tables 'Table 5-T1' to
     '5-T3' (AM-68-1 Vol. I, printed 5-2, 5-28, 5-45; PDF 281, 308, 325), so T5-3 is 'Table 5-T3', as the page text says.
     The page-locator ids of the indexes (D-016: a table with no number, or a later page of a figure or table) are said in
     words: 'T-p302' -> 'unnumbered table (PDF page 302)', 'T5-2-p309' -> 'Table 5-T2 (continued on PDF page 309)'.
     Until the cold read of 2026-11-28 (reader F, item 21) the pages showed 'Table -p302' and 'Table 5-3'."""
+    if re.fullmatch(r"W\d-T\d+", fid):
+        return "Table " + fid.split("-T")[1]
     m = re.fullmatch(r"T(A?)-p0*(\d+)", fid)
     if m:
         return f"unnumbered table{' of Appendix A' if m.group(1) else ''} (PDF page {m.group(2)})"
@@ -568,8 +603,19 @@ def fig_label(fid):
     return ("Table " + fid[1:]) if fid.startswith("T") else ("Fig. " + fid[1:])
 
 
+def wes_cite(d, fid):
+    """A WES table cited in the AGENTS.md form: report, table, sheets, PDF pages (the sheets carry no printed page)."""
+    t = d["wes_tables"].get(fid)
+    if not t:
+        return fid
+    sheets = f"{t['sheets']} sheets, " if t["sheets"] != "1" else ""
+    return f"{WES[t['source_id']]['short']}, {fig_label(fid)}, {sheets}PDF {t['pdf_pages']}"
+
+
 def fig_cite(d, fid):
     """A figure cited in the AGENTS.md form: report, volume, figure, printed page, PDF page."""
+    if fid in d.get("wes_tables", {}):
+        return wes_cite(d, fid)
     f, vol = (d["fig_by_id"].get(fid), "Vol. I") if fid in d["fig_by_id"] else (d["fig2_by_id"].get(fid), "Vol. II")
     return f"AM-68-1 {vol}, {fig_label(fid)}, printed {f['printed_page']}, PDF {f['pdf_page']}" if f else fid
 
@@ -577,7 +623,10 @@ def fig_cite(d, fid):
 # The test types, in the Glossary's order: the name, its plural, and what the test measures. The Glossary's table of
 # test types and the home page's counts both use this one list, so the home page's pointer "the Glossary says what each
 # test measures" holds for every type it counts. `imp` and `mdrop` are worded from the measured channels of their
-# records in data/experiments/index.csv. A type missing here is shown under its code, so a new type cannot vanish.
+# records in data/experiments/index.csv; `wheel` and `wstat` (the WES wheel tests, D-057) from the titles, measured
+# channels and apparatus of their records there (WES M-71-10 Reports 1 and 2, Tables 4 to 8; only Report 2 says that its
+# static data were taken on a hard surface, so the wording leaves the surface out). A type missing here is shown under its
+# code, so a new type cannot vanish.
 TEST_TYPES = OrderedDict([
     ("lpt", ("load-penetration test", "load-penetration tests",
              "the load on a tool (a cylinder or a footpad) pushed into a soil bed, against how deep the tool has gone")),
@@ -589,6 +638,16 @@ TEST_TYPES = OrderedDict([
              "the force on a footpad that strikes a soil bed, and how far the footpad moves")),
     ("mdrop", ("drop of a 1/6-scale Lunar Module model", "drops of a 1/6-scale Lunar Module model",
                "the loads in the legs of the model and the motion of the model as it lands on a soil bed")),
+    ("drag", ("footpad drag test", "footpad drag tests",
+              "the drag load and the vertical load on a footpad pulled sideways through a soil bed at a set depth and a "
+              "constant speed")),
+    ("wheel", ("single-wheel test of a Lunar Roving Vehicle wheel", "single-wheel tests of Lunar Roving Vehicle wheels",
+               "the pull and the torque of a wheel driven under a set load through a soil bed, and in most tables its "
+               "sinkage, against its slip, pass by pass")),
+    # a table of wheel data describes the wheels and holds no test of soil (Codex's review of the 1.1.0 candidate)
+    ("wstat", ("static wheel data", "static wheel data",
+               "not a test of soil: the dimensions of a wheel unloaded and under a static load (its radii, its section "
+               "heights and its deflection), one row per load case")),
     ("dens", ("density test", "density tests",
               "the density a soil reaches with a given compaction, or its loosest and densest states")),
     ("gs", ("grain size analysis", "grain size analyses", "the fraction of the soil, by weight, finer than each sieve size")),
@@ -646,6 +705,34 @@ def soil_codes(d):
     return list(dict.fromkeys(m["bendix_designation"].split()[0] for m in d["materials"]))
 
 
+def physical_tests(d):
+    """The physical tests whose results are in the data, and their kinds (test types): one per single record, plus the
+    tests of each printed table of runs that has its runs.csv. A WES wheel table counts its test numbers (several passes
+    make one test; a table of portions of another table's passes, or of wheel data, adds none); a 1968 table counts its
+    runs. A run that a relation `same-as` ties to a single record is counted once (b68-mdrop-t5-3-rs holds the drops of
+    b68-mdrop-10 and -11). The 1968 tables of runs not yet typed out add nothing (2026-11-28, the landing page)."""
+    single_ids = {r["experiment_id"] for r in d["experiments"] if r["kind"] == "single"}
+    n, kinds = len(single_ids), {r["test_type"] for r in d["experiments"] if r["kind"] == "single"}
+    for r in d["experiments"]:
+        k = table_tests(d, r, single_ids)[0]
+        n += k
+        if k:
+            kinds.add(r["test_type"])
+    return n, kinds
+
+
+def table_tests(d, r, single_ids):
+    """(tests, tests also counted as single records) that the table of runs r adds; (0, 0) for any other record, for a
+    table not typed out, and for a table of wheel data, which describes the wheels and holds no test of soil."""
+    x = d["runs"].get(r["experiment_id"]) if r["kind"] == "run-table" else None
+    if not x or r["test_type"] == "wstat":
+        return 0, 0
+    meta = x["meta"]
+    k = (meta.get("tests_identified") or 0) if meta.get("passes") else 0 if "passes" in meta else len(x["rows"])
+    dup = sum(1 for e in r["relation_target"].split(";") if e.strip() in single_ids) if r["relation"] == "same-as" else 0
+    return k - dup, dup
+
+
 def page_index(d):
     singles = [r for r in d["experiments"] if r["kind"] == "single"]
     listed = Counter(r["test_type"] for r in singles)
@@ -673,13 +760,28 @@ def page_index(d):
              "sand as the cylinder goes deeper, or the stress at which a soil sample fails in shear. Each test comes with "
              "what a simulator needs to set up the same test: the soil, how the soil bed was prepared, the tool, and how "
              "the tool moved. Where the source report leaves part of that setup out, the site says which part is missing. "
-             "Every number links to the page of the source report from which the number was read.")
+             "For each value taken from the source report, the web page of the test says where in the report the value "
+             "appears, either on the test's own page or on a page of this site that it links to.")
+    # Codex, 11-30: "Every number links to the page of the source report" overstated (the landing page's own numbers
+    # are plain text); and a test page can cite a report table whose page number is on a linked page (the Soils page
+    # gives the PDF page of WES Report 2 Table 1), so the sentence allows for linked pages
     # Dan, 2026-11-28: no sentence here on which report version 1.0.0 comes from (false for later versions, and the
     # source section below names it); "the source report" keeps the references above true for any version.
     b.append("")
+    # Dan, 2026-11-28: the second sentence says how deep the collection is, in one sentence, every number computed
+    nt, kinds = physical_tests(d)
+    wes_fam = {r["soil_family"] for r in d["experiments"] if r["source_id"] in WES and r["soil_family"]}
+    n_soils = len(set(codes) | wes_fam)
+    n_obs = sum(len(o["rows"]) for o in d["observations"].values())
+    tt = {r["experiment_id"]: r["test_type"] for r in d["experiments"]}
+    n_run_rows = sum(len(x["rows"]) for e, x in d["runs"].items() if tt.get(e) != "wstat")   # wheel data: no test
+    span = (" from load-penetration tests to single-wheel tests of Lunar Roving Vehicle wheels"
+            if {"lpt", "wheel"} <= kinds else "")
     b.append("The purpose of the site is to collect, curate and share well-documented test data that can be used to "
-             "judge the simulation tools used in terramechanics. The site also shows how the data are meant to be used "
-             "with a simulator to gauge the simulator's accuracy.")
+             f"judge the simulation tools used in terramechanics. Currently, this collection of data draws on approximately "
+             f"{round(nt, -1)} physical tests that involve {n_soils} soils and {len(kinds)} kinds of test,{span}; the data "
+             f"include about {round(n_obs, -2):,} points read off the plotted curves of the source reports and "
+             f"{n_run_rows:,} rows transcribed from printed tables of test runs.")
     b.append("")
     b.append(" ".join([btn("Find a test", "experiments/index.qmd", primary=True), btn("Simulate a test", "simulate/index.qmd"),
                        btn("Contribute", "contribute/index.qmd"),
@@ -692,10 +794,25 @@ def page_index(d):
     b.append("")
     # Codex's review of the 1.0.1 candidate: tests that a source prints together in a table of runs share one record,
     # so "one record for each physical test" was false; the table counts the tests that have a record of their own
-    b.append("The data set holds a record of its own for each physical test (a test carried out on real soil) that the "
-             "source reports on its own; tests that a source prints together in a table of runs share one record. For "
-             "some tests the record also holds points read off the figures of the source report. The table counts the "
-             "tests that have a record of their own, by kind and source report.")
+    # Dan, 2026-11-28: the earlier sentence ("a record of its own for each physical test ... that the source reports on
+    # its own") needed decoding; this is the same content in plain English for a sophomore reader.
+    b.append("Every test in this data set is a physical test: an experiment done on real soil in a laboratory. The data "
+             "set describes each test in a record, which is a web page and, for most tests, a set of data files.")
+    # Codex, 11-30: 16 test records have no data files (no points read yet), so "a web page with a set of data files"
+    # was not true of every record
+    b.append("")
+    # Dan, 2026-11-30: with the WES wheel tests, 126 of the 268 tests are in printed tables, so "a few tests" and
+    # "one row per run" were no longer true; and the column headings needed plain words ("very likely clear to you,
+    # but not to humans"), so the intro now says what the last column counts
+    b.append("Most tests are reported one at a time in their source, and each of those tests gets a record of its own. "
+             "The other tests are reported together in a printed table that lists several tests, with one or more rows "
+             "per test. The data set keeps such tables as records called tables of runs.")
+    b.append("")
+    b.append("The table below counts the tests that have a record of their own, by kind of test and by the source "
+             "report they come from. The last column says how many of these tests come with a data file of measured "
+             "values. For those tests, the report shows the result in a figure, for example a curve of the force on a "
+             "cylinder against its depth in the soil; points were read off that figure and saved in the record's data "
+             "file. For the other tests, the record describes the test and its setup but has no such data file.")
     b.append("")
     report_of = lambda r: SOURCES[r["source_id"]]["work_id"]
     label_of = {x["work_id"]: x["work_label"] for x in d["register"] if x["work_id"]}
@@ -707,19 +824,104 @@ def page_index(d):
         s = TEST_TYPES[t][0] if t in TEST_TYPES else t
         s = s[:-5] if s.endswith(" test") else s
         return s[0].upper() + s[1:]
-    b.append(table(["Kind of test", "Source report", "Physical tests with a record",
-                    "Tests whose record also holds points read off figures"],
+    b.append(table(["Kind of test", "Source report", "Tests with a record of their own",
+                    "Of these, tests with measured values read off a figure"],
                    [[kind(t), f"[{label_of[rep]}](sources/index.qmd)", str(groups[(rep, t)]), str(groups_data[(rep, t)])]
                     for rep, t in order]
                    + [["**All kinds**", "", f"**{n_tests}**", f"**{n_data}**"]]))
     b.append("")
+    # 2026-11-28: the tests that a source prints in a table of runs (the WES wheel tests among them) have no record of
+    # their own, so the table above cannot show them; this table does, and the two totals add up to the count in the
+    # purpose paragraph (physical_tests)
+    single_ids = {r["experiment_id"] for r in singles}
+    # Codex, 11-30: one printed table can be kept as several records (Table 5-T3, one record per soil), so the column
+    # "Printed tables" counts printed tables, not records; a record not named here is a printed table of its own
+    printed_table_of = {"b68-mdrop-t5-3-rs": "Table 5-T3", "b68-mdrop-t5-3-ss": "Table 5-T3"}
+    tg, rows_g, tabs_g, dup_n = Counter(), Counter(), defaultdict(set), 0
+    split_tables = defaultdict(list)
+    for r in d["experiments"]:
+        k, dup = table_tests(d, r, single_ids)
+        if r["kind"] == "run-table" and r["experiment_id"] in d["runs"] and r["test_type"] != "wstat":
+            g = (report_of(r), r["test_type"])
+            tg[g] += k
+            tabs_g[g].add(printed_table_of.get(r["experiment_id"], r["experiment_id"]))
+            if r["experiment_id"] in printed_table_of:
+                split_tables[(report_of(r), r["test_type"], printed_table_of[r["experiment_id"]])].append(r)
+            rows_g[g] += len(d["runs"][r["experiment_id"]]["rows"])
+            dup_n += dup
+    untyped = Counter(report_of(r) for r in d["experiments"]
+                      if r["kind"] == "run-table" and r["experiment_id"] not in d["runs"])
+    if tg:
+        # Dan, 2026-11-30: the first sentence was "very cryptic"; same content in plain words. A row of a 1968 table
+        # is one test (table_tests counts its rows); a wheel test spans several rows (verified on the five WES tables:
+        # the rows of one test share one wheel and one soil; 1 to 4 passes per test)
+        row_tests = sorted({label_of[g[0]] for g in tg if g[1] != "wheel"})
+        para = ("The next table counts the other tests, the ones without a record of their own. Their source reports "
+                "list them together in printed tables, which this site keeps as records called tables of runs. The "
+                "table also gives the number of rows in those printed tables, because a row is not always a test.")
+        if row_tests:
+            para += f" In the tables from {' and '.join(row_tests)}, each row is one test."
+        if any(g[1] == "wheel" for g in tg):
+            para += (" In the tables of the wheel tests, one test is one wheel driven one or more times over a prepared "
+                     "soil bed, so a test usually takes up several rows.")
+            # a test whose rows sit in records of two soil conditions crossed both bins in one pass
+            soils_of = defaultdict(set)
+            for r in d["experiments"]:
+                if r["test_type"] == "wheel" and r["experiment_id"] in d["runs"]:
+                    for row in d["runs"][r["experiment_id"]]["rows"]:
+                        if row.get("test"):
+                            soils_of[(report_of(r), row["test"])].add(r["soil_no"])
+            cross = Counter(rep_ for (rep_, _t), so in soils_of.items() if len(so) > 1)
+            for rep_, n_ in sorted(cross.items()):
+                para += (f" In {n_} tests of {label_of[rep_]}, the wheel crossed a bin of lunar soil simulant and a bin "
+                         "of Yuma sand in the same pass, and the report prints the two parts of such a pass in two "
+                         "tables.")
+            para += (" A row in these tables is one pass of the wheel over the soil, a part of a pass, an average that "
+                     "the report prints, or a heading that names the wheel used in the rows below it.")
+        b.append(para)
+        b.append("")
+        order2 = sorted(tg, key=lambda g: (g[0], -tg[g], g[1]))
+        b.append(table(["Kind of test", "Source report", "Printed tables", "Rows in those tables",
+                        "Tests in those tables, not counted in the first table"],
+                       [[kind(t), f"[{label_of[rep]}](sources/index.qmd)", str(len(tabs_g[(rep, t)])),
+                         str(rows_g[(rep, t)]), str(tg[(rep, t)])] for rep, t in order2]
+                       + [["**All kinds**", "", f"**{sum(len(v) for v in tabs_g.values())}**", f"**{sum(rows_g.values())}**",
+                           f"**{sum(tg.values())}**"]]))
+        b.append("")
+        notes = []
+        for (rep_, t_, name), recs in sorted(split_tables.items()):
+            fams = {x["soil_family"] for x in recs}
+            assert len(recs) > 1 and len(fams) == len(recs), (name, fams)   # the split is one record per soil
+            plural = {"mdrop": "drops of the 1/6-scale Lunar Module model", "drag": "footpad drag tests"}.get(t_, TEST_TYPES[t_][0] + "s")
+            notes.append(f"{name} of {label_of[rep_]}, a printed table of {plural}, is kept as "
+                         f"{({2: 'two', 3: 'three'}).get(len(recs), str(len(recs)))} tables of runs, one for each soil.")
+        if dup_n:
+            one = dup_n == 1
+            notes.append(f"{({1: 'One test', 2: 'Two tests'}).get(dup_n, f'{dup_n} tests')} in a table of runs also "
+                         f"{'has a record of its' if one else 'have records of their'} own and "
+                         f"{'is' if one else 'are'} counted in the first table only.")
+        for rep_, n_ in sorted(untyped.items()):
+            notes.append(f"{n_} more {'table' if n_ == 1 else 'tables'} of runs from {label_of[rep_]} "
+                         f"{'is' if n_ == 1 else 'are'} listed as {'a record' if n_ == 1 else 'records'}, but "
+                         f"{'its rows are' if n_ == 1 else 'their rows are'} not typed out yet.")
+        if notes:
+            b.append(" ".join(notes))
+            b.append("")
     b.append(f"Besides the {n_tests} test records, the data set holds {n_other} records that are not single tests, such as "
-             "failure envelopes, density charts and tables of runs. The [Glossary page](glossary/index.qmd#tests) lists "
-             "those other records and says what each kind of test measures. The [Sources page](sources/index.qmd) "
+             "failure envelopes, density charts and tables of runs. The Glossary page lists those [other kinds of record]"
+             "(glossary/index.qmd#kinds) and says [what each kind of test measures](glossary/index.qmd#tests). The [Sources page](sources/index.qmd) "
              "describes each source report.")
     b.append("")
-    b.append(f"The tests used {len(codes)} soils, in {n_cond} soil conditions (one soil at one state of packing: loose, "
-             "intermediate or dense). The [Soils page](materials/index.qmd) lists them with their properties.")
+    # the counts are of the 1968 report's soil table; the WES wheel tests (D-057) add soils of their own, said apart so
+    # that the counts stay true (merge of the WES branch into the release, 2026-11-28)
+    wes_conds = list(dict.fromkeys(x["soil_no"] for x in d.get("wes_soils", [])))
+    b.append(f"The tests of the 1968 report used {len(codes)} soils, in {n_cond} soil conditions (one soil at one state of "
+             "packing: loose, intermediate or dense)."
+             + (" The WES wheel tests ran on a crushed-basalt lunar soil simulant, prepared to conditions that the WES "
+                "reports label LSS1 to LSS5, and on Yuma sand; the measured properties of "
+                f"{len(wes_conds)} of these conditions ("
+                + ", ".join({"YUMA": "Yuma sand"}.get(c, c) for c in wes_conds) + ") are in the data." if wes_conds else "")
+             + " The [Soils page](materials/index.qmd) lists the soils with their properties.")
     b.append("")
     b.append(f"Each record has a record id; for example, `{PILOT_RECORD}` is the record id of load-penetration test 24. "
              "A citation of the data names the version of the data set and the record id. The full form of a citation is "
@@ -753,16 +955,10 @@ def page_index(d):
     b.append("The collection will grow with further tests. Two kinds of contributions are welcome: data from new physical "
              "tests, and scripts that run virtual experiments mirroring the physical tests on this site. See the "
              "[Contribute](contribute/index.qmd) page.")
-    # How to cite and the people, at the bottom (Dan, 2026-11-28). The reference and the BibTeX entry come from
-    # CITATION.cff (release_reference, release_bibtex), the contributors from docs/contributors.csv, so no name or DOI
-    # is typed here.
-    bib, _ = release_bibtex()
-    b += ["", "## How to cite", "",
-          f"A paper that uses the data cites the version of the data set that it used. The reference for version {ver}:", "",
-          "> " + release_reference(), "",
-          "The same reference as a BibTeX entry:", "", "```bibtex", bib, "```", "",
-          "[How to cite](about/index.qmd#how-to-cite) on the About page explains the two DOIs of the data set and how to "
-          "point to one test.", ""]
+    # The people, at the bottom (Dan, 2026-11-28): the authors from CITATION.cff, the contributors from
+    # docs/contributors.csv, so no name is typed here.
+    # How to cite left the landing page on 2026-11-28 (Dan: About has it); the people stay
+    b.append("")
     _, authors = read_cff()
     names = [f"{a.get('given-names', '')} {a.get('family-names', '')}".strip() or a.get("name", "") for a in authors]
     people = read_csv("docs/contributors.csv")
@@ -775,7 +971,7 @@ def page_index(d):
     for role, who in roles.items():
         b[-1] += f" Contributors ({role}s): " + ", ".join(who[:-1]) + (" and " if len(who) > 1 else "") + who[-1] + "."
     return page("Terramechanics Reference Data", "\n".join(b), ["data/experiments/index.csv", "data/materials/materials.csv", "sources/register.csv", "CITATION.cff", "docs/contributors.csv"],
-                extra_yaml={"subtitle": "Measured soil tests for judging terramechanics simulations.", "toc": False}, reader=True)
+                extra_yaml={"toc": False}, reader=True)  # no subtitle (Dan, 11-28)
 
 
 def page_records(d):
@@ -889,7 +1085,8 @@ def page_about(d):
     n_single = sum(1 for r in d["experiments"] if r["kind"] == "single")
     # Round 4 of the site text (2026-11-28): the opening says what the tests are and what a user gets (cold read of round
     # 3, About); the review procedure is told once, in Methods, and the status words are defined once, in the Glossary.
-    used_types = [t for t in TEST_TYPES if any(r["test_type"] == t for r in d["experiments"])]
+    # static wheel data describe the wheels, not a test of soil, so they are not in the list of tests (1.1.0)
+    used_types = [t for t in TEST_TYPES if t != "wstat" and any(r["test_type"] == t for r in d["experiments"])]
     b = ["Terramechanics Reference Data is a data set of measured soil tests, published so that a simulation of a test can "
          "be compared with the measurement. The tests come from the sources listed under Sources below, and include "
          + ", ".join(TEST_TYPES[t][1] for t in used_types[:-1]) + " and " + TEST_TYPES[used_types[-1]][1] + ". "
@@ -934,9 +1131,31 @@ def page_about(d):
              "[Methods](../methods/index.qmd#the-two-agent-method-in-one-paragraph) gives the procedure, its exceptions "
              "and the counts.")
     b.append("")
-    b.append("Numbers that the report prints in tables were typed out twice, once by Claude and once by Codex, and a script "
-             "compared the two transcriptions cell by cell. In the report's table of its twelve test soils and in the tables "
-             "of test runs that the data set holds, the two transcriptions agreed on every number.")
+    # Codex's review of the 1.1.0 candidate: "agreed on every number" was false (the WES tables hold settled and
+    # unresolved cells, and 6 cells of the soil table are typography-resolved or uncertain); the counts are computed
+    mc = Counter(s for r in d["materials_meta"].get("cells", []) for s in r["cell_status"].values())
+    rc, wc = Counter(), Counter()   # tables of test runs; tables of wheel data (no test), counted apart as on the landing page
+    tt = {r["experiment_id"]: r["test_type"] for r in d["experiments"]}
+    for e, x in d["runs"].items():
+        (wc if tt.get(e) == "wstat" else rc).update(x["meta"].get("by_status", {}))
+    n_rows, n_cells = sum(rc.values()), sum(mc.values())
+    words = {"typography-resolved": "settled as a question of typography", "uncertain": "marked uncertain",
+             "pending-review": "left unresolved"}
+    other = [f"{n} {'was' if n == 1 else 'were'} {words.get(s, s)}" for s, n in sorted(mc.items()) if s != "agreed"]
+    b.append("Numbers that a source prints in tables were typed out twice, once by Claude and once by Codex, and a script "
+             "compared the two transcriptions cell by cell. Where the two transcriptions differed, or a cell could not be "
+             "read, a written rule or a further reading of the page settled the cell, or the cell is marked as unresolved."
+             + (f" In the 1968 report's table of its twelve soil conditions, the two transcriptions agreed on "
+                f"{mc['agreed']} of the {n_cells} cells" + ("; of the other cells, " + " and ".join(other) if other else "")
+                + "." if n_cells else "")
+             + (f" In the printed tables of test runs, {rc['agreed']} of the {n_rows} rows agreed in every cell"
+                + (f", {rc['resolved']} {'was' if rc['resolved'] == 1 else 'were'} settled by a fresh reading of the page"
+                   if rc["resolved"] else "")
+                + (f", and {rc['pending-review']} contain an unresolved cell" if rc["pending-review"]
+                   else "") + "; each record's web page gives its own counts." if n_rows else "")
+             + (f" In the tables of wheel data, which describe the wheels and hold no test, {wc['agreed']} of the "
+                f"{sum(wc.values())} rows agreed in every cell." if wc else "")
+             + ("" if table_cell_audits(d) else " No human reviewer has checked a number taken from a table yet."))
     b.append("")
     b.append("The values of the data points are in SI units. Each point also keeps its coordinates in the units of the "
              "plot (for example inches and pounds-force) and its position on the scan in pixels, and each number from a "
@@ -1148,6 +1367,18 @@ def page_glossary(d):
              "numbered 1 to 12 (the [Soils](../materials/index.qmd) page)."
              + (f" In the report's definitions, LM SMS is the study itself: the {lm['definition'].rstrip('.')} ({cite_gl(lm)})." if lm else ""))
     b.append("")
+    # the WES soil codes, which Find a test and the WES record pages use (Codex's review of the 1.1.0 candidate); the
+    # quotations are facts both AI readings state ([both] in corpus/wes-m71-10-setup-facts.md: F1-35, F2-50, F2-60)
+    if any(r["source_id"] in WES for r in d["experiments"]):
+        b.append("The WES wheel tests used two soils. LSS, the lunar soil simulant, is crushed basalt: \"The soil used in this "
+                 "study was crushed basalt purchased from the Basalt Rock Company, Napa, California\" (WES M-71-10 Rpt. 1, "
+                 "printed 3, PDF 11). The WES reports prepare it to soil conditions labeled LSS1 to LSS5, each with its own "
+                 "density and strength; for example, LSS5 is \"medium dense to dense, with essentially higher cohesion\" (WES "
+                 "M-71-10 Rpt. 2, printed 3, PDF 16). YUMA stands for Yuma sand, used \"air-dry, dense\" (WES M-71-10 Rpt. 2, "
+                 "printed 5, PDF 18). The [Soils](../materials/index.qmd#wes-soil-conditions) page gives the measured "
+                 "properties of the WES soil conditions that are in the data; no human reviewer has checked the WES "
+                 "values yet.")
+        b.append("")
     b.append("## Soil states {#states}")
     b.append("")
     states = []
@@ -1272,7 +1503,9 @@ def page_glossary(d):
         ["summary", "a number that exists only in the text", "no"],
         ["sample", "a sample from a soil bin, analyzed for grain size and density", "a measurement, not a test on a bed"],
         ["run-table", "a printed table of separate runs, one physical test per row (the subscale drag tests; the detail "
-                      "correlation drops of the LM model, one record per soil family)", "yes, each run"]]))
+                      "correlation drops of the LM model, one record per soil family); in a WES wheel table, one line per "
+                      "pass of a test, with printed average lines (the column `row_kind` of `runs.csv` says which)",
+         "yes, each run (in a WES wheel table, each test, over its passes)"]]))
     return page("Glossary", "\n".join(b), ["corpus/1968/glossary.csv", "corpus/1968/symbols.csv", "data/materials/materials.csv", "tools/to_si.py"], reader=True)
 
 
@@ -2441,8 +2674,9 @@ def page_simulate(d):
     # Only the pilot record's page has the "Related tests" section (page_experiment_card() alone has it), and index.csv
     # fills `relation` from the Volume II batches on (docs/DATA-ORGANIZATION.md), so the text below does not say that every
     # record's page lists its relations.
-    b.append(f"The [web page of {lpt}]({rec}#related-tests) lists the records related to {lpt} under \"Related tests\". The "
-             "web pages of other records have no such section. The index file `data/experiments/index.csv`, described on the "
+    b.append(f"The [web page of {lpt}]({rec}#related-tests) lists the records related to {lpt} under \"Related tests\". Only a few "
+             "other record pages have such a section (the pages of the model drops of the Lunar Module model, for "
+             "example), so most record pages do not list their related records. The index file `data/experiments/index.csv`, described on the "
              "[Download page](../downloads/index.qmd), has a column `relation`, but that column is filled mainly for records "
              "from Volume II of the report. An empty entry in the column `relation` therefore does not show that a record is "
              "independent of other records. No column of the index file records a shared bed.")
@@ -2568,12 +2802,14 @@ def page_decisions(d):
 # missing here is listed under its code with no description, so a new kind cannot vanish from Find a test.
 KIND_WORDS = OrderedDict([
     ("single", "one physical test on one soil bed"),
-    ("averaged-series", "a curve the report says is averaged from several tests"),
+    ("averaged-series", "a curve the source says is averaged from several tests"),
     ("derived-series", "a result the authors drew from identified tests, such as a failure envelope"),
     ("correlation", "a fitted curve drawn without the points behind it"),
-    ("summary", "a number that exists only in the report's text"),
+    ("summary", "a number that exists only in the source's text"),
     ("sample", "a sample from a soil bin, analyzed for grain size and density"),
-    ("run-table", "a printed table of separate runs, one physical test per row")])
+    # a WES wheel table prints a line per pass, and average lines (D-057; merge into the release, 2026-11-28)
+    ("run-table", "a printed table of separate runs: in the 1968 report one physical test per row, in a WES wheel table "
+                  "one line per pass of a test, with printed average lines")])
 
 
 # The opening sentence of the data-set pages of unit P3-2 (Find a test, Soils, Figures, Sources, Project records,
@@ -2624,7 +2860,11 @@ def state_items(d, kinds=None):
     carry each word (records of the given kinds, or all). Used by Find a test and Project records. Until 2026-11-28
     `state not printed` was not defined, and `conflicting evidence` was said to mean "two figures": 2 of the 6 records
     rest on the report's text (b68-dens-p2-110-soil-10, b68-ds-fc-10a)."""
-    c = Counter(state_of_row(d, r)[1] for r in d["experiments"] if kinds is None or r["kind"] in kinds)
+    c = Counter(state_of_row(d, r)[1] for r in d["experiments"]
+                if (kinds is None or r["kind"] in kinds) and r["source_id"] not in WES)
+    # the WES records show the soil condition the report prints (page_wes_record), counted apart (D-057)
+    wes = [r for r in d["experiments"] if (kinds is None or r["kind"] in kinds) and r["source_id"] in WES]
+    wes_labeled = sum(1 for r in wes if r["soil_no"])
     n_printed = sum(v for k, v in c.items() if k.endswith("(printed; not a numbered soil)"))
     n_numbered = sum(v for k, v in c.items() if k in ("loose", "intermediate", "dense"))
     dr4 = d["mat_by_no"].get("4", {}).get("relative_density", "")
@@ -2655,7 +2895,13 @@ def state_items(d, kinds=None):
             f"\"state not printed\" ({c.get('state not printed', 0)} records): no state word from the report and no "
             "numbered soil; a relative density that the report prints for the test is on the record's web page.",
             f"\"conflicting evidence\" ({c.get('conflicting evidence', 0)} records): two places in the report give the test "
-            "different soil numbers or states (web page [Review](../review/index.qmd))."]
+            "different soil numbers or states (web page [Review](../review/index.qmd)).",
+            *([f"a soil condition of the WES wheel tests, such as `LSS5` ({wes_labeled} records): the label that the WES "
+               "report prints for the soil bed (`LSS1` to `LSS5` are conditions of a crushed-basalt lunar soil simulant, "
+               "`YUMA` is Yuma sand), whose measured properties are on the web page "
+               "[Soils](../materials/index.qmd#wes-soil-conditions); empty for the other "
+               f"{len(wes) - wes_labeled} WES records, which are tables of static wheel measurements or a table that "
+               "covers several conditions."] if wes else [])]
 
 
 def page_experiments_index(d):
@@ -2668,8 +2914,23 @@ def page_experiments_index(d):
     kinds = [k for k in KIND_WORDS if k in by_kind] + sorted(k for k in by_kind if k not in KIND_WORDS)
     with_obs = Counter(r["kind"] for r in ex if r["experiment_id"] in d["observations"])
     with_runs = Counter(r["kind"] for r in ex if r["experiment_id"] in d["runs"] and r["experiment_id"] not in d["observations"])
-    n_runs = sum(len(v["rows"]) for v in d["runs"].values())
+    # the WES wheel tables print lines, not runs (row_kind, D-057): their lines are counted apart
+    n_runs = sum(len(v["rows"]) for k, v in d["runs"].items() if not k.startswith("wes"))
+    n_runs_tables = sum(1 for k in d["runs"] if not k.startswith("wes"))
+    n_wes_lines = sum(len(v["rows"]) for k, v in d["runs"].items() if k.startswith("wes"))
     n_tables = by_kind.get("run-table", 0)
+    # what the WES rows are, from runs.csv's row_kind, and the tests they hold (Codex's review of the 1.1.0 candidate:
+    # the page listed passes, averages and portions only, and gave no count of tests)
+    rk = Counter(x.get("row_kind", "") for k, v in d["runs"].items() if k.startswith("wes") for x in v["rows"])
+    rk_words = [("pass", "passes of a wheel over the soil"), ("portion", "parts of passes"),
+                ("pooled-pass", "pooled passes (averages of passes of earlier tests)"),
+                ("average", "averages that the report prints"), ("heading", "headings that name the wheel of the rows "
+                 "below them"), ("load-case", "load cases of a wheel, in the tables of wheel data")]
+    parts = [f"{rk[k]} {w}" for k, w in rk_words if rk[k]] + [f"{n} of kind `{k}`" for k, n in sorted(rk.items())
+                                                             if k not in dict(rk_words)]
+    wes_rows = ", ".join(parts[:-1]) + (", and " if len(parts) > 2 else " and ") + parts[-1] if len(parts) > 1 else "".join(parts)
+    singles_ids = {r["experiment_id"] for r in ex if r["kind"] == "single"}
+    n_wes_tests = sum(table_tests(d, r, singles_ids)[0] for r in ex if r["experiment_id"].startswith("wes"))
     rsm = [r["experiment_id"] for r in ex if r["soil_family"] == "RSM"]
     rsm_5 = [r["experiment_id"] for r in ex if r["soil_family"] == "RSM" and r["soil_no"] == "5"]
     statuses = Counter(r["status"] for r in ex)
@@ -2694,24 +2955,30 @@ def page_experiments_index(d):
                [[k, str(by_kind[k]), str(with_obs.get(k, 0)), str(with_runs.get(k, 0)),
                  str(by_kind[k] - with_obs.get(k, 0) - with_runs.get(k, 0)), KIND_WORDS.get(k, "")] for k in kinds],
                num_cols=["records", "with data points", "with runs", "index only"]), "",
-         "With data points: the record has a file `observations.csv` of points read off a figure of the report. With runs: "
+         "With data points: the record has a file `observations.csv` of points read off a figure of its source. With runs: "
          "a file `runs.csv`, the runs of a printed table, typed out. The record's web page links the file. Index only: no "
-         "data file; the web page gives what the report prints about the record (the setup and, for a summary, the number "
+         "data file; the web page gives what the source prints about the record (the setup and, for a summary, the number "
          "in the text) and where.", "",
-         f"Physical tests appear in two forms: the {by_kind.get('single', 0)} records of kind `single`, each one test, "
-         f"and the rows of the run tables, each one run: {n_runs} rows in the {len(d['runs'])} run tables with a "
-         f"`runs.csv` file (the runs of the other {n_tables - len(d['runs'])} run tables are not typed out). The two "
-         "counts are of records and of rows, not of distinct tests"
+         f"Physical tests appear as records of their own and in printed tables: the {by_kind.get('single', 0)} records of kind `single`, each one test, "
+         f"and the rows of the run tables of the 1968 report, each one run: {n_runs} rows in the {n_runs_tables} run tables "
+         f"with a `runs.csv` file (the runs of the other {n_tables - len(d['runs'])} run tables are not typed out)."
+         + (f" The {len(d['runs']) - n_runs_tables} WES tables hold {n_wes_lines} printed rows: " + wes_rows
+            + " (the column `row_kind` of `runs.csv` says which row is which). One wheel test is made of one or more passes; "
+            f"counted by test number, the WES tables hold {n_wes_tests} tests, and the tables of wheel data hold none."
+            if len(d["runs"]) > n_runs_tables else "")
+         + f" The {by_kind.get('single', 0)} records and the {n_runs} rows of the 1968 report are counts of records and of rows, not of distinct tests"
          + (f", and they overlap: {n_same} rows name, in the column `same_test_as` of `runs.csv`, a record of kind `single` that is the "
             "same test" if n_same else "") + ". The [Glossary](../glossary/index.qmd#kinds) says more about each kind of "
          "record.", "",
          "The columns of the list below:", "",
          "1. id and title: the record id, such as `b68-lpt-024` (`b68` for the 1968 Bendix report, `lpt-024` for its "
-         "load-penetration test No. 24), and what the record holds.",
+         "load-penetration test No. 24) or `wes2-wheel-t8` (`wes2` for Report 2 of the WES wheel tests, `wheel-t8` for "
+         "its Table 8 of single-wheel tests), and what the record holds.",
          "2. kind and type: the kind of record (table above) and the type of test; \"LM model drop\" is a drop of a "
          "1/6-scale model of the Lunar Module.",
          f"3. family: the code of the soil material ([Glossary](../glossary/index.qmd#soils)), such as {define('RS')}, or "
-         f"`all` for a record about all soils. {term('RSM-a')} and {term('RSM-b')} are the two mixes of red scoria and "
+         "`all` for a record about all soils; for the WES wheel tests, `LSS` (a crushed-basalt lunar soil simulant) or "
+         f"`YUMA` (Yuma sand). {term('RSM-a')} and {term('RSM-b')} are the two mixes of red scoria and "
          f"crushed marble, soils 5 and 12 of the report's soil table; {term('RSM')} ({len(rsm)} records"
          + (f", {', '.join(f'`{x}`' for x in rsm_5)} among them" if rsm_5 else "") + ") is the family "
          "code of a record whose mix the report does not name"
@@ -2724,7 +2991,7 @@ def page_experiments_index(d):
          + ".",
          "4. state: the state of the soil bed:"]
     b += ["    - " + s for s in state_items(d)]
-    b += ["5. printed label: the test's name as the report prints it.",
+    b += ["5. printed label: the test's name or the table's title as the source prints it.",
           "6. setup: `complete` when the report prints the bed state, the tool's geometry, the bin (the container of the "
           "soil bed, with its size) and the loading rate; `incomplete` when some of these are missing (the record's web "
           "page names them); `tests not identified` for a series whose underlying tests the report does not identify. "
@@ -2749,7 +3016,7 @@ def page_experiments_index(d):
     text = page(title, "\n".join(b), ["data/experiments/index.csv", "data/experiments/index.json"], extra_yaml=None)
     # listing YAML needs nesting beyond the simple front-matter helper; write it directly
     listing = (
-        "listing:\n  id: experiments-listing\n  contents:\n    - \"b68-*.qmd\"\n  type: table\n  sort: record\n"
+        "listing:\n  id: experiments-listing\n  contents:\n    - \"b68-*.qmd\"\n    - \"wes*.qmd\"\n  type: table\n  sort: record\n"
         "  sort-ui: true\n  filter-ui: true\n  page-size: 60\n  fields: [record, title, kind, test-type, family, state, printed-label, setup, record-status, priority]\n"
         "  field-display-names:\n    record: id\n    title: title\n    test-type: type\n    printed-label: printed label\n    record-status: row status\n    priority: priority\n")
     head = f"title: {json.dumps(title)}\n"
@@ -2765,7 +3032,8 @@ def page_experiments_index(d):
 DYNAMIC = ("imp", "mdrop")   # test types with an impact or touchdown velocity and a moving mass (D-050)
 TYPE_NAME = {"ds": "Direct shear", "lpt": "Load penetration", "dpt": "Dynamic penetration (DPT)", "dens": "Density measurement",
              "gs": "Grain size analysis", "gs;dens": "Grain size and density", "sonic": "Sonic modulus", "tx": "Triaxial compression",
-             "imp": "Footpad impact", "mdrop": "LM model drop (1/6 scale)", "drag": "Footpad drag"}
+             "imp": "Footpad impact", "mdrop": "LM model drop (1/6 scale)", "drag": "Footpad drag",
+             "wheel": "Single wheel (LRV wheel)", "wstat": "Static wheel data"}
 
 
 def mm_text(s):
@@ -2868,7 +3136,7 @@ def record_title(d, r):
 
 
 def fig_ids(r):
-    return tuple(t.strip() for t in r["evidence"].split(";") if t.strip() and t.strip()[0] in "FT")
+    return tuple(t.strip() for t in r["evidence"].split(";") if t.strip() and t.strip()[0] in "FTW")
 
 
 def family_of(d, r):
@@ -5061,7 +5329,11 @@ def page_materials(d):
             "the report's name of each soil, such as `RSM-a Loose`. The [Glossary](../glossary/index.qmd#soils) describes "
             "each material.", "",
             "The first table gives the soil table's values in SI units, one row per soil; the second gives the values as "
-            "printed, for checking against the scan.", "",
+            "printed, for checking against the scan."
+            # the WES section names its own source (D-057); without the pointer a reader takes the page for AM-68-1 alone
+            + (" The last section, [Soil conditions of the WES wheel tests](#wes-soil-conditions), gives the soils of a "
+               "second source, the wheel tests of the U.S. Army Engineer Waterways Experiment Station."
+               if d.get("wes_soils") else ""), "",
             # the codes in the header carry their hover definitions (Dan, 2026-11-20); num_cols matches the same strings
             table(["no.", "designation", "material", "state", term("Dr"), "unit weight (N/m³)", "bulk density (kg/m³)",
                    term("phi") + " (deg)", "E (MPa)", term("D50") + " (mm)", term("Cu"), "passing No. 200", term("D95") + " (mm)",
@@ -5103,7 +5375,48 @@ def page_materials(d):
             where, _, pages = s["elsewhere_locator"].partition(", ")   # "Table 1-1, printed 1-6, PDF 20"
             body.append(f"- Soil {s['soil_no']}, {what}: the soil table (Table 2-3) prints {s['canonical']}{unit}, the value "
                         f"the data set uses; {where}{f' ({pages})' if pages else ''} prints {s['elsewhere']}{unit}.")
-    return page("Soils", "\n".join(body), ["data/materials/materials.csv", "data/materials/materials.json"])
+    inputs = ["data/materials/materials.csv", "data/materials/materials.json"]
+    wes = d.get("wes_soils", [])
+    if wes:   # the soil conditions of the WES wheel tests (D-057), one section per condition, linked from the wheel records
+        inputs.append("data/materials/wes-soil-conditions.csv")
+        # the section names its own source: "the report" on this web page means AM-68-1 (report_defined above)
+        body += ["", "## Soil conditions of the WES wheel tests {#wes-soil-conditions}", "",
+                 "The single-wheel tests of Lunar Roving Vehicle wheels in Technical Report M-71-10 of the U.S. Army "
+                 "Engineer Waterways Experiment Station (WES), Reports 1 and 2, ran on beds of a crushed-basalt lunar soil "
+                 "simulant (LSS), prepared to conditions that the reports label LSS1 to LSS5, and on beds of Yuma sand. "
+                 f"Report 2 prints in its Table 1 ({wes_cite(d, 'W2-T1')}) the soil properties of its three conditions, "
+                 "measured before the wheel passed: for each property, the number of measurements and their minimum, maximum "
+                 "and average. The tables below give these values in SI units; the file "
+                 "`data/materials/wes-soil-conditions.csv` also keeps them as printed. Report 1's conditions are not yet in "
+                 "the data. "
+                 + (d["wes_soils_meta"]["check_status"]["statement"] if d.get("wes_soils_meta") else
+                    "Two independent AI transcriptions, compared; human check pending.")]
+        for cond in dict.fromkeys(x["soil_no"] for x in wes):
+            xs = [x for x in wes if x["soil_no"] == cond]
+            body += ["", f"### {xs[0]['soil_no_printed']} {{#wes-{cond.lower()}}}", ""]
+            def shown(v, u):
+                """The printed value with its printed precision, in an SI unit: MN/m³ and kN/m² (kPa) as printed, g/cm³
+                as kg/m³ (the decimal point moved three places), percent and degrees as printed."""
+                v = (v or "").strip()
+                if not v or v in ("-", "–", "—"):
+                    return "-" if v else ""
+                if u in ("g/cm³", "g/cm3"):
+                    q = v.lstrip("≈~")
+                    dec = len(q.split(".")[1]) if "." in q else 0
+                    return v[:len(v) - len(q)] + f"{float(q) * 1000:.{max(dec - 3, 0)}f} kg/m³"
+                return f"{v} " + {"MN/m³": "MN/m³", "MN/m3": "MN/m³", "%": "percent", "deg": "deg",
+                                  "kN/m²": "kPa", "kN/m2": "kPa"}.get(u, u)
+            body.append(table(["quantity", "method", "n", "minimum", "maximum", "average"],
+                              [[esc(x["quantity"]), esc(x["method_or_location_printed"])
+                                + (f" (normal stress {float(x['normal_stress_Pa']) / 1e3:g} kPa)" if x["normal_stress_Pa"] else ""),
+                                x["n_printed"] if x["n_printed"] not in ("-",) else "", shown(x["min_printed"], x["unit_printed"]),
+                                shown(x["max_printed"], x["unit_printed"]), shown(x["avg_printed"], x["unit_printed"])]
+                               for x in xs]))
+            recs = [r for r in d["experiments"] if r["source_id"] in WES and r["soil_no"] == cond]
+            if recs:
+                body += ["", "Wheel tests on this condition: " + ", ".join(f"[{r['experiment_id']}](../experiments/{r['experiment_id']}.qmd)"
+                                                                         for r in recs) + "."]
+    return page("Soils", "\n".join(body), inputs)
 
 
 def source_disagreements(d):
@@ -5189,7 +5502,8 @@ def sources_pages(d):
     for wid, x in works.items():
         body += [f"### {x['work_label']}", "",
                  f"{x['work_citation']}. The data set holds {n_rec[wid]} records from this {x['kind']}, first included in "
-                 f"version {x['first_version']}. {METHOD_TEXT.get(x['method'], x['method'])}", ""]
+                 f"version {x['first_version']}. {METHOD_TEXT.get(x['method'], x['method'])}"
+                 + (" No human reviewer has checked a value from this source yet." if work_unchecked(d, wid) else ""), ""]
         bib = bibtex(wid)
         if bib:
             body += ["BibTeX entries:", "", "```bibtex", bib, "```", ""]
@@ -5287,6 +5601,22 @@ def evidence_words(d, ev):
     return "; ".join(out)
 
 
+def work_unchecked(d, wid):
+    """True when no person has checked a value of the source work wid: none of its records holds points read off a figure
+    (those carry the human reviewers' answers record by record), and no cell of its printed tables has been checked
+    (runs.json `check_status` or `audit`). Codex's review of the 1.1.0 candidate: the Sources page should say so for the
+    WES reports, as their record pages do."""
+    recs = [r for r in d["experiments"] if SOURCES[r["source_id"]]["work_id"] == wid]
+    if not recs or any(r["experiment_id"] in d["observations"] for r in recs):
+        return False
+    for r in recs:
+        meta = d["runs"].get(r["experiment_id"], {}).get("meta", {})
+        cs = meta.get("check_status") or meta.get("audit") or {}
+        if cs.get("cells_checked_by_people", cs.get("cells_sampled", 0)):
+            return False
+    return True
+
+
 def table_cell_audits(d):
     """True when qa/audits.csv holds an answer on a cell of a printed run table (an `object` that begins with the figure
     or table id of a record's runs.json); none as of 2026-11-28."""
@@ -5333,8 +5663,8 @@ def page_review(d):
                    "cannot tell": "the reviewer could not decide from the scan",
                    "unreadable": "an answer that the intake script could not read as one of the other three (not an "
                                  "unreadable scan)"}
-        body += [f"Human reviewers compare values that the two AI readings (one by Claude, one by Codex) took from the "
-                 "report's figures with the scanned page, one point at a time. Each answer is one row of the file "
+        body += [f"Human reviewers compare values that the two AI readings (one by Claude, one by Codex) took from the figures of "
+                 "report AM-68-1 (Bendix, 1968) with the scanned page, one point at a time. Each answer is one row of the file "
                  f"`qa/audits.csv` ([download](../files/qa/audits.csv)), which holds {len(aud):,} answers:", "",
                  table(["answer", "answers", "meaning"],
                        [[f"`{k}`", f"{out[k]:,}", meaning.get(k, "")] for k in ("ok", "problem", "cannot tell", "unreadable")
@@ -5383,10 +5713,15 @@ def page_review(d):
         # cold read 5, finding 15: "the 3 records made from printed tables of runs" read as all of them; 15 records are
         # of kind run-table, and only these have their runs typed out (runs.csv)
         n_rt = sum(1 for r in d["experiments"] if r["kind"] == "run-table")
+        # each table named with its source: the WES tables (W<report>-T<n>, D-057) share their numbers with the 1968
+        # report's, so "Table 4 and Table 5" alone named neither (merge of the WES branch into the release, 2026-11-28)
+        tab_words = [f"{fig_label(t)} of WES Report {t[1]}" if re.fullmatch(r"W\d-T\d+", t) else
+                     fig_label(t) + " of the 1968 report" + (" (a table that the report numbers as a figure)"
+                                                             if t.startswith("F") else "") for t in tabs]
         of = (f"the {len(d['runs'])} records whose runs are typed out in a file `runs.csv` ("
               + ", ".join(f"[{k}](../experiments/{k}.qmd)" for k in sorted(d["runs"])) + ", from "
-              + " and ".join(fig_label(t) + (" (a table that the report numbers as a figure)" if t.startswith("F") else "")
-                             for t in tabs) + ")")
+              + (", ".join(tab_words[:-1]) + " and " + tab_words[-1] if len(tab_words) > 1 else "".join(tab_words))
+              + ")")
         rest_rt = (f" The other {n_rt - len(d['runs'])} of the {n_rt} records that are printed tables of runs (kind "
                    "`run-table`) have no data file." if n_rt > len(d["runs"]) else "")
         body += ["", (f"Human reviewers have checked values of {len(rt)} of {of}." if rt else
@@ -5405,9 +5740,10 @@ def page_review(d):
     body += ["", "## Per-record provenance pages", "",
              f"The web page of every record links to the record's provenance page, under `review/<record>` "
              f"({len(d['experiments'])} pages, one per record). A provenance page gives the status of the record's row of the experiment "
-             "index and of its points, the comparison of the two AI readings, the calibration residuals, the values as "
-             "printed and the notes of both AI readings. The record's own web page carries only what a user of the data "
-             "needs.",
+             "index and, for a record with points read off a figure, the status of its points, the comparison of the two "
+             "AI readings and the calibration residuals; for a printed table, the comparison of the two transcriptions and "
+             "the check status of its cells; and the values as printed and the notes of both AI readings. The record's own "
+             "web page carries only what a user of the data needs.",
              "", "## Index entries that rest on one AI reading", ""]
     one = [[c["experiment_id"], col] for c in d["experiments_meta"]["cells"] for col, st in c["cell_status"].items()
            if st.startswith("one-sided") and col != "row"]
@@ -5554,10 +5890,13 @@ def page_methods_index(d):
     ob, rule_figs, rule_recs = outside_blind_review(d)
     version = read_cff()[0]["version"]
     agents = not private("AGENTS.md")
-    b = ["This data set holds soil-test data recovered from a NASA contractor report of 1968 (Bendix, \"Lunar Module (LM) "
-         "Soil Mechanics Study\", AM-68-1, Volumes I and II), for judging terramechanics simulations against the tests. "
-         "This page is for a reader who wants to know how the numbers were taken from the report and checked, and how "
-         "the files of the data set are organized.", "",
+    # 1.1.0 (Codex's review): the data set has more than one source, so the opening names them from the register and
+    # says which procedure below is the 1968 report's
+    b = [DATASET_INTRO + " The [Sources](../sources/index.qmd) page lists the sources. This page is for a reader who wants "
+         "to know how the numbers were taken from the sources and checked, and how the files of the data set are "
+         "organized. The procedure for figures below was applied to the figures of report AM-68-1 (Bendix, 1968), the "
+         "source whose numbers are mostly read off plots; numbers printed in tables, such as those of the WES wheel tests, "
+         "were typed out twice and compared, as the paragraph on tables below says.", "",
          f"The {'two documents' if agents else 'document'} linked below {'are' if agents else 'is'} shown in full, as the "
          "maintainers and the AI agents that work on the data use "
          f"{'them' if agents else 'it'}. A working document is dense and cites the project's decisions by number (for "
@@ -5657,6 +5996,14 @@ def page_methods_index(d):
                 + ["data/experiments/<id>/observations.csv"], reader=True)
 
 
+def wes_setup_body():
+    """The WES setup facts as a page body: the file's own status line dropped (the page's callout says it), and the
+    readers' tags such as [both] or [one: claude] escaped, because Markdown reads the tag legend ("- [both]: ...") as
+    link definitions and turned every tag into a link (93 broken links, Codex's review of the 1.1.0 candidate)."""
+    body = "\n".join(l for l in md_body(WES_SETUP).splitlines() if not l.startswith("Status: no human reviewer"))
+    return re.sub(r"\[(both|checked|page|one: [^\]\n]+)\]", r"\\[\1\\]", body).strip()
+
+
 def page_methods_doc(d, title, rel):
     return page(title, md_body(rel), [rel])
 
@@ -5667,7 +6014,11 @@ DOWNLOAD_FILES = ["data/experiments/index.csv", "data/experiments/index.json", "
                   "data/materials/materials.json", "corpus/1968/figures.csv", "corpus/1968/figures.json", "corpus/1968/page-map.csv",
                   "corpus/1968-vol2/figures.csv", "corpus/1968-vol2/figures.json", "corpus/1968-vol2/page-map.csv",
                   "corpus/1968-vol2/page-map-corrections.csv", "sources/register.csv", "sources/leads.csv",
-                  "sources/searches-log.csv", "qa/audits.csv", "docs/decisions.csv"]
+                  "sources/searches-log.csv", "qa/audits.csv", "docs/decisions.csv",
+                  # the WES wheel reports (D-057)
+                  "data/materials/wes-soil-conditions.csv", "data/materials/wes-soil-conditions.json",
+                  "corpus/wes-m71-10-rpt1/tables.csv", "corpus/wes-m71-10-rpt1/page-map.csv",
+                  "corpus/wes-m71-10-rpt2/tables.csv", "corpus/wes-m71-10-rpt2/page-map.csv"]
 
 # The two volumes of the source report, as in the lab's uwsbel/BibFiles (refsTerramech.bib), same keys.
 def bibtex(work_id):
@@ -5740,15 +6091,48 @@ def release_reference():
             + (f"<https://doi.org/{doi}>" if doi else f"<{top['repository-code']}>"))
 
 
+def unpaired_words(unpaired):
+    """The Download page's sentences on the CSV files that have no JSON file beside them: the page maps and the tables
+    indexes of the WES reports (D-057). Each sentence appears only when such files are listed, so a new kind of file
+    without a JSON file is counted, not described wrongly."""
+    if not unpaired:
+        return ""
+    maps = [f for f in unpaired if f.endswith("/page-map.csv")]
+    fixes = [f for f in unpaired if f.endswith("/page-map-corrections.csv")]
+    tabs = [f for f in unpaired if f.startswith("corpus/wes-") and f.endswith("/tables.csv")]
+    other = [f for f in unpaired if f not in maps + fixes + tabs]
+    n = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six"}
+    w = f" The other {len(unpaired)} have no JSON file."
+    if maps:
+        w += (f" The {n.get(len(maps), len(maps))} files `page-map.csv` were made by a script that reads the page number "
+              "printed on each page of the scan by text recognition and checks it against the page's place in its section.")
+    if fixes:
+        w += (" The entries of `page-map-corrections.csv` were read by hand from the page images, for the pages of Volume "
+              "II where the script failed.")
+    if any(f.startswith("corpus/wes-") for f in maps):
+        w += (" In the page maps of the WES reports, the page numbers that the script could not find (most of them on pages "
+              "that carry no printed number) were read from the page images by the two AI systems, each without seeing "
+              "the other's reading, and are marked `corrected` in the column `label_source`.")
+    if tabs:
+        w += (f" The {n.get(len(tabs), len(tabs))} files `tables.csv` were written by a script from two lists of the "
+              "report's numbered tables, made by Claude and Codex each from the page images without seeing the other's "
+              "list; the column `status` is `agreed` when the two lists gave the same title, and `checked` when the title "
+              "was read again on the page to settle a difference.")
+    if other:
+        w += f" The Data organization document says how the other {len(other)} were made."
+    return w
+
+
 def page_downloads(d):
     files = DOWNLOAD_FILES
     what = {"data/experiments/index.csv": "the list of all records, one row per record: the kind of record, the type of test, "
-                                          "the soil, the setup values as printed, and the report's figures and pages that "
-                                          "show the record",
+                                          "the soil, the setup values as printed, and the figures, tables and pages of the "
+                                          "source that show the record",
             "data/experiments/index.json": "how `data/experiments/index.csv` was made: the status of each compared field, how "
                                            "differences were settled, both AI systems' wordings where the two describe one thing "
                                            "differently, and the rules applied",
-            "data/materials/materials.csv": "the report's twelve test soils (Table 2-3 of Volume I), one row per soil, in SI "
+            "data/materials/materials.csv": "the twelve soil conditions (seven soils, each at one or more states of packing) of "
+                                            "AM-68-1 (Table 2-3 of Volume I), one row per soil condition, in SI "
                                             "units, with the unit weight and the elastic modulus also as printed",
             "data/materials/materials.json": "how `data/materials/materials.csv` was made: the source page, the conversion "
                                              "factors, the status of each cell, and the values that the report prints "
@@ -5780,7 +6164,22 @@ def page_downloads(d):
             "qa/audits.csv": "the human reviewers' answers, one row per answer of one reviewer on one point"
                              + (" or table cell" if table_cell_audits(d) else ""),
             "docs/decisions.csv": "the decisions taken in the project, one row per decision: the question, the options and "
-                                  "the decision"}
+                                  "the decision",
+            # the WES wheel reports (D-057), worded like the entries above
+            "data/materials/wes-soil-conditions.csv": "the soil conditions of the WES wheel tests (LSS4, LSS5 and Yuma sand) "
+                                                      "as Table 1 of WES Report 2 prints them, measured before the wheel "
+                                                      "passed: one row per condition and property, with the number of "
+                                                      "measurements and their minimum, maximum and average, in SI units and "
+                                                      "as printed",
+            "data/materials/wes-soil-conditions.json": "how `data/materials/wes-soil-conditions.csv` was made: the method, the "
+                                                       "meaning of the status words, and how many of its values people have "
+                                                       "checked",
+            "corpus/wes-m71-10-rpt1/tables.csv": "the numbered tables of WES Report 1, one row per table: the title, the PDF "
+                                                 "pages of its sheets and the number of sheets (the tables carry no printed "
+                                                 "page number)",
+            "corpus/wes-m71-10-rpt1/page-map.csv": "the printed page number of each PDF page of WES Report 1",
+            "corpus/wes-m71-10-rpt2/tables.csv": "the numbered tables of WES Report 2, one row per table, as for Report 1",
+            "corpus/wes-m71-10-rpt2/page-map.csv": "the printed page number of each PDF page of WES Report 2"}
     rows = []
     for f in files:
         p = ROOT / f
@@ -5804,6 +6203,9 @@ def page_downloads(d):
     lic = DATA_LICENSES.get(top.get("license", ""))
     n_records, n_obs, n_runs = len(d["experiments"]), len(d["observations"]), len(d["runs"])
     n_run_tables = sum(1 for r in d["experiments"] if r["kind"] == "run-table")
+    # the WES values people have checked, over every WES run table (runs.json `check_status`, D-057)
+    wes_checked = sum(v["meta"].get("check_status", {}).get("cells_checked_by_people", 0)
+                      for k, v in d["runs"].items() if k.startswith("wes"))
     zenodo = doi.startswith("10.5281/zenodo")
     b = [f"This page links to the files that cover the whole data set; the files of each record are linked from the "
          "record's web page and described under [Files of each record](#files-of-each-record) below. Selecting a file "
@@ -5816,26 +6218,27 @@ def page_downloads(d):
         b += [f"To get every file at once, every record's data points included, download the archive of version {version} "
               f"on Zenodo, [doi.org/{doi}](https://doi.org/{doi}): one zip file of the data set's public repository at that "
               "version. The data in the files linked here are the data of that archive. The archive also holds the website "
-              f"text of {top.get('date-released', '')}"
+              f"text as released with version {version}"
               + ("; the text has since been reworded to make it clearer, and the data have not changed"
                  if version in WEBSITE_TEXT_REVISED_AFTER_ARCHIVE else "")
               + ". A paper that quotes the website gives the address of the web page and the date it was read.", ""]
+    wes_dirs = sorted({f.split("/")[1] for f in files if f.startswith("corpus/wes-")})
     b += ["## Data files", "",
           "Files under `corpus/1968/` describe Volume I of the 1968 report, and files under `corpus/1968-vol2/` describe "
-          "Volume II. The [Data organization](../methods/data-organization.qmd) document defines every column of these "
+          "Volume II."
+          + (" Files under " + " and ".join(f"`corpus/{x}/`" for x in wes_dirs) + " describe Reports 1 and 2 of Technical "
+             "Report M-71-10 of the U.S. Army Engineer Waterways Experiment Station (WES), the wheel tests; the file names "
+             "that begin with `wes` hold the data of those reports." if wes_dirs else "")
+          + " The [Data organization](../methods/data-organization.qmd) document defines every column of these "
           "files and every status word.", "",
           f"Of the {len(csvs)} CSV files below, {len(paired)} have a JSON file of the same name beside them (for example "
-          "`index.json` beside `index.csv`). Each of these CSV files was made twice from the report, separately by the two "
+          "`index.json` beside `index.csv`). Each of these CSV files was made twice from its source, separately by the two "
           "AI systems Claude and Codex (see [Methods](../methods/index.qmd#the-two-agent-method-in-one-paragraph)), and a "
           "script compared the two results; the JSON file says what was read and compared and, for the fields covered by "
           "the comparison, whether the two results agreed or how a difference was settled."
           # the page maps (tools/page_map.py, docs/MAINTAINING.md, "Regeneration", docs/DATA-ORGANIZATION.md, "Page identity")
-          + (f" The other {len(unpaired)} are the page maps. The two files `page-map.csv` were made once, by a script that reads "
-             "the page number printed on each page of the scan by text recognition and checks it against the page's place "
-             "in its section. The entries of `page-map-corrections.csv` were read by hand from the page images, for the "
-             "pages where the script failed."
-             if unpaired and all("page-map" in f for f in unpaired) else
-             f" The other {len(unpaired)} CSV files have no JSON file." if unpaired else ""), "",
+          # and the WES tables indexes (tools/build_wes_tables_index.py, D-057)
+          + unpaired_words(unpaired), "",
           table(["file", "what it contains", "size"], [row_of(f) for f in data_files]), "",
           "## Project bookkeeping", "",
           "These files record the project's own work, not values from the report: the sources and the search for them, the "
@@ -5846,13 +6249,13 @@ def page_downloads(d):
           ("The data are licensed under the " + (f"{lic[0]} ([{lic[1]}]({lic[2]}))" if lic else f"license `{top.get('license', '')}`")
            + ". The data may be shared and adapted for any purpose, provided that the version of the data set used is cited "
            "(see [How to cite](../about/index.qmd#how-to-cite)) and that any change to the data is stated. The license covers "
-           "this project's work (the readings, the checks and the records built from them), not the 1968 report. The file "
+           "this project's work (the readings, the checks and the records built from them), not the source reports. The file "
            f"`LICENSE-DATA.md` in the project's [repository]({GITHUB}) gives the full statement; the file `LICENSE` there "
            "gives the separate license of the project's code."), "",
           "## Files of each record {#files-of-each-record}", "",
           "A record is one entry of the data set, with its own web page and a row in `data/experiments/index.csv`. The files "
           "of a record are in the folder `data/experiments/<record id>/` and are linked from its web page:", "",
-          "1. `observations.csv` holds the points read off the report's figure for the record, one row per point: the two "
+          "1. `observations.csv` holds the points read off the source's figure for the record, one row per point: the two "
           "coordinates in SI units (`x_si`, `y_si`) and in the units of the plot (`x_native`, `y_native`, with the units "
           "named in `x_unit_native` and `y_unit_native`), a reading bound for each coordinate (a half-width: how precisely "
           "the coordinate could be read) in SI and in the units of the plot, the point's position on the scan in pixels "
@@ -5860,22 +6263,300 @@ def page_downloads(d):
           "it comes from (`source`), a status word that says how the point was checked (`status`), and a `note` with the "
           "reviewers' decisions and answers. `series.json` names the figure, gives the units and the conversion factors, and "
           f"says how the points were read. These two files exist for {n_obs} of the {n_records} records. For the other "
-          f"{n_records - n_obs} records, the figure that shows the record has not been read, or the report gives the numbers "
-          "only in a table or in the text, or the report cites the record without plotting it"
+          f"{n_records - n_obs} records, the figure that shows the record has not been read, or the source gives the numbers "
+          "only in a table or in the text, or the source cites the record without plotting it"
           # cold read 5, finding 15: Find a test counts these records less the run tables typed out, as "index only"
           + (f"; {n_runs} of them have the file `runs.csv` of item 2 instead, and the other {n_records - n_obs - n_runs} "
              "have no data file (the count \"index only\" in the table of [Find a test](../experiments/index.qmd))" if n_runs else "")
           + ".",
-          "2. `runs.csv` holds a table of test runs that the report prints, one physical test per row, in SI units and as "
-          "printed. `runs.json` gives the units and the conversion factors, and says how the table was transcribed and "
-          f"checked. {n_runs} of the {n_run_tables} records that are printed tables of runs have these two files; the other "
-          f"{n_run_tables - n_runs} tables are not in the data. The [Data organization](../methods/data-organization.qmd#the-records-folder) "
-          "document lists the columns of `runs.csv` in order.",
+          "2. `runs.csv` holds a table of test runs that a source prints, in SI units and as printed. In the tables of the "
+          "1968 report each row is one physical test. In the WES wheel tables each row is one printed line, and the column "
+          "`row_kind` says what the line is: `pass` (one pass of the wheel over the soil in one test), `portion` (a further "
+          "part of a pass listed on another line), `pooled-pass` (a pass whose values average several tests), `average` (an "
+          "average line as printed), `load-case` (one load of a wheel in a table of static wheel measurements), `heading` "
+          "(a line that names a wheel) or `unknown` (the two transcriptions did not agree on what the line is). "
+          "`runs.json` gives the units and the conversion factors, and says how the table was transcribed and checked. "
+          + ("No person has yet checked the values of the WES wheel tables. " if not wes_checked else "")
+          + "Each WES file gives, in its JSON file (`check_status`), how many of its values people have checked, each "
+          "line's column `human_check` says whether a person has checked the line, and each WES record's web page gives "
+          f"the same counts. {n_runs} of the {n_run_tables} records that are printed tables of "
+          f"runs have these two files; the other {n_run_tables - n_runs} tables are not in the data. The "
+          "[Data organization](../methods/data-organization.qmd#the-records-folder) document lists the columns of "
+          "`runs.csv` in order.",
           "", "## How to cite", "",
           "The reference for the data set, with the authors' names, the DOI and the BibTeX entry, is under "
           "[How to cite](../about/index.qmd#how-to-cite) on the About page."]
     # the title matches the navigation label "Download" (site/_quarto.yml) since 2026-11-28; it was "Downloads"
     return page("Download", "\n".join(b), files + ["CITATION.cff"], reader=True)
+
+
+# ----------------------------------------------------------------------------- WES wheel reports (D-057)
+
+WES_SETUP = "corpus/wes-m71-10-setup-facts.md"
+
+
+def wes_source_line(d, src):
+    """The report as the register describes it: authors, title, report numbers, date, NTRS link."""
+    g = next((x for x in d["register"] if x["source_id"] == src), None)
+    if not g:
+        return src
+    authors = g["authors"].replace("; ", " and ") if g["authors"] else g["organization"]
+    return (f"{authors}, \"{g['title']}\", U.S. Army Engineer Waterways Experiment Station, "
+            f"{g['report_numbers'].split(';')[0].strip()} ({'; '.join(x.strip() for x in g['report_numbers'].split(';')[1:2])}), "
+            f"{g['date']}, [NTRS {g['ntrs_id']}]({g['url']})")
+
+
+def wes_thumb(d, src, pdf_page, depth=1):
+    name = f"p{int(pdf_page):04d}"
+    if name not in d["wes_thumbs"].get(src, {}):
+        return f"*page image not rendered (PDF {pdf_page})*"
+    return f"![{WES[src]['short']}, PDF page {pdf_page}]({'../' * depth}{WES[src]['img']}/{name}.png){{.lightbox}}"
+
+
+def wes_sheet_pages(d, fid):
+    t = d["wes_tables"].get(fid, {})
+    a, _, b = (t.get("pdf_pages") or "").partition(" to ")
+    return list(range(int(a), int(b or a) + 1)) if a else []
+
+
+def wes_title(d, r):
+    tt = r["test_type"]
+    wheel = (r["penetrator_printed"] or "").split(";")[0].split("(")[0].strip()
+    rep = WES[r["source_id"]]["n"]
+    fid = d["runs"].get(r["experiment_id"], {}).get("meta", {}).get("figure_id", "")
+    where = f"WES Report {rep}, {fig_label(fid)}" if fid else f"WES Report {rep}"
+    plain = lambda s: (s or "").translate(str.maketrans("₀₁₂₃₄₅₆₇₈₉", "0123456789"))
+    span = lambda xs: xs[0] if len(xs) == 1 else f"{xs[0]} to {xs[-1]}"   # a printed list shown by its ends
+    wheels = [w.strip() for w in plain(wheel).split(",") if w.strip()]
+    soils = [{"YUMA": "Yuma sand"}.get(s.strip(), s.strip()) for s in plain(r["soil_no"] or r["state_printed"]).split(";") if s.strip()]
+    if tt == "wheel":
+        return f"Single-wheel tests: {span(wheels)} on {span(soils)} ({where})"
+    statics = [w.strip() for w in plain(r["penetrator_printed"]).split(",") if w.strip()]
+    return f"Static wheel data: {span(statics) if len(statics) > 2 else ', '.join(statics)} ({where})"
+
+
+def page_wes_record(d, r):
+    """The page of a WES wheel table (kind run-table, tools/build_wheel_table.py): what it holds, its check status (the
+    sentence D-057 puts on every page of the source), the data, the source sheets, how to cite."""
+    i, src = r["experiment_id"], r["source_id"]
+    run = d["runs"].get(i, {"rows": [], "meta": {}})
+    rows, meta = run["rows"], run["meta"]
+    fid = meta.get("figure_id", "")
+    cs = meta.get("check_status", {})
+    b = ["::: {.callout-warning}", "## Check status", "",
+         (cs.get("statement") or "Not yet built.") + " These values are the printed numbers of the source report, read twice "
+         "from the scan and compared; the human check of a sample follows.", ":::", "",
+         # the register's sentence that names the source and says what "the report" means on this page, as on the other
+         # record pages (merge of the WES branch into the release, 2026-11-28)
+         source_sentence(d, r), ""]
+    kinds = meta.get("by_row_kind", {})
+    fam = meta.get("family", "")
+    if fam == "wheel1":   # Report 1 Table 5: six wheels on four soil conditions, no speed, load or sinkage printed
+        soils = sorted({x["soil"] for x in rows if x.get("soil")})
+        wheels = list(dict.fromkeys(x["wheel"] for x in rows if x.get("wheel")))
+        b.append(f"The report's {fig_label(fid)}, *{esc(d['wes_tables'].get(fid, {}).get('title_as_printed', ''))}*: "
+                 f"{meta.get('tests_identified', '?')} tests of {len(wheels)} versions of the wire-mesh wheel "
+                 f"({', '.join(wheels)}) on soil conditions {', '.join(soils)} of a crushed-basalt lunar soil simulant, "
+                 f"{kinds.get('pass', 0)} passes and {kinds.get('average', 0)} printed average lines. Each pass gives the towed "
+                 "point, the self-propelled point and the 15-degree point (PN_15: \"Value of PN when P/W = 0.27 (corresponds "
+                 "to 15-deg slope)\", Rpt. 1, printed ix, PDF 5), each with its slip, and the pull "
+                 "coefficient P/W, the torque coefficient M/(W r_e) and the power number PN at 20 and 50 percent slip; the "
+                 "table prints no sinkage, speed or load (the text gives the load).")
+    elif fam in ("wheel5", "wheel6"):   # Report 2 Phase I: GM XIII on LSS4 (Table 5) and the sand portions (Table 6)
+        b.append(f"The report's {fig_label(fid)}, *{esc(d['wes_tables'].get(fid, {}).get('title_as_printed', ''))}*: "
+                 f"{meta.get('tests_identified', '?')} Phase I tests of the GM XIII wheel at 253 N (the load is in the caption), "
+                 + (f"{kinds.get('pass', 0)} passes, {kinds.get('portion', 0)} further portions of those passes (the second "
+                    f"groups of five tests, row kind `portion`), {kinds.get('pooled-pass', 0)} passes that average three Report 1 tests, "
+                    f"and {kinds.get('average', 0)} printed average lines. Each pass gives the towed and self-propelled "
+                    "points and two blocks at the slips printed in each line (x-percent slip)." if fam == "wheel5" else
+                    f"{kinds.get('portion', 0)} sand portions of passes whose Lunar soil simulant portions are in Table 5 (each "
+                    f"line's `same_run_as` names it, so a run counts once) and {kinds.get('average', 0)} printed average lines. "
+                    "Each gives the slip, P/W, M/(W r_e), PN and sinkage of two constant-slip portions."))
+    elif r["test_type"] == "wheel":
+        b.append(f"The report's {fig_label(fid)}, *{esc(d['wes_tables'].get(fid, {}).get('title_as_printed', ''))}*: "
+                 f"{meta.get('tests_identified', '?')} tests of the {esc(r['penetrator_printed'].split(';')[0])} on soil condition "
+                 f"{r['soil_no']} of a crushed-basalt lunar soil simulant, {kinds.get('pass', 0)} passes and "
+                 f"{kinds.get('average', 0)} printed average lines. A pass gives the towed point, the self-propelled point, "
+                 "and the pull coefficient P/W, the torque coefficient M/(W r_e), the power number PN and the sinkage at 20 and "
+                 "50 percent slip, where the report prints them: some passes print dashes for some or all of these.")
+    else:
+        b.append(f"The report's {fig_label(fid)}, *{esc(d['wes_tables'].get(fid, {}).get('title_as_printed', ''))}*: "
+                 f"{kinds.get('load-case', 0)} load cases of the wheels {esc(r['penetrator_printed'])}, measured under static "
+                 "load; width, diameter, effective and rolling radius, section height unloaded and loaded, deflection and "
+                 "contact pressure.")
+    b.append("")
+    soil_txt = (f"{r['soil_no']}; relative density {r['dr_printed']}" if r["soil_no"] and r["dr_printed"] else
+                r["soil_no"] or r["state_printed"] or "none (static test)")
+    soil_txt = esc(soil_txt)
+    if r["soil_no"] and any(x["soil_no"] == r["soil_no"] for x in d.get("wes_soils", [])):
+        soil_txt += f" ([the condition's measured properties](../materials/index.qmd#wes-{r['soil_no'].lower()}))"
+    facts = [["soil condition", soil_txt],
+             ["apparatus", esc(r["apparatus"])], ["wheel", esc(r["penetrator_printed"])], ["test section", esc(r["bin_printed_in"])],
+             ["loads", esc(r["loading"])], ["speeds and test technique", esc(r["rate_printed"])],
+             ["setup", SETUP_WORDS.get(r["setup_status"], r["setup_status"])]]
+    b.append(table(["", "as printed in the report"], [x for x in facts if x[1]]))
+    b.append("")
+    b.append("## Data")
+    b.append("")
+    b.append(f"Download: [runs.csv](../files/data/experiments/{i}/runs.csv) ({len(rows)} printed lines: every printed value "
+             "as printed and in SI, each line's kind, its test and how the test was identified, and its status) and "
+             f"[runs.json](../files/data/experiments/{i}/runs.json) (units, factors, the identity and average rules, the check "
+             "status). A blank in the table below is blank on the page; a dash is printed where the report gives no value. "
+             "A line's `status` in runs.csv is its transcription status (agreed: the two transcriptions agree on every cell; "
+             "resolved: its disputed cells were settled by fresh readers; pending-review: a cell is unresolved or "
+             "unreadable), not a human check; `human_check` says whether a person has checked it.")
+    b.append("")
+    # values shown with their printed precision: a dimensionless or SI-printed value is its printed token (0.40 stays
+    # 0.40); a value printed in cm is shown in mm, the printed digits times ten (1.1 cm is 11 mm)
+    def asp(x, col):
+        v = (x.get(f"{col}_printed") or "").strip()
+        return "-" if v in ("-", "–", "—") else v
+    def cm_mm(x, col):
+        v = asp(x, col)
+        try:
+            return f"{float(v) * 10:.{max(len(v.split('.')[1]) - 1, 0) if '.' in v else 0}f}"
+        except ValueError:
+            return v
+    nw = lambda s: f"[{s}]{{.nw}}" if s else ""
+    def si4(x, col, f=1.0):   # a value printed in customary units, shown in SI to four significant digits
+        v = x.get(col, "")
+        return f"{float(v) * f:.4g}" if v else ("-" if f"{col}: dash" in (x.get("si_empty") or "") else "")
+    if fam == "wheel1":
+        tbl = [[nw(x["line"]), x.get("wheel", ""), nw(x["test"] or ("average" if x["row_kind"] == "average" else "")),
+                x["pass_no_printed"], x.get("soil", ""), asp(x, "s20_P_W"), asp(x, "s20_M_Wre"), asp(x, "s20_PN"),
+                asp(x, "s50_P_W")] for x in rows if x["row_kind"] != "heading"]
+        b.append(table(["line", "wheel", "test", "pass", "soil", "P/W at 20% slip", "M/(W r_e) at 20% slip",
+                        "PN at 20% slip", "P/W at 50% slip"], tbl))
+    elif fam == "wstat1":
+        tbl = [[nw(x["line"]), x["wheel"], si4(x, "load_N"), si4(x, "d_m", 1000), si4(x, "re_m", 1000),
+                si4(x, "deflection_m", 1000), si4(x, "contact_pressure_Pa", 1e-3)] for x in rows]
+        b.append(table(["line", "wheel", "load (N)", "diameter (mm)", "effective radius (mm)", "deflection (mm)",
+                        "contact pressure (kPa)"], tbl))
+        b.append("")
+        b.append("The table is printed in inches, pounds and psi; the values above are converted with exact factors "
+                 "(1 in = 0.0254 m, 1 lbf = 4.4482216152605 N) and shown to four significant digits; runs.csv keeps the "
+                 "printed values.")
+    elif fam == "wheel5":
+        kind_word = {"pass": "", "portion": "portion", "pooled-pass": "pooled", "average": "average"}
+        tbl = [[nw(x["line"]), nw(x["test"] or ("pooled" if x["row_kind"] == "pooled-pass" else
+                                                 "average" if x["row_kind"] == "average" else "?")),
+                x["pass_no_printed"], kind_word.get(x["row_kind"], x["row_kind"]), asp(x, "v_m_s"), asp(x, "x1_slip_pct"),
+                asp(x, "x1_P_W"), asp(x, "x1_M_Wre"), cm_mm(x, "x1_sink_cm")] for x in rows]
+        b.append(table(["line", "test", "pass", "line kind", "speed (m/s)", "slip (%), first block", "P/W", "M/(W r_e)",
+                        "sinkage (mm)"], tbl))
+    elif fam == "wheel6":
+        tbl = [[nw(x["line"]), nw(x["test"] or ("average" if x["row_kind"] == "average" else "?")), x["pass_no_printed"],
+                asp(x, "v_m_s"), asp(x, "c1_slip_pct"), asp(x, "c1_P_W"), asp(x, "c1_M_Wre"), cm_mm(x, "c1_sink_cm"),
+                nw(x.get("same_run_as", "").replace("wes2-wheel-t5:", "Table 5, line "))] for x in rows]
+        b.append(table(["line", "test", "pass", "speed (m/s)", "slip (%), first portion", "P/W", "M/(W r_e)", "sinkage (mm)",
+                        "same run as"], tbl))
+        b.append("")
+        b.append("The table above shows the first constant-slip portion; the second portion of each line is in runs.csv "
+                 "(columns c2_*), including lines whose first portion is printed as dashes.")
+    elif r["test_type"] == "wheel":
+        tbl = [[nw(x["line"]), nw(x["test"] or ("average" if x["row_kind"] == "average" else "?")), x["pass_no_printed"],
+                asp(x, "load_N"), asp(x, "v_m_s"), asp(x, "s20_P_W"), asp(x, "s20_M_Wre"), cm_mm(x, "s20_sink_cm"),
+                x.get("fender", "")] for x in rows]
+        b.append(table(["line", "test", "pass", "load (N)", "speed (m/s)", "P/W at 20% slip", "M/(W r_e) at 20% slip",
+                        "sinkage at 20% slip (mm)", "fender"], tbl))
+    else:
+        tbl = [[nw(x["line"]), x["wheel"], asp(x, "load_N"), cm_mm(x, "d_cm"), cm_mm(x, "re_cm"),
+                cm_mm(x, "h_minus_h_loaded_cm"), asp(x, "contact_pressure_kN_m2")] for x in rows]
+        b.append(table(["line", "wheel", "load (N)", "diameter (mm)", "effective radius (mm)", "deflection (mm)",
+                        "contact pressure (kPa)"], tbl))
+    b.append("")
+    if r["test_type"] == "wheel":   # what the report fixes and what a user must choose (corpus/wes-m71-10-setup-facts.md)
+        b += ["## Setting up a virtual experiment", ""]
+        if fam in ("wheel5", "wheel6"):   # Phase I: three slip programs, the sand lanes, a short LSS lane
+            b += ["1. Test techniques (the Type of Test column): CPS, classical programmed slip, as in Phase II; RS and MPS "
+                  "held the carriage speed constant within a test and raised the wheel speed once the wheel had traveled 1 m "
+                  "(3.3 ft) or more on the LSS (RS at 0.19 to 0.36 m/s², slip up about 7 to 9 percent; MPS at 0.25 to 0.78 "
+                  "m/s²) (WES M-71-10 Rpt. 2, printed 12 and 13, PDF 25 and 26).",
+                  "2. The lanes: a bin of air-dry, dense Yuma sand led into the LSS bin, and in certain Phase I tests a third "
+                  "Yuma sand bin followed it (printed 5, PDF 18); \"because of the restricted length of the LSS lane\", "
+                  "constant-slip data on LSS exist for only some tests (printed 13, PDF 26).",
+                  "3. The wheel GM XIII: Report 2 Table 4 ([wes2-wstat-t4](wes2-wstat-t4.qmd)) and Report 1 Table 4 "
+                  "([wes1-wstat-t4](wes1-wstat-t4.qmd)).",
+                  "4. Not printed: a formula for slip and the radius that turns wheel rotation into wheel speed, the bins' "
+                  "widths and depths, and the slip history of each pass."]
+        elif src == "wes-m71-10-rpt2" and fam in ("wheel", ""):
+            b += ["1. Test technique, classical programmed slip (CPS): \"The carriage was slowed at a programmed, uniform rate "
+                  "(wheel speed was approximately constant during the test)\", from negative slip through the towed point "
+                  "(torque zero), zero slip and the self-propelled point (pull zero) up to 90 or 100 percent slip "
+                  "(WES M-71-10 Rpt. 2, printed 10, PDF 23). The speed column is printed as v_w or v_a (Constant).",
+                  "2. The wheel: its width, diameter, loaded section height, deflection and effective and rolling radii at "
+                  "each load are in [wes2-wstat-t4](wes2-wstat-t4.qmd) (Table 4); r_e is computed by the table's footnote "
+                  "formula, r_r is listed separately.",
+                  f"3. The soil: the condition's before-traffic statistics are on the [soils page](../materials/index.qmd#wes-"
+                  f"{(r['soil_no'] or 'lss4').lower()}); the soil data per test and pass (Table 2) are not yet transcribed.",
+                  "4. The bed: \"The soil was processed in place before each test by plowing it with a seed fork to a depth "
+                  "of 30 cm (12 in.) and applying compaction with a surface vibrator until the desired density was reached\" "
+                  "(printed 5, PDF 18). The only test-section length printed is about 7 m (22 ft), in a Phase I sentence (printed 5, "
+                  "PDF 18); no Phase II length, width or soil depth is printed.",
+                  "5. The fender: in the tests marked CPS*, \"during the first passes ... the right-front fender was attached to "
+                  "the wheel, and during the second passes, the right-rear fender\"; in the four-pass tests with the chevrons "
+                  "reversed (CPS**), rear, front, rear, front on passes 1 to 4 (printed 13 and 14, PDF 26 and 27).",
+                  "6. Not printed: a formula for slip and the radius that turns wheel rotation into wheel speed, the wheel "
+                  "and fender geometry beyond Table 4, the axle constraints, and the slip history of each pass (the continuous "
+                  "records were sent to NASA's Marshall Space Flight Center, printed 14, PDF 27)."]
+        else:
+            b += ["1. Report 1's test techniques, wheels, load and bed preparation are in section B of the setup facts below; "
+                  "the table prints no load, speed or sinkage.",
+                  "2. Not printed: a formula for slip and the radius that turns wheel rotation into wheel speed, the bin's "
+                  "dimensions, the wheel geometry beyond Table 4, and the slip history of each pass."]
+        b += ["", "Every setup fact the two reports print, each cited and tagged by how many readers stated it, and the list "
+              "of what a simulator user must still choose: [WES setup facts](../sources/wes-setup.qmd).", ""]
+    notes = [x for x in d.get("wes_notes", []) if x["table"] == fid]
+    if notes:
+        b += ["## Notes on the printed table", "",
+              "Places where the report's printed numbers disagree with each other or with its text, or could not be read. "
+              "The values above stay as printed; nothing is corrected.", ""]
+        b += [f"{k + 1}. " + (f"Line {x['line'].replace(';', ', ')}: " if x["line"] else "") + f"{x['note']} ({x['found_by']})."
+              for k, x in enumerate(notes)]
+        b.append("")
+    b.append("## Source pages")
+    b.append("")
+    b.append(f"{wes_cite(d, fid)}, *{esc(d['wes_tables'].get(fid, {}).get('title_as_printed', ''))}*, from "
+             f"{wes_source_line(d, src)}. Each sheet is shown upright; click to enlarge.")
+    b.append("")
+    b.append("::: {layout-ncol=2}")
+    for p in wes_sheet_pages(d, fid):
+        b.append(wes_thumb(d, src, p))
+        b.append("")
+    b.append(":::")
+    b.append("")
+    b.append("## How to cite")
+    b.append("")
+    b.append(f"Cite the release of this collection used, the record id `{i}`, and the source: {wes_cite(d, fid)}.")
+    b.append("")
+    b.append(f"<small>How the table was read, compared and identified is on the [provenance page](../review/{i}.qmd).</small>")
+    yaml = OrderedDict([("subtitle", f"{fig_label(fid)} of WES Report {WES[src]['n']}; record {i}"), ("record", i),
+                        ("kind", r["kind"]), ("test-type", TYPE_NAME.get(r["test_type"], r["test_type"])),
+                        ("family", r["soil_family"]), ("state", r["soil_no"]), ("printed-label", r["test_label_printed"]),
+                        ("evidence", r["evidence"]), ("setup", SETUP_WORDS.get(r["setup_status"], r["setup_status"])),
+                        ("record-status", r["status"]), ("priority", r["priority"]), ("mcc", r["mcc_relevant"])])
+    return page(wes_title(d, r),"\n".join(b), [f"data/experiments/{i}/runs.csv", f"data/experiments/{i}/runs.json",
+                                             "data/experiments/index.csv", f"corpus/{src}/tables.csv"], extra_yaml=yaml, depth=1)
+
+
+def page_wes_provenance(d, r):
+    i = r["experiment_id"]
+    meta = d["runs"].get(i, {}).get("meta", {})
+    b = [f"Record [{i}](../experiments/{i}.qmd).", "",
+         f"Method: {meta.get('method', '')}.", "",
+         f"Lines: {meta.get('lines', 0)} ({', '.join(f'{v} {k}' for k, v in meta.get('by_row_kind', {}).items())}); status: "
+         f"{', '.join(f'{v} {k}' for k, v in meta.get('by_status', {}).items())}.", ""]
+    if meta.get("identity"):
+        b += [f"Identity of the tests: {meta['identity']}.", ""]
+    if meta.get("averages"):
+        b += [f"Averages: {meta['averages']}.", ""]
+    if meta.get("marks"):
+        b += ["Marks: " + "; ".join(f"`{k}` {v}" for k, v in meta["marks"].items()) + ".", ""]
+    b += [f"Check status: {meta.get('check_status', {}).get('statement', '')}", "",
+          f"The two transcriptions, their comparison and the review are in the repository under "
+          f"`extractions/claude/{meta.get('batch', '')}/`, `extractions/codex/{meta.get('batch', '')}/` and "
+          f"`qa/{meta.get('batch', '')}/` (`review.md`)."]
+    return page(f"Provenance of {i}", "\n".join(b), [f"data/experiments/{i}/runs.json"], depth=1)
 
 
 # ----------------------------------------------------------------------------- main
@@ -5891,6 +6572,10 @@ def generate(out_dir: Path, d, private_paths=()):
              "contribute/index.qmd": page_contribute(d), "glossary/index.qmd": page_glossary(d), "simulate/index.qmd": page_simulate(d)}
     for r in d["experiments"]:
         card = r["experiment_id"] == PILOT_RECORD   # the pilot of the card template; the rest after Dan's look
+        if r["source_id"] in WES:   # the WES wheel tables have a page of their own (D-057)
+            pages[f"experiments/{r['experiment_id']}.qmd"] = page_wes_record(d, r)
+            pages[f"review/{r['experiment_id']}.qmd"] = page_wes_provenance(d, r)
+            continue
         pages[f"experiments/{r['experiment_id']}.qmd"] = page_experiment_card(d, r) if card else page_experiment(d, r)
         pages[f"review/{r['experiment_id']}.qmd"] = page_record_provenance(d, r)
     pages["insights/index.qmd"] = page_insights_index(d)
@@ -5903,6 +6588,16 @@ def generate(out_dir: Path, d, private_paths=()):
     if not private("docs/ROADMAP.md"):
         pages["roadmap.qmd"] = page_methods_doc(d, "Roadmap", "docs/ROADMAP.md")
     pages["open-questions.qmd"] = page_methods_doc(d, "Open questions", "docs/OPEN-QUESTIONS.md")
+    if (ROOT / WES_SETUP).exists():   # the WES setup facts, each cited and tagged by how many readers stated it (D-057)
+        # The facts file is the working list of the AI session that compiled it, and says "I" for that session; this
+        # preface says so, with the check status, so a reader does not take the list for a checked document (11-28)
+        pages["sources/wes-setup.qmd"] = page(
+            "WES wheel tests: setup facts for virtual experiments",
+            "::: {.callout-note}\n## Human check pending\nThis list gathers, from the two WES reports (Technical Report "
+            "M-71-10, Reports 1 and 2), the facts that a virtual experiment of a WES wheel test needs, each with the page "
+            "that prints it. A separate AI session (Claude) compiled the list from the notes of the two AI readings of the "
+            "reports and from the scanned pages; where the list says \"I\", it means that session. No human reviewer has "
+            "checked these facts yet.\n:::\n\n" + wes_setup_body(), [WES_SETUP])
     pages["downloads/index.qmd"] = page_downloads(d)
     bad = {rel: undefined_terms(pages[rel]) for rel in PILOT_PAGES}
     bad = {rel: codes for rel, codes in bad.items() if codes}
@@ -5925,6 +6620,12 @@ def missing_images(d):
                            ("overlays", "overlays")) if not d[k]]
     need += [f"the overlay {k}" for k in (START_OVERLAY,) if d["overlays"] and k not in d["overlays"]]
     need += [f"the plot of {i}" for i in d["observations"] if d["plots"] and i not in d["plots"]]
+    # the sheets of every WES table a record shows (D-057; Codex's review, 2026-11-26: preflight passed without them)
+    for r in d["experiments"]:
+        if r["source_id"] in WES:
+            fid = d["runs"].get(r["experiment_id"], {}).get("meta", {}).get("figure_id", "")
+            need += [f"the {WES[r['source_id']]['short']} page image p{p:04d} (tools/render_pages.py --rotate 90)"
+                     for p in wes_sheet_pages(d, fid) if f"p{p:04d}" not in d["wes_thumbs"].get(r["source_id"], {})]
     return need
 
 

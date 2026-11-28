@@ -1,0 +1,170 @@
+{
+  "experiment_id": "wes1-wheel-t5",
+  "source": "wes-m71-10-rpt1",
+  "figure_id": "W1-T5",
+  "batch": "tables-wes-b3",
+  "kind": "run-table",
+  "family": "wheel1",
+  "sheets_pdf_pages": [
+    "68",
+    "69",
+    "70",
+    "71"
+  ],
+  "method": "two independent transcriptions of the printed table from the scan (Claude; Codex gpt-6.2-sol high), compared token by token (tools/diff_tables.py --literal); 3 disputed cells were read again by two fresh readers who saw neither original reading and settled by the rule in qa/tables-wes-b3/settled-t5.csv, or left unresolved with their SI value empty",
+  "status_meaning": "`status` is the transcription status of a line: agreed (the two transcriptions agree on every cell), resolved (its disputed cells were settled by fresh readers), pending-review (a cell is unresolved or unreadable). It is not a human check; `human_check` says whether a person has checked the line",
+  "lines": 66,
+  "by_row_kind": {
+    "average": 10,
+    "heading": 9,
+    "pass": 47
+  },
+  "by_status": {
+    "agreed": 60,
+    "pending-review": 5,
+    "resolved": 1
+  },
+  "columns": [
+    {
+      "printed": "tow_PT_W",
+      "quantity": "towed point: towed pull coefficient P_T/W",
+      "unit_printed": "none",
+      "unit_si": "none",
+      "column_si": "tow_PT_W",
+      "factor": 1.0
+    },
+    {
+      "printed": "tow_slip_pct",
+      "quantity": "towed point: slip",
+      "unit_printed": "percent",
+      "unit_si": "none",
+      "column_si": "tow_slip",
+      "factor": 0.01
+    },
+    {
+      "printed": "sp_PN",
+      "quantity": "self-propelled point: power number PN_sp",
+      "unit_printed": "none",
+      "unit_si": "none",
+      "column_si": "sp_PN",
+      "factor": 1.0
+    },
+    {
+      "printed": "sp_slip_pct",
+      "quantity": "self-propelled point: slip",
+      "unit_printed": "percent",
+      "unit_si": "none",
+      "column_si": "sp_slip",
+      "factor": 0.01
+    },
+    {
+      "printed": "pn15_PN",
+      "quantity": "power number PN_15 (the 15-degree point)",
+      "unit_printed": "none",
+      "unit_si": "none",
+      "column_si": "pn15_PN",
+      "factor": 1.0
+    },
+    {
+      "printed": "pn15_slip_pct",
+      "quantity": "slip at PN_15",
+      "unit_printed": "percent",
+      "unit_si": "none",
+      "column_si": "pn15_slip",
+      "factor": 0.01
+    },
+    {
+      "printed": "s20_P_W",
+      "quantity": "20 percent slip: pull coefficient P/W",
+      "unit_printed": "none",
+      "unit_si": "none",
+      "column_si": "s20_P_W",
+      "factor": 1.0
+    },
+    {
+      "printed": "s20_M_Wre",
+      "quantity": "20 percent slip: torque coefficient M/(W r_e)",
+      "unit_printed": "none",
+      "unit_si": "none",
+      "column_si": "s20_M_Wre",
+      "factor": 1.0
+    },
+    {
+      "printed": "s20_PN",
+      "quantity": "20 percent slip: power number PN",
+      "unit_printed": "none",
+      "unit_si": "none",
+      "column_si": "s20_PN",
+      "factor": 1.0
+    },
+    {
+      "printed": "s50_P_W",
+      "quantity": "50 percent slip: pull coefficient P/W",
+      "unit_printed": "none",
+      "unit_si": "none",
+      "column_si": "s50_P_W",
+      "factor": 1.0
+    },
+    {
+      "printed": "s50_M_Wre",
+      "quantity": "50 percent slip: torque coefficient M/(W r_e)",
+      "unit_printed": "none",
+      "unit_si": "none",
+      "column_si": "s50_M_Wre",
+      "factor": 1.0
+    },
+    {
+      "printed": "s50_PN",
+      "quantity": "50 percent slip: power number PN",
+      "unit_printed": "none",
+      "unit_si": "none",
+      "column_si": "s50_PN",
+      "factor": 1.0
+    },
+    {
+      "printed": "cs_slip_pct",
+      "quantity": "constant-slip test: the constant slip",
+      "unit_printed": "percent",
+      "unit_si": "none",
+      "column_si": "cs_slip",
+      "factor": 0.01
+    },
+    {
+      "printed": "cs_P_W",
+      "quantity": "constant-slip test: pull coefficient P/W",
+      "unit_printed": "none",
+      "unit_si": "none",
+      "column_si": "cs_P_W",
+      "factor": 1.0
+    },
+    {
+      "printed": "cs_M_Wre",
+      "quantity": "constant-slip test: torque coefficient M/(W r_e)",
+      "unit_printed": "none",
+      "unit_si": "none",
+      "column_si": "cs_M_Wre",
+      "factor": 1.0
+    },
+    {
+      "printed": "cs_PN",
+      "quantity": "constant-slip test: power number PN",
+      "unit_printed": "none",
+      "unit_si": "none",
+      "column_si": "cs_PN",
+      "factor": 1.0
+    }
+  ],
+  "identity": "`identity_basis` printed (the full number is on the line), abbreviation (an abbreviated number such as `-064-6`, completed with the prefix of the full number printed at the head of its group, the nearest full number above on the same sheet), continued (a blank line directly below a pass of the same test, the pass number one higher; a static table: within the printed group); empty test otherwise. `identity_anchor` is the line of the full number that identifies the test or gives the abbreviation its prefix",
+  "averages": "lines of kind `average` are the report's printed averages, as printed; which lines each summarizes is not inferred",
+  "precision": "each value carries the precision of its printing (half a unit of its last printed digit)",
+  "check_status": {
+    "scope": "numeric value cells (blanks, dashes and identifiers excluded; unresolved cells included)",
+    "cells": 638,
+    "cells_checked_by_people": 0,
+    "cells_confirmed": 0,
+    "cells_unresolved": 5,
+    "statement": "Two independent AI transcriptions, compared. Human check pending. People have checked 0 of 638 values (0 confirmed by two people); 5 values unresolved."
+  },
+  "tests_identified": 24,
+  "passes": 47
+}

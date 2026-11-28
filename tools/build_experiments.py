@@ -145,6 +145,9 @@ BATCH_SOURCE = {   # what each later batch covers, for the sidecar's source line
     "experiments-s3s5-b1": "Vol. I, Sections IV and V, the impact runs and model drops with histories (PDF 186 to 212, 280 to 344)",
     "experiments-drag-b1": "Vol. I, Section IV, the subscale drag tables (PDF 189 to 205, with Sections II and III for the setup)",
     "experiments-t5-3-b1": "Vol. I, Section V, Table 5-T3, the detail correlation drops (PDF 325, with Section V for the setup)",
+    "experiments-wes-b1": "WES M-71-10 Report 2, Tables 4 and 8, the static wheel data and the flight-type wheel on LSS5 (PDF 82, 93 to 95, with the text for the setup; D-057)",
+    "experiments-wes-b2": "WES M-71-10 Report 2 Table 7 and Report 1 Tables 5 and 4 (Rpt. 2 PDF 89 to 92; Rpt. 1 PDF 67 to 71; with the text for the setup; D-057)",
+    "experiments-wes-b3": "WES M-71-10 Report 2 Tables 5 and 6, Phase I (PDF 83 to 88, with the text for the setup; D-057)",
 }
 
 

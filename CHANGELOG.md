@@ -4,6 +4,36 @@ Each release is a fixed snapshot. Values can change between releases (a re-readi
 or an audit can correct a point); every change is listed here with the decision or review that made
 it, and `docs/decisions.csv` holds the decisions themselves.
 
+## 1.1.0 (2026-11-30, the WES wheel tests)
+
+1. **New source:** the U.S. Army Engineer Waterways Experiment Station (WES), Technical Report M-71-10, "Performance
+   of Boeing LRV wheels in a lunar soil simulant", Report 1 (Green and Melzer, 1971) and Report 2 (Melzer, 1971).
+   Seven records, each a printed table: five tables of single-wheel tests of Lunar Roving Vehicle wheels, one line
+   per pass of the wheel or per average that the report prints (Report 1 Table 5; Report 2 Tables 5 to 8), and two
+   tables of wheel data measured under a static load (Table 4 of each report). Each table was typed out twice,
+   separately, by two AI systems, and the two transcriptions were compared cell by cell; the few cells on which they
+   differed were settled by fresh readings of the page or left unresolved and marked. No human reviewer has checked a
+   WES value yet (D-057); every WES page and file says so. Also new: the soil conditions of the WES tests
+   (`data/materials/wes-soil-conditions.csv`), the table indexes and page maps of the two reports
+   (`corpus/wes-m71-10-rpt1/`, `corpus/wes-m71-10-rpt2/`), and the setup facts a virtual experiment of a WES test
+   needs (`corpus/wes-m71-10-setup-facts.md`, shown on the website). The two blind readings, their comparisons and the
+   settled cells are under `extractions/` and `qa/` (batches `inventory-wes-b1`, `experiments-wes-b1` to `-b3`,
+   `tables-wes-b1` to `-b4` and `tables-wes-b3cs`). `sources/register.csv` gives the two reports their website columns,
+   and their BibTeX entries are in `sources/bib/wes-m71-10-rpt1.bib` and `sources/bib/wes-m71-10-rpt2.bib`.
+2. **Human reviewers' answers:** packet 6 of the human review is recorded in `qa/audits.csv` (240 answers on the
+   1968 records: 239 find the point correct, 1 marks a problem, on a point of Fig. C-22 of Volume II whose two AI
+   readings differ by 0.1 deg); the records of the five batches concerned were rebuilt, which also gives their
+   `series.json` files the corrected wording announced in 1.0.1.
+3. **Website:** the WES records have their own pages, review pages and a section on the Soils page; Find a test,
+   Download, Sources, About, Methods, Review and the Glossary cover both sources (the Glossary gains the WES soil codes
+   and the test types `drag`, `wheel` and `wstat`); the landing page has no subtitle, says how deep the collection is
+   (about 270 physical tests on 9 soils), and counts the tests of printed tables of runs in a table of its own; About
+   gives the counts of agreed, settled and unresolved table cells instead of saying that every cell agreed; Sources
+   says, for each source whose values no person has checked yet, that no human reviewer has checked them.
+4. **Older files:** path references in older files under `extractions/` and `qa/` are written with public
+   placeholders, as the release tool writes them; their content is unchanged.
+5. **Decision log:** D-060 (this release, published on 2026-11-30; it amends D-058).
+
 ## 1.0.1 (2026-11-28, website and metadata)
 
 The data are those of 1.0.0: no value, status or record changed. This release carries the revised website and the

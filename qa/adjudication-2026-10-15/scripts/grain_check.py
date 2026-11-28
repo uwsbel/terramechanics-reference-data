@@ -2,7 +2,7 @@
 grain size along the drawn curve), against the parameters printed in each chart's table (page transcriptions)."""
 import csv, math, re
 from pathlib import Path
-REPO = Path(r"<repository>")
+REPO = Path(r"<local path>")
 rows = {r["id"]: r for r in csv.DictReader(open(REPO / "corpus/1968-vol2/figures.csv", encoding="utf-8-sig"))}
 can = [r for r in csv.DictReader(open(REPO / "qa/curves-appa-b2/canonical.csv", encoding="utf-8"))
        if r["point_kind"] == "trace" and r["status"] in ("agreed", "one-sided-verified", "resolved")]

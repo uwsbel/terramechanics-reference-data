@@ -426,7 +426,12 @@ def main():
         sys.exit("reviewer identities, local paths or unresolved decisions left in the tree (nothing written):\n"
                  + "\n".join(leaks[:50]))
     rel = {"commit": commit, "built": date.today().isoformat(), "tool": "tools/make_public_release.py",
-           "version": a.version, "rendered": a.render, "site_images": images,
+           "version": a.version,
+           # the release date and DOI as the tree's CITATION.cff gives them (Codex's review of the 1.1.0 candidate): "built"
+           # is the day the candidate was built, which can precede the release
+           "date_released": read_cff((out / "CITATION.cff").read_text(encoding="utf-8"))[0].get("date-released", ""),
+           "doi": read_cff((out / "CITATION.cff").read_text(encoding="utf-8"))[0].get("doi", ""),
+           "rendered": a.render, "site_images": images,
            "excluded": dict(excluded), "reviewer_codes": sorted(code.values()), "reviewers_named_as_authors": len(cited),
            "renamed_files": len(renamed),
            "files_with_replacements": len(counts),

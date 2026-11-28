@@ -1,0 +1,110 @@
+---
+title: "Single-wheel tests: GM XIII wheel on Yuma sand (WES Report 2, Table 6)"
+subtitle: "Table 6 of WES Report 2; record wes2-wheel-t6"
+record: "wes2-wheel-t6"
+kind: "run-table"
+test-type: "Single wheel (LRV wheel)"
+family: "YUMA"
+state: "YUMA"
+printed-label: "Summary of Performance Parameters for Tests with GM XIII Wheel on Sand; Wheel Load = 253 N"
+evidence: "W2-T1;W2-T2;W2-T3;W2-T4;W2-T5;W2-T6;text 10 (PDF 23);text 12 (PDF 25);text 13 (PDF 26);text 14 (PDF 27);text 15 (PDF 28);text 18 (PDF 31);text 2 (PDF 15);text 23 (PDF 36);text 3 (PDF 16);text 5 (PDF 18);text 6 (PDF 19);text 8 (PDF 21);text ix (PDF 9);text x (PDF 10);text xiii (PDF 13)"
+setup: "incomplete"
+record-status: "resolved"
+priority: "1"
+mcc: "yes"
+---
+::: {.callout-warning}
+## Check status
+
+Two independent AI transcriptions, compared. Human check pending. People have checked 0 of 249 values (0 confirmed by two people); 0 values unresolved. These values are the printed numbers of the source report, read twice from the scan and compared; the human check of a sample follows.
+:::
+
+The record comes from report WES M-71-10 Report 2 (Melzer, 1971); the [Sources page](../sources/index.qmd) gives the full reference, and "the report" below means this report.
+
+The report's Table 6, *Summary of Performance Parameters for Tests with GM XIII Wheel on Sand; Wheel Load = 253 N*: 13 Phase I tests of the GM XIII wheel at 253 N (the load is in the caption), 22 sand portions of passes whose Lunar soil simulant portions are in Table 5 (each line's `same_run_as` names it, so a run counts once) and 9 printed average lines. Each gives the slip, P/W, M/(W r_e), PN and sinkage of two constant-slip portions.
+
+|  | as printed in the report |
+| --- | --- |
+| soil condition | YUMA; relative density 60.0 percent from the gradient G (51.0 to 68.0) (Table 1); no gravimetric value printed ([the condition's measured properties](../materials/index.qmd#wes-yuma)) |
+| apparatus | U. S. Army Engineer Waterways Experiment Station single-wheel dynamometer system (text xiii; text 8: continuous measurement of wheel load, pull, torque, sinkage (hub movement), carriage speed and wheel speed; Fig. 3: wheel drive system, support frame (carriage drive system), vertical force (load), horizontal force (pull) and sinkage sensors, torque sensor mount); Yuma sand approach bin before the LSS₄ test bin and a third Yuma sand bin at its other end in certain phase I tests, so the wheel met Yuma sand, LSS₄, Yuma sand (text 5; Fig. 4: sand, transition, LSS, transition, sand) |
+| wheel | GM XIII wheel (caption) |
+| test section | Yuma sand about 3.0 m (10 ft) before and after the LSS lane (text 6); width and depth not printed |
+| loads | Load N: 253 for all tests (caption); no load column |
+| speeds and test technique | 0.89 to 3.45 m/sec (v_w or v_a, constant); no acceleration column; Type of Test RS, MPS |
+| setup | incomplete |
+
+## Data
+
+Download: [runs.csv](../files/data/experiments/wes2-wheel-t6/runs.csv) (31 printed lines: every printed value as printed and in SI, each line's kind, its test and how the test was identified, and its status) and [runs.json](../files/data/experiments/wes2-wheel-t6/runs.json) (units, factors, the identity and average rules, the check status). A blank in the table below is blank on the page; a dash is printed where the report gives no value. A line's `status` in runs.csv is its transcription status (agreed: the two transcriptions agree on every cell; resolved: its disputed cells were settled by fresh readers; pending-review: a cell is unresolved or unreadable), not a human check; `human_check` says whether a person has checked it.
+
+| line | test | pass | speed (m/s) | slip (%), first portion | P/W | M/(W r_e) | sinkage (mm) | same run as |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [1-01]{.nw} | [A71-005-6]{.nw} | 1 | 1.50 | 5.9 | 0.28 | 0.28 | 4 | [Table 5, line 2-01]{.nw} |
+| [1-02]{.nw} | [A71-005-6]{.nw} | 2 | 1.50 | 5.6 | 0.17 | 0.30 | 5 | [Table 5, line 2-02]{.nw} |
+| [1-03]{.nw} | [average]{.nw} | Avg | 1.50 | 5.8 | 0.23 | 0.29 | 5 |  |
+| [1-04]{.nw} | [A71-006-6]{.nw} | 1 | 1.51 | 6.8 | 0.18 | 0.25 | 5 | [Table 5, line 2-04]{.nw} |
+| [1-05]{.nw} | [A71-007-6]{.nw} | 1 | 2.23 | 4.3 | -0.09 | -0.01 | 7 | [Table 5, line 2-05]{.nw} |
+| [1-06]{.nw} | [A71-008-6]{.nw} | 1 | 2.19 | -3.2 | -0.14 | -0.04 | 5 | [Table 5, line 2-06]{.nw} |
+| [1-07]{.nw} | [A71-008-6]{.nw} | 2 | 2.16 | -2.9 | -0.08 | -0.05 | 7 | [Table 5, line 2-07]{.nw} |
+| [1-08]{.nw} | [average]{.nw} | Avg | 2.18 | -3.1 | -0.11 | -0.05 | 6 |  |
+| [1-09]{.nw} | [A71-009-6]{.nw} | 1 | 3.37 | -16.9 | -0.28 | -0.17 | 5 | [Table 5, line 2-09]{.nw} |
+| [1-10]{.nw} | [A71-009-6]{.nw} | 2 | 3.30 | -13.2 | -0.29 | -0.18 | 8 | [Table 5, line 2-10]{.nw} |
+| [1-11]{.nw} | [average]{.nw} | Avg | 3.34 | -15.1 | -0.29 | -0.18 | 7 |  |
+| [1-12]{.nw} | [A71-010-6]{.nw} | 1 | 3.37 | -13.9 | -0.29 | -0.18 | 8 | [Table 5, line 2-12]{.nw} |
+| [1-13]{.nw} | [A71-010-6]{.nw} | 2 | 3.45 | -14.7 | -0.36 | -0.26 | 9 | [Table 5, line 2-13]{.nw} |
+| [1-14]{.nw} | [average]{.nw} | Avg | 3.41 | -14.3 | -0.33 | -0.22 | 9 |  |
+| [1-15]{.nw} | [A71-011-6]{.nw} | 1 | 1.51 | 2.8 | 0.13 | 0.14 | 5 | [Table 5, line 2-15]{.nw} |
+| [1-16]{.nw} | [A71-011-6]{.nw} | 2 | 1.50 | 3.7 | 0.22 | 0.23 | 4 | [Table 5, line 2-16]{.nw} |
+| [1-17]{.nw} | [average]{.nw} | Avg | 1.51 | 3.3 | 0.18 | 0.19 | 5 |  |
+| [1-18]{.nw} | [A71-013-6]{.nw} | 1 | 0.89 | -11.5 | -0.32 | -0.20 | 5 | [Table 5, line 2-18]{.nw} |
+| [1-19]{.nw} | [A71-013-6]{.nw} | 2 | 0.90 | -8.9 | -0.27 | -0.19 | - | [Table 5, line 2-19]{.nw} |
+| [1-20]{.nw} | [average]{.nw} | Avg | 0.90 | -10.2 | -0.30 | -0.20 | 5 |  |
+| [1-21]{.nw} | [A71-014-6]{.nw} | 1 | 1.52 | -9.4 | -0.30 | -0.22 | 5 | [Table 5, line 3-01]{.nw} |
+| [1-22]{.nw} | [A71-014-6]{.nw} | 2 | 1.52 | -8.4 | -0.29 | -0.22 | 2 | [Table 5, line 3-02]{.nw} |
+| [1-23]{.nw} | [average]{.nw} | Avg | 1.52 | -8.9 | -0.30 | -0.22 | 4 |  |
+| [2-01]{.nw} | [A71-015-6]{.nw} | 1 | 2.15 | -14.5 | -0.35 | -0.23 | 3 | [Table 5, line 3-07]{.nw} |
+| [2-02]{.nw} | [A71-017-6]{.nw} | 1 | 1.51 | - | - | - | - | [Table 5, line 3-13]{.nw} |
+| [2-03]{.nw} | [A71-017-6]{.nw} | 2 | 1.51 | - | - | - | - | [Table 5, line 3-14]{.nw} |
+| [2-04]{.nw} | [average]{.nw} | Avg | 1.51 | - | - | - | - |  |
+| [2-05]{.nw} | [A71-018-6]{.nw} | 1 | 1.53 | - | - | - | - | [Table 5, line 3-19]{.nw} |
+| [2-06]{.nw} | [A71-019-6]{.nw} | 1 | 0.92 | -9.8 | -0.23 | -0.19 | 10 | [Table 5, line 4-01]{.nw} |
+| [2-07]{.nw} | [A71-019-6]{.nw} | 2 | 0.91 | -8.4 | -0.24 | -0.18 | 6 | [Table 5, line 4-02]{.nw} |
+| [2-08]{.nw} | [average]{.nw} | Avg | 0.92 | -9.1 | -0.24 | -0.19 | 8 |  |
+
+The table above shows the first constant-slip portion; the second portion of each line is in runs.csv (columns c2_*), including lines whose first portion is printed as dashes.
+
+## Setting up a virtual experiment
+
+1. Test techniques (the Type of Test column): CPS, classical programmed slip, as in Phase II; RS and MPS held the carriage speed constant within a test and raised the wheel speed once the wheel had traveled 1 m (3.3 ft) or more on the LSS (RS at 0.19 to 0.36 m/s², slip up about 7 to 9 percent; MPS at 0.25 to 0.78 m/s²) (WES M-71-10 Rpt. 2, printed 12 and 13, PDF 25 and 26).
+2. The lanes: a bin of air-dry, dense Yuma sand led into the LSS bin, and in certain Phase I tests a third Yuma sand bin followed it (printed 5, PDF 18); "because of the restricted length of the LSS lane", constant-slip data on LSS exist for only some tests (printed 13, PDF 26).
+3. The wheel GM XIII: Report 2 Table 4 ([wes2-wstat-t4](wes2-wstat-t4.qmd)) and Report 1 Table 4 ([wes1-wstat-t4](wes1-wstat-t4.qmd)).
+4. Not printed: a formula for slip and the radius that turns wheel rotation into wheel speed, the bins' widths and depths, and the slip history of each pass.
+
+Every setup fact the two reports print, each cited and tagged by how many readers stated it, and the list of what a simulator user must still choose: [WES setup facts](../sources/wes-setup.qmd).
+
+## Notes on the printed table
+
+Places where the report's printed numbers disagree with each other or with its text, or could not be read. The values above stay as printed; nothing is corrected.
+
+1. Line 2-05: sinkage of the second constant-slip portion printed 1.21, with two decimals; every other sinkage in Tables 5 and 6 has one (one reader (Claude)).
+2. A71-009-6 pass 1 prints the same slip and P/W (-16.9, -0.28) in Table 5 (on LSS4) and Table 6 (on sand), but a different M/Wr_e (one reader (Claude)).
+
+## Source pages
+
+WES M-71-10 Rpt. 2, Table 6, 2 sheets, PDF 87 to 88, *Summary of Performance Parameters for Tests with GM XIII Wheel on Sand; Wheel Load = 253 N*, from K.-J. Melzer, "Performance of the Boeing LRV wheels in a lunar soil simulant. Report 2: Effects of speed, wheel load, and soil", U.S. Army Engineer Waterways Experiment Station, M-71-10 Report 2 (NASA-CR-129612), 1971, [NTRS 19730004536](https://ntrs.nasa.gov/citations/19730004536). Each sheet is shown upright; click to enlarge.
+
+::: {layout-ncol=2}
+![WES M-71-10 Rpt. 2, PDF page 87](../img/wes-rpt2/p0087.png){.lightbox}
+
+![WES M-71-10 Rpt. 2, PDF page 88](../img/wes-rpt2/p0088.png){.lightbox}
+
+:::
+
+## How to cite
+
+Cite the release of this collection used, the record id `wes2-wheel-t6`, and the source: WES M-71-10 Rpt. 2, Table 6, 2 sheets, PDF 87 to 88.
+
+<small>How the table was read, compared and identified is on the [provenance page](../review/wes2-wheel-t6.qmd).</small>
+
+<!-- Generated view. Inputs: `data/experiments/wes2-wheel-t6/runs.csv`, `data/experiments/wes2-wheel-t6/runs.json`, `data/experiments/index.csv`, `corpus/wes-m71-10-rpt2/tables.csv`. Regenerate with `python tools/build_site.py`; do not edit this file, fix the inputs. -->
+

@@ -3,7 +3,7 @@ import csv
 import sys
 from pathlib import Path
 
-REPO = Path(r"<repository>")
+REPO = Path(r"<local path>")
 SRC = Path(sys.argv[1])
 F = ["panel", "series_id", "point_kind", "sequence", "source", "status", "use", "note"]
 key = lambda d: (d["panel"], d["source"], d["series_id"], d["point_kind"], d["sequence"])

@@ -4,7 +4,7 @@ import csv
 import sys
 from pathlib import Path
 
-REPO = Path(r"<repository>")
+REPO = Path(r"<local path>")
 COLS = ["panel", "series_id", "point_kind", "sequence", "source", "status", "use", "note"]
 src_dir = Path(sys.argv[1])
 added = clash = 0

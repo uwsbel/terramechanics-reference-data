@@ -1,0 +1,75 @@
+line,test_no,test_type,pass_no,v_m_s,accel_m_s2,tow_PT_W,tow_slip_pct,tow_sink_cm,sp_PN,sp_slip_pct,sp_sink_cm,x1_slip_pct,x1_P_W,x1_M_Wre,x1_PN,x1_sink_cm,x2_slip_pct,x2_P_W,x2_M_Wre,x2_PN,x2_sink_cm,note
+1-01,A70-026-6*,CPS,1,0.74,-0.07,0.08,-1.8,-,0.12,2.1,1.3,20.0,0.35,0.46,0.58,1.9,50.0,0.37,0.61,1.21,2.3,"Test number printed with a space before the asterisk (A70-026-6 *); footnote * says the values are from Green and Melzer (1971b) and that pass 1 and pass 2 values are averages from the three tests A70-026-6, -027-6, -028-6. sp_PN 0.12: the bottom stroke of the 2 did not print, its hooked top identifies a 2 (at low zoom it looks like 0.17). tow_PT_W 0.08 and tow_slip -1.8: the 8s are broken but readable. Small stray dot right of pass number 1."
+1-02,-027-6,,2,0.75,-0.08,0.05,-1.1,-,0.11,1.7,1.5,20.0,0.37,0.47,0.58,2.0,50.0,0.43,0.59,1.19,2.7,
+1-03,-028-6,,Avg,0.75,-0.08,0.07,-1.4,-,0.12,1.9,1.4,20.0,0.36,0.47,0.58,2.0,50.0,0.40,0.60,1.20,2.5,"Average line; the third Report 1 test number (-028-6) is printed on it. Small stray dot in the left margin."
+1-04,A71-001-6,CPS,1,1.51,-0.18,0.06,-3.0,1.1,0.06,0.5,1.2,20.0,0.35,0.37,0.46,1.7,50.0,0.46,0.53,0.97,3.2,
+1-05,-012-6,,1,1.48,-0.22,0.08,-2.5,1.0,0.05,0.5,1.0,20.0,0.36,0.37,0.45,1.6,50.0,0.48,0.53,1.06,2.2,
+1-06,,,Avg,1.50,-0.20,0.07,-2.8,1.1,0.05,0.5,1.1,20.0,0.36,0.37,0.46,1.7,50.0,0.47,0.53,1.01,2.7,accel -0.20: small stray tick at the upper right of the 0 (prints like -0'.20).
+1-07,-001-6**,,2,1.52,-0.19,-,-,-,0.02,0.5,1.3,20.0,0.46,0.41,0.51,1.8,50.0,0.53,0.53,1.06,3.2,Footnote **: Pass 2 probably erroneous.
+1-08,-012-6**,,2,1.50,-0.22,0.04,-2.5,0.8,0.02,0,0.6,20.0,0.41,0.41,0.51,1.5,50.0,0.50,0.53,1.06,2.1,Printed with a space before the asterisks (-012-6 **). Footnote **: Pass 2 probably erroneous.
+1-09,,,Avg,1.51,-0.21,0.04,-2.5,0.8,0.02,0.3,1.0,20.0,0.46,0.41,0.51,1.7,50.0,0.52,0.53,1.06,2.7,"x1_P_W printed 0.46 (clear), although the two pass-2 values above it are 0.46 and 0.41 (mean 0.435)."
+1-10,,,Avg,1.51,-0.21,0.06,-2.7,1.0,0.04,0.4,1.0,20.0,0.41,0.39,0.48,1.7,50.0,0.50,0.53,1.04,2.7,"Second Avg line of the A71-001-6/-012-6 group, printed above the rule. x1_PN 0.48: the 4 is broken (diagonal, crossbar end and stem only) but readable."
+1-11,A71-002-6,CPS,1,2.07,-0.44,0.12,-3.0,1.2,0.10,2.5,1.4,20.0,0.32,0.37,0.47,1.8,50.0,0.42,0.50,0.97,2.8,
+1-12,-004-6,,1,2.10,-0.54,0.16,-3.6,1.3,0.10,3.5,1.3,20.0,0.22,0.37,0.46,1.6,50.0,0.35,0.51,1.04,2.7,
+1-13,,,Avg,2.09,-0.49,0.14,-3.3,1.3,0.10,3.0,1.4,20.0,0.27,0.37,0.47,1.7,50.0,0.39,0.51,1.00,2.8,sp_PN 0.10: stray mark on the leading 0 (prints like p.10). Small stray tick right of x2_P_W 0.39.
+1-14,-002-6,,2,2.08,-0.44,0.06,-3.0,1.0,0.06,0,1.5,20.0,0.40,0.43,0.56,2.0,50.0,0.47,0.58,1.06,3.2,
+1-15,-004-6,,2,2.11,-0.54,0.14,-4.0,1.2,0.17,3.0,1.5,20.0,0.40,0.43,0.53,1.9,50.0,0.44,0.59,1.11,3.0,
+1-16,,,Avg,2.10,-0.49,0.10,-3.5,1.1,0.12,1.5,1.5,20.0,0.40,0.43,0.55,2.0,50.0,0.46,0.58,1.09,3.1,Small stray dot right of sp_sink 1.5.
+1-17,,,Avg,2.09,-0.49,0.12,-3.4,1.2,0.11,2.3,1.5,20.0,0.34,0.40,0.51,1.9,50.0,0.43,0.55,1.05,3.0,"Second Avg line of the A71-002-6/-004-6 group, printed above the rule. x1_P_W 0.34: only the left arc of the leading 0 printed; read with confidence."
+1-18,A71-003-6,CPS,1,2.96,-1.14,-,-,-,0.07,0,1.2,20.0,0.33,0.37,0.47,1.9,50.0,0.48,0.54,1.08,2.7,v 2.96: stray mark above the decimal point (prints like 2:96). Only one pass printed for this test.
+2-01,A71-005-6,RS,1,1.50,+0.19,-,-,-,-,-,-,5.9†,0.06,0.14,0.15,2.0,10.6†,0.22,0.26,0.30,1.5,"Dagger footnote on this sheet: From constant-slip portion of the test. x2_M_Wre 0.26: the 6 printed without its top hook (looks like b), read as 6."
+2-02,,,2,1.50,+0.18,-,-,-,-,-,-,6.2†,0.03,0.22,0.24,2.1,10.4†,0.18,0.35,0.39,1.7,x2_PN 0.39: the 9 is broken but readable.
+2-03,,,Avg,1.50,+0.19,-,-,-,-,-,-,6.1,0.05,0.18,0.20,2.1,10.5,0.20,0.31,0.35,1.6,
+2-04,A71-006-6,RS,1,1.51,+0.20,-,-,-,-,-,-,7.0†,0.02,0.16,0.17,1.9,15.1†,0.21,0.33,0.40,1.7,Only one pass printed for this test.
+2-05,A71-007-6,RS,1,2.23,+0.19,0.15,-5.0,2.3,-,-,-,-5.8†,-0.15,-0.01,-,1.6,2.1†,-0.06,0.07,0.08,2.1,"UNSURE accel: last digit broken into an upper-left arc, an upper-right blob and a tail descending to the lower left, the same break pattern as the 9 of 0.39 on line 2-02; read as 9. Only one pass printed for this test."
+2-06,A71-008-6,RS,1,2.19,+0.21,0.13,-2.0,2.0,-,-,-,-5.5†,-0.16,-0.06,-,1.2,2.6†,-0.08,0.06,0.06,2.1,"Faint print on lines 2-06 to 2-08. Test number: third digit broken (two loop fragments), read as 8. UNSURE v: last digit broken (top-left arc fragment and right arc), read as 9. tow_sink 2.0: bottom stroke of the 2 missing. x1_M_Wre -0.06: last digit broken, its shape matches the 6 of -0.16 on this line."
+2-07,,,2,2.16,+0.21,0.07,-3.5,2.4,0.05,0.5,2.4,-4.3†,-0.07,-0.02,-,1.9,3.0†,0.09,0.13,0.13,2.4,"x2_P_W 0.09: printed with no sign (blank where line 2-06 has a minus); leading 0 faint; the 9 is broken (left arc only in its upper half), read as 9. sp_PN 0.05: the 5 is broken."
+2-08,,,Avg,2.18,+0.21,0.10,-2.8,2.2,0.05,0.5,2.4,-4.9,-0.12,-0.03,-,1.6,2.8,0.01,0.10,0.10,2.3,"v 2.18 and tow_slip -2.8: the 8s are broken (fragments of both loops). tow_sink 2.2 and sp_sink 2.4: the 2s lack their bottom strokes, read from their hooked tops. x2_P_W 0.01: printed with no sign."
+2-09,A71-009-6,RS,1,3.37,+0.34,0.13,-8.6,1.6,-,-,-,-16.9,-0.28,-0.09,-,2.3,-8.4†,-0.12,0.01,0,1.6,x1_slip -16.9 is printed without a dagger; its 6 is broken (left stroke and lower bowl) but readable. tow_slip -8.6: the 8 is broken.
+2-10,,,2,3.30,+0.30,0.15,-10.5,2.0,-,-,-,-15.4,-0.17,-0.06,-,0.8,-5.0†,-0.07,+0.07,0.07,2.0,x1_sink 0.8: the 8 is broken.
+2-11,,,Avg,3.34,+0.32,0.14,-9.6,1.8,-,-,-,-16.2,-0.23,-0.08,-,1.6,-6.7,-0.10,+0.03,0.03,1.8,tow_slip -9.6: the 9 is broken.
+2-12,A71-010-6,RS,1,3.37,+0.34,-,-,-,-,-,-,-14.0,-0.30,-0.12,-,2.3,-7.6†,-0.19,-0.01,-,1.8,"x1_slip -14.0: the final 0 has an ink blot inside it (prints like e). x2_P_W -0.19: the 9 is broken."
+2-13,,,2,3.45,+0.36,-,-,-,-,-,-,-14.0,-0.33,-0.17,-,2.0,-9.5†,-0.17,-0.04,-,1.8,
+2-14,,,Avg,3.41,+0.35,-,-,-,-,-,-,-14.0,-0.32,-0.14,-,2.2,-8.5,-0.18,-0.03,-,1.8,
+2-15,A71-011-6,RS,1,1.51,+0.27,-,-,-,-,-,-,2.8†,0.05,0.07,0.08,1.5,11.8†,0.18,0.23,0.27,1.9,Test number printed with a gap before -6 and a faint 6 (A71-011 -6).
+2-16,,,2,1.50,+0.30,-,-,-,-,-,-,2.8†,0.11,0.15,0.15,1.5,11.7†,0.28,0.32,0.37,2.0,
+2-17,,,Avg,1.51,+0.29,-,-,-,-,-,-,2.8,0.08,0.11,0.12,1.5,11.8,0.24,0.28,0.32,2.0,"x1_P_W 0.08: the 8 is faint on its left side but both loops are closed, so 8 and not 3. x2_P_W printed 0.24 (clear), although the pass values 0.18 and 0.28 average 0.23."
+2-18,A71-013-6,MPS,1,0.89,+0.52,0.10,-2.0,0.9,0.12,8.0,1.1,20.0,0.33,0.42,0.51,1.4,50.0,0.40,0.55,0.97,2.5,Type of test: the M is broken (prints like !!PS); read as MPS.
+2-19,,,2,0.90,+0.52,0.10,-3.5,0.8,0.07,1.0,0.9,20.0,0.41,0.42,0.53,1.7,50.0,0.51,0.60,1.21,3.0,accel +0.52: the horizontal stroke of the plus sign is faint; the vertical stroke shows.
+2-20,,,Avg,0.90,+0.52,0.10,-2.8,0.9,0.10,4.5,1.0,20.0,0.37,0.42,0.52,1.6,50.0,0.46,0.57,1.09,2.8,
+2-21,,,1,,,,,,,,,-19.0†,-0.34,-0.19,-,0.8,69.0†,0.42,0.60,1.91,3.9,Second group of x-percent-slip lines for A71-013-6; the columns from v to sp_sink are printed blank (no dashes).
+2-22,,,2,,,,,,,,,-12.0†,-0.27,-0.19,-,1.0,68.0†,0.57,0.66,2.08,4.3,
+2-23,,,Avg,,,,,,,,,-16.0,-0.31,-0.19,-,0.9,69.0,0.50,0.63,2.00,4.1,
+3-01,A71-014-6,MPS,1,1.52,+0.50,0.04,0,1.8,0.04,2.0,1.9,20.0,0.21,0.31,0.41,2.4,-,-,-,-,-,Type of test: the M is broken (prints like HPS); read as MPS.
+3-02,,,2,1.52,+0.50,0.12,0,1.9,0.07,4.0,2.0,20.0,0.34,0.39,0.51,2.4,-,-,-,-,-,
+3-03,,,Avg,1.52,+0.50,0.08,0,1.9,0.06,3.0,2.0,20.0,0.28,0.35,0.46,2.4,-,-,-,-,-,
+3-04,,,1,,,,,,,,,-18.0†,-0.30,-0.18,-,1.5,42.0,0.30,0.45,0.65,3.0,"Second group of x-percent-slip lines for A71-014-6; columns from v to sp_sink printed blank. x2_slip 42.0 and 40.0 carry no dagger. x1_slip -18.0 and x1_M_Wre -0.18: the 8s are broken but readable."
+3-05,,,2,,,,,,,,,-10.0†,-0.29,-0.21,-,1.3,40.0,0.40,0.53,0.68,2.9,
+3-06,,,Avg,,,,,,,,,-14.0,-0.30,-0.19,-,1.4,41.0,0.35,0.49,0.67,3.0,Short stray dash in the left margin at the rule below this line.
+3-07,A71-015-6,MPS,1,2.15,+0.45,0.12,-6.0,1.2,0.17,2.5,1.4,-24.0,-0.33,-0.14,-,0.9,20.0,0.21,0.33,0.41,2.1,Type of test: the M is broken; read as MPS.
+3-08,,,2,2.13,+0.44,0.04,-8.5,1.3,0.17,1.5,1.5,-10.0,-0.16,-0.06,-,1.2,20.0,0.34,0.43,0.51,2.4,
+3-09,,,Avg,2.14,+0.45,0.08,-7.3,1.3,0.17,2.0,1.5,-16.0,-0.25,-0.10,-,1.1,20.0,0.28,0.38,0.46,2.3,"x1_slip printed -16.0 (clear), although the pass values -24.0 and -10.0 average -17.0. tow_slip -7.3: the 3 is partly broken (left parts missing) but its top hook, middle notch and foot are those of a 3."
+3-10,A71-016-6,MPS,1,2.88,+0.46,0.11,-6.5,1.2,0.14,2.5,1.4,-20.0,-0.27,-0.12,-,1.?,+5.0,0.07,0.14,0.15,1.5,"UNREAD x1_sink: the digit after the decimal point is almost entirely missing (a tiny tick at its top and a dot at its lower left); not readable. Type of test: the M is broken; read as MPS."
+3-11,,,2,3.14,+0.27,0.13,-8.5,1.3,0.14††,1.0,1.5,-20.0,-0.27,-0.11,-,1.2,-1.0,0.03,0.10,0.10,1.4,"Footnote ††: Extrapolated. x1_sink 1.2: bottom stroke of the 2 missing; its hooked top shows (not a flat-topped 7). x1_M_Wre -0.11: the first 1 is faint."
+3-12,,,Avg,3.01,+0.37,0.12,-7.5,1.3,0.14,1.3,1.5,-20.0,-0.27,-0.12,-,1.2,-,-,-,-,-,"sp_slip printed 1.3 (clear 3), although the pass values 2.5 and 1.0 average 1.75. The second x-block is printed as dashes on this average line although both passes have values."
+3-13,A71-017-6,MPS,1,1.51,+0.29,0.08,-4.0,1.2,0.11,3.0,1.3,20.0,0.26,0.33,0.41,1.9,-,-,-,-,-,"accel +0.29: the 9 is broken (left arc of its loop and tail only), same structure as the clear 9 of line 3-15. Type of test: the M is blotted; read as MPS."
+3-14,,,2,1.51,+0.28,0.08,-6.0,1.3,0.13,1.5,1.9,20.0,0.32,0.41,0.49,2.6,-,-,-,-,-,
+3-15,,,Avg,1.51,+0.29,0.08,-5.0,1.3,0.12,2.3,1.6,20.0,0.30,0.37,0.45,2.3,-,-,-,-,-,
+3-16,,,1,,,,,,,,,-16.0,-0.23,-0.10,-,1.0,35.0,0.30,0.40,0.60,2.6,"Second group of x-percent-slip lines for A71-017-6; columns from v to sp_sink printed blank; no daggers in this group. x2_PN 0.60: the final 0 is open at its lower right, read as 0."
+3-17,,,2,,,,,,,,,-12.0,-0.26,-0.13,-,1.7,34.0,0.35,0.47,0.7?,3.4,"UNREAD x2_PN: last digit broken into three fragments (short stroke at top left, diagonal in the middle, blob at lower left); 2 or 4 possible, not readable."
+3-18,,,Avg,,,,,,,,,-14.0,-0.25,-0.11,-,1.4,35.0,0.33,0.43,0.67,3.0,
+3-19,A71-018-6,MPS,1,1.53,+0.25,-,-,-,-,-,-,20.0,0.34,0.37,0.46,1.5,45.0,0.35,0.46,0.58,2.9,Type of test: the M is broken; read as MPS.
+3-20,,,2,1.53,+0.27,-,-,-,-,-,-,20.0,0.42,0.43,0.53,1.9,45.0,0.43,0.51,0.72,3.3,
+3-21,,,Avg,1.53,+0.26,-,-,-,-,-,-,20.0,0.38,0.40,0.50,1.7,45.0,0.39,0.49,0.65,3.1,
+4-01,A71-019-6,MPS,1,0.92,+0.77,0.08,-3.0,0.9,0.07,1.0,1.0,20.0,0.32,0.35,0.43,1.6,50.0,0.44,0.57,1.09,2.4,"Type of test: the M is blotted; read as MPS. tow_PT_W 0.08: the 8 is open at its bottom (looks like 0.06 at low zoom), but the upper loop is closed on both sides, so 8."
+4-02,,,2,0.91,+0.79,0.10,-3.5,1.0,0.10,0.5,1.1,20.0,0.40,0.42,0.51,1.7,50.0,0.45,0.58,1.30,3.2,
+4-03,,,Avg,0.92,+0.78,0.09,-3.3,1.0,0.09,0.8,1.1,20.0,0.36,0.38,0.47,1.7,50.0,0.45,0.49,1.20,2.8,"x2_M_Wre printed 0.49 (clear), although the pass values 0.57 and 0.58 average 0.575."
+4-04,,,1,,,,,,,,,-15.0†,-0.25,-0.18,-,0.8,69.0†,0.49,0.62,2.01,4.1,Second group of x-percent-slip lines for A71-019-6; columns from v to sp_sink printed blank.
+4-05,,,2,,,,,,,,,-11.0†,-0.27,-0.17,-,1.1,68.0†,0.53,0.73,2.29,4.7,
+4-06,,,Avg,,,,,,,,,-13.0,-0.26,-0.18,-,1.0,69.0,0.51,0.68,2.15,4.4,
+4-07,A71-020-6,MPS,1,1.51,+0.75,0.05,-2.0,1.0,0.06,1.0,1.1,20.0,0.40,0.40,0.51,1.8,-,-,-,-,-,Type of test: the M is broken; read as MPS.
+4-08,,,2,1.52,+0.78,0.08,-4.0,1.1,0.07,0.5,1.2,20.0,0.42,0.44,0.53,1.9,-,-,-,-,-,Small stray dot left of tow_PT_W 0.08.
+4-09,,,Avg,1.52,+0.77,0.07,-3.0,1.1,0.07,0.8,1.2,20.0,0.41,0.42,0.52,1.9,-,-,-,-,-,"UNSURE accel: only +0 printed fully; the decimal point did not print and only the top halves of the last two digits printed. Both tops are a flat bar with a stroke starting down from its right part, which in this typeface is a 7 (5 has its stroke at the left end); read as +0.77."
+4-10,,,1,,,,,,,,,-10.0,-0.25,-0.14,-,0.8,48.0,0.50,0.56,1.04,2.7,Second group of x-percent-slip lines for A71-020-6; columns from v to sp_sink printed blank; no daggers in this group.
+4-11,,,2,,,,,,,,,-10.0,-0.24,-0.14,-,1.0,50.0,0.46,0.56,1.11,3.1,
+4-12,,,Avg,,,,,,,,,-10.0,-0.25,-0.14,-,0.9,49.0,0.48,0.56,1.08,2.9,

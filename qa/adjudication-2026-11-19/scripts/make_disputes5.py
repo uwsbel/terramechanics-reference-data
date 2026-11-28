@@ -25,7 +25,7 @@ import csv, random, sys
 from collections import defaultdict, Counter
 from pathlib import Path
 from PIL import Image, ImageDraw
-REPO = Path(r"<repository>")
+REPO = Path(r"<local path>")
 sys.path.insert(0, str(REPO / "tools"))
 import diff_curves as dc  # noqa: E402
 dc.FEATURE_ROLES = __import__("os").environ.get("ADJ_FEATURE_ROLES", "earliest")

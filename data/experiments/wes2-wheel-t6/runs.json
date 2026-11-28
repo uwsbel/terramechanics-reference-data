@@ -1,0 +1,125 @@
+{
+  "experiment_id": "wes2-wheel-t6",
+  "source": "wes-m71-10-rpt2",
+  "figure_id": "W2-T6",
+  "batch": "tables-wes-b4",
+  "kind": "run-table",
+  "family": "wheel6",
+  "sheets_pdf_pages": [
+    "87",
+    "88"
+  ],
+  "method": "two independent transcriptions of the printed table from the scan (Claude; Codex gpt-6.2-sol high), compared token by token (tools/diff_tables.py --literal); no cell was disputed",
+  "status_meaning": "`status` is the transcription status of a line: agreed (the two transcriptions agree on every cell), resolved (its disputed cells were settled by fresh readers), pending-review (a cell is unresolved or unreadable). It is not a human check; `human_check` says whether a person has checked the line",
+  "lines": 31,
+  "by_row_kind": {
+    "average": 9,
+    "portion": 22
+  },
+  "by_status": {
+    "agreed": 31
+  },
+  "columns": [
+    {
+      "printed": "v_m_s",
+      "quantity": "wheel or carriage speed v_w or v_a (constant)",
+      "unit_printed": "m_s",
+      "unit_si": "m_s",
+      "column_si": "speed_m_s",
+      "factor": 1.0
+    },
+    {
+      "printed": "c1_slip_pct",
+      "quantity": "first constant-slip portion: slip",
+      "unit_printed": "percent",
+      "unit_si": "none",
+      "column_si": "c1_slip",
+      "factor": 0.01
+    },
+    {
+      "printed": "c1_P_W",
+      "quantity": "first constant-slip portion: pull coefficient P/W",
+      "unit_printed": "none",
+      "unit_si": "none",
+      "column_si": "c1_P_W",
+      "factor": 1.0
+    },
+    {
+      "printed": "c1_M_Wre",
+      "quantity": "first constant-slip portion: torque coefficient M/(W r_e)",
+      "unit_printed": "none",
+      "unit_si": "none",
+      "column_si": "c1_M_Wre",
+      "factor": 1.0
+    },
+    {
+      "printed": "c1_PN",
+      "quantity": "first constant-slip portion: power number PN",
+      "unit_printed": "none",
+      "unit_si": "none",
+      "column_si": "c1_PN",
+      "factor": 1.0
+    },
+    {
+      "printed": "c1_sink_cm",
+      "quantity": "first constant-slip portion: sinkage",
+      "unit_printed": "cm",
+      "unit_si": "m",
+      "column_si": "c1_sinkage_m",
+      "factor": 0.01
+    },
+    {
+      "printed": "c2_slip_pct",
+      "quantity": "second constant-slip portion: slip",
+      "unit_printed": "percent",
+      "unit_si": "none",
+      "column_si": "c2_slip",
+      "factor": 0.01
+    },
+    {
+      "printed": "c2_P_W",
+      "quantity": "second constant-slip portion: pull coefficient P/W",
+      "unit_printed": "none",
+      "unit_si": "none",
+      "column_si": "c2_P_W",
+      "factor": 1.0
+    },
+    {
+      "printed": "c2_M_Wre",
+      "quantity": "second constant-slip portion: torque coefficient M/(W r_e)",
+      "unit_printed": "none",
+      "unit_si": "none",
+      "column_si": "c2_M_Wre",
+      "factor": 1.0
+    },
+    {
+      "printed": "c2_PN",
+      "quantity": "second constant-slip portion: power number PN",
+      "unit_printed": "none",
+      "unit_si": "none",
+      "column_si": "c2_PN",
+      "factor": 1.0
+    },
+    {
+      "printed": "c2_sink_cm",
+      "quantity": "second constant-slip portion: sinkage",
+      "unit_printed": "cm",
+      "unit_si": "m",
+      "column_si": "c2_sinkage_m",
+      "factor": 0.01
+    }
+  ],
+  "identity": "`identity_basis` printed (the full number is on the line), abbreviation (an abbreviated number such as `-064-6`, completed with the prefix of the full number printed at the head of its group, the nearest full number above on the same sheet), continued (a blank line directly below a pass of the same test, the pass number one higher; a static table: within the printed group); empty test otherwise. `identity_anchor` is the line of the full number that identifies the test or gives the abbreviation its prefix",
+  "averages": "lines of kind `average` are the report's printed averages, as printed; which lines each summarizes is not inferred",
+  "precision": "each value carries the precision of its printing (half a unit of its last printed digit)",
+  "check_status": {
+    "scope": "numeric value cells (blanks, dashes and identifiers excluded; unresolved cells included)",
+    "cells": 249,
+    "cells_checked_by_people": 0,
+    "cells_confirmed": 0,
+    "cells_unresolved": 0,
+    "statement": "Two independent AI transcriptions, compared. Human check pending. People have checked 0 of 249 values (0 confirmed by two people); 0 values unresolved."
+  },
+  "tests_identified": 13,
+  "passes": 0
+}

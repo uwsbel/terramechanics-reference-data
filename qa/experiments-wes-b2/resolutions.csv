@@ -1,0 +1,11 @@
+experiment_id,column,value,status,note
+wes1-wheel-t5,dr_printed,Table 1 averages from the gradient G and gravimetric: LSS1 31 and 54 percent; LSS2 42 and 54; LSS3 52 and 55; LSS4 32 and 17,resolved,"both readings give the same values (Rpt. 1 Table 1), worded differently"
+wes1-wheel-t5,unit_weight_printed_pcf,"Table 1 average dry density, pcf, from the gradient G and gravimetric: LSS1 94.77 and 104.45; LSS2 98.76 and 104.13; LSS3 103.32 and 104.82; LSS4 95.14 and 89.77",resolved,"both readings give the same values, worded differently"
+wes1-wheel-t5,penetrator_printed,"GM IX, GM X, GM XI, GM XII, GM XIII, GM XIV (the table's wheel headings)",resolved,both readings list the six wheels
+wes1-wheel-t5,rate_printed,"no speed or test-type column printed; programmed slip (text 9), constant slip for 011-6 and 013-6 (table and text 13); about 2.5 fps at zero slip (text 8), 19.2 rpm (insets of Figs. 10, 12, 14, 16)",resolved,"both readings give these facts; Claude's adds the constant-slip values, which are in the transcription's notes"
+wes1-wstat-t4,penetrator_printed,"GM IX, GM X, GM XI, GM XII, GM XIII, GM XIV",resolved,both readings
+wes1-wstat-t4,rate_printed,static; no speed or test technique printed,resolved,both readings say no speed or technique is printed
+wes2-wheel-t7,dr_printed,31.0 percent from the gradient G (25.0 to 36.0) and 38.0 percent gravimetric (32.0 to 45.0) (Table 1),resolved,"both readings, worded differently"
+wes2-wheel-t7,penetrator_printed,"GM XV wheel; CPS* with fender (13 tests), CPS** with fender and reversed chevron (7), CPS without (7); A71-102-6 has no type printed",resolved,"the marks from both readings; the counts from the transcription of batch tables-wes-b2 (Claude's index reading counted A71-102-6 with the CPS* tests, 14)"
+wes2-wheel-t7,bin_printed_in,"test section about 7 m (22 ft) long, printed in a Phase I sentence (text 5); width and soil depth not printed",resolved,both readings
+wes2-wheel-t7,rate_printed,"0.44 to 3.12 m/sec (v_w or v_a, constant); acceleration -0.03 to -1.60 m/sec2; Type of Test CPS (classical programmed slip), CPS*, CPS**",resolved,"both readings, worded differently"

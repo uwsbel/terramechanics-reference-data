@@ -1,0 +1,9 @@
+table,line,column,note,found_by,where
+W1-T5,1-16,s50_PN,"PN_50% printed 0.11, while the same line's M_50/Wr_e is 0.55 and its block average (1.09) fits 1.11; kept as printed",both readers,qa/tables-wes-b3/review.md
+W1-T5,1-16,s50_M_Wre,"printed 0 55, with no decimal point: unresolved, its SI value empty",both readers,qa/tables-wes-b3/review.md
+W1-T5,2-13;2-14;2-15,,"constant-slip tests 011-6 (passes 1 and 2) and 013-6 print their values as a sentence across the value columns ('Constant Slip Average = 25.0 P/W = 0.30; M/Wr = 0.41; PN = 0.56'); they are kept in the cs_ columns (two readings, batch tables-wes-b3cs); the PN of 2-14 has a broken digit (paragraph 36's tabulation prints 0.50)",both readers,qa/tables-wes-b3/review.md
+W1-T5,,soil,"paragraph 37 (printed 14, PDF 22) names LSS1 and LSS2 for GM XI; Tables 5 and 2 put its tests on LSS1 (014-6) and LSS3 (015-6)",both readers,qa/tables-wes-b3/review.md
+W1-T5,3-16,sp_slip_pct,"printed average of the slip at PN_sp, 7.1, is about the sum, not the mean, of the pass values it summarizes; five other averages differ from their lines by more than rounding",one reader (Claude),qa/tables-wes-b3/review.md
+W1-T5,2-12;2-18;4-02,,"a digit lost in the scan: 0.3?, 0 ??, 1.??; unresolved",both readers,qa/tables-wes-b3/review.md
+W1-T4,,re_in,GM X (15.13 in.) and GM XI (14.56 in.): the printed r_e differs from the footnote formula r_e = d/2 - (h - h')/2 (15.085 and 14.46),one reader (Claude),qa/tables-wes-b3/review.md
+W1-T5,1-17;2-04,soil,"test 012-6 is LSS2 here and on Table 2's penetration sheets, but LSS1 on Table 2's plate sheets (sheets 6 to 8); kept as printed, LSS2",both inventory readers; Codex's review of 2026-11-27,qa/inventory-wes-b1/review.md
